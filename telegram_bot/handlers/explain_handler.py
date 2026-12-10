@@ -35,7 +35,7 @@ async def explain_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
         await update.effective_message.reply_text(
-            "Please /login first with your phone/email and password."
+            "Please log in first: tap 🔐 Login below."
         )
         return
 
@@ -83,7 +83,7 @@ async def explain_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
         ]
         if not subjects:
             await query.edit_message_text(
-                f"No subjects available for Grade {grade} yet. Try /explain {grade} <subject> <question> directly."
+                f"No subjects available for Grade {grade} yet. Please try another grade."
             )
             return
         rows = [[InlineKeyboardButton(s.replace("_", " ").title(), callback_data=f"ds|{s}")] for s in subjects]
@@ -93,7 +93,7 @@ async def explain_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     # kind == "ds"
     flow = context.user_data.get(FLOW_KEY)
     if not flow or "grade" not in flow:
-        await query.answer("This menu expired. Send /explain to start again.", show_alert=True)
+        await query.answer("This menu expired. Tap ❓ Ask the textbook to start again.", show_alert=True)
         return
     flow["subject"] = value
     await query.edit_message_text(
@@ -148,11 +148,11 @@ def format_answer(answer: str, citations: list[dict]) -> str:
 
 def friendly_error(e: BackendError) -> str:
     if e.status_code == 401:
-        return "Your session expired — please /login again."
+        return "Your session expired. Please tap 🔐 Login again."
     if e.status_code == 400:
         return f"That didn't work: {e.detail}"
     if e.status_code == 402:
-        return "You've used all your free previews. Use /subscribe for a full year of unlimited access."
+        return "You've used all your free previews. Tap 👤 Account → 🛒 Subscribe for a full year of unlimited access."
     if e.status_code == 503:
         return "The AI tutor is busy right now. Please try again in a minute."
     return "Something went wrong on our end — please try again in a moment."

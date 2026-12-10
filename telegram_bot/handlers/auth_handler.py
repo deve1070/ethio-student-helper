@@ -20,13 +20,13 @@ async def login_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         # The one-line power-user shortcut - kept working unchanged alongside the guided flow,
         # same as /exam's and /explain's typed forms coexisting with their own guided buttons.
         identifier, password = args
-        await _do_login(update, update.effective_user.id, identifier, password, delete_message=True)
+        await _do_login(update, context, update.effective_user.id, identifier, password, delete_message=True)
         return
     if args:
         # Wrong number of typed args (not zero) - still a usage error, not a reason to start a
         # fresh guided flow underneath a half-typed command.
         await update.effective_message.reply_text(
-            "Usage: /login <phone or email> <password>\n"
+            "Usage: /login <phone or email> <password>, or just tap 🔐 Login.\n"
             "(Sign up first on the web app if you don't have an account yet.)"
         )
         return
@@ -53,11 +53,12 @@ async def login_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE)
     identifier = flow["identifier"]
     password = update.message.text
     context.user_data.pop(LOGIN_FLOW_KEY, None)  # one-shot: the next message needs a fresh /login
-    await _do_login(update, update.effective_user.id, identifier, password, delete_message=True)
+    await _do_login(update, context, update.effective_user.id, identifier, password, delete_message=True)
 
 
 async def _do_login(
-    update: Update, telegram_user_id: int, identifier: str, password: str, delete_message: bool
+    update: Update, context: ContextTypes.DEFAULT_TYPE, telegram_user_id: int, identifier: str, password: str,
+    delete_message: bool,
 ) -> None:
     """Shared by the typed one-liner and the guided flow's final step, so success/failure/
     message-deletion handling is written once. In the guided flow, the message being deleted
@@ -67,7 +68,7 @@ async def _do_login(
         linked = await asyncio.to_thread(api_client.link_account, telegram_user_id, identifier, password)
     except BackendError:
         await update.message.reply_text(
-            "Login failed — check your phone/email and password and try again."
+            "Login failed — check your phone/email and password, then tap 🔐 Login to try again."
         )
         return
     finally:
@@ -85,12 +86,15 @@ async def _do_login(
         if linked.get("private_group_url"):
             gift += f"\n\nJoin the evening group practice too: {linked['private_group_url']}"
         await update.message.reply_text(gift)
-    await update.message.reply_text(
-        "Logged in! Try:\n"
-        "/practice  (multiple-choice questions)\n"
-        "/remind 18:00  (a daily practice reminder)\n"
-        "/explain  (ask the textbook a question)\n"
-        "/exam  (get help with an exam question)"
+    from telegram_bot import menu  # imported here: menu.py imports this module
+
+    await menu.send_keyboard(
+        update, context,
+        "Logged in! Your menu is at the bottom of the chat:\n"
+        "📝 Practice: multiple-choice questions from your textbooks\n"
+        "🎓 ESSLCE past papers: real national exam questions\n"
+        "❓ Ask the textbook: ask about anything in your books\n"
+        "⏰ Reminders: a daily practice reminder",
     )
 
 
@@ -102,6 +106,6 @@ async def logout_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     api_client.logout(uid)
     bot_store.get_store().drop_reminder(uid)
     reminders.cancel_reminder(context.application.job_queue, uid)
-    await update.effective_message.reply_text(
-        "Logged out. Your reminder is off too. Use /login to come back."
-    )
+    from telegram_bot import menu  # imported here: menu.py imports this module
+
+    await menu.send_keyboard(update, context, "Logged out. Your reminder is off too. Tap 🔐 Login to come back.")

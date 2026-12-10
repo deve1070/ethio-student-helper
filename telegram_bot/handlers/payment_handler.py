@@ -2,7 +2,8 @@
 /status — show subscription status, or how many free previews are left
 /subscribe — shows manual-transfer instructions for the one-year plan
 
-Send a photo with caption "/submit_receipt <transaction_id>" to submit proof of payment.
+Proof of payment: the Account menu's "Send payment receipt" button asks for the transaction id, then takes
+the next photo (telegram_bot/menu.py); a photo captioned "/submit_receipt <transaction_id>" still works too.
 The backend checks it automatically first (reads the receipt, compares the transaction id and
 amount against what you typed) and only falls back to a human admin when it isn't confident -
 see backend/payments/receipt_verification.py.
@@ -23,6 +24,11 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
 
+# context.user_data entry set by the Account menu's "Send receipt" flow once the transaction id is typed:
+# {"transaction_id": ...}; the next photo is then taken as the receipt
+RECEIPT_KEY = "receipt_flow"
+LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
+
 
 
 def subscribe_instructions(config: dict) -> str:
@@ -33,8 +39,8 @@ def subscribe_instructions(config: dict) -> str:
         f"1. Send {config['subscription_price_etb']:g} ETB to either:\n"
         f"   • Telebirr: {config['payment_telebirr_number']}\n"
         f"   • CBE: {config['payment_cbe_account']}\n"
-        "2. Send a photo of the receipt here with this exact caption:\n"
-        "   /submit_receipt <the transaction id from your receipt>\n\n"
+        "2. Tap 📤 Send payment receipt below, type the transaction id from your receipt, then send "
+        "a photo of the receipt.\n\n"
         "Most receipts are verified automatically within seconds; if the photo isn't clear "
         "enough to read, an admin will check it manually instead."
     )
@@ -45,7 +51,7 @@ async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     # CallbackQuery-type Update when the main menu's My Status button is tapped.
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.effective_message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
 
     try:
@@ -62,7 +68,7 @@ async def status_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
         used, quota = data["free_actions_used"], data["free_actions_quota"]
         await update.effective_message.reply_text(
             f"You've used {used} of {quota} free previews.\n\n"
-            "Use /subscribe for a full year of unlimited access."
+            "Tap 👤 Account → 🛒 Subscribe for a full year of unlimited access."
         )
 
 
@@ -71,50 +77,59 @@ async def subscribe_command(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     # Subscribe button), which carries no args either.
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.effective_message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
     try:
         config = await asyncio.to_thread(api_client.public_config)
     except BackendError:
         await update.effective_message.reply_text("Couldn't load the payment details right now — try again shortly.")
         return
-    await update.effective_message.reply_text(subscribe_instructions(config))
+    await update.effective_message.reply_text(
+        subscribe_instructions(config),
+        reply_markup=InlineKeyboardMarkup([[InlineKeyboardButton("📤 Send payment receipt", callback_data="m|receipt")]]),
+    )
 
 
 async def receipt_photo_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """A photo sent with caption '/submit_receipt <transaction_id>'. Silently does nothing if
     the caption doesn't start with /submit_receipt, so it never interferes with
     exam_photo_handler's own '/exam ...'-captioned photos registered on the same update."""
-    caption = update.message.caption or ""
-    if not caption.startswith("/submit_receipt"):
+    caption = update.effective_message.caption or ""
+    # the Account menu's "Send receipt" button asked for the transaction id first (menu.py)
+    waiting = context.user_data.get(RECEIPT_KEY)
+    if not caption.startswith("/submit_receipt") and not waiting:
         return
 
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text(LOGIN_FIRST)
         return
 
-    parts = caption.split(maxsplit=1)
-    if len(parts) < 2 or not parts[1].strip():
-        await update.message.reply_text(
-            "Caption format: /submit_receipt <the transaction id from your receipt>"
-        )
-        return
-    transaction_id = parts[1].strip()
+    if caption.startswith("/submit_receipt"):
+        parts = caption.split(maxsplit=1)
+        if len(parts) < 2 or not parts[1].strip():
+            await update.effective_message.reply_text(
+                "Caption format: /submit_receipt <the transaction id from your receipt>"
+            )
+            return
+        transaction_id = parts[1].strip()
+    else:
+        transaction_id = waiting["transaction_id"]
+    context.user_data.pop(RECEIPT_KEY, None)
 
     # a photo, or an image sent as a file (the backend converts either to JPEG)
-    attachment = update.message.photo[-1] if update.message.photo else update.message.document
+    attachment = update.effective_message.photo[-1] if update.effective_message.photo else update.effective_message.document
     file = await attachment.get_file()
     photo_bytes = bytes(await file.download_as_bytearray())
 
-    await update.message.reply_text("Checking your receipt...")
+    await update.effective_message.reply_text("Checking your receipt...")
     try:
         result = await asyncio.to_thread(api_client.submit_receipt, telegram_user_id, transaction_id, photo_bytes)
     except BackendError as e:
-        await update.message.reply_text(f"Couldn't submit that receipt: {e.detail}")
+        await update.effective_message.reply_text(f"Couldn't submit that receipt: {e.detail}")
         return
 
-    await update.message.reply_text(result["message"])
+    await update.effective_message.reply_text(result["message"])
 
 
 def _review_keyboard(payment_id: str) -> InlineKeyboardMarkup:
@@ -131,20 +146,20 @@ def _review_keyboard(payment_id: str) -> InlineKeyboardMarkup:
 async def pending_payments_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
 
     try:
         pending = await asyncio.to_thread(api_client.list_pending_payments, telegram_user_id)
     except BackendError as e:
         if e.status_code == 403:
-            await update.message.reply_text("This command is for admins only.")
+            await update.effective_message.reply_text("This command is for admins only.")
             return
-        await update.message.reply_text("Couldn't load pending payments right now — try again shortly.")
+        await update.effective_message.reply_text("Couldn't load pending payments right now — try again shortly.")
         return
 
     if not pending:
-        await update.message.reply_text("No payments are waiting for review.")
+        await update.effective_message.reply_text("No payments are waiting for review.")
         return
 
     for p in pending:
@@ -154,7 +169,7 @@ async def pending_payments_command(update: Update, context: ContextTypes.DEFAULT
             f"Submitted transaction id: {p['submitted_transaction_id']}\n"
             f"Why it needs review: {p['verification_note']}"
         )
-        await update.message.reply_text(text, reply_markup=_review_keyboard(p["payment_id"]))
+        await update.effective_message.reply_text(text, reply_markup=_review_keyboard(p["payment_id"]))
 
 
 async def payment_review_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -165,7 +180,7 @@ async def payment_review_callback(update: Update, context: ContextTypes.DEFAULT_
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
         await query.edit_message_reply_markup(reply_markup=None)
-        await query.message.reply_text("Please /login first with your phone/email and password.")
+        await query.message.reply_text("Please log in first: tap 🔐 Login below.")
         return
 
     _, action, payment_id = query.data.split("|", 2)
@@ -204,26 +219,26 @@ def _payout_keyboard(payout_id: str) -> InlineKeyboardMarkup:
 async def pending_payouts_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
 
     try:
         pending = await asyncio.to_thread(api_client.list_pending_payouts, telegram_user_id)
     except BackendError as e:
         if e.status_code == 403:
-            await update.message.reply_text("This command is for admins only.")
+            await update.effective_message.reply_text("This command is for admins only.")
             return
-        await update.message.reply_text("Couldn't load payout requests right now — try again shortly.")
+        await update.effective_message.reply_text("Couldn't load payout requests right now — try again shortly.")
         return
 
     if not pending:
-        await update.message.reply_text("No referral payouts are waiting.")
+        await update.effective_message.reply_text("No referral payouts are waiting.")
         return
 
     total = sum(p["amount_etb"] for p in pending)
-    await update.message.reply_text(f"{len(pending)} payout(s) waiting, {total:.2f} ETB in total.")
+    await update.effective_message.reply_text(f"{len(pending)} payout(s) waiting, {total:.2f} ETB in total.")
     for p in pending:
-        await update.message.reply_text(p["text"], reply_markup=_payout_keyboard(p["payout_id"]))
+        await update.effective_message.reply_text(p["text"], reply_markup=_payout_keyboard(p["payout_id"]))
 
 
 async def payout_review_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -232,7 +247,7 @@ async def payout_review_callback(update: Update, context: ContextTypes.DEFAULT_T
     await query.answer()
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await query.message.reply_text("Please /login first with your phone/email and password.")
+        await query.message.reply_text("Please log in first: tap 🔐 Login below.")
         return
 
     _, action, payout_id = query.data.split("|", 2)
@@ -258,30 +273,41 @@ async def grant_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     paid a group price together."""
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
-        await update.message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
     args = context.args or []
     days = 365
     if len(args) >= 2 and args[-1].isdigit():
         days = int(args[-1])
         args = args[:-1]
-    identifiers = [a.strip(",; ") for a in args if a.strip(",; ")]
+    identifiers = parse_identifiers(" ".join(args))
     if not identifiers:
-        await update.message.reply_text(
+        await update.effective_message.reply_text(
             "Usage: /grant <phone or email> [more...] [days]\nExamples: /grant 0912345678 180\n"
             "/grant 0911111111 0922222222 0933333333 365  (a whole class)"
         )
         return
+    await grant_access(update, identifiers, days)
+
+
+def parse_identifiers(text: str) -> list[str]:
+    """Phones or emails separated by spaces, commas, semicolons or new lines."""
+    return [a.strip(",; ") for a in text.replace(",", " ").replace(";", " ").split() if a.strip(",; ")]
+
+
+async def grant_access(update: Update, identifiers: list[str], days: int) -> None:
+    """Free access for each student; shared by /grant and the Admin menu's Grant access button."""
+    telegram_user_id = update.effective_user.id
     lines = []
     for identifier in identifiers:
         try:
             result = await asyncio.to_thread(api_client.grant_subscription, telegram_user_id, identifier, days)
         except BackendError as e:
             if e.status_code == 403:
-                await update.message.reply_text("This command is for admins only.")
+                await update.effective_message.reply_text("This command is for admins only.")
                 return
             lines.append(f"✗ {identifier}: {e.detail}")
             continue
         lines.append(f"✓ {result['student_name']}: free access until {result['expires_at'][:10]}")
     lines.append("Students linked to the bot have been told on Telegram.")
-    await update.message.reply_text("\n".join(lines))
+    await update.effective_message.reply_text("\n".join(lines))

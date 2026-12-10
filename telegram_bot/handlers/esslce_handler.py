@@ -16,12 +16,12 @@ from telegram_bot.practice_flow import FlowError
 logger = logging.getLogger(__name__)
 
 SESSION_KEY = "esslce_session"
-LOGIN_FIRST = "Please /login first with your phone/email and password."
+LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
 # Shown whenever something NEITHER FlowError NOR BackendError catches goes wrong (an LLM call that
 # outlasts even the bumped client timeout, a dropped connection, a malformed response, ...) - the
 # one thing every one of these failures must never do is leave "Working it out..."/"Thinking..."
 # frozen on screen forever with no way forward except guessing to retype /esslce.
-UNEXPECTED_ERROR = "That took too long or something went wrong. Send /esslce to continue."
+UNEXPECTED_ERROR = "That took too long or something went wrong. Tap 🎓 ESSLCE past papers to continue."
 
 
 def keyboard(screen) -> InlineKeyboardMarkup | None:
@@ -37,9 +37,9 @@ def keyboard(screen) -> InlineKeyboardMarkup | None:
 
 def friendly_esslce_error(e: BackendError) -> str:
     if e.status_code == 401:
-        return "Your session expired. Please /login again."
+        return "Your session expired. Please tap 🔐 Login again."
     if e.status_code == 402:
-        return "You've used all your free previews. Use /subscribe for a full year of unlimited access."
+        return "You've used all your free previews. Tap 👤 Account → 🛒 Subscribe for a full year of unlimited access."
     if e.status_code in (400, 404, 409, 422):
         return f"That didn't work: {e.detail}"
     if e.status_code == 503:
@@ -128,7 +128,7 @@ async def esslce_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     session = context.user_data.get(SESSION_KEY)
     if session is None or not api_client.is_logged_in(query.from_user.id):
         await query.answer(
-            "This menu has expired. Send /esslce to start again.", show_alert=True
+            "This menu has expired. Tap 🎓 ESSLCE past papers to start again.", show_alert=True
         )
         return
     if query.data.startswith("ee|"):
@@ -193,7 +193,7 @@ async def weekly_practice_callback(update: Update, context: ContextTypes.DEFAULT
     query = update.callback_query
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
-        await query.answer("Please /login first, then tap this again.", show_alert=True)
+        await query.answer("Please log in first (tap 🔐 Login in my private chat), then tap this again.", show_alert=True)
         return
     _, subject, index = query.data.split("|")
     session = EsslceSession(api_client, user_id)
@@ -203,7 +203,7 @@ async def weekly_practice_callback(update: Update, context: ContextTypes.DEFAULT
         session.units = (await asyncio.to_thread(api_client.esslce_units, user_id, subject))["units"]
         screen = await asyncio.to_thread(session.on_unit, int(index))
     except FlowError:
-        await query.answer("That unit isn't available any more. Send /esslce to pick another.", show_alert=True)
+        await query.answer("That unit isn't available any more. Tap 🎓 ESSLCE past papers to pick another.", show_alert=True)
         return
     except BackendError as e:
         await query.answer(friendly_esslce_error(e), show_alert=True)

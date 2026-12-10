@@ -11,7 +11,7 @@ from telegram_bot.api_client import BackendError
 from telegram_bot.practice_flow import FlowError, PracticeSession
 
 SESSION_KEY = "practice_session"
-LOGIN_FIRST = "Please /login first with your phone/email and password."
+LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
 
 
 def keyboard(screen) -> InlineKeyboardMarkup | None:
@@ -27,7 +27,7 @@ def keyboard(screen) -> InlineKeyboardMarkup | None:
 
 def friendly_practice_error(e: BackendError) -> str:
     if e.status_code == 401:
-        return "Your session expired. Please /login again."
+        return "Your session expired. Please tap 🔐 Login again."
     if e.status_code in (400, 404, 422):
         return f"That didn't work: {e.detail}"
     if e.status_code == 503:
@@ -63,7 +63,7 @@ async def _quick_start(query, context) -> None:
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
         await query.answer(
-            "Please /login first, then tap Start again.", show_alert=True
+            "Please log in first (tap 🔐 Login), then tap Start again.", show_alert=True
         )
         return
     session = PracticeSession(api_client, user_id, "practice")
@@ -99,7 +99,7 @@ async def practice_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     session = context.user_data.get(SESSION_KEY)
     if session is None or not api_client.is_logged_in(query.from_user.id):
         await query.answer(
-            "This menu has expired. Send /practice to start again.", show_alert=True
+            "This menu has expired. Tap 📝 Practice to start again.", show_alert=True
         )
         return
     if query.data.startswith("pw|"):

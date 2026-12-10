@@ -247,12 +247,12 @@ async def channel_stats_command(update: Update, context: ContextTypes.DEFAULT_TY
     """Admins: signups in the last 30 days by where they came from, and a button to post now."""
     uid = update.effective_user.id
     if not api_client.is_logged_in(uid):
-        await update.message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
     try:
         stats = await asyncio.to_thread(api_client.signup_sources, uid, 30)
     except BackendError as e:
-        await update.message.reply_text(
+        await update.effective_message.reply_text(
             "This command is for admins only." if e.status_code == 403 else "Couldn't load the numbers right now."
         )
         return
@@ -273,7 +273,7 @@ async def channel_stats_command(update: Update, context: ContextTypes.DEFAULT_TY
         if CHANNEL_CHAT_ID
         else None
     )
-    await update.message.reply_text("\n".join(lines), reply_markup=markup)
+    await update.effective_message.reply_text("\n".join(lines), reply_markup=markup)
 
 
 async def post_now_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:

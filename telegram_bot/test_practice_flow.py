@@ -188,7 +188,7 @@ assert (
 )
 assert (
     "no practice questions for Grade 12" in s.handle("pg|12").text
-    and s.handle("pg|12").text.count("/explain") == 1
+    and s.handle("pg|12").text.count("❓ Ask the textbook") == 1
 )
 s.handle("pg|9")
 scr = s.handle("ps|0")
@@ -287,7 +287,7 @@ stop = s.handle("px")
 assert (
     "Session finished" in stop.text
     and "8 answered" in stop.text
-    and "/progress" in stop.text
+    and "📊 Progress" in stop.text
     and stop.buttons == []
 )
 
@@ -439,7 +439,7 @@ run(H.practice_callback(types.SimpleNamespace(callback_query=q), c))
 assert q.answers[0][1] is True and "expired" in q.answers[0][0]
 # backend errors become friendly pop-ups
 for code, word in [
-    (401, "/login"),
+    (401, "🔐 Login"),
     (503, "busy"),
     (500, "went wrong"),
     (400, "That didn't work"),

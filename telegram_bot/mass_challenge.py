@@ -358,7 +358,7 @@ async def on_poll_answer(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             await context.bot.send_message(
                 telegram_user_id,
                 "Your login expired, so that mass-practice answer couldn't be recorded. "
-                "Please /login again so your next answers count.",
+                "Please tap 🔐 Login again so your next answers count.",
             )
         else:
             logger.exception("Could not record mass-challenge answer for %s", telegram_user_id)
@@ -496,7 +496,7 @@ async def on_ask_ai_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
     user_id = query.from_user.id
 
     if not api_client.is_logged_in(user_id):
-        await query.answer("Please /login with me first, then tap this again.", show_alert=True)
+        await query.answer("Please open my private chat and tap 🔐 Login first, then tap this again.", show_alert=True)
         return
     try:
         q = await asyncio.to_thread(api_client.mass_challenge_question_content, question_id)
@@ -520,7 +520,7 @@ async def catchup_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     """/catchup - today's mass practice in this private chat, for a student who missed the polls."""
     user_id = update.effective_user.id
     if not api_client.is_logged_in(user_id):
-        await update.effective_message.reply_text("Please /login first with your phone/email and password.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
     try:
         state = await asyncio.to_thread(api_client.mass_challenge_today_state)
@@ -548,7 +548,7 @@ async def on_catchup_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     query = update.callback_query
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
-        await query.answer("Please /login with me first, then tap this again.", show_alert=True)
+        await query.answer("Please open my private chat and tap 🔐 Login first, then tap this again.", show_alert=True)
         return
     try:
         await _send_catchup_question(context, user_id, int(query.data.split("|")[1]))
@@ -564,7 +564,7 @@ async def _send_catchup_question(context, user_id: int, challenge_id: int) -> No
     except BackendError as e:
         await context.bot.send_message(
             user_id,
-            "Your session expired. Please /login again." if e.status_code == 401
+            "Your session expired. Please tap 🔐 Login again." if e.status_code == 401
             else "Couldn't load today's practice. Please try again shortly.",
         )
         return
@@ -586,7 +586,7 @@ async def _send_catchup_question(context, user_id: int, challenge_id: int) -> No
     try:
         q = await asyncio.to_thread(api_client.mass_challenge_question_content, question_id)
     except BackendError:
-        await context.bot.send_message(user_id, "Couldn't load the next question. Please try /catchup again.")
+        await context.bot.send_message(user_id, "Couldn't load the next question. Please tap 👤 Account → 🌙 Today's group practice again.")
         return
     number = progress["total"] - len(remaining) + 1
     header = f"{pretty_subject(progress['subject'])} - {progress['unit']}\nQuestion {number}/{progress['total']}"
@@ -608,7 +608,7 @@ async def on_catchup_answer(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         q = await asyncio.to_thread(api_client.mass_challenge_question_content, question_id)
     except BackendError as e:
         await query.answer(
-            "Your session expired. Please /login again." if e.status_code == 401
+            "Your session expired. Please tap 🔐 Login again." if e.status_code == 401
             else "Couldn't record that. Please try again.",
             show_alert=True,
         )
@@ -686,7 +686,7 @@ async def on_join_request(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await context.bot.decline_chat_join_request(request.chat.id, telegram_user_id)
         await context.bot.send_message(
             telegram_user_id,
-            "The daily mass-practice group is for subscribers only. Use /subscribe to join, "
+            "The daily mass-practice group is for subscribers only. Tap 👤 Account → 🛒 Subscribe to join, "
             "then request to join the group again.",
         )
 

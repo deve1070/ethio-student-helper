@@ -346,7 +346,8 @@ def upd(uid=40, chat=400):
     msg = Msg()
     return types.SimpleNamespace(
         effective_user=types.SimpleNamespace(id=uid),
-        effective_chat=types.SimpleNamespace(id=chat),
+        # a private chat; messages sent to the chat (the keyboard, menu.send_keyboard) land with the replies
+        effective_chat=types.SimpleNamespace(id=chat, type="private", send_message=msg.reply_text),
         message=msg,
         effective_message=msg,  # matches real telegram.Update.effective_message for a message update
     )
@@ -362,12 +363,12 @@ S.set_store(S.Store(TMP / "e" / "state.json"))
 st = S.get_store()
 u = upd()
 run(reminder_handler.remind_command(u, ctx(["18:00"], FakeJobQueue())))
-assert "/login" in u.message.sent[0] and st.get_reminder(40) is None  # login first
+assert "🔐 Login" in u.message.sent[0] and st.get_reminder(40) is None  # login first
 st.set_token(40, jwt(FUTURE))
 jq = FakeJobQueue()
 u = upd()
 run(reminder_handler.remind_command(u, ctx([], jq)))
-assert "no daily reminder" in u.message.sent[0] and "/remind 18:00" in u.message.sent[0]
+assert "no daily reminder" in u.message.sent[0] and "Pick a time below" in u.message.sent[0]
 u = upd()
 run(
     reminder_handler.remind_command(u, ctx(["6:30", "pm"], jq))
@@ -479,7 +480,7 @@ c = types.SimpleNamespace(user_data={})
 q = Query("pd")
 fake.is_logged_in = lambda uid: False
 run(practice_handler.practice_callback(types.SimpleNamespace(callback_query=q), c))
-assert q.answers[0][1] is True and "/login" in q.answers[0][0] and not q.edits
+assert q.answers[0][1] is True and "🔐 Login" in q.answers[0][0] and not q.edits
 fake.is_logged_in = lambda uid: True
 q = Query("pd")
 run(

@@ -111,7 +111,7 @@ assert q.answers == [("I sent your card in our private chat.", False)]
 q, bot = tap(G.share_callback, "sh|week")
 assert "(week,None)" in bot.sent[0][1] and q.answers == [(None, False)]
 q, bot = tap(G.share_callback, "sh|week", uid=99)
-assert bot.sent == [] and "login" in q.answers[0][0]
+assert bot.sent == [] and "🔐 Login" in q.answers[0][0]
 
 
 def not_found(*a, **k):

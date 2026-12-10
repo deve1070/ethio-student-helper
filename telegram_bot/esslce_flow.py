@@ -79,7 +79,7 @@ class EsslceSession:
             return self.on_ask_start(int(rest[0]))
         if kind == "ew" and len(rest) == 2:
             return self.on_why_wrong(int(rest[0]), int(rest[1]))
-        raise FlowError("This menu has expired. Send /esslce to start again.")
+        raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
 
     # ---- menus -----------------------------------------------------------------------------------------------
     def on_mode(self, mode: str) -> Screen:
@@ -101,7 +101,7 @@ class EsslceSession:
 
     def on_subject(self, index: int) -> Screen:
         if not 0 <= index < len(self.subjects):
-            raise FlowError("This menu has expired. Send /esslce to start again.")
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         self.subject = self.subjects[index]["subject"]
         if self.mode == "practice":
             return Screen(
@@ -230,7 +230,7 @@ class EsslceSession:
 
     def on_unit(self, index: int) -> Screen:
         if not 0 <= index < len(self.units):
-            raise FlowError("This menu has expired. Send /esslce to start again.")
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         u = self.units[index]
         self.unit, self.unit_grade = u["unit"], u["grade"]
         self.skill = None
@@ -261,7 +261,7 @@ class EsslceSession:
 
     def on_skill(self, index: int) -> Screen:
         if not 0 <= index < len(self.skills):
-            raise FlowError("This menu has expired. Send /esslce to start again.")
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         self.skill = self.skills[index]["skill"]
         self.unit = self.unit_grade = None
         self.incorrect_only = False
@@ -316,7 +316,7 @@ class EsslceSession:
     def on_recommendation(self) -> Screen:
         rec = self._recommendation
         if not rec:
-            raise FlowError("This menu has expired. Send /esslce to start again.")
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         self.paper_id = self.paper_year = None
         self.incorrect_only = False
         self.review_due = False
@@ -337,7 +337,7 @@ class EsslceSession:
 
     def on_paper(self, index: int) -> Screen:
         if not 0 <= index < len(self.papers):
-            raise FlowError("This menu has expired. Send /esslce to start again.")
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         self.paper_id = self.papers[index]["id"]
         self.paper_year = self.papers[index]["year_ec"]
         self.unit = self.unit_grade = None
@@ -415,7 +415,7 @@ class EsslceSession:
         if question_id in self.answered_ids:
             return None  # double tap
         if not self.current or self.current["id"] != question_id or not 0 <= chosen < 4:
-            raise FlowError("That question is no longer active. Send /esslce to continue.")
+            raise FlowError("That question is no longer active. Tap 🎓 ESSLCE past papers to continue.")
         q = self.current
         res = self.api.esslce_answer(self.user_id, question_id, chosen, mode=self.mode)
         self.answered_ids.add(question_id)
@@ -551,7 +551,7 @@ class EsslceSession:
         """The feedback text with the note added, so nothing already shown is lost. Text only: the
         explanation and question photos were already sent as their own messages and stay in the chat."""
         if not self.last_feedback or self.last_feedback[:2] != (question_id, chosen):
-            raise FlowError("That answer is no longer on screen. Send /esslce to continue.")
+            raise FlowError("That answer is no longer on screen. Tap 🎓 ESSLCE past papers to continue.")
         _, _, text, buttons = self.last_feedback
         note = self.api.esslce_why_wrong(self.user_id, question_id, chosen)
         self.last_feedback = None
@@ -654,5 +654,5 @@ class EsslceSession:
         if self.mode == "diagnostic" and self.exam_results:
             return self._diagnostic_summary_screen()
         return Screen(
-            "■ Session finished.\n\n" + self._summary() + "\n\nSend /esslce to continue."
+            "■ Session finished.\n\n" + self._summary() + "\n\nTap 🎓 ESSLCE past papers to continue."
         )
