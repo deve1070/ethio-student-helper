@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 FLOW_KEY = "exam_flow"  # context.user_data entry while a grade/subject has been picked
 # by button but the question itself (typed or photographed) hasn't arrived yet.
-LOGIN_FIRST = "Please /login first with your phone/email and password."
+LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
 USAGE = (
     "Usage: /exam <grade> <subject> <question>\n"
     "Or send a photo of the question with caption: /exam <grade> <subject>"
@@ -87,7 +87,7 @@ async def exam_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         ]
         if not subjects:
             await query.edit_message_text(
-                f"No subjects available for Grade {grade} yet. Try /exam {grade} <subject> <question> directly."
+                f"No subjects available for Grade {grade} yet. Please try another grade."
             )
             return
         rows = [[InlineKeyboardButton(s.replace("_", " ").title(), callback_data=f"xs|{s}")] for s in subjects]
@@ -97,7 +97,7 @@ async def exam_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
     # kind == "xs"
     flow = context.user_data.get(FLOW_KEY)
     if not flow or "grade" not in flow:
-        await query.answer("This menu expired. Send /exam to start again.", show_alert=True)
+        await query.answer("This menu expired. Tap 📷 Exam question to start again.", show_alert=True)
         return
     flow["subject"] = value
     await query.edit_message_text(
@@ -186,7 +186,7 @@ async def _solve_and_reply(
     except BackendError as e:
         if e.status_code == 402:
             await update.message.reply_text(
-                "You've used all your free previews for new exam questions. Use /subscribe for unlimited access."
+                "You've used all your free previews for new exam questions. Tap 👤 Account → 🛒 Subscribe for unlimited access."
             )
             return
         await update.message.reply_text(friendly_error(e))

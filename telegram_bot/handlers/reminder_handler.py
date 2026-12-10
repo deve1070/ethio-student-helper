@@ -4,11 +4,7 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client, reminders
 from telegram_bot import store as bot_store
 
-USAGE = (
-    "Set a daily practice reminder:\n"
-    "/remind 18:00   (or 6pm, 7:30am)\n"
-    "/remind off     to stop it"
-)
+USAGE = "Pick a time below, or type one (for example 18:00, 6pm or 7:30am)."
 QUICK_TIMES = ("6:00", "7:00", "18:00", "20:00")
 
 
@@ -20,7 +16,7 @@ def _quick_keyboard() -> InlineKeyboardMarkup:
 def _turn_off(uid: int, job_queue) -> str:
     reminders.cancel_reminder(job_queue, uid)
     bot_store.get_store().drop_reminder(uid)
-    return "Reminder turned off. Send /remind 18:00 whenever you want it back."
+    return "Reminder turned off. Tap ⏰ Reminders whenever you want it back."
 
 
 def _set_time(uid: int, chat_id: int, job_queue, at, tz) -> str:
@@ -33,7 +29,7 @@ def _set_time(uid: int, chat_id: int, job_queue, at, tz) -> str:
     bot_store.get_store().set_reminder(uid, chat_id, reminders.format_time(at))
     return (
         f"Done. I'll remind you every day at {reminders.format_time(at)} ({reminders.tz_label(tz)}), "
-        "unless you have already practised that day.\nSend /remind off to stop it."
+        "unless you have already practised that day.\nTap ⏰ Reminders → Off to stop it."
     )
 
 
@@ -43,7 +39,7 @@ async def remind_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     # carries no args, same as typing bare /remind, landing on the status+quick-pick-buttons reply.
     uid, chat_id = update.effective_user.id, update.effective_chat.id
     if not api_client.is_logged_in(uid):
-        await update.effective_message.reply_text("Please /login first, then set your reminder.")
+        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
         return
     st, tz = bot_store.get_store(), reminders.local_tz()
     arg = " ".join(context.args or []).strip()
@@ -56,16 +52,21 @@ async def remind_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             if r
             else "You have no daily reminder."
         )
-        await update.effective_message.reply_text(
-            f"{status}\n\n{USAGE}\n\nOr pick one:", reply_markup=_quick_keyboard()
-        )
+        from telegram_bot import menu  # imported here: menu.py imports this module
+
+        # a typed time is read by menu.awaiting_text_handler, which calls this function again with it
+        context.user_data[menu.AWAIT_KEY] = {"kind": "remind_time"}
+        await update.effective_message.reply_text(f"{status}\n\n{USAGE}", reply_markup=_quick_keyboard())
         return
     if arg.lower() in ("off", "stop", "cancel", "none"):
         await update.effective_message.reply_text(_turn_off(uid, job_queue))
         return
     at = reminders.parse_time(arg)
     if at is None:
-        await update.effective_message.reply_text(f"I couldn't read that time.\n\n{USAGE}")
+        from telegram_bot import menu  # imported here: menu.py imports this module
+
+        context.user_data[menu.AWAIT_KEY] = {"kind": "remind_time"}
+        await update.effective_message.reply_text(f"I couldn't read that time.\n\n{USAGE}", reply_markup=_quick_keyboard())
         return
     await update.effective_message.reply_text(_set_time(uid, chat_id, job_queue, at, tz))
 

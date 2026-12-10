@@ -54,7 +54,7 @@ class User(Base):
     full_name: Mapped[str | None] = mapped_column(String)
     grade_level: Mapped[int | None] = mapped_column(SmallInteger)
     password_hash: Mapped[str | None] = mapped_column(String)
-    is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false")
+    is_admin: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default="false", default=False)
     # Onboarding profile (grades 11-12 only pick a stream - see config.constants stream sets; exam_date is
     # meaningful for grade 12 ESSLCE-takers only, left null for everyone else).
     stream: Mapped[str | None] = mapped_column(String)

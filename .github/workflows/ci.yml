@@ -39,6 +39,28 @@ jobs:
             python "$f"
           done
 
+  bot-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11.9"
+      - name: Install dependencies
+        # the bot's own requirements, at the repository root
+        run: pip install -r requirements.txt
+      - name: Run bot tests
+        # standalone scripts like the backend's, with fake Telegram objects and a fake backend; the bot
+        # reads TELEGRAM_BOT_TOKEN at import, so a placeholder is set
+        env:
+          TELEGRAM_BOT_TOKEN: "123:ci-placeholder"
+        run: |
+          set -e
+          for f in telegram_bot/test_*.py; do
+            echo "=== $f ==="
+            python "$f"
+          done
+
   frontend-build:
     runs-on: ubuntu-latest
     defaults:

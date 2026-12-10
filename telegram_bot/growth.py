@@ -123,11 +123,11 @@ async def nudges_off_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     try:
         await asyncio.to_thread(api_client.set_nudges_off, query.from_user.id, off)
     except BackendError:
-        await query.answer("Please /login first, then tap this again.", show_alert=True)
+        await query.answer("Please log in first (tap 🔐 Login in my private chat), then tap this again.", show_alert=True)
         return
     await query.answer()
     text = (
-        "🔕 Done: no more tips from me. Your daily reminder (/remind) and the Sunday report still come."
+        "🔕 Done: no more tips from me. Your daily reminder (⏰ Reminders) and the Sunday report still come."
         if off
         else "🔔 Tips are back on."
     )
@@ -143,7 +143,7 @@ async def share_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     kind = parts[1] if len(parts) > 1 else ""
     challenge_id = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else None
     if not api_client.is_logged_in(uid):
-        await query.answer("Open a private chat with me and /login first, then tap Share again.", show_alert=True)
+        await query.answer("Open my private chat and tap 🔐 Login first, then tap Share again.", show_alert=True)
         return
     try:
         card = await asyncio.to_thread(api_client.share_card, uid, kind, challenge_id)

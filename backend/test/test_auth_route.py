@@ -107,6 +107,7 @@ assert subject_visible("information_technology", "social_science") is True
 auth_headers = {"Authorization": f"Bearer {token}"}
 r = c.get("/v1/auth/me", headers=auth_headers)
 assert r.status_code == 200 and r.json()["onboarding_completed"] is False, r.text
+assert r.json()["is_admin"] is False, r.text  # the bot shows its Admin menu only when this is true
 
 r = c.get("/v1/auth/me")  # no header at all
 assert r.status_code in (401, 403), r.text  # HTTPBearer itself rejects a missing credential

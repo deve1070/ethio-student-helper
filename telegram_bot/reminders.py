@@ -90,7 +90,7 @@ async def send_reminder(context) -> None:
         await context.bot.send_message(
             chat_id,
             "Your login has expired, so I can't prepare today's questions. "
-            "Please /login again to keep your daily reminder going.",
+            "Please tap 🔐 Login again to keep your daily reminder going.",
         )
         return
     keyboard = InlineKeyboardMarkup(

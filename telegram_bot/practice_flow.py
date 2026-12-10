@@ -114,7 +114,7 @@ class PracticeSession:
             return self.on_why_wrong(rest[0], int(rest[1]))
         if kind == "px":
             return self.on_stop()
-        raise FlowError("This menu has expired. Send /practice to start again.")
+        raise FlowError("This menu has expired. Tap 📝 Practice to start again.")
 
     # ---- menus -----------------------------------------------------------------------------------------------
     def on_grade(self, grade: int) -> Screen:
@@ -123,7 +123,7 @@ class PracticeSession:
         if not self.subjects:
             return Screen(
                 f"There are no practice questions for Grade {grade} yet.\n"
-                "You can still ask the textbook: /explain <grade> <subject> <question>",
+                "You can still ask the textbook: tap ❓ Ask the textbook.",
                 [[("‹ Back", "pm")]],
             )
         rows = [
@@ -135,7 +135,7 @@ class PracticeSession:
 
     def on_subject(self, index: int) -> Screen:
         if not 0 <= index < len(self.subjects):
-            raise FlowError("This menu has expired. Send /practice to start again.")
+            raise FlowError("This menu has expired. Tap 📝 Practice to start again.")
         self.subject = self.subjects[index]["subject"]
         if self.mode == "progress":
             return self._progress_screen()
@@ -162,7 +162,7 @@ class PracticeSession:
         else:
             index = int(token)
             if not 0 <= index < len(self.units):
-                raise FlowError("This menu has expired. Send /practice to start again.")
+                raise FlowError("This menu has expired. Tap 📝 Practice to start again.")
             self.unit_filter = [self.units[index]["unit"]]
         self.queue, self.current = [], None
         self._refill()
@@ -208,7 +208,7 @@ class PracticeSession:
             return None  # double tap
         if not self.current or self.current["id"] != question_id or not 0 <= chosen < 4:
             raise FlowError(
-                "That question is no longer active. Send /practice to continue."
+                "That question is no longer active. Tap 📝 Practice to continue."
             )
         q, res = (
             self.current,
@@ -250,7 +250,7 @@ class PracticeSession:
     def on_why_wrong(self, question_id: str, chosen: int) -> Screen:
         """The same feedback message with the note added, so nothing already shown is lost."""
         if not self.last_feedback or self.last_feedback[:2] != (question_id, chosen):
-            raise FlowError("That answer is no longer on screen. Send /practice to continue.")
+            raise FlowError("That answer is no longer on screen. Tap 📝 Practice to continue.")
         _, _, text, buttons = self.last_feedback
         note = self.api.practice_why_wrong(self.user_id, question_id, chosen)
         self.last_feedback = None
@@ -287,7 +287,7 @@ class PracticeSession:
         return Screen(
             "■ Session finished.\n\n"
             + self._summary()
-            + "\n\nSend /progress to see your weakest units, or /practice to continue."
+            + "\n\nTap 📊 Progress to see your weakest units, or 📝 Practice to continue."
         )
 
     # ---- progress ----------------------------------------------------------------------------------------------------
@@ -296,7 +296,7 @@ class PracticeSession:
         head = f"📊 {pretty_subject(self.subject)} · Grade {self.grade}"
         if not p["attempts"]:
             return Screen(
-                f"{head}\n\nYou haven't answered any questions yet. Send /practice to start."
+                f"{head}\n\nYou haven't answered any questions yet. Tap 📝 Practice to start."
             )
         lines = [
             head,
@@ -312,5 +312,5 @@ class PracticeSession:
             lines.append(
                 f"{clip(u['unit'], 44)}: {round(100 * u['accuracy'])}% ({u['level']}, {u['attempts']} answered)"
             )
-        lines += ["", "Send /practice, then choose “My weak units”."]
+        lines += ["", "Tap 📝 Practice, then choose “My weak units”."]
         return Screen("\n".join(lines))
