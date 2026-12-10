@@ -89,6 +89,7 @@ export interface Profile {
   school_id: number | null
   school_name: string | null
   is_ambassador: boolean
+  is_admin: boolean
   nudges_off: boolean
 }
 export interface UpdateProfileBody {

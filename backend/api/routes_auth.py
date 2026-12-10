@@ -365,6 +365,9 @@ class ProfileResponse(BaseModel):
     school_name: str | None = None
     is_ambassador: bool = False
     nudges_off: bool = False
+    # The Telegram bot shows admins an extra Admin menu. Showing it changes nothing about access: every
+    # admin route still checks the flag itself (auth/dependencies.py).
+    is_admin: bool = False
 
 
 def _profile_response(db: Session, user: User) -> ProfileResponse:
@@ -390,6 +393,7 @@ def _profile_response(db: Session, user: User) -> ProfileResponse:
         school_name=db.get(School, user.school_id).name if user.school_id else None,
         is_ambassador=user.is_ambassador,
         nudges_off=user.nudges_off,
+        is_admin=user.is_admin,
     )
 
 
