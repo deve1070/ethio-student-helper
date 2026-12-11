@@ -90,6 +90,8 @@ def main(argv=None):
     i = sub.add_parser("index"); _paper_args(i); i.add_argument("--include-unreviewed", action="store_true")
     sv = sub.add_parser("solve"); _paper_args(sv)
     sv.add_argument("--grades", default="9,10,11,12", help="grounding search scope, comma separated")
+    sv.add_argument("--only-unanswered", action="store_true",
+                    help="solve only questions with no answer yet; existing AI answers are not re-checked")
     st = sub.add_parser("stats"); st.add_argument("--subject", default=None)
     args = ap.parse_args(argv)
 
@@ -171,7 +173,7 @@ def main(argv=None):
                         db, paper,
                         LLMClient(temperature=0, max_tokens=600),
                         GeminiLLMClient(temperature=0, max_tokens=600),
-                        tb, grades,
+                        tb, grades, only_unanswered=args.only_unanswered,
                     )
                     # link always rides along with solve now (same tb connection already open, same
                     # grades) - a paper can no longer end up solved-but-unlinked just because a second,

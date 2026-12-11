@@ -656,7 +656,8 @@ def solve_question_crosschecked(
 
 
 def solve_paper(
-    db, paper: EsslcePaper, llm, llm_secondary, tb_store, grades=(9, 10, 11, 12), log=print
+    db, paper: EsslcePaper, llm, llm_secondary, tb_store, grades=(9, 10, 11, 12), log=print,
+    only_unanswered: bool = False,
 ) -> dict:
     """AI-proposes an answer for every question that doesn't already have a REAL answer (never overwrites
     answer_source 'official_key' or 'manual'), cross-checked against an independent second model
@@ -675,10 +676,15 @@ def solve_paper(
     drop; re-running `solve` afterward still re-checks every ai_derived question, approved or not - an
     approval is only ever as good as its last cross-check, and this is the only path that can withdraw a
     stale one (see the "Mirrors attach_key" note above), so a resume after a dropped connection costs real
-    LLM calls on top of the questions actually left, not just free to retry."""
+    LLM calls on top of the questions actually left, not just free to retry.
+
+    only_unanswered: solve only questions with no answer yet (answer_index NULL), leaving every existing
+    AI-derived answer exactly as it is - for filling gaps without re-checking what is already answered."""
     solved, unresolved_n, withdrawn, auto_approved, errored = 0, 0, 0, 0, 0
     for q in paper.questions:
         if q.answer_source in ("official_key", "manual"):
+            continue
+        if only_unanswered and q.answer_index is not None:
             continue
         # solve_question_crosschecked already isolates a SECONDARY-call exception (treats it as
         # "couldn't cross-check", never raises) - this isolates the PRIMARY call's own exception the

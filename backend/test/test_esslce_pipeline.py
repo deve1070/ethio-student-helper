@@ -343,6 +343,17 @@ assert sp.questions[0].review_status == "approved" and sp.questions[0].reviewed_
 assert sp.questions[2].review_status == "approved" and sp.questions[2].cross_check_status == "agreed"
 assert sp.questions[1].answer_source == "manual" and sp.questions[1].reviewed_by != "ai_crosscheck"  # manual item never touched by cross-check
 
+# only_unanswered: a question with no answer is solved; every already-answered AI question is left exactly
+# as it is, even when both models now agree on a DIFFERENT option for it (no re-check, no withdrawal)
+gap = sp.questions[3]
+gap.answer_index, gap.answer_source, gap.review_status, gap.reviewed_by, gap.cross_check_status = None, None, "needs_key", None, None
+db.commit()
+before = {q.id: (q.answer_index, q.review_status, q.reviewed_by) for q in sp.questions if q.id != gap.id}
+res3 = ST.solve_paper(db, sp, always_zero, always_zero, tb1, grades=(9,), log=quiet, only_unanswered=True)
+assert res3 == {"solved": 1, "unresolved": 0, "withdrawn": 0, "auto_approved": 1, "errored": 0}, res3
+assert gap.answer_index == 0 and gap.answer_source == "ai_derived" and gap.review_status == "approved"
+assert {q.id: (q.answer_index, q.review_status, q.reviewed_by) for q in sp.questions if q.id != gap.id} == before
+
 # index_questions omits grade/unit metadata when a question has no resolved unit yet (sp was never `link`ed)
 ST.approve(db, sp, all_clean=True)
 ix_sp = FakeIndex(); ST.index_questions(db, sp, ix_sp, log=quiet)
