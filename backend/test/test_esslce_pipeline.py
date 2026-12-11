@@ -561,4 +561,21 @@ assert any(ST.best_unit(q) is not None for q in cli_paper.questions), "solve mus
 code, o = run("stats", "--subject", "chemistry"); assert code == 0
 code, o = run("status"); assert code == 0 and "'complete': True" in o and "'ready_for_students': 7" in o and "'minutes': 90" in o, o
 code, o = run("approve", "chemistry", "1999"); assert code == 1 and "no exam paper" in o
+# ---- find_paper: an unnamed qualifier means the plain paper when a re-sit or regional sitting shares the year
+fp_db = real_session()
+for kw in (dict(), dict(round="tikmt"), dict(region="tigray")):
+    fp_db.add(EsslcePaper(subject="physics", year_ec=1990, **kw))
+for kw in (dict(stream="natural_science", round="tikmt"), dict(stream="social_science", round="tikmt")):
+    fp_db.add(EsslcePaper(subject="mathematics", year_ec=1990, **kw))
+fp_db.commit()
+plain = ST.find_paper(fp_db, "physics", 1990)
+assert (plain.round, plain.region) == ("", ""), (plain.round, plain.region)
+assert ST.find_paper(fp_db, "physics", 1990, round_="tikmt").round == "tikmt"
+assert ST.find_paper(fp_db, "physics", 1990, region="tigray").region == "tigray"
+try:
+    ST.find_paper(fp_db, "mathematics", 1990)
+    raise AssertionError("two streams, neither plain: must stay ambiguous")
+except LookupError as e:
+    assert "2 papers match" in str(e)
+assert ST.find_paper(fp_db, "mathematics", 1990, stream="social_science").stream == "social_science"
 print("ESSLCE PIPELINE TESTS PASSED" + ("" if HAS_OCR else "  (OCR cross-check skipped: tesseract not installed)"))

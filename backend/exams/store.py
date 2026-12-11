@@ -48,6 +48,16 @@ def find_paper(db, subject, year_ec, stream="", round_="", region="", delivery_m
             f"no exam paper for {subject} {year_ec} {stream} {round_} {region} {delivery_mode}".strip()
         )
     if len(found) > 1:
+        # A qualifier left out means the plain paper: when the national sitting and a re-sit (round
+        # "tikmt") or regional sitting share subject and year, the one with every unnamed qualifier
+        # empty is the national paper. Without this, the national paper could never be selected.
+        given = {"stream": stream, "round": round_, "region": region, "delivery_mode": delivery_mode}
+        plain = [
+            p for p in found
+            if all(not getattr(p, col) for col, val in given.items() if not val)
+        ]
+        if len(plain) == 1:
+            return plain[0]
         names = ", ".join(
             f"[stream={p.stream or '-'} round={p.round or '-'} region={p.region or '-'} "
             f"mode={p.delivery_mode or '-'}]"
