@@ -1,0 +1,1451 @@
+{
+ "date": "2026-12-11",
+ "approved_by": "project owner",
+ "note": "Questions found broken by the 2026-12-11 key audit, re-read from the page photos. 'update' fixes extraction errors (answer matches the stored key); 'hide' withdraws questions whose printed form has no single correct option or whose answer cannot be confirmed. Questions that are faulty as printed but still usable are served with printed_issue: no correct option (marked wrong, the correct answer is shown after answering) or several correct options (any is accepted).",
+ "questions": [
+  {
+   "id": 3405,
+   "old_stem_md5": "52e95520b6c3f557e25838f9f26e4bd0",
+   "subject": "biology",
+   "year_ec": 2005,
+   "item_no": 71,
+   "note": "Photo matches stored text: options B and C are identical on paper; either is correct, so I answer B (agrees with key).",
+   "action": "printed_issue",
+   "stem": "In which of its contents RNA differs from DNA?",
+   "options": [
+    "Deoxyribose and guanine",
+    "Ribose and uracil",
+    "Ribose and uracil",
+    "Phosphate and adenine"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "old_key": "B",
+   "explanation": "RNA contains the sugar ribose, while DNA contains deoxyribose. RNA also contains the base uracil in place of thymine. Guanine, adenine and phosphate occur in both nucleic acids, so options A and D are wrong."
+  },
+  {
+   "id": 3587,
+   "old_stem_md5": "1c095734cfdeb8db3fd39cc36b486567",
+   "subject": "biology",
+   "year_ec": 2007,
+   "item_no": 53,
+   "note": "Stored text matches the photo. Key C (trial and error) is wrong; A (observation) is the standard textbook answer but D is also arguable, so confidence is low.",
+   "action": "hide"
+  },
+  {
+   "id": 3668,
+   "old_stem_md5": "07ae23ed53de0e3cc04ad917b110a284",
+   "subject": "biology",
+   "year_ec": 2008,
+   "item_no": 34,
+   "note": "Photo matches stored text (only 'co2' typo). Key C (low light) is wrong; both A (low water) and D (low CO2) are defensible, so the question is ambiguous and I chose D with low confidence.",
+   "action": "hide"
+  },
+  {
+   "id": 3739,
+   "old_stem_md5": "493633d8c6ae3d4edddd99732a52646f",
+   "subject": "biology",
+   "year_ec": 2009,
+   "item_no": 5,
+   "note": "Options B (Measuring cylinder) and D (Beaker) were split across the page break and are now restored; key D agrees.",
+   "action": "update",
+   "stem": "Which of the following laboratory tools is LEAST accurate to measure 1 ml of liquid?",
+   "options": [
+    "Pipette",
+    "Measuring cylinder",
+    "Burette",
+    "Beaker"
+   ],
+   "answer": "D",
+   "explanation": "A pipette and a burette deliver small volumes with very fine graduations. A measuring cylinder is less precise but still marked in small steps. A beaker has only rough markings and is the least accurate for measuring 1 ml."
+  },
+  {
+   "id": 3792,
+   "old_stem_md5": "8ea8cfb64861b08db16416b4738f9c38",
+   "subject": "biology",
+   "year_ec": 2009,
+   "item_no": 58,
+   "note": "Photo matches stored text; the forest option is missing and 'Trophic mass' is printed in C (copied from the previous question), so no option is correct; key C is a misprint.",
+   "action": "printed_issue",
+   "stem": "Biomes where trees predominant are called",
+   "options": [
+    "Polar biomes",
+    "desert biomes",
+    "Trophic mass",
+    "Grassland biomes"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "forest biomes"
+   },
+   "old_key": "C",
+   "explanation": "Biomes dominated by trees are forest biomes. Polar and desert biomes have few or no trees and grassland biomes are dominated by grasses. 'Trophic mass' is not a biome and appears to be a misprint, so no option is correct."
+  },
+  {
+   "id": 3969,
+   "old_stem_md5": "bb232c7fc98b091a36ad00829bff5d28",
+   "subject": "chemistry",
+   "year_ec": 2005,
+   "item_no": 35,
+   "note": "Options C (300mL) and D (350mL) were cut off at the page break and were missing; restored. Answer agrees with key C.",
+   "action": "update",
+   "stem": "What is the quantity of water, in mL, required to prepare 0.5 M of HCl from a concentrated solution of 3.5M in 50 mL is?",
+   "options": [
+    "50mL",
+    "100mL",
+    "300mL",
+    "350mL"
+   ],
+   "answer": "C",
+   "explanation": "Moles of HCl are conserved: 3.5 M x 50 mL = 0.5 M x V, so the final volume V is 350 mL. The water to add is 350 - 50 = 300 mL. 350 mL is the total volume, not the water added."
+  },
+  {
+   "id": 3985,
+   "old_stem_md5": "c49b204cef60250f49a1b3874162a525",
+   "subject": "chemistry",
+   "year_ec": 2005,
+   "item_no": 51,
+   "note": "Photo matches stored text; the printed exponent 9 in option A is a misprint of 19 (correct value 1.8e19), so I give null; key A is the intended option.",
+   "action": "printed_issue",
+   "stem": "What is the number of chloride ions (Cl\\(^{-}\\)) present in 1.0 x 10\\(^{-5}\\) mol of AlCl\\(_{3}\\)?",
+   "options": [
+    "1.80 x 10\\(^{9}\\)",
+    "6.02 x 10\\(^{18}\\)",
+    "6.02 x 10\\(^{23}\\)",
+    "6.02 x 10\\(^{28}\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "1.8 × 10¹⁹ chloride ions"
+   },
+   "old_key": "A",
+   "explanation": "Each formula unit of AlCl\\(_{3}\\) has 3 chloride ions, so 1.0 x 10\\(^{-5}\\) mol gives 3 x 10\\(^{-5}\\) mol of Cl\\(^{-}\\). Multiplying by 6.02 x 10\\(^{23}\\) gives 1.8 x 10\\(^{19}\\) ions. The printed 1.80 x 10\\(^{9}\\) is a power of ten too small."
+  },
+  {
+   "id": 4075,
+   "old_stem_md5": "84c7799fafb51c82698baeb8444ed147",
+   "subject": "chemistry",
+   "year_ec": 2006,
+   "item_no": 61,
+   "note": "All four options are images that show as broken-image icons on the printed page, so the options cannot be recovered; the question needs the original figure.",
+   "action": "hide"
+  },
+  {
+   "id": 4076,
+   "old_stem_md5": "11cd98104ce944e0ef4f2d8560d97f66",
+   "subject": "chemistry",
+   "year_ec": 2006,
+   "item_no": 62,
+   "note": "Option D (NO2- and NH4+) was missing from the stored text and is restored; options A and B are identical on paper too, and the correct pair NO2- with N3- is not offered, so key A is wrong.",
+   "action": "printed_issue",
+   "stem": "Which of the following molecules or ions will exhibit delocalized bonding? NO\\(_{2}\\)\\(^{-}\\), NH\\(_{4}\\)\\(^{+}\\), N\\(_{3}\\)\\(^{-}\\)",
+   "options": [
+    "NH\\(_{4}\\)\\(^{+}\\) and N\\(_{3}\\)\\(^{-}\\)",
+    "NH\\(_{4}\\)\\(^{+}\\) and N\\(_{3}\\)\\(^{-}\\)",
+    "NO\\(_{2}\\)\\(^{-}\\)",
+    "NO\\(_{2}\\)\\(^{-}\\) and NH\\(_{4}\\)\\(^{+}\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "NO₂⁻ and N₃⁻"
+   },
+   "old_key": "A",
+   "explanation": "Delocalized bonding needs resonance structures. NO\\(_{2}\\)\\(^{-}\\) and N\\(_{3}\\)\\(^{-}\\) both have resonance forms, while NH\\(_{4}\\)\\(^{+}\\) has four single bonds and no delocalization. No printed option lists NO\\(_{2}\\)\\(^{-}\\) and N\\(_{3}\\)\\(^{-}\\) together, so none is correct."
+  },
+  {
+   "id": 4084,
+   "old_stem_md5": "78caba9c04b1468ba62b4b1f3a608f02",
+   "subject": "chemistry",
+   "year_ec": 2006,
+   "item_no": 70,
+   "note": "Photo matches stored text; correct mass is 14.7 g, no option matches (key D 22 g is the maximum possible ester at 100% conversion, so it cannot be an equilibrium value).",
+   "action": "printed_issue",
+   "stem": "The value of K\\(_{c}\\) for the following equilibrium reaction is 4.0 at a temperature of 373k. CH\\(_{3}\\)COOH + C\\(_{2}\\)H\\(_{5}\\)OH \\(\\rightleftharpoons\\) CH\\(_{3}\\)COOC\\(_{2}\\)H\\(_{5}\\) + H\\(_{2}\\)O What mass of ethyl ester (CH\\(_{3}\\)COOC\\(_{2}\\)H\\(_{5}\\)) would be present in the equilibrium mixture if 15g of acetic acid and 11.5 g of ethanol were mixed and equilibrium was established at this temperature?",
+   "options": [
+    "5.2g",
+    "10.1g",
+    "12.6g",
+    "22g"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "14.7 g"
+   },
+   "old_key": "D",
+   "explanation": "15 g of acetic acid is 0.250 mol and 11.5 g of ethanol is 0.250 mol. With x mol of ester formed, x\\(^{2}\\)/(0.250 - x)\\(^{2}\\) = 4.0, so x/(0.250 - x) = 2 and x = 0.1667 mol. The mass of ester is 0.1667 x 88.1 = 14.7 g, which is not one of the printed options."
+  },
+  {
+   "id": 4088,
+   "old_stem_md5": "7079a2763483160785ebc0ab78e856c2",
+   "subject": "chemistry",
+   "year_ec": 2006,
+   "item_no": 74,
+   "note": "The options are drawn structures; as printed every formula is incomplete (the final CH3 is missing in D), so the question is faulty on paper. I transcribed them as drawn; D is the closest to propyl acetate and agrees with the key.",
+   "action": "hide"
+  },
+  {
+   "id": 4232,
+   "old_stem_md5": "cd27bc5c14b2f43771bf2fec17b26c5e",
+   "subject": "chemistry",
+   "year_ec": 2008,
+   "item_no": 58,
+   "note": "Photo matches stored text (the degree sign belongs before C); the printed first reaction is unbalanced and the correct K is 6.4e-43, which is not offered; key B (6.4e45) has the wrong exponent sign and size.",
+   "action": "hide"
+  },
+  {
+   "id": 4233,
+   "old_stem_md5": "ffef05c3a73ea123ce44685ff193c5b0",
+   "subject": "chemistry",
+   "year_ec": 2008,
+   "item_no": 59,
+   "note": "Photo matches stored text (only subscripts restored); correct Kp is 52.5 atm, not among options (key B 13.12 is wrong; C 50.48 is nearest but not equal).",
+   "action": "printed_issue",
+   "stem": "When 0.50 mol of N\\(_{2}\\)O\\(_{4}\\) is placed in a 4.0 liter reaction vessel and heated to 400k, 80% of the N\\(_{2}\\)O\\(_{4}\\) decomposes to NO\\(_{2}\\) gas as follows: N\\(_{2}\\)O\\(_{4}\\) (g) \\(\\rightleftharpoons\\) 2NO\\(_{2}\\) (g) What will be the value of K\\(_{p}\\), in units of pressure, at 400k for this reaction?",
+   "options": [
+    "2.62",
+    "13.12",
+    "50.48",
+    "16.2"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "52.5 atm"
+   },
+   "old_key": "B",
+   "explanation": "At equilibrium 0.10 mol N\\(_{2}\\)O\\(_{4}\\) and 0.80 mol NO\\(_{2}\\) remain in 4.0 L, giving concentrations 0.025 M and 0.20 M and K\\(_{c}\\) = 0.20\\(^{2}\\)/0.025 = 1.6. Then K\\(_{p}\\) = K\\(_{c}\\)(RT) = 1.6 x 0.0821 x 400 = 52.5 atm. None of the printed options equals this value; 50.48 is the nearest."
+  },
+  {
+   "id": 4274,
+   "old_stem_md5": "9ca1dcf67e2e0c4ec16c272591b2817f",
+   "subject": "chemistry",
+   "year_ec": 2009,
+   "item_no": 20,
+   "note": "Stored text matches the photo; the question is faulty because 460 is ambiguous (2 or 3 figures) and every other option has exactly 2. I chose C as the only option that can exceed 2; the key B is wrong since it ties with A and D.",
+   "action": "hide"
+  },
+  {
+   "id": 4304,
+   "old_stem_md5": "e75fbea29a7c78ecf6fd29e15f1d0798",
+   "subject": "chemistry",
+   "year_ec": 2009,
+   "item_no": 51,
+   "note": "Stored text matches the photo, and with the printed formula (NO2)3 (M = 179) the answer is exactly 397.7 = C, agreeing with the key; the formula is unusual (real nitroglycerin is NO3, which would give 313.6) but the question as printed is consistent.",
+   "action": "update",
+   "stem": "If 0.454kg of nitroglycerin explodes according to the following reaction: 2C\\(_{3}\\)H\\(_{5}\\) (NO\\(_{2}\\))\\(_{3}\\) \\(\\rightarrow\\) 6CO\\(_{2}\\) + 3N\\(_{2}\\) + 5H\\(_{2}\\) What is the total volume of gases in dm\\(^{3}\\) produced at STP?",
+   "options": [
+    "44.8",
+    "163",
+    "397.7",
+    "650"
+   ],
+   "answer": "C",
+   "explanation": "The printed formula C\\(_{3}\\)H\\(_{5}\\)(NO\\(_{2}\\))\\(_{3}\\) has a molar mass of 179 g/mol, so 454 g is 2.536 mol. Every 2 mol gives 6 + 3 + 5 = 14 mol of gas, so 2.536 mol gives 17.75 mol of gas. At STP, 17.75 mol x 22.4 dm\\(^{3}\\)/mol = 397.7 dm\\(^{3}\\)."
+  },
+  {
+   "id": 4317,
+   "old_stem_md5": "edc47e3c17bd34aaf729639f9d66cdf1",
+   "subject": "chemistry",
+   "year_ec": 2009,
+   "item_no": 64,
+   "note": "Photo matches the stored text except option A is printed 'Cloroethane'; vinyl chloride is not offered, and key B (ethylene dichloride) is the precursor not the monomer.",
+   "action": "printed_issue",
+   "stem": "What is the monomer of polyvinyl chloride (PVC)?",
+   "options": [
+    "Cloroethane",
+    "Ethylene dichloride",
+    "Chloroform",
+    "Ethyl chloride"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "vinyl chloride (chloroethene, CH₂=CHCl)"
+   },
+   "old_key": "B",
+   "explanation": "The monomer of PVC is vinyl chloride, CH\\(_{2}\\)=CHCl, also called chloroethene. Chloroethane and ethyl chloride are the saturated compound CH\\(_{3}\\)CH\\(_{2}\\)Cl, chloroform is CHCl\\(_{3}\\), and ethylene dichloride is the 1,2-dichloroethane from which vinyl chloride is made, so none of the options is the monomer."
+  },
+  {
+   "id": 4342,
+   "old_stem_md5": "3c7565756afd034edf4e2d02f8b8c9d7",
+   "subject": "chemistry",
+   "year_ec": 2010,
+   "item_no": 8,
+   "note": "Photo matches stored text, including the incomplete stem ('bacterial convert into' with no subject); no option names ammonium to nitrate. Key C (N2 into nitrates) describes fixation, so I give null.",
+   "action": "hide"
+  },
+  {
+   "id": 4349,
+   "old_stem_md5": "2e0e11ef945b7d92028934e41308095c",
+   "subject": "chemistry",
+   "year_ec": 2010,
+   "item_no": 15,
+   "note": "Photo matches stored text; the correct sum is 4.18e8 and no option shows it (key B 4.17e8 is off in the last digit).",
+   "action": "printed_issue",
+   "stem": "What is the sum of 3.72 x 10\\(^{8}\\) and 4.62 x 10\\(^{7}\\) to the correct significant figure?",
+   "options": [
+    "4.991 x 10\\(^{7}\\)",
+    "4.17 x 10\\(^{8}\\)",
+    "4.172 x 10\\(^{8}\\)",
+    "4.99 x 10\\(^{7}\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "4.18 × 10⁸"
+   },
+   "old_key": "B",
+   "explanation": "Write both numbers with the same power of ten: 3.72 x 10\\(^{8}\\) + 0.462 x 10\\(^{8}\\) = 4.182 x 10\\(^{8}\\). The less precise number, 3.72 x 10\\(^{8}\\), is known to two decimal places, so the sum is rounded to 4.18 x 10\\(^{8}\\). The printed 4.17 x 10\\(^{8}\\) does not match."
+  },
+  {
+   "id": 4418,
+   "old_stem_md5": "85c29cc91845de37b693d932042c5106",
+   "subject": "physics",
+   "year_ec": 2005,
+   "item_no": 4,
+   "note": "Photo matches the stored text. Options A, B and D are all untrue statements; key C is a true statement, so the question is faulty (the likely intended answer is D).",
+   "action": "printed_issue",
+   "stem": "Suppose two molecules of different mass are kept at the same temperature. Which one of the following statements is NOT true?",
+   "options": [
+    "both remain at rest",
+    "both move with the same speed",
+    "the lighter molecule moves faster",
+    "the heavier molecule moves faster"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1,
+     3
+    ]
+   },
+   "old_key": "C",
+   "explanation": "At the same temperature molecules have the same average kinetic energy, so the lighter molecule moves faster on average. Therefore 'the lighter molecule moves faster' is true. The statements 'both remain at rest', 'both move with the same speed' and 'the heavier molecule moves faster' are all untrue, so the question does not have a single correct choice."
+  },
+  {
+   "id": 4441,
+   "old_stem_md5": "ff8dfed7f7e5dcb6f066fa1632a942d7",
+   "subject": "physics",
+   "year_ec": 2005,
+   "item_no": 27,
+   "note": "Photo matches the stored text; the figure (wire current up, loop current clockwise) is not in the text. I read the net force as toward the wire (B); key D (rotate) is impossible for in-plane forces.",
+   "action": "hide"
+  },
+  {
+   "id": 4455,
+   "old_stem_md5": "9c3f27a1adfe96e5d5fbff83df42ea0d",
+   "subject": "physics",
+   "year_ec": 2005,
+   "item_no": 41,
+   "note": "Options A-C were empty in the stored text; the photo shows 640nm, 612nm, 548nm, 512nm. My answer is D (t = 512 nm); the stored key A (640 nm) does not fit the two conditions.",
+   "action": "hide"
+  },
+  {
+   "id": 4458,
+   "old_stem_md5": "e8a233dcefef8a6f394e051d073367c0",
+   "subject": "physics",
+   "year_ec": 2005,
+   "item_no": 44,
+   "note": "Photo matches the stored text. The correct force, -2.88 j N, is not among the options; key D (-2.88k) has the right size but an impossible direction.",
+   "action": "printed_issue",
+   "stem": "A wire carries a steady current of 2.4A. A straight section of the wire is 0.75 m long and lies along the x-axis within a uniform magnetic field B = 1.6T along the +z axis. If the current is in the +x direction. What is the magnetic force on the section of the wire?",
+   "options": [
+    "2.88j N",
+    "1.62i N",
+    "(-1.62j) N",
+    "(-2.88k) N"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "−2.88 ĵ N"
+   },
+   "old_key": "D",
+   "explanation": "The force on a current-carrying wire is F = I L x B. With L along +x and B along +z, x-hat cross z-hat = -y-hat, so F = 2.4 x 0.75 x 1.6 = 2.88 N in the -y direction. No option gives -2.88 j N; option A has the wrong sign, and option D points along z, which the force can never do here."
+  },
+  {
+   "id": 4464,
+   "old_stem_md5": "1a3c899c1656940bcee5051293548898",
+   "subject": "physics",
+   "year_ec": 2005,
+   "item_no": 50,
+   "note": "Photo matches the stored text (apostrophes were garbled in the photo, otherwise identical). The correct speed 6.47 x 10^3 m/s is not offered; key D (2 x 10^3 m/s) is lower than the starting speed.",
+   "action": "printed_issue",
+   "stem": "A rocket moving in free space has a speed of 3 x 10\\(^{3}\\) m/s relative to the earth. Its engines are turned on and fuel is ejected in a direction opposite the rocket's motion at a speed of 5 x 10\\(^{3}\\) m/s relative to the rocket. What is the speed of the rocket relative to the earth once the rocket's mass is reduced to half its mass before ignition?",
+   "options": [
+    "7 x 10\\(^{3}\\) m/s",
+    "5 x 10\\(^{3}\\) m/s",
+    "4 x 10\\(^{3}\\) m/s",
+    "2 x 10\\(^{3}\\) m/s"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "6.47 × 10³ m/s"
+   },
+   "old_key": "D",
+   "explanation": "For a rocket, the speed gain is Δv = u ln(M0/M), where u = 5 x 10^3 m/s is the exhaust speed relative to the rocket and M0/M = 2. So Δv = 5000 x ln 2 = 3466 m/s, and the final speed is 3000 + 3466 = about 6.47 x 10^3 m/s. None of the options equals this value."
+  },
+  {
+   "id": 4479,
+   "old_stem_md5": "70416c33425135420c480d1fce6e42f8",
+   "subject": "physics",
+   "year_ec": 2006,
+   "item_no": 15,
+   "note": "Photo matches the stored text (the second vector is printed as 'i + 4j + λ' with no unit vector on λ). The only reading that gives an answer is λ = -6, which is not offered; key C (2) does not satisfy the condition.",
+   "action": "printed_issue",
+   "stem": "The vector $2\\hat{i} + \\hat{j} + \\hat{k}$ is perpendicular to $\\hat{i} + 4\\hat{j} + \\lambda$ if $\\lambda$ is equal to",
+   "options": [
+    "-2",
+    "-1",
+    "2",
+    "3"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "λ = −6"
+   },
+   "old_key": "C",
+   "explanation": "Two vectors are perpendicular when their dot product is zero. If the missing third unit vector is k, the dot product is 2(1) + 1(4) + 1(λ) = 6 + λ, which is zero only when λ = -6. None of the listed values (-2, -1, 2, 3) works."
+  },
+  {
+   "id": 4488,
+   "old_stem_md5": "30b6e5116423dfe8e626d8894bf90ef3",
+   "subject": "physics",
+   "year_ec": 2006,
+   "item_no": 24,
+   "note": "Photo matches the stored text. The exact answer is 562.5 nm; option D is printed as 5625nm (likely a lost decimal point, so D is the intended answer). The key B (7200 nm) is wrong. Answer left null because strictly no option equals 562.5 nm.",
+   "action": "printed_issue",
+   "stem": "A viewing screen is separated from a double slit by 4.80m. The distance between the two slits is 0.030mm. Monochromatic light is directed toward the double slit and forms and interference pattern on the screen. The first dark fringe is 4.50 cm from the center line on the screen. What is the wavelength of the light?",
+   "options": [
+    "1250nm",
+    "7200nm",
+    "2500nm",
+    "5625nm"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "562.5 nm"
+   },
+   "old_key": "B",
+   "explanation": "For the first dark fringe, y = (1/2)(λL/d), so λ = 2yd/L = 2 x 0.045 x 3.0 x 10^-5 / 4.80 = 5.625 x 10^-7 m = 562.5 nm. The printed options are 1250, 7200, 2500 and 5625 nm; 5625 nm is ten times larger than the correct value (562.5 nm), and the other options are further away."
+  },
+  {
+   "id": 4493,
+   "old_stem_md5": "af874f52f071c91be42e308a50991af5",
+   "subject": "physics",
+   "year_ec": 2006,
+   "item_no": 29,
+   "note": "Photo matches the stored text (the last option is printed '2.85' without a unit, and the ball only 'bounces back' so it is rising or falling at that moment). Computed crossbar height is 2.24 m, not offered; key B (2.85) is not close.",
+   "action": "printed_issue",
+   "stem": "A placekicker must kick a football from a point which is at a distance of 36.0 m from the goal. When kicked, the ball leaves the ground with a speed of 20.0 m/s at an angle of 37^\\(\\circ\\) to the horizontal. If the ball hits the crossbar of the goal at a height h and bounces back what will be the height of the crossbar?",
+   "options": [
+    "2.45m",
+    "2.85",
+    "3.00m",
+    "3.15m"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "about 2.24 m"
+   },
+   "old_key": "B",
+   "explanation": "The ball is in the air for t = 36.0 / (20.0 cos 37°) = 2.25 s. Its height then is y = (20.0 sin 37°)(2.25) - 4.9(2.25)^2 = about 2.24 m. None of the options matches this value."
+  },
+  {
+   "id": 4501,
+   "old_stem_md5": "18f941f005ba27ab64e4cc19c48ab9ee",
+   "subject": "physics",
+   "year_ec": 2006,
+   "item_no": 37,
+   "note": "The photo shows options A and B as printed unreadable symbols ('?' and a broken character); only C and D are legible. The stem says 'undecided' where 'undecayed' is meant. The official key B cannot be checked; the correct value 1/16 is option D.",
+   "action": "hide"
+  },
+  {
+   "id": 4514,
+   "old_stem_md5": "06fc6710436d29ea8bfa7b96ceab2680",
+   "subject": "physics",
+   "year_ec": 2006,
+   "item_no": 50,
+   "note": "Photo matches the stored text. The block cannot move at all, so none of the options (75, 50, 70, 55 m/s) can be right; key D is not meaningful.",
+   "action": "printed_issue",
+   "stem": "A block of mass 1.6kg is attached to a horizontal spring that has a force constant of 200N/m. The spring is compressed 2.0cm and is then released from rest. At what speed will the block pass through the equilibrium position if a constant friction force of 10.0N retards its motion from the moment it is released?",
+   "options": [
+    "75m/s",
+    "50m/s",
+    "70m/s",
+    "55m/s"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "the block does not move: the 4.0 N spring force is less than the 10 N friction force"
+   },
+   "old_key": "D",
+   "explanation": "The spring force at the start is kx = 200 x 0.020 = 4.0 N, which is smaller than the 10.0 N friction force. The block therefore never starts moving. Equivalently, the stored energy (1/2)kx^2 = 0.04 J is less than the friction work 10.0 x 0.020 = 0.20 J, so no speed can result."
+  },
+  {
+   "id": 4569,
+   "old_stem_md5": "bd35060d6e88fe70c93839cb08bc76c4",
+   "subject": "physics",
+   "year_ec": 2008,
+   "item_no": 5,
+   "note": "Photo matches the stored text; the figure shows F_A and F_B pulling to the right at angles and F_C pulling left. The correct relation F_A + F_B + F_C = 0 is not among the options; key B is a cross product, which is not valid.",
+   "action": "printed_issue",
+   "stem": "Abrehet (A), Bekele(B) and Chaltu(C) are pulling a box horizontally with forces F\\(_{A}\\), F\\(_{B}\\) and F\\(_{C}\\), respectively as shown below, which statement is correct if the box is in equilibrium?",
+   "options": [
+    "F\\(_{A}\\) = F\\(_{B}\\) X F\\(_{C}\\)",
+    "-F\\(_{A}\\) = F\\(_{B}\\) X F\\(_{C}\\)",
+    "F\\(_{A}\\) = F\\(_{B}\\) . F\\(_{C}\\)",
+    "F\\(_{A}\\) = F\\(_{B}\\) - F\\(_{C}\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "F_A + F_B + F_C = 0"
+   },
+   "old_key": "B",
+   "explanation": "The box is in equilibrium, so the three forces add to zero as vectors: F_A + F_B + F_C = 0, or F_A = -(F_B + F_C). A cross product (X) or dot product (.) of two forces is not a force, so options A, B and C cannot be right. Option D (F_A = F_B - F_C) has a wrong sign on F_B and F_C compared with the equilibrium condition."
+  },
+  {
+   "id": 4618,
+   "old_stem_md5": "74fa23327e506f36241cd34726f2326b",
+   "subject": "physics",
+   "year_ec": 2009,
+   "item_no": 4,
+   "note": "Photo shows options B and D as the same text, '(-35i ? 4.3j)m/s', with an unreadable sign character; both equal the correct value (-35i - 4.3j), so two options are identical on paper. I chose B only because it comes first and matches the key.",
+   "action": "printed_issue",
+   "stem": "A 1kg object explodes and breaks up into three pieces. One piece has a mass of 400g and has a velocity of (15i + 10j)m/s. a second piece has a mass of 250g and has a velocity of (25i - 10j)m/s. What is the velocity of the third piece?",
+   "options": [
+    "(-4.3i + 35j)m/s",
+    "(-35i - 4.3j)m/s",
+    "(35i - 4.3j)m/s",
+    "(-35i - 4.3j)m/s"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "old_key": "B",
+   "explanation": "The 1 kg object starts at rest, so the total momentum after the explosion is zero. The first two pieces carry (0.4)(15, 10) + (0.25)(25, -10) = (12.25, 1.5) kg m/s. The third piece has mass 1 - 0.4 - 0.25 = 0.35 kg, so its velocity is -(12.25, 1.5)/0.35 = (-35, -4.29) m/s, which is (-35i - 4.3j) m/s."
+  },
+  {
+   "id": 4623,
+   "old_stem_md5": "7600d1382c1d845883185ff111cfe7b6",
+   "subject": "physics",
+   "year_ec": 2009,
+   "item_no": 9,
+   "note": "Photo matches the stored text: option D is printed '4/4MR2w2', most likely a typo for 3/4, so I could not mark it. Stem restated as printed.",
+   "action": "printed_issue",
+   "stem": "A disk of radius R with uniform distribution of mass M rotates about an axis perpendicular to its plane at the rim with angular speed \\(\\omega\\). The moment of inertia of the disc about the axis through the center is \\(1/2MR^2\\). What is the kinetic energy of the disk?",
+   "options": [
+    "\\(1/4MR^2\\omega^2\\)",
+    "\\(1/3MR^2\\omega^2\\)",
+    "\\(1/2MR^2\\omega^2\\)",
+    "\\(4/4MR^2\\omega^2\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "3/4 MR²ω²"
+   },
+   "old_key": "D",
+   "explanation": "The disk rotates about an axis through its rim, so by the parallel-axis theorem I = (1/2)MR^2 + MR^2 = (3/2)MR^2. The kinetic energy is (1/2)Iω^2 = (3/4)MR^2ω^2. The options offered are 1/4, 1/3, 1/2 and 4/4 of MR^2ω^2, and none is 3/4."
+  },
+  {
+   "id": 4680,
+   "old_stem_md5": "ebb5e2142dc0d0eafacfdf2805ce6ab6",
+   "subject": "physics",
+   "year_ec": 2010,
+   "item_no": 16,
+   "note": "Stored options belonged to question 17; the photo shows A sum of all torques must be zero, B clockwise moments should balance counter-clockwise moments, C the net force on an object must be zero, D the torque produced by a force should be perpendicular to the force. Answer C matches the stored key.",
+   "action": "update",
+   "stem": "Which of the following is a correct statement about the first condition of equilibrium?",
+   "options": [
+    "The sum of all torques must be zero",
+    "Clockwise moments should balance counter clockwise moments",
+    "The net force on an object must be zero",
+    "The torque produced by a force should be perpendicular to the force"
+   ],
+   "answer": "C",
+   "explanation": "The first condition of equilibrium says the vector sum of all forces on the body must be zero, so the net force is zero and the body has no linear acceleration. Zero net torque and balanced clockwise and counter-clockwise moments belong to the second condition. The last option about torque being perpendicular to the force is a property of any torque, not an equilibrium condition."
+  },
+  {
+   "id": 4699,
+   "old_stem_md5": "81683eccc7befa974731f034cce18df1",
+   "subject": "physics",
+   "year_ec": 2010,
+   "item_no": 35,
+   "note": "Photo matches the stored text. Correct value is 1.67 x 10^28 /m^3, not offered (D prints 10^32, a likely typo); key B (1.88 x 10^28) is not equal to the computed value.",
+   "action": "printed_issue",
+   "stem": "A copper wire of cross sectional area 2 mm2 carrying a current of 1.5 A. if the drift velocity of the electron is 0.00028 m/s, what is the number of charge carriers (free electrons) per unit volume in the copper wire?",
+   "options": [
+    "1.5 x 10$^{25}$/m$^3$",
+    "1.88 x 10$^{28}$/m$^3$",
+    "1.5 x 10$^{32}$/m$^3$",
+    "1.67 x 10$^{32}$/m$^3$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "1.67 × 10²⁸ electrons per m³"
+   },
+   "old_key": "B",
+   "explanation": "The current is I = n e A v, so n = I / (e A v) = 1.5 / (1.60 x 10^-19 x 2.0 x 10^-6 x 2.8 x 10^-4) = 1.67 x 10^28 per cubic metre. Option D has the right digits (1.67) but the exponent 10^32, which is wrong, and option B (1.88 x 10^28) has the right exponent but wrong digits."
+  },
+  {
+   "id": 4705,
+   "old_stem_md5": "d2f488f470ca8a0bcdcd392119d7884d",
+   "subject": "physics",
+   "year_ec": 2010,
+   "item_no": 41,
+   "note": "Options B-D contained broken symbols in the stored text and are now cleaned. The stem prints the area as 'cm^3' (a typo for cm^2) and 'an angel of 60° to the magnetic field'. Taken literally (angle between field and area plane) the answer is D; the key B (5 x 10^-8) corresponds to measuring the angle from the normal, so the question is ambiguous.",
+   "action": "hide"
+  },
+  {
+   "id": 4727,
+   "old_stem_md5": "0c1cced6cfa761f1d62d56ac73d63732",
+   "subject": "mathematics",
+   "year_ec": 2005,
+   "item_no": 13,
+   "note": "Photo matches stored text; options B and C are both true (p=T, q=T, r=F); B chosen to match the original key.",
+   "action": "printed_issue",
+   "stem": "Let p, q and r be propositions such that p⇒(r ∨ ¬q) is false. Then, which one of the following propositions is true?",
+   "options": [
+    "p⇒r",
+    "¬r⇒q",
+    "¬q⇒q",
+    "q ⇔ r"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "old_key": "B",
+   "explanation": "The implication p ⇒ (r ∨ ¬q) is false only when p is true, r is false and q is true. Then ¬r ⇒ q is true ⇒ true, which is true, and ¬q ⇒ q is false ⇒ true, which is also true. The statements p ⇒ r and q ⇔ r are both false. So B and C are both true and the question has no single correct answer."
+  },
+  {
+   "id": 4760,
+   "old_stem_md5": "641c9c6b308ec58998450a46583cbe53",
+   "subject": "mathematics",
+   "year_ec": 2005,
+   "item_no": 46,
+   "note": "Photo matches stored text; actual solution (-1, 19/2, -9/2) with α = 4 is not among the options.",
+   "action": "hide"
+  },
+  {
+   "id": 4766,
+   "old_stem_md5": "665033cf500854958c6eb5a4b8ac4e79",
+   "subject": "mathematics",
+   "year_ec": 2005,
+   "item_no": 52,
+   "note": "Photo matches stored text; expression simplifies to cos^2 x, which is not an option.",
+   "action": "printed_issue",
+   "stem": "Which one of the following is equal to $\\sec(\\pi/2 - x) \\sin^3 x + \\cos 2x$?",
+   "options": [
+    "$2\\cos x$",
+    "$2\\sin x$",
+    "$\\cos 2x$",
+    "$\\sin 2x$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "cos²x"
+   },
+   "old_key": "C",
+   "explanation": "Since sec(π/2 - x) = csc x, the first term is csc x · sin³x = sin²x. Adding cos 2x = cos²x - sin²x gives cos²x. None of the options equals cos²x: 2cos x and 2sin x are different functions, cos 2x = cos²x - sin²x is not cos²x, and sin 2x = 2 sin x cos x is also different."
+  },
+  {
+   "id": 4796,
+   "old_stem_md5": "3f0bec795d6478073809cd4da40b1abe",
+   "subject": "mathematics",
+   "year_ec": 2006,
+   "item_no": 17,
+   "note": "Photo matches stored text (exponent n is printed but never defined); only n = 1 gives -66/96 = -11/16 (option A); current_key B (-1/16) is not supported.",
+   "action": "hide"
+  },
+  {
+   "id": 4811,
+   "old_stem_md5": "cf7cfb61b5db82d53fb697937a3c2b22",
+   "subject": "mathematics",
+   "year_ec": 2006,
+   "item_no": 32,
+   "note": "Photo shows a broken-image placeholder where the function should be; stored text matches; the question cannot be solved from the paper.",
+   "action": "hide"
+  },
+  {
+   "id": 4830,
+   "old_stem_md5": "17331530e21ca3347330166a113c2def",
+   "subject": "mathematics",
+   "year_ec": 2006,
+   "item_no": 51,
+   "note": "Photo matches stored text; the printed options omit the correct pair (25√3, -25); current_key A is also wrong (it has y = +25).",
+   "action": "printed_issue",
+   "stem": "Suppose that an airplane is descending at a speed of 50 miles per hour at an angle of 30\\(^{0}\\) below the horizontal line. What is the x and y components, respectively of the velocity of the plane in terms of mile?",
+   "options": [
+    "25\\(\\sqrt{3}\\), 25",
+    "-25, 50\\(\\sqrt{3}\\)",
+    "25, -25\\(\\sqrt{3}\\)",
+    "-25\\(\\sqrt{3}\\), -25"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "(25√3, −25)"
+   },
+   "old_key": "A",
+   "explanation": "The plane moves 50 miles per hour at 30 degrees below the horizontal, so the x component is 50 cos 30 degrees = 25\\(\\sqrt{3}\\) and the y component is -50 sin 30 degrees = -25. The pair (25\\(\\sqrt{3}\\), -25) is not listed. Option D has the correct y component but a negative x component, and option A has a positive y component, which would mean the plane is climbing."
+  },
+  {
+   "id": 4835,
+   "old_stem_md5": "04ccb26642847e4032b0a4d4b87ec1be",
+   "subject": "mathematics",
+   "year_ec": 2006,
+   "item_no": 56,
+   "note": "Photo matches stored text; correct line x + y + 3 = 0 is not offered (B has the right slope but wrong intercept).",
+   "action": "printed_issue",
+   "stem": "What is the equation of a line that passes through the point (-1, -2) and parallel to the vector (1, -1)?",
+   "options": [
+    "2x - y = 1",
+    "x + y - 1 = 0",
+    "x - 2y = 3",
+    "y - 2x + 1 = 0"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "x + y + 3 = 0"
+   },
+   "old_key": "B",
+   "explanation": "A line parallel to the vector (1, -1) has slope -1, so through (-1, -2) it is y + 2 = -(x + 1), which is x + y + 3 = 0. None of the four options has this form. Option C passes through (-1, -2) but has slope 1/2, and option B has slope -1 but passes through (1, 0) and not through (-1, -2)."
+  },
+  {
+   "id": 4851,
+   "old_stem_md5": "d36596a6307174c285034475c7359084",
+   "subject": "mathematics",
+   "year_ec": 2007,
+   "item_no": 7,
+   "note": "Photo matches stored text; continuity gives a = -1, not an option.",
+   "action": "printed_issue",
+   "stem": "Let $f(x) = \\begin{cases} a \\frac{\\sin x}{x}, & x < 0 \\\\ e^{2x} - 2, & x \\geq 0 \\end{cases}$ if f is continuous at x=0 , then what is the value of a?",
+   "options": [
+    "1/2",
+    "2",
+    "-1/2",
+    "-2"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "a = −1"
+   },
+   "old_key": "C",
+   "explanation": "For x < 0 the limit of a sin x / x at 0 is a, and for x ≥ 0 the value at 0 is e⁰ - 2 = -1. Continuity needs a = -1. The options 1/2, 2, -1/2 and -2 do not include -1."
+  },
+  {
+   "id": 4853,
+   "old_stem_md5": "6672f369b96a8b8abfc640e664625bdb",
+   "subject": "mathematics",
+   "year_ec": 2007,
+   "item_no": 9,
+   "note": "Photo matches stored text; none of the four is a bijection as printed (D is closest, but its image is [5, ∞)).",
+   "action": "hide"
+  },
+  {
+   "id": 4871,
+   "old_stem_md5": "b750797e5c3da7701a1f1ca4b0c45acd",
+   "subject": "mathematics",
+   "year_ec": 2007,
+   "item_no": 27,
+   "note": "Photo matches stored text; options B (Rolle's theorem) and C are both true; C chosen to match the original key.",
+   "action": "printed_issue",
+   "stem": "Which one of the following is necessarily true?",
+   "options": [
+    "if f'(x) = 0 for all x in the interval I, then f(x)= 0 for all x in I.",
+    "if f(x) = x\\(^{2}\\) sin x + 5, then there is c ∈ (0, π) such that f[?](c) = 0",
+    "f(x) = e\\(^{x}\\) is increasing on (-∞, ∞)",
+    "f(c) = 0, then f attains its maximum or minimum value at x = c"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "old_key": "C",
+   "explanation": "Option C is true because the derivative of eˣ is eˣ, which is positive for all x. Option B is also true: f(0) = 5 and f(π) = 5, so by Rolle's theorem some c in (0, π) has f'(c) = 0. Option A is false (a constant need not be 0) and option D is false."
+  },
+  {
+   "id": 4886,
+   "old_stem_md5": "43995fd2ba2c6ccde90c7cbdf3fcae54",
+   "subject": "mathematics",
+   "year_ec": 2007,
+   "item_no": 42,
+   "note": "Photo matches stored text; B and C are both non-tautologies; C chosen to match the original key.",
+   "action": "printed_issue",
+   "stem": "Which of the following is NOT a tautology?",
+   "options": [
+    "$[p \\vee (q \\Rightarrow r)] \\Leftrightarrow [\\neg p \\Rightarrow (q \\Rightarrow r)]$",
+    "$p \\vee (q \\Rightarrow \\neg q)$",
+    "p ⇒ [(p ⇒ q) V q]",
+    "[p ⇔ (q ∧ ¬r)] ⇔ [¬p ⇔ (¬q V r)]"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "old_key": "C",
+   "explanation": "Option A is a tautology because ¬p ⇒ X is equivalent to p ∨ X, and option D is a tautology because ¬q ∨ r is the negation of q ∧ ¬r. Option B simplifies to p ∨ ¬q, false when p is false and q is true. Option C simplifies to ¬p ∨ q, false when p is true and q is false. So B and C are both not tautologies."
+  },
+  {
+   "id": 4900,
+   "old_stem_md5": "964550d438f6c5b5d3e23be9100a77fe",
+   "subject": "mathematics",
+   "year_ec": 2007,
+   "item_no": 56,
+   "note": "Photo matches stored text; the equation has no solution (arcsin x would have to be about 2.21 > pi/2).",
+   "action": "printed_issue",
+   "stem": "What is the possible value of x that solves the equation: $\\sin^{-1} x + \\cos^{-1} \\left(\\frac{3}{5}\\right) = \\pi$",
+   "options": [
+    "$\\pi/3$",
+    "$3/5$",
+    "$5\\pi/2$",
+    "$4/5$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "there is no solution, because sin⁻¹x cannot be larger than π/2"
+   },
+   "old_key": "D",
+   "explanation": "The equation needs sin⁻¹x = π - cos⁻¹(3/5), which is about 2.21, but sin⁻¹x can be at most π/2 (about 1.57). So no x satisfies the equation. The value 4/5 gives sin⁻¹x = cos⁻¹(3/5) and a sum of about 1.85, not π."
+  },
+  {
+   "id": 4912,
+   "old_stem_md5": "73b30cb616659140cac9f0fce6c2dd29",
+   "subject": "mathematics",
+   "year_ec": 2008,
+   "item_no": 3,
+   "note": "Photo matches stored text; the stem is garbled (copy of item 2's equation, f and Q never defined).",
+   "action": "hide"
+  },
+  {
+   "id": 4913,
+   "old_stem_md5": "d7dbc3aad481208a08ac6bf0436c75e9",
+   "subject": "mathematics",
+   "year_ec": 2008,
+   "item_no": 4,
+   "note": "Photo matches stored text; options A and C are both correct; C chosen to match the original key.",
+   "action": "printed_issue",
+   "stem": "Which one of the following is equation of a circle whose center is on y-axis and radius is 3?",
+   "options": [
+    "x\\(^{2}\\) + y\\(^{2}\\) + 6y = 0",
+    "(x-2)\\(^{2}\\) + y\\(^{2}\\) = 9",
+    "x\\(^{2}\\) + (y-2)\\(^{2}\\) = 9",
+    "x\\(^{2}\\) - 2x + y\\(^{2}\\) = 8"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2
+    ]
+   },
+   "old_key": "C",
+   "explanation": "A circle with centre on the y-axis has centre (0, k). Option A is x² + (y + 3)² = 9 and option C is x² + (y - 2)² = 9, and both have centre on the y-axis and radius 3. Option B has centre (2, 0) and option D has centre (1, 0) and radius 3 but they are on the x-axis."
+  },
+  {
+   "id": 4964,
+   "old_stem_md5": "e815e03c3a5e39dea1054ed103663343",
+   "subject": "mathematics",
+   "year_ec": 2008,
+   "item_no": 55,
+   "note": "Photo clearly prints 10 with a superscript n (same as stored); as printed no option is valid; likely misprint of 10n, in which case A is correct (matching the key).",
+   "action": "printed_issue",
+   "stem": "Which one of the following is a valid assertion that can be proved by the principle of mathematical induction?",
+   "options": [
+    "\\(2^{n} > 10^{n}\\) for every integer n such that n >= 6.",
+    "\\(r^{2} > 0\\) for every real number r such that r >= 1.",
+    "\\(n^{2} + 10n > 2n^{2}\\) for every natural number n >= 1.",
+    "\\(2^{n} > 8n\\) for every integer n such that n >= 3."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "2ⁿ > 10n for every integer n ≥ 6 (the paper prints 10ⁿ by mistake)"
+   },
+   "old_key": "A",
+   "explanation": "As printed, 2ⁿ > 10ⁿ is false for every n, and 2ⁿ > 8n fails at n = 3, 4 and 5, and n² + 10n > 2n² fails for n ≥ 10. If option A reads 2ⁿ > 10n, it is true from n = 6 on, with base case 64 > 60, and each step doubles the left side while the right side grows by only 10. That is the only statement that suits a proof by induction."
+  },
+  {
+   "id": 4965,
+   "old_stem_md5": "e3ba1715111d9e1eef190db679c3aba0",
+   "subject": "mathematics",
+   "year_ec": 2008,
+   "item_no": 56,
+   "note": "Photo (zoomed) prints option B as B'(-3, 6) (stored had B'(3, 6)) and option C with A'(1, 2) as stored; no option is fully correct as printed; if the A' sign is a misprint then C is intended.",
+   "action": "printed_issue",
+   "stem": "The image of a figure with vertices A(1, 2), B(3, 6), C(-1, 2), and D(-2, -2) after reflection across the x-axis is:",
+   "options": [
+    "A'(1, -2), B'(-3, -6), C'(1, -2), and D'(2, 2)",
+    "A'(-1, 2), B'(-3, 6), C'(1, -2), and D'(2, -2)",
+    "A'(1, 2), B'(3, -6), C'(-1, -2), and D'(-2, 2)",
+    "A'(1, -2), B'(3, 6), C'(-1, 2), and D'(-2, -2)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "A′(1, −2), B′(3, −6), C′(−1, −2), D′(−2, 2)"
+   },
+   "old_key": "C",
+   "explanation": "Reflection across the x-axis changes (x, y) to (x, -y), giving A'(1, -2), B'(3, -6), C'(-1, -2) and D'(-2, 2). Option C has the right B', C' and D' but prints A' as (1, 2), so as printed it is wrong. Options A, B and D each have several wrong points."
+  },
+  {
+   "id": 4984,
+   "old_stem_md5": "7b8b615db85733e9b50cbcb0212de5db",
+   "subject": "mathematics",
+   "year_ec": 2009,
+   "item_no": 10,
+   "note": "Photo shows all four options printed identically (labelled A, (∀x)[P(x) => ¬E(x)]); stored text had four different options that are not on the page; none of the possible statements is true over positive integers.",
+   "action": "hide"
+  },
+  {
+   "id": 4989,
+   "old_stem_md5": "2082d143c25d41b072178cd30045f895",
+   "subject": "mathematics",
+   "year_ec": 2009,
+   "item_no": 15,
+   "note": "Photo matches stored text; all four statements are false for x^3/(x^3(x-1)).",
+   "action": "printed_issue",
+   "stem": "Which one of the following is true about the graph of \\(\\frac{x^{3}}{x^{3}(x - 1)}\\)?",
+   "options": [
+    "the vertical asymptotes of the graph are x = 0 and x = 1",
+    "a horizontal asymptote of the graph is y = 1",
+    "the graph intersects its horizontal asymptote at a point (-1, 0)",
+    "the graph intersects the vertical line x = 1 at a point (1, 2)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "the graph is y = 1/(x − 1) with a hole at x = 0: its only vertical asymptote is x = 1, and it never meets its horizontal asymptote y = 0"
+   },
+   "old_key": "C",
+   "explanation": "The function simplifies to 1/(x - 1) for x not equal to 0, with a hole at x = 0 and a vertical asymptote only at x = 1. So the vertical asymptotes are not 0 and 1, the horizontal asymptote is y = 0 and not y = 1, the graph never meets y = 0, and the line x = 1 is not in the domain. All four statements are false."
+  },
+  {
+   "id": 5004,
+   "old_stem_md5": "a8dc8cfc21224ef9d7ad9a761d94065e",
+   "subject": "mathematics",
+   "year_ec": 2009,
+   "item_no": 30,
+   "note": "Photo matches stored text; stem is a copy of the previous question with an extra 'If a != 0' and the limit is 1/3, not any option in a^2.",
+   "action": "hide"
+  },
+  {
+   "id": 5094,
+   "old_stem_md5": "ab9e890da695f21112b5410b8eca23fe",
+   "subject": "mathematics",
+   "year_ec": 2010,
+   "item_no": 55,
+   "note": "Photo matches stored text (option A is a stray line equation copied from the previous item); correct cos A = 1/√13 is not offered.",
+   "action": "printed_issue",
+   "stem": "If, in \\(\\Delta\\) ABC, AB = 3, BC = 4 and m(\\(\\angle\\) B)= 60\\(^{\\circ}\\), then what are the length of AC and the cosine of \\(\\angle\\) A, respectively?",
+   "options": [
+    "\\(\\frac{x-2}{-1}=\\frac{y-3}{2}\\)",
+    "\\(\\sqrt{13}\\) and \\(\\frac{6}{\\sqrt{13}}\\)",
+    "\\(\\sqrt{13}\\) and \\(\\frac{-1}{\\sqrt{13}}\\)",
+    "\\(\\sqrt{13}\\) and \\(\\frac{-6}{5\\sqrt{13}}\\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "AC = √13 and cos A = 1/√13"
+   },
+   "old_key": "B",
+   "explanation": "By the law of cosines AC² = 9 + 16 - 2·3·4·cos 60° = 13, so AC = √13. Then cos A = (AB² + AC² - BC²)/(2·AB·AC) = (9 + 13 - 16)/(6√13) = 1/√13. Options B, C and D give 6/√13, -1/√13 and -6/(5√13), so none matches, and option A is a line equation that does not belong to this question."
+  },
+  {
+   "id": 5103,
+   "old_stem_md5": "e54c16673aa0a1023ffb462df7a2b28f",
+   "subject": "mathematics",
+   "year_ec": 2010,
+   "item_no": 64,
+   "note": "Photo shows all four options printed identically as 5/√35 (stored text had four different invented values 5, 6, 1, 2 over √35); correct value is 5/√70, not offered.",
+   "action": "hide"
+  },
+  {
+   "id": 5112,
+   "old_stem_md5": "28f22543ea7785cd03c99c3aedfab239",
+   "subject": "english",
+   "year_ec": 2005,
+   "item_no": 8,
+   "note": "Photo matches the stored text; the correct order b a c d e is not offered and option C repeats e, so no option is correct (stored key C disagrees).",
+   "action": "printed_issue",
+   "stem": "A. It has only one room.\nb. Konjit's house is a hut.\nc. The room is divided into tree sections.\nd. The three section are bedroom, kitchen and pantry.\ne. A bed and a bigt wooden box are in bedroom section.",
+   "options": [
+    "e b a d c",
+    "c a d b e",
+    "e a c d e",
+    "d e c b a"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "b a c d e"
+   },
+   "old_key": "C",
+   "explanation": "The paragraph starts with the general statement that Konjit's house is a hut (b). It then says the hut has one room (a), the room has three sections (c), the sections are named (d), and the bed and box are in the bedroom section (e). That order is b a c d e, and none of the four options gives it. Option C, e a c d e, uses the letter e twice and leaves out b, so it is not a valid ordering."
+  },
+  {
+   "id": 5220,
+   "old_stem_md5": "f3d566f81de6b36e1f6c483256f30922",
+   "subject": "english",
+   "year_ec": 2005,
+   "item_no": 116,
+   "note": "Photo matches stored text; options A, C and D are all correctly spelt, so there is no unique answer (stored key A is only one of three valid options).",
+   "action": "printed_issue",
+   "stem": "Which one of the following words is correctly spelt?",
+   "options": [
+    "scent",
+    "conscent",
+    "omniscient",
+    "reminiscent"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2,
+     3
+    ]
+   },
+   "old_key": "A",
+   "explanation": "The correct spellings are scent, omniscient and reminiscent. Only conscent is wrong, because the word is spelt conscience, or consent for agreement. Since three options are spelt correctly, the question has no single right answer."
+  },
+  {
+   "id": 5335,
+   "old_stem_md5": "ba28b62729ed944ccf3c96e945760741",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 111,
+   "note": "Photo matches the stored text; all four are valid spellings (cognisance is the British variant), so no option is wrong (stored key B disagrees).",
+   "action": "printed_issue",
+   "stem": "Which one of the following words is WRONGLY spelt?",
+   "options": [
+    "Arguable",
+    "changeable",
+    "dyeing",
+    "cognisance"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "none: all four words are spelt correctly (cognisance is the British spelling of cognizance)"
+   },
+   "old_key": "B",
+   "explanation": "Arguable, changeable and dyeing (colouring with dye) are all standard spellings. Cognisance is the British spelling of cognizance. Every option is therefore acceptable, and none is wrongly spelt."
+  },
+  {
+   "id": 5343,
+   "old_stem_md5": "1ba9b2faa9dfd0cc899c542637fd520a",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 119,
+   "note": "Photo matches the stored text; all four words are correctly spelt so there is no unique answer (stored key B is only one of four valid options).",
+   "action": "printed_issue",
+   "stem": "Which of the following words is correctly spelt?",
+   "options": [
+    "Questionnaire",
+    "resemblance",
+    "extension",
+    "environmental"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1,
+     2,
+     3
+    ]
+   },
+   "old_key": "B",
+   "explanation": "Questionnaire has a double n and ends in -aire. Resemblance, extension and environmental are also spelt correctly. Because all four words are correct, the question has no single right answer."
+  },
+  {
+   "id": 5353,
+   "old_stem_md5": "1a3119fa4560affdba1f52692c78febe",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 9,
+   "note": "Question text matches the photo; the real passage (Passage I on the same page, about same-sex classes) is supplied in the passage line, replacing the stored animal-souls passage.",
+   "action": "update",
+   "stem": "Which of the following statements is FALSE according to the information in the passage.",
+   "options": [
+    "Psychologists believe that self-confidence and self-esteem can be measured by test.",
+    "Some research shows improvement in the test scores of students in single-sex classes.",
+    "There is research to show no improvement in the test scores of students in single-sex classes.",
+    "Positive adolescent attitude towards math and science helps them be successful later in life."
+   ],
+   "answer": "A",
+   "explanation": "Paragraph 2 says psychologists think test scores are the wrong measure, and that self-confidence and self-esteem results 'cannot be calculated by test'. So option A is false. Options B and C both appear in paragraph 2 as the two sides of the research, and option D matches the claim that improved attitudes help adolescents become successful adults."
+  },
+  {
+   "id": 5354,
+   "old_stem_md5": "f3cf3319c841fac8004a61f14a897f47",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 10,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "Which of the following is true about middle-school education?",
+   "options": [
+    "Mixed-sex classes in middle-school education provide a better learning environment.",
+    "Separating middle school boys and girls does not lead to students' higher test scores,",
+    "the debate on whether same-sex or mixed-sex is a better learning environment is settled long ago.",
+    "The debate on whether same-sex or mixed-sex class is a better learning environment is still unresolved."
+   ],
+   "answer": "D",
+   "explanation": "The first paragraph says educators still debate whether separating boys and girls helps, and paragraph 2 says the research is inconclusive. That makes the debate unresolved, which is option D. Options A and B claim a definite result, and option C says the debate ended long ago, which the passage does not say."
+  },
+  {
+   "id": 5355,
+   "old_stem_md5": "1961e468f08e40a31b77eb7ad6a334d0",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 11,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "The author mentioned...... girls are more relaxed, and ask more questions....(paragraph 6) to illustrate",
+   "options": [
+    "The discrimination that prevails in mixed-sex classes",
+    "The benefits girls obtain if they are taught apart from boys",
+    "that girls out-think boys if they learn in mixed-sex classes",
+    "the benefits girls obtain in they are taught together with boys"
+   ],
+   "answer": "B",
+   "explanation": "Paragraph 6 lists the advantages of same-sex classes: students pay more attention to schoolwork, and girls are more relaxed and ask more questions. This shows the benefits girls get when taught apart from boys. Options C and D place the benefit in mixed classes, and option A is a different point made in paragraph 5."
+  },
+  {
+   "id": 5356,
+   "old_stem_md5": "a84e91f462e9038f6288b166fa834aef",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 12,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "What does them as used in paragraph 1 refer to?",
+   "options": [
+    "Federal funds",
+    "middle school",
+    "public schools",
+    "separate classes"
+   ],
+   "answer": "D",
+   "explanation": "The sentence reads 'Separate classes are now prohibited in public schools ... but a change in the federal law that prohibits them is under consideration.' The law prohibits separate classes, so 'them' means separate classes. Public schools and federal funds are mentioned but are not what the law prohibits."
+  },
+  {
+   "id": 5357,
+   "old_stem_md5": "5f17db2776cf8f5a52297c3e2ba27835",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 13,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "As use in paragraph 3, which one can be the best definition of out think?",
+   "options": [
+    "Do less",
+    "do well",
+    "do worse",
+    "do better"
+   ],
+   "answer": "D",
+   "explanation": "Paragraph 3 says boys feel inferior because girls 'literally out-think them'. To out-think someone is to think better than that person, so the meaning is 'do better'. The other options describe doing the same or worse."
+  },
+  {
+   "id": 5358,
+   "old_stem_md5": "6937a4fdbf26b8bb748a446c79fab228",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 14,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "According to the information in the passage, which statement shows discrimination in mixed-sex classes?",
+   "options": [
+    "Teachers call on boys to ask questions less often than they call on girls",
+    "teachers call on boys to answer questions more often than they call on girls.",
+    "Teachers call on girls to ask questions more often than they call on boys.",
+    "Teachers call on girls to answer more often than they call on boys."
+   ],
+   "answer": "B",
+   "explanation": "Paragraph 5 says teachers call on boys more often than on girls, even when girls raise their hand, and calls this discrimination. Option B states this. The other options reverse it or talk about asking questions, which the passage does not mention for teachers."
+  },
+  {
+   "id": 5359,
+   "old_stem_md5": "dfd4743aee6d7af70ca49c6b7a8e0112",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 15,
+   "note": "Matches the photo; only the passage link was wrong.",
+   "action": "update",
+   "stem": "What does.... learn how to do so...(paragraph 4) refer to?",
+   "options": [
+    "Going into the work force",
+    "working with the opposite sex",
+    "children's interaction with parents",
+    "attending all-girls or all-boys schools"
+   ],
+   "answer": "B",
+   "explanation": "Paragraph 4 says students will have to work side by side with the opposite sex, and that single-sex schools deny them the chance to learn how to do so. 'Do so' therefore means working with the opposite sex. Going into the work force and attending single-sex schools are mentioned, but they are not the thing being learned."
+  },
+  {
+   "id": 5360,
+   "old_stem_md5": "d978ad91623c4c03774569f1359d7a6c",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 16,
+   "note": "Matches the photo; this item belongs to the animal-souls passage already linked, so it needs no passage change.",
+   "action": "update",
+   "stem": "what does Bobby's example in paragraph 4 imply? It implies that",
+   "options": [
+    "animals have feelings like humans.",
+    "Dogs prefer quiet places like graveyard.",
+    "Dogs seem to be more loyal than humans,",
+    "animals can endure sorrow better than humans."
+   ],
+   "answer": "A",
+   "explanation": "Paragraph 4 says Bobby guarded his master's grave for 14 years and that the people of Edinburgh recognised in the dog the same sorrow humans feel. This implies that animals feel emotions like humans do. The passage never compares loyalty or endurance with humans, or says dogs like graveyards."
+  },
+  {
+   "id": 5361,
+   "old_stem_md5": "f3dd64c5d802c2c8366d63880c22fb82",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 17,
+   "note": "Matches the photo; stored key B states the story's general concept, but the speaker's own stated reason is C, so I disagree with the key (medium confidence). Passage link is correct for this item.",
+   "action": "hide"
+  },
+  {
+   "id": 5375,
+   "old_stem_md5": "15023e09dc1aa6786a263e135e54e9d8",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 31,
+   "note": "Option B is printed 'unability' (a non-word), not a duplicate of 'inability'; stored key A agrees.",
+   "action": "update",
+   "stem": "Her ____________ to climb Mount Batu surprised everyone. In fact, she used to get to the top of Dashen very easily.",
+   "options": [
+    "Inability",
+    "unability",
+    "disability",
+    "non-ability"
+   ],
+   "answer": "A",
+   "explanation": "The noun that means 'not being able to' is inability. 'Unability' and 'non-ability' are not standard English words. 'Disability' means a long-term physical or mental condition, which does not fit a single failed climb."
+  },
+  {
+   "id": 5444,
+   "old_stem_md5": "4161f2c313df6e0e945503ff0a34638b",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 100,
+   "note": "Photo matches the stored text; B, C and D are all correctly spelt (stored key B is only one of three valid options).",
+   "action": "printed_issue",
+   "stem": "Which one of the following words is **correctly** spelt?",
+   "options": [
+    "Surveyer",
+    "likelihood",
+    "occurrence",
+    "unfortunately"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2,
+     3
+    ]
+   },
+   "old_key": "B",
+   "explanation": "Likelihood, occurrence (double c, double r) and unfortunately are all spelt correctly. Only Surveyer is doubtful, because the usual spelling is surveyor. With three correct options the question has no single right answer."
+  },
+  {
+   "id": 5459,
+   "old_stem_md5": "101775589d8cf3ac0f62aa4dc06e80d4",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 115,
+   "note": "Photo matches the stored text; options C and D are printed identically and both correct, so the question has two correct choices (stored key D).",
+   "action": "printed_issue",
+   "stem": "Which one of the following sentences has a correct punctuation?",
+   "options": [
+    "Father said, \" Abera keep quiet!\"",
+    "Father said, Abera, \"Keep quiet!\"",
+    "Father said, \"Abera, keep quiet!\"",
+    "Father said, \"Abera, keep quiet!\""
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     2,
+     3
+    ]
+   },
+   "old_key": "D",
+   "explanation": "A spoken sentence is introduced by a comma, placed inside quotation marks, and the name of the person addressed is separated by a comma. 'Abera, keep quiet!' inside the quotation marks does all of this. Options A and B miss the comma after Abera or place the quotation marks around only part of the speech."
+  },
+  {
+   "id": 5564,
+   "old_stem_md5": "a96508c6354ebe42ab13e5e3b102acac",
+   "subject": "english",
+   "year_ec": 2008,
+   "item_no": 100,
+   "note": "Photo matches the stored text; all four options as printed lack the required comma (stored key D disagrees).",
+   "action": "printed_issue",
+   "stem": "Which one of the following sentences is correctly punctuated?",
+   "options": [
+    "He lives on BabileHarar.",
+    "He got it from Lelo his daughter.",
+    "Jol is from Juba South Sudan.",
+    "We saw Halu in ilu Ababor."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "He got it from Lelo, his daughter."
+   },
+   "old_key": "D",
+   "explanation": "A place name followed by its region, or a name followed by an appositive, needs a comma, for example 'Babile, Harar', 'Lelo, his daughter', 'Juba, South Sudan' and 'Halu, in Illubabor'. In every printed option the comma is missing, so none of them is correctly punctuated."
+  },
+  {
+   "id": 5575,
+   "old_stem_md5": "a0ff52aa45dbea7217fc0535e4fca0a3",
+   "subject": "english",
+   "year_ec": 2008,
+   "item_no": 111,
+   "note": "Last words of the stem ('most likely research topic for the above study?') were stored as option A, shifting every option; the paper shows only three real options, so the stored four-option list is replaced by three and the answer is the third (stored key C matches the third real option).",
+   "action": "hide"
+  },
+  {
+   "id": 5653,
+   "old_stem_md5": "862099c0a473ba50fb8d81f665e18bc9",
+   "subject": "english",
+   "year_ec": 2009,
+   "item_no": 69,
+   "note": "Photo matches the stored text; options A and B are printed identically and both correct (stored key B).",
+   "action": "printed_issue",
+   "stem": "I was very sad to hear that your mother ________________.",
+   "options": [
+    "Had died",
+    "Had died",
+    "Dies",
+    "Would die"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1
+    ]
+   },
+   "old_key": "B",
+   "explanation": "The sad news refers to something that happened before the speaker heard it, so the past perfect 'had died' is correct. 'Dies' is present tense and 'would die' is a future-in-the-past form that does not fit news that has already arrived."
+  },
+  {
+   "id": 5669,
+   "old_stem_md5": "f25bf82ab568f0b3d7b8e18368d028f8",
+   "subject": "english",
+   "year_ec": 2009,
+   "item_no": 85,
+   "note": "Photo matches the stored text; A and B are both acceptable replies, so the question is ambiguous (stored key B kept as best choice).",
+   "action": "update",
+   "stem": "Alemu: can you play the violin?\nZewdu: ______",
+   "options": [
+    "Yes, i can play.",
+    "No, i wish i could.",
+    "Can you?",
+    "Musical instruments are usually."
+   ],
+   "answer": "B",
+   "explanation": "Zewdu must answer the question directly and politely. 'No, I wish I could' answers it and adds a natural comment. 'Can you?' avoids the question and the last option is not a complete reply. 'Yes, I can play' is also grammatical, so the question is weak, but B gives the fuller conversational answer."
+  },
+  {
+   "id": 5698,
+   "old_stem_md5": "4fb3be4f98fc8651eb16e34ebb96ca4b",
+   "subject": "english",
+   "year_ec": 2009,
+   "item_no": 114,
+   "note": "Photo matches the stored text; every option has a capitalisation error (stored key D still has lower-case 'the' and capital 'Democratic').",
+   "action": "printed_issue",
+   "stem": "Which one of the following sentences has correct capitalizations?",
+   "options": [
+    "the United States has a Democratic form of Government just as Great Britain does.",
+    "the United States has a democratic form of Government just as Great Britain does.",
+    "the United States has a democratic form of Government Justas Great Britain does.",
+    "the United States has a Democratic form of government just as Great Britain does."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "The United States has a democratic form of government, just as Great Britain does."
+   },
+   "old_key": "C",
+   "explanation": "The correct sentence is 'The United States has a democratic form of government just as Great Britain does.' The word 'the' at the start needs a capital, 'democratic' and 'government' are common words and take lower case, and 'just as' is two words. Every printed option starts with a lower-case 'the' and also has at least one other capitalisation error."
+  },
+  {
+   "id": 5713,
+   "old_stem_md5": "0c76d33e38485c32bff522980ec655b4",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 9,
+   "note": "Stored stem had only sentence a; sentences b to e were missing (they were also confused with item 8's sentences). The printed sentences c, d, e are the same as in item 8 and do not fit a, b well, so the answer is a best guess by elimination; stored key C agrees.",
+   "action": "update",
+   "stem": "a. it is about cultivating one's mind.\nb. I believe in the power of education\nc. I migrated to Egypt in December 2005 dreaming to travel to Australia.\nd. in fact, you have to experience it yourself to see how severe things could be.\ne. the weather was indescribably harsh and the police were brutally unfriendly.",
+   "options": [
+    "b d e c a",
+    "d a e c a",
+    "b a e d c",
+    "c a e d b"
+   ],
+   "answer": "C",
+   "explanation": "Sentence b states the topic, 'I believe in the power of education', and sentence a, 'it is about cultivating one's mind', must follow it because 'it' needs education as its referent. Option C is the only one that begins with b a. Options A and D put a late or after other sentences, and option B repeats a."
+  },
+  {
+   "id": 5817,
+   "old_stem_md5": "b0a8d5788d61b5a07b6f4783fb948f6f",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 113,
+   "note": "Photo matches the stored text; options A and C are printed identically and both correct (stored key A).",
+   "action": "printed_issue",
+   "stem": "Which one of the following sentences has correct capitalization?",
+   "options": [
+    "Sara and Hana first met at a school called Learning to Learn.",
+    "Sara and Hana first met at a school called learning to Learn.",
+    "Sara and Hana first met at a school called Learning to Learn.",
+    "Sara and Hana first met at a School called Learning to Learn."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2
+    ]
+   },
+   "old_key": "A",
+   "explanation": "The name of a school is a title, so each important word of 'Learning to Learn' is capitalised (the small word 'to' stays lower case), while the common noun 'school' is lower case. Option B wrongly lowers 'Learning', and option D wrongly capitalises 'School'."
+  }
+ ],
+ "passages": [
+  {
+   "paper_id": 72,
+   "passage_key": "P1A",
+   "title": "Same-sex classes in middle school (Passage I)",
+   "text": "The middle school years (grades 7 and 8) are known to be the tough years. These are the years when the uneven pace of girls' and boys' physical, emotional, and cognitive development is most noticeable. Girls are a head of boys on all counts and both suffer. Educators debate whether separating boys and girls during these difficult years might improve students' academic performance. Separate classes are now prohibited in public schools that receive federal funds, but a change in the federal law that prohibits them is under consideration. Although some parents and parents and educators oppose same -sex classes, there is some evidence that separating boys and girls in middle school yields positive results.\n\nopponents of single-sex education claim that test scores of students in all-girls or all-boys classed are not higher than those of students in mixed classes. However, the research is inconclusive. Despite the fact that some research shows no improvement in test scores, other research shows exactly opposite results. More important, many psychologists believe that test scores are the wrong measuring sticks. They believes that self-confidence and self-esteem issues are more important than test scores. In same-sex classes, girls report increased confidence and improved attitudes towards math and science, for example. These are results that cannot be calculated by test but that will help adolescents become successful adults long after the difficult years of middle school are past.\n\nNew York University professor carol Gilligan is certain that girls are more likely to be creative thinkers and risk-takers as adults if educated a part from boys in middle school. Boys, too, gain confidence when they do not have to compete with girls, Boys at this age become angry and fight back in middle school because they feel inferior when compared to girls, who literally \"out-think\" them. With no girls in the classroom, they are more at ease with themselves and more receptive to learning.\n\nOpponents also maintain that separate classes or separate schools send the message that males and females cannot work together. Theysay that when students go into the work force, they will have to work side-by-side with the opposite sex, and attending all-girls or all-boys school denies them the opportunity to learn how to do so. However, such an argument completely ignores the fact that children constantly interact with members of the opposite allowances, chores, and privileges with their opposite-sex parent, children learn and practice on daily basis the skills they will need in their future workplaces.\n\nThe final argument advanced by opponents of same-sex education is that is discriminatory and, therefore, unconstitutional. However, research supports exactly the opposite conclusion: that discrimination is widespread in mixed classes. Several studies have shown that boys dominate discussions and receive more attention than girls and that teachers call on boys more often than they call on girls, even when girls raise their hand. Clearly, this is discriminatory.\n\nIt should be evident that the arguments against same-sexclasses are not valid. On the contrary, many people involved in middle-school education say that same-sex classes provide a better learning environment. Boys and girls pay less attention to each other and more attention to their schoolwork. Girls are more relaxed and ask more questions. They are also less disruptive and more focused. Girls are less fearful of making mistakes and asking questions in math and science. Boys, on the other hand, are less inhibited about sharing their ideas in language and literature. Furthermore, schoolchildren are not disadvantaged by lack of content with the opposite sex because they have many opportunities outside the school setting to interact with one another. Finally, discrimination occurs in mixed classes, so discrimination is not a valid argument. Therefore, in my opinion, the law prohibiting same-sex classes in public schools should be changed.\n\nSource: Writing Academic English (4 Edition) (2006)",
+   "question_ids": [
+    5353,
+    5354,
+    5355,
+    5356,
+    5357,
+    5358,
+    5359
+   ]
+  }
+ ]
+}

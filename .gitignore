@@ -38,3 +38,4 @@ backend/setup_update.py
 # One-off Playwright screenshot/debug scripts
 frontend/*_shot.mjs
 frontend/*debug*.mjs
+/backups/
