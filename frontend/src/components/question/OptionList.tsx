@@ -7,7 +7,7 @@ const LETTERS = ["A", "B", "C", "D"]
 export function OptionList({
   options,
   selected,
-  correctIndex,
+  correctIndices,
   onSelect,
   disabled,
   revealAnswer = true,
@@ -16,8 +16,9 @@ export function OptionList({
   options: string[]
   /** index the student picked, once answered; null before answering */
   selected: number | null
-  /** only known once answered; undefined while still choosing */
-  correctIndex?: number
+  /** the correct option(s), only known once answered; undefined while still choosing. Empty when no
+      printed option is correct, several when a faulty printed question has more than one. */
+  correctIndices?: number[]
   onSelect: (index: number) => void
   disabled?: boolean
   /** false for an exam-mode question: a choice is recorded but never shown as right/wrong until the
@@ -35,8 +36,8 @@ export function OptionList({
     <div className="flex flex-col gap-2.5" role="radiogroup">
       {options.map((option, i) => {
         const isChosen = selected === i
-        const isCorrect = reveal && correctIndex === i
-        const isWrongChoice = reveal && isChosen && correctIndex !== i
+        const isCorrect = reveal && (correctIndices ?? []).includes(i)
+        const isWrongChoice = reveal && isChosen && !isCorrect
         const isNeutralSelected = !revealAnswer && isChosen
 
         return (

@@ -15,6 +15,7 @@ from auth.dependencies import get_current_user, require_bot_internal_token, requ
 from config.settings import settings
 from db.models import TelegramLink, User
 from db.session import get_db
+from exams.answer_key import is_correct as key_is_correct
 from exams.latex_render import contains_latex_math, render_latex_png
 from exams.models import (
     EsslceAttempt,
@@ -388,7 +389,7 @@ def answer(
     if question is None:
         raise HTTPException(status_code=404, detail="Question not found.")
 
-    is_correct = request.chosen_index == question.answer_index
+    is_correct = key_is_correct(question, request.chosen_index)
     late = _closed_by_question(db, challenge)[question.id]
     db.add(
         EsslceAttempt(

@@ -133,6 +133,8 @@ class EsslceQuestion(Base):
     diagram_note = Column(Text)
     answer_index = Column(Integer)  # 0-3 in printed order; NULL until resolved
     answer_source = Column(String(32))  # "official_key" | "manual" | "ai_derived" ; never guessed
+    printed_issue = Column(JSON(none_as_null=True))  # set only when the PRINTED question is faulty
+    # (no correct option, or several); answer_index is then NULL - see exams/answer_key.py
     explanation = Column(Text)
     wrong_option_notes = Column(JSON)  # why each wrong option looked right; explanations/wrong_choice.py
     channel_posted_at = Column(DateTime(timezone=True))  # last posted as the public channel's daily quiz

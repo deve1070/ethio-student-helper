@@ -9,7 +9,7 @@ export interface ExamResultItem {
   questionId: number
   chosenIndex: number
   isCorrect: boolean
-  correctIndex: number
+  correctIndices: number[]
   unit: string | null
   skill: string | null
 }

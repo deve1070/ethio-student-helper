@@ -12,7 +12,8 @@ from auth.dependencies import require_bot_internal_token
 from db.session import get_db
 from exams.latex_render import contains_latex_math
 from exams.models import EsslcePaper, EsslceQuestion
-from exams.store import eligible, eligible_filter
+from exams.answer_key import single_key
+from exams.store import eligible, eligible_filter, single_key_filter
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel
 from sqlalchemy import func, or_
@@ -45,6 +46,7 @@ def fits_poll(q: EsslceQuestion) -> bool:
         and not q.underlined
         and not contains_latex_math(q.stem)
         and not any(contains_latex_math(o) for o in options)
+        and single_key(q) is not None  # a quiz poll marks exactly one option correct
     )
 
 
@@ -58,6 +60,7 @@ def question_of_the_day(db: Session = Depends(get_db)) -> QuizQuestion:
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
         .filter(
             eligible_filter(),
+            single_key_filter(),
             EsslceQuestion.has_diagram.is_(False),
             EsslceQuestion.passage_id.is_(None),
             func.length(EsslceQuestion.stem) <= POLL_QUESTION_CHARS,
@@ -126,7 +129,8 @@ def inline_questions(q: str = "", db: Session = Depends(get_db)) -> list[InlineQ
     query = (
         db.query(EsslceQuestion.id)
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
-        .filter(eligible_filter(), EsslceQuestion.has_diagram.is_(False), EsslceQuestion.passage_id.is_(None))
+        .filter(eligible_filter(), single_key_filter(), EsslceQuestion.has_diagram.is_(False),
+                EsslceQuestion.passage_id.is_(None))
     )
     if wanted:
         query = query.filter(EsslcePaper.subject.in_(wanted))
@@ -154,7 +158,7 @@ class AnswerKey(BaseModel):
 def answer_key(question_id: int, db: Session = Depends(get_db)) -> AnswerKey:
     """For a tap on a shared question's A-D button: the right option and a plain explanation."""
     q = db.get(EsslceQuestion, question_id)
-    if q is None or not eligible(q):
+    if q is None or not eligible(q) or single_key(q) is None:
         raise HTTPException(status_code=404, detail="That question is no longer available.")
     explanation = q.explanation if q.explanation and not contains_latex_math(q.explanation) else None
     return AnswerKey(correct_index=q.answer_index, explanation=explanation)

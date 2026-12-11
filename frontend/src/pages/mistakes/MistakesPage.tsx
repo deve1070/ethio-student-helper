@@ -6,6 +6,7 @@ import { Card } from "../../components/ui/Card"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { OptionList } from "../../components/question/OptionList"
 import { WhyWrongNote } from "../../components/question/WhyWrongNote"
+import { PrintedIssueNote } from "../../components/question/PrintedIssueNote"
 import { ReadingPassage } from "../../components/esslce/ReadingPassage"
 import { MathText } from "../../components/ui/MathText"
 import { RichText } from "../../components/ui/RichText"
@@ -130,7 +131,7 @@ export function MistakesPage() {
               {(source === "practice" ? (practiceMistakes ?? []) : []).map((m) => (
                 <Card key={m.question_id} className="flex flex-col gap-3 p-4">
                   <p className="text-[15px] leading-relaxed text-zinc-900">{m.question}</p>
-                  <OptionList options={m.options} selected={m.chosen_index} correctIndex={m.correct_index} onSelect={() => {}} disabled />
+                  <OptionList options={m.options} selected={m.chosen_index} correctIndices={[m.correct_index]} onSelect={() => {}} disabled />
                   {m.explanation && (
                     <p className="text-sm leading-relaxed text-zinc-600">
                       <MathText text={m.explanation} />
@@ -163,19 +164,22 @@ export function MistakesPage() {
                     <span className="mr-1.5 text-zinc-400">{m.item_no}.</span>
                     <MathText text={m.stem} />
                   </p>
-                  <OptionList options={m.options} selected={m.chosen_index} correctIndex={m.correct_index} onSelect={() => {}} disabled />
+                  <OptionList options={m.options} selected={m.chosen_index} correctIndices={m.correct_indices} onSelect={() => {}} disabled />
+                  {m.answer_note && <PrintedIssueNote note={m.answer_note} />}
                   {m.explanation && (
                     <p className="text-sm leading-relaxed text-zinc-600">
                       <MathText text={m.explanation} />
                     </p>
                   )}
-                  <WhyWrongNote
-                    key={`${m.question_id}-${m.chosen_index}`}
-                    chosenIndex={m.chosen_index}
-                    initial={m.why_wrong}
-                    load={() => esslce.whyWrong(m.question_id, m.chosen_index)}
-                    autoLoad={false}
-                  />
+                  {!m.answer_note && (
+                    <WhyWrongNote
+                      key={`${m.question_id}-${m.chosen_index}`}
+                      chosenIndex={m.chosen_index}
+                      initial={m.why_wrong}
+                      load={() => esslce.whyWrong(m.question_id, m.chosen_index)}
+                      autoLoad={false}
+                    />
+                  )}
                   <Button size="sm" variant="secondary" onClick={() => tryAgain(m.unit, m.skill)}>
                     <RefreshCw className="size-4" aria-hidden /> Try a similar question <ArrowRight className="size-4" aria-hidden />
                   </Button>

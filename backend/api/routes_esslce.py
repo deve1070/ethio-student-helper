@@ -17,6 +17,8 @@ from config import constants
 from config.constants import CALCULATION_SUBJECTS, ESSLCE_SKILL_STRAND_SUBJECTS, subject_visible
 from db.models import User
 from db.session import get_db
+from exams.answer_key import answer_note, correct_indices
+from exams.answer_key import is_correct as key_is_correct
 from exams.latex_render import contains_latex_math, render_latex_png
 from exams.models import EsslceAttempt, EsslcePaper, EsslcePassage, EsslceQuestion, EsslceTopicLink
 from explanations.wrong_choice import WrongChoiceNote, as_response, esslce_context, get_or_create_note, note_for, note_llm
@@ -110,7 +112,8 @@ class AnswerRequest(BaseModel):
 
 class AnswerResponse(BaseModel):
     is_correct: bool
-    correct_index: int
+    correct_indices: list[int]  # empty when no printed option is correct
+    answer_note: str | None = None  # set only for a faulty printed question (exams/answer_key.py)
     explanation: str | None
     supporting_quote: str | None
     explanation_image_base64: str | None = None  # set only for a calculation-subject explanation that rendered
@@ -197,7 +200,8 @@ class MistakeItem(BaseModel):
     passage_text: str | None = None  # a Reading Comprehension item's passage - must always precede the stem
     passage_title: str | None = None
     chosen_index: int
-    correct_index: int
+    correct_indices: list[int]
+    answer_note: str | None = None  # set only for a faulty printed question (exams/answer_key.py)
     explanation: str | None
     explanation_image_base64: str | None = None  # set only for a calculation-subject explanation that rendered
     unit: str | None
@@ -273,7 +277,8 @@ def mistakes(
                 passage_text=passage.text if passage else None,
                 passage_title=passage.title if passage else None,
                 chosen_index=latest[qid][1],
-                correct_index=q.answer_index,
+                correct_indices=correct_indices(q),
+                answer_note=answer_note(q),
                 explanation=q.explanation,
                 explanation_image_base64=image_b64,
                 unit=unit_info[1] if unit_info else None,
@@ -295,7 +300,8 @@ class ExamSummaryItem(BaseModel):
     question_id: int
     chosen_index: int
     is_correct: bool
-    correct_index: int
+    correct_indices: list[int]
+    answer_note: str | None = None  # set only for a faulty printed question (exams/answer_key.py)
 
 
 class ExamSummaryResponse(BaseModel):
@@ -713,7 +719,7 @@ def answer(
     if question is None or not eligible(question):
         raise HTTPException(status_code=404, detail="Question not found or no longer available.")
 
-    is_correct = request.chosen_index == question.answer_index
+    is_correct = key_is_correct(question, request.chosen_index)
     db.add(
         EsslceAttempt(
             user_id=user.id,
@@ -735,7 +741,8 @@ def answer(
 
     return AnswerResponse(
         is_correct=is_correct,
-        correct_index=question.answer_index,
+        correct_indices=correct_indices(question),
+        answer_note=answer_note(question),
         explanation=question.explanation,
         supporting_quote=question.supporting_quote,
         explanation_image_base64=image_b64,
@@ -909,7 +916,8 @@ def exam_summary(
                 question_id=qid,
                 chosen_index=a.chosen_index,
                 is_correct=a.is_correct,
-                correct_index=q.answer_index,
+                correct_indices=correct_indices(q),
+                answer_note=answer_note(q),
             )
         )
     return ExamSummaryResponse(

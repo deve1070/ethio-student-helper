@@ -19,6 +19,7 @@ from sqlalchemy import and_, or_
 from sqlalchemy.orm import joinedload, selectinload
 from utils.logging import logger
 
+from .answer_key import has_key, key_text, single_key
 from .models import (
     EsslceAttempt,
     EsslceElaboration,
@@ -113,7 +114,7 @@ def load_paper(
         .first()
     )
     if existing:
-        keyed = sum(1 for q in existing.questions if q.answer_index is not None)
+        keyed = sum(1 for q in existing.questions if has_key(q))
         approved = sum(1 for q in existing.questions if q.review_status == "approved")
         if not replace:
             raise FileExistsError(
@@ -231,6 +232,9 @@ def attach_key(
         if letter not in "ABCD" or len(letter) != 1:
             problems.append(f"item {n}: {letter!r} is not A-D")
             continue
+        if q.printed_issue:
+            problems.append(f"item {n}: printed question is faulty ({q.printed_issue['kind']}); its key is kept as recorded")
+            continue
         new_index = "ABCD".index(letter)
         if (
             q.review_status == "approved"
@@ -251,7 +255,7 @@ def attach_key(
             q.review_status = "needs_review"
         set_n += 1
     missing = sorted(
-        n for n, q in by_no.items() if q.answer_index is None
+        n for n, q in by_no.items() if not has_key(q)
     )  # no usable key: absent OR an invalid letter
     db.commit()
     log(f"key attached to {set_n} questions; {len(missing)} without a key")
@@ -267,7 +271,7 @@ def approve(db, paper: EsslcePaper, items=None, all_clean=False, who: str = "") 
         wanted = (items and q.item_no in items) or (all_clean and not (q.flags or []))
         if not wanted:
             continue
-        if q.answer_index is None:
+        if not has_key(q):
             continue
         q.review_status, q.reviewed_by, q.reviewed_at = (
             "approved",
@@ -694,7 +698,7 @@ def solve_paper(
     for q in paper.questions:
         if q.answer_source in ("official_key", "manual"):
             continue
-        if only_unanswered and q.answer_index is not None:
+        if only_unanswered and has_key(q):
             continue
         # solve_question_crosschecked already isolates a SECONDARY-call exception (treats it as
         # "couldn't cross-check", never raises) - this isolates the PRIMARY call's own exception the
@@ -840,7 +844,7 @@ def elaborate_grounded(
         vector_ids = [(doc.metadata or {}).get("vector_id") for _, _, doc in hits]
 
     options_listing = "\n".join(f"{L}) {opt}" for L, opt in zip("ABCD", q.options or []))
-    correct = q.options[q.answer_index] if q.answer_index is not None else "(not yet keyed)"
+    correct = key_text(q)
     context = "\n\n".join(f"[{i}] {text}" for i, text in enumerate(excerpts))
     prompt = ELABORATE_GROUNDED_PROMPT.format(
         question=q.stem, options=options_listing, correct=correct, context=context
@@ -871,15 +875,16 @@ def elaborate_calculation(llm, q: EsslceQuestion) -> dict:
     verified the same way solve_question_calculation verifies the original: the code is actually executed,
     and the derivation is trusted only if its computed result matches the question's own already-keyed
     correct option, not just that the LLM says so. A question reaching this function is always already
-    `eligible()` (the /elaborate route 404s otherwise), which requires answer_index to be set - the
-    isinstance guard below is defensive, not a path this should ever actually take in production."""
+    `eligible()` (the /elaborate route 404s otherwise). A printed_issue question has no single correct
+    option to check the derivation against, so it is never resolved here."""
     unresolved = {"resolved": False}
-    if not isinstance(q.answer_index, int) or not (0 <= q.answer_index < len(q.options or [])):
+    key = single_key(q)  # a derivation is checked against ONE correct value; a printed_issue question has none
+    if not isinstance(key, int) or not (0 <= key < len(q.options or [])):
         return unresolved
     options = q.options or []
     options_listing = "\n".join(f"{L}) {opt}" for L, opt in zip("ABCD", options))
-    correct_letter = "ABCD"[q.answer_index]
-    correct = options[q.answer_index]
+    correct_letter = "ABCD"[key]
+    correct = options[key]
     prompt = ELABORATE_CALC_PROMPT.format(
         question=q.stem, options=options_listing, correct_letter=correct_letter, correct=correct
     )
@@ -958,7 +963,7 @@ def ask_about_question(llm, q: EsslceQuestion, elaboration: EsslceElaboration | 
     never independently checked. Every call here is a fresh, uncached LLM call - unlike /elaborate, there
     is no per-question caching for conversation turns, so this is the more expensive path per use."""
     options_listing = "\n".join(f"{L}) {opt}" for L, opt in zip("ABCD", q.options or []))
-    correct = q.options[q.answer_index] if q.answer_index is not None else "(not yet keyed)"
+    correct = key_text(q)
     context_lines = []
     if elaboration is not None:
         context_lines.append(f"Prepared explanation: {elaboration.content}")
@@ -1025,7 +1030,7 @@ def index_questions(
             "year_ec": paper.year_ec,
             "item_no": q.item_no,
             "review_status": q.review_status,
-            "has_key": q.answer_index is not None,
+            "has_key": has_key(q),
         }
         unit_info = best_unit(q)  # (grade, unit, verified) or None - omit the keys entirely
         if unit_info is not None:  # omit the keys entirely rather than pass None as a value
@@ -1121,11 +1126,17 @@ def eligible(q: EsslceQuestion) -> bool:
     actually being served in one response, never the whole corpus's diagram questions at once.
     If a specific photo turns out to be missing there, that question's image is just omitted -
     a small, isolated gap, not a reason to risk the entire listing path on a network call again."""
-    if q.review_status != "approved" or q.answer_index is None:
+    if q.review_status != "approved" or not has_key(q):
         return False
     if not q.has_diagram:
         return True
     return _diagram_photo_path(q) is not None
+
+
+def single_key_filter():
+    """SQL filter: the question has one correct printed option (no printed_issue). For features that can
+    only show a single right answer, such as a Telegram quiz poll."""
+    return EsslceQuestion.printed_issue.is_(None)
 
 
 def eligible_filter():
@@ -1140,7 +1151,7 @@ def eligible_filter():
     source_dir) and EsslceQuestion."""
     return and_(
         EsslceQuestion.review_status == "approved",
-        EsslceQuestion.answer_index.isnot(None),
+        or_(EsslceQuestion.answer_index.isnot(None), EsslceQuestion.printed_issue.isnot(None)),
         or_(
             EsslceQuestion.has_diagram.is_(False),
             and_(
@@ -1608,8 +1619,14 @@ def pick_todays_challenges(db, today) -> list[dict]:
 def pick_mass_challenge_questions(
     db, subject: str, grade: int | None, unit: str, count: int
 ) -> list[int]:
-    """unit_question_ids sampled down to `count` question ids."""
-    matching_ids = unit_question_ids(db, subject, grade, unit)
+    """unit_question_ids sampled down to `count` question ids, leaving out faulty printed questions: a mass
+    challenge question is answered as a Telegram quiz poll, which marks exactly one option correct."""
+    unit_ids = unit_question_ids(db, subject, grade, unit)
+    matching_ids = [
+        qid for (qid,) in db.query(EsslceQuestion.id)
+        .filter(EsslceQuestion.id.in_(unit_ids), single_key_filter())
+        .order_by(EsslceQuestion.id)
+    ]
     return random.sample(matching_ids, min(count, len(matching_ids)))
 
 
@@ -1706,7 +1723,7 @@ def get_or_create_unit_insight(db, llm, subject: str, grade: int | None, unit: s
     listing = "\n\n".join(
         f"Q{i + 1}. {q.stem}\n"
         + "\n".join(f"  {L}) {opt}" for L, opt in zip("ABCD", q.options or []))
-        + f"\n  Answer: {'ABCD'[q.answer_index]}"
+        + f"\n  Answer: {key_text(q)}"
         for i, q in enumerate(questions)
     )
     raw = llm.chat(
@@ -1918,7 +1935,7 @@ def status_rows(db) -> list:
                 "questions": len(qs),
                 "complete": paper_complete(p),
                 "flagged": sum(1 for q in qs if q.flags),
-                "keyed": sum(1 for q in qs if q.answer_index is not None),
+                "keyed": sum(1 for q in qs if has_key(q)),
                 "ready_for_students": sum(1 for q in qs if eligible(q)),
                 "links": sum(len(q.links) for q in qs),
                 "minutes": p.duration_minutes,

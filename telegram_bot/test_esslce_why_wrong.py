@@ -24,7 +24,7 @@ class FakeApi:
 
 
 q = {"id": 41, "stem": "Which noble gas is in period 2?", "options": ["Argon", "Neon", "Helium", "Krypton"]}
-wrong = {"is_correct": False, "correct_index": 1, "explanation": "Neon has two shells.", "supporting_quote": None,
+wrong = {"is_correct": False, "correct_indices": [1], "answer_note": None, "explanation": "Neon has two shells.", "supporting_quote": None,
          "explanation_image_base64": None, "why_wrong": None}
 
 s = EsslceSession(FakeApi(), 7)

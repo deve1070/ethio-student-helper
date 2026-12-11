@@ -272,7 +272,8 @@ export interface EsslcePaper {
 export type EsslceMode = "practice" | "exam" | "diagnostic"
 export interface EsslceAnswer {
   is_correct: boolean
-  correct_index: number
+  correct_indices: number[] // empty when no printed option is correct
+  answer_note: string | null // set only for a faulty printed question
   explanation: string | null
   supporting_quote: string | null
   explanation_image_base64: string | null
@@ -337,7 +338,8 @@ export interface EsslceMistake {
   passage_text: string | null
   passage_title: string | null
   chosen_index: number
-  correct_index: number
+  correct_indices: number[]
+  answer_note: string | null
   explanation: string | null
   explanation_image_base64: string | null
   unit: string | null
@@ -354,7 +356,8 @@ export interface ExamSummary {
     question_id: number
     chosen_index: number
     is_correct: boolean
-    correct_index: number
+    correct_indices: number[]
+    answer_note: string | null
   }[]
 }
 export interface EsslceExamCover {

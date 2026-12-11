@@ -272,11 +272,11 @@ assert ids == {e2.id}, r.json()  # e1 is Reading Comprehension, never pooled int
 # ---- 4. /answer: a calculation-subject explanation renders an image; grounded one does not ---------------------
 r = c.post("/v1/esslce/answer", json={"question_id": m1.id, "chosen_index": 1, "mode": "practice"})
 b = r.json()
-assert b["is_correct"] and b["correct_index"] == 1 and b["explanation_image_base64"], b
+assert b["is_correct"] and b["correct_indices"] == [1] and b["explanation_image_base64"], b
 
 r = c.post("/v1/esslce/answer", json={"question_id": e1.id, "chosen_index": 2, "mode": "practice"})
 b = r.json()
-assert not b["is_correct"] and b["correct_index"] == 0 and b["explanation_image_base64"] is None
+assert not b["is_correct"] and b["correct_indices"] == [0] and b["explanation_image_base64"] is None
 assert b["supporting_quote"] == "Once upon a time"
 
 # a never-eligible question (missing key, has a diagram, not approved) can never be answered
@@ -441,8 +441,8 @@ db.commit()
 r = c.get("/v1/esslce/mistakes", params={"subject": "mathematics"})
 b = r.json()
 assert [m["question_id"] for m in b] == [m_diagram_ok.id, m2.id], b  # newest wrong first
-assert b[0]["chosen_index"] == 1 and b[0]["correct_index"] == 0 and b[0]["unit"] is None  # no topic link for m_diagram_ok
-assert b[1]["chosen_index"] == 0 and b[1]["correct_index"] == 1 and b[1]["unit"] == "Unit 5: Calculus"
+assert b[0]["chosen_index"] == 1 and b[0]["correct_indices"] == [0] and b[0]["unit"] is None  # no topic link for m_diagram_ok
+assert b[1]["chosen_index"] == 0 and b[1]["correct_indices"] == [1] and b[1]["unit"] == "Unit 5: Calculus"
 assert b[1]["explanation_image_base64"], b[1]  # mathematics is a calculation subject - m2's LaTeX explanation renders
 r = c.get("/v1/esslce/mistakes", params={"subject": "english"})
 b = r.json()
@@ -503,5 +503,25 @@ assert r.json()["why_wrong"] is None  # nothing stored for e2 yet
 r = c.post("/v1/esslce/why-wrong", json={"question_id": e2.id, "chosen_index": 0})
 assert r.status_code == 422, r.text  # the model's reply was unusable: an error, nothing stored
 assert Session().get(EM.EsslceQuestion, e2.id).wrong_option_notes is None
+
+# ---- printed questions with no correct option, or several: graded through exams/answer_key.py ------------------
+phys_paper = EM.EsslcePaper(subject="physics", year_ec=2006, year_gc=2014)
+db.add(phys_paper)
+db.commit()
+twice = mk(phys_paper, 1, "Third piece's velocity?", ["(-4,35)", "(-35,-4)", "(35,-4)", "(-35,-4)"], None)
+none_right = mk(phys_paper, 2, "Wavelength?", ["1250 nm", "7200 nm", "2500 nm", "5625 nm"], None)
+twice.printed_issue = {"kind": "multiple_correct", "accepted": [1, 3]}
+none_right.printed_issue = {"kind": "no_correct_option", "correct_answer": "562.5 nm"}
+db.commit()
+for chosen, ok in ((3, True), (1, True), (0, False)):
+    b = c.post("/v1/esslce/answer", json={"question_id": twice.id, "chosen_index": chosen}).json()
+    assert b["is_correct"] is ok and b["correct_indices"] == [1, 3], b
+    assert b["answer_note"].startswith("Both B and D are correct"), b
+for chosen in range(4):
+    b = c.post("/v1/esslce/answer", json={"question_id": none_right.id, "chosen_index": chosen}).json()
+    assert b["is_correct"] is False and b["correct_indices"] == [], b  # a printing error is still marked wrong
+    assert "None of the printed options is correct" in b["answer_note"] and "562.5 nm" in b["answer_note"], b
+b = c.post("/v1/esslce/answer", json={"question_id": m1.id, "chosen_index": 1}).json()
+assert b["answer_note"] is None  # a normal question carries no note
 
 print("ESSLCE ROUTE TESTS PASSED")

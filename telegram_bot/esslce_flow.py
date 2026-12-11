@@ -433,11 +433,16 @@ class EsslceSession:
         return self._feedback_screen(q, chosen, res)
 
     def _feedback_screen(self, q, chosen, res) -> Screen:
-        verdict = (
-            "✅ Correct!"
-            if res["is_correct"]
-            else f"❌ Not quite. The correct answer is {LETTERS[res['correct_index']]}."
-        )
+        correct = res["correct_indices"]  # empty when no printed option is correct
+        if res["is_correct"]:
+            verdict = "✅ Correct!"
+        elif correct:
+            letters = " and ".join(LETTERS[i] for i in correct)
+            verdict = f"❌ Not quite. The correct answer is {letters}."
+        else:
+            verdict = "❌ Not quite."
+        if res.get("answer_note"):  # a faulty printed question: say what is wrong with its options
+            verdict += f"\n\n⚠️ {res['answer_note']}"
         # A math-bearing stem/options is shown via stem_image_base64 (set on the question payload
         # /next already returned, same field _question_screen uses) rather than repeated here as
         # broken raw LaTeX text - the correct LETTER is still always stated in `verdict` above even
@@ -450,7 +455,7 @@ class EsslceSession:
             for i, (L, opt) in enumerate(zip(LETTERS, q["options"])):
                 mark = (
                     "  ✅"
-                    if i == res["correct_index"]
+                    if i in correct
                     else ("  ❌ (your answer)" if i == chosen else "")
                 )
                 lines.append(f"{L}) {clip(opt, 200)}{mark}")
@@ -476,7 +481,7 @@ class EsslceSession:
                 image_caption = f"{verdict}\n\nSee the question photo below for the options."
             else:
                 short_lines = [
-                    f"{L}) {clip(opt, 100)}" + ("  ✅" if i == res["correct_index"] else "")
+                    f"{L}) {clip(opt, 100)}" + ("  ✅" if i in correct else "")
                     for i, (L, opt) in enumerate(zip(LETTERS, q["options"]))
                 ]
                 image_caption = f"{verdict}\n\n{clip(q['stem'], 300)}\n\n" + "\n".join(short_lines)

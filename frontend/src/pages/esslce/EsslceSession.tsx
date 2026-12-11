@@ -6,6 +6,7 @@ import { Card } from "../../components/ui/Card"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { OptionList } from "../../components/question/OptionList"
 import { WhyWrongNote } from "../../components/question/WhyWrongNote"
+import { PrintedIssueNote } from "../../components/question/PrintedIssueNote"
 import { QuestionNavigator } from "../../components/esslce/QuestionNavigator"
 import { ElaboratePanel } from "../../components/esslce/ElaboratePanel"
 import { AskChatPanel } from "../../components/esslce/AskChatPanel"
@@ -92,7 +93,7 @@ export function EsslceSessionPage() {
         questionId: q.id,
         chosenIndex: i,
         isCorrect: res.is_correct,
-        correctIndex: res.correct_index,
+        correctIndices: res.correct_indices,
         unit: q.unit,
         skill: q.skill,
       })
@@ -211,7 +212,7 @@ export function EsslceSessionPage() {
           <OptionList
             options={current.options}
             selected={immediateFeedback ? selected : (answers[index] ?? null)}
-            correctIndex={immediateFeedback ? feedback?.correct_index : undefined}
+            correctIndices={immediateFeedback ? feedback?.correct_indices : undefined}
             onSelect={chooseOption}
             disabled={loading}
             revealAnswer={immediateFeedback}
@@ -233,12 +234,13 @@ export function EsslceSessionPage() {
                 )}
                 {feedback.is_correct ? "Correct" : "Not quite"}
               </p>
+              {feedback.answer_note && <PrintedIssueNote note={feedback.answer_note} />}
               {feedback.explanation && (
                 <p className="text-[15px] leading-relaxed text-zinc-700">
                   <MathText text={feedback.explanation} />
                 </p>
               )}
-              {!feedback.is_correct && selected !== null && (
+              {!feedback.is_correct && !feedback.answer_note && selected !== null && (
                 <WhyWrongNote
                   key={`${current.id}-${selected}`}
                   chosenIndex={selected}

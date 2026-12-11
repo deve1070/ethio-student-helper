@@ -27,6 +27,7 @@ import hashlib
 import json
 import re
 
+from exams.answer_key import single_key
 from llm.client import LLMClient, parse_json_object
 from pydantic import BaseModel
 
@@ -85,8 +86,9 @@ def stored_notes(row, stem: str) -> list | None:
 
 
 def note_for(row, stem: str, chosen_index: int) -> dict | None:
-    """The stored note for one wrong option, or None. Never calls the LLM."""
-    if chosen_index == row.answer_index:
+    """The stored note for one wrong option, or None. Never calls the LLM. A printed_issue question (no single
+    correct option) has no notes: its answer_note already says what is wrong with the printed options."""
+    if single_key(row) is None or chosen_index == row.answer_index:
         return None
     notes = stored_notes(row, stem)
     if notes is None or not 0 <= chosen_index < len(notes):
@@ -225,7 +227,7 @@ def get_or_create_note(
     db, llm, row, stem: str, chosen_index: int, context: str = "", calculation: bool = False
 ) -> dict | None:
     """The note for `chosen_index`, generating and storing notes for all wrong options on a miss."""
-    if chosen_index == row.answer_index or not 0 <= chosen_index < len(row.options or []):
+    if single_key(row) is None or chosen_index == row.answer_index or not 0 <= chosen_index < len(row.options or []):
         return None
     cached = note_for(row, stem, chosen_index)
     if cached is not None:

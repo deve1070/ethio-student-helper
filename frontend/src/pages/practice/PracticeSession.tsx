@@ -108,7 +108,7 @@ export function PracticeSessionPage() {
           <OptionList
             options={questions[index].options}
             selected={selected}
-            correctIndex={feedback?.correct_index}
+            correctIndices={feedback ? [feedback.correct_index] : undefined}
             onSelect={chooseOption}
             disabled={loading}
           />
