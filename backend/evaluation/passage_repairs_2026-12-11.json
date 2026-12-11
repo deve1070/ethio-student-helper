@@ -1,0 +1,22 @@
+{
+ "date": "2026-12-11",
+ "approved_by": "user 2026-12-11",
+ "note": "reading passage repairs",
+ "questions": [],
+ "passage_repairs": [
+  {
+   "paper_id": 20,
+   "passage_key": "P1",
+   "old_text_md5": "f12a83af9534ca2a519e49d617ca2dd0",
+   "text": "(1) What is the matter with our reading is casualness, languor, preoccupation. We don't give the book a chance. We don't put ourselves at the disposal of the book. It is impossible to read properly without using all one's engine power. If we are not tired after reading, common sense is not in us. How one should grapple with a superior and not be out of breath?\n\n(2) But even if we read with the whole force of our brain, and do nothing else, common sense is still not in us, while sublime conceit is. For we are assuming that, without further trouble, we can possess, co-ordinate, and assimilate all the ideas and sensations rapidly offered to us by a mind greater than our own. The assumption has only to be stated in order to appear in its monstrous absurdity. Hence, it follows that something remains to be done. This something is the act of reflection. Reading without subsequent reflection is ridiculous; it is equally a proof of folly and vanity.",
+   "reason": "SAT 2017 round 2, Passage I: the stored text ended with a sentence from a different passage ('movie theater, while someone else with a movie theater might...'), removed"
+  },
+  {
+   "paper_id": 36,
+   "passage_key": "P1",
+   "old_text_md5": "ae2690de4dedaa93f8a6d5d35407a344",
+   "text": "(1) Manufacturing paper pollutes the air and the water. Fortunately, new technology has made it possible for paper manufacturers to reduce the amount of pollution they make. Many paper companies have reduced the amount of sulfur dioxide emitted during production by switching to cleaner-burning fuels. When a sulfur dioxide mixes with the nitrogen and moisture in the air, they combine to form acid-rain. When acid-rain falls to earth, it affects the growth of trees and plants and can kill all forms of life in lakes. Paper manufacturers have also worked to reduce the water pollution caused by releasing untreated production wastes, such as chemicals, into nearby streams and rivers.\n\n(2) Particles and chemicals are not the only environmental concerns of the paper industry. The paper they produce is a growing environmental problem. Americans use over 67 million tons of paper a year, and the majority of it ends up in the landfills. One way to keep so much paper from filling the landfills is to recycle it. A lot of paper we use is recyclable. Plain or office paper, corrugated cardboard, newspapers, and some food packaging can all be recycled. Unfortunately, a lot of things that you might think are recyclable are not. Many kinds of paper packaging contain wax or wax-coated cellophane. This makes them non-recyclable. Most junk mail isn't recyclable. While newspapers are recyclable, their glossy, colored inserts are not.\n\n(3) Recycled paper can be used to make products such as newspapers, egg cartons, paper bags, tissues, food and clothing boxes and corrugated boxes. In addition, recycled paper can also be used to make cardboard displays, building insulation and roofing material.\n\n(4) Even the \"waste\" left over after recycling paper may be recycled. Manufacturing recycled paper produces by-product called \"sludge.\" It is expected that sludge can be used as a soil conditioner. Spreading it on farm and forest land can add important nutrients to the soil. It can be similarly used to line and cover landfills. It can even be burned and used for energy.\n\n(5) In addition to all this, the process involved in manufacturing recycled paper is better for the environment. It uses less water, fewer trees and causes less pollution than manufacturing paper with virgin (new) pulp. Air pollution may be reduced as much as 74 percent, and water pollution as much as 35 percent.",
+   "reason": "English 2014 re-sit, Reading Passage I: paragraphs 1 and 2 were missing; transcribed from page photos p11 and p12"
+  }
+ ]
+}

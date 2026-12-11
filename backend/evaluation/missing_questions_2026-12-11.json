@@ -1,0 +1,236 @@
+{
+ "date": "2026-12-11",
+ "what": "exam items skipped by the photo extraction, transcribed again from the page photos; answers only where two independent solvers agreed",
+ "passages": [],
+ "questions": [
+  {
+   "paper_id": 1,
+   "item_no": 9,
+   "stem": "Which one of the following is true about the values of y = tanθ?",
+   "options": [
+    "θ: -π, -π/4, 0, π/4, π; y = tanθ: 1, 1, 0, 1, -1",
+    "θ: -π, -π/4, 0, π/4, π; y = tanθ: 1, 1, 0, -1, -1",
+    "θ: -π, -π/4, 0, π/4, π; y = tanθ: 0, -1, 0, 1, 0",
+    "θ: -π, -π/4, 0, π/4, π; y = tanθ: 0, 1, 0, -1, 0"
+   ],
+   "section": null,
+   "printed_page": 4,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": null,
+   "answer": "C",
+   "explanation": "tan(-π) = 0, tan(-π/4) = -1, tan 0 = 0, tan(π/4) = 1 and tan π = 0. Only the third table lists these values. The other tables put 1 or -1 at -π and π, where the tangent is zero because sin π = 0, or give the wrong sign at -π/4 and π/4."
+  },
+  {
+   "paper_id": 19,
+   "item_no": 14,
+   "stem": "Statement I: For quite some years now, several sub-cities in Addis Ababa get one or two days' of water supply per week.\nStatement II: There has been significant imbalance between demand for and supply of water in the city\nStatement III: There has been a booming water trading market in the city in the last few years.\nWhich one of the following ideas is TRUE about the above statements?",
+   "options": [
+    "Each of the three is an independent cause for three different effects.",
+    "Statement III is the cause and statements I and II are its effects.",
+    "Statement II is the cause and statements I and III are its effects.",
+    "Statement I is the cause and statements II and III are its effects."
+   ],
+   "section": "Analytical and Logical Reasoning Questions. Instruction: Questions 12-17, deal with logical and analytical reasoning. Read the given set of conditions and assumptions for each question. Choose the answer that you think is most appropriate among the given alternatives. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "printed_page": 5,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": null,
+   "answer": "C",
+   "explanation": "The imbalance between the demand for water and its supply (Statement II) is the underlying cause. Because supply cannot meet demand, sub-cities receive water only one or two days a week (Statement I), and people then buy water from sellers, which makes a water trading market boom (Statement III). Option B and D reverse the order, since trading and limited supply are results of the shortage, not its source. Option A is wrong because the three statements are clearly linked."
+  },
+  {
+   "paper_id": 19,
+   "item_no": 15,
+   "stem": "Statement: XYZ company workers who have their own cars are constantly complaining as they do not get parking spaces either in the company compound or by the side of the street facing the company. The company administration couldn't give any solutions to the complaints of the workers.\nConclusion I: The workers should start using public transportation.\nConclusion II: The workers should leave their cars at home.\nConclusion III: The workers should rather sell their cars\nWhich one of the following conclusions would follow from the above statement?",
+   "options": [
+    "Both conclusions I and III",
+    "Both conclusions I and II",
+    "Conclusion II",
+    "Conclusion I"
+   ],
+   "section": "Analytical and Logical Reasoning Questions. Instruction: Questions 12-17, deal with logical and analytical reasoning. Read the given set of conditions and assumptions for each question. Choose the answer that you think is most appropriate among the given alternatives. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "printed_page": 5,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": null,
+   "answer": "D",
+   "explanation": "The workers cannot park, and no one will fix this, so the reasonable step is to reach work another way, which is what using public transportation means (Conclusion I). Conclusion II only says to leave the cars at home, but it does not say how the workers would then travel. Conclusion III, selling their cars, is too extreme, because the problem is parking at one workplace and the cars may still be useful elsewhere."
+  },
+  {
+   "paper_id": 20,
+   "item_no": 12,
+   "stem": "Which of the ideas is used as evidence for your answer to question number 11?",
+   "options": [
+    "Line 11 [Hence, it follows...remains to be...]",
+    "Line 7-9 [For we ... greater than our own.]",
+    "Line 2 [We do not ... disposal of the book.]",
+    "Line 3 - 4 [If we are not ... is not in us.]"
+   ],
+   "section": "Reading Comprehension. Passage I (questions 11-14)",
+   "printed_page": 5,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": "P1"
+  },
+  {
+   "paper_id": 20,
+   "item_no": 13,
+   "stem": "Why does the author emphasize the act of reflection?",
+   "options": [
+    "To make reading more enjoyable.",
+    "To simplify the ideas encountered.",
+    "To improve intellectual superiority.",
+    "To complete the reading process."
+   ],
+   "section": "Reading Comprehension. Passage I (questions 11-14)",
+   "printed_page": 5,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": "P1",
+   "answer": "D",
+   "explanation": "The author says that reading with full effort is still not enough, so something remains to be done, which is reflection. Reading without reflection is called ridiculous, which shows reflection is needed to finish the process of reading. Enjoyment, simplification and superiority are never given as reasons."
+  },
+  {
+   "paper_id": 20,
+   "item_no": 14,
+   "stem": "Which of the ideas is used as evidence for your answer to question number 13?",
+   "options": [
+    "Line 1 [What is the ... preoccupation.]",
+    "Line 12 [Reading without... ridiculous,]",
+    "Line 4 [tired after reading... not in us.]",
+    "Line 10 [The assumption ... absurdity.]"
+   ],
+   "section": "Reading Comprehension. Passage I (questions 11-14)",
+   "printed_page": 5,
+   "has_diagram": false,
+   "diagram_note": null,
+   "passage_key": "P1",
+   "answer": "B",
+   "explanation": "The answer to question 13 is that reflection completes reading. The sentence 'Reading without subsequent reflection is ridiculous' (line 12) directly says reading is not complete without reflection. Lines 1 and 4 describe careless or tiring reading, and line 10 concerns the absurd assumption, not reflection."
+  }
+ ],
+ "not_photographed": {
+  "note": "these items are on booklet pages that were never photographed; they need new photos",
+  "by_paper_id": {
+   "13": [
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+   ],
+   "80": [
+    39,
+    40,
+    41,
+    42,
+    46,
+    47,
+    48
+   ],
+   "56": [
+    28
+   ],
+   "38": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "6": [
+    56,
+    57,
+    58
+   ],
+   "39": [
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50
+   ],
+   "16": [
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83
+   ],
+   "14": [
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    83,
+    84,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90,
+    91,
+    92,
+    93,
+    94,
+    95,
+    96,
+    97,
+    98,
+    99,
+    100
+   ]
+  }
+ }
+}

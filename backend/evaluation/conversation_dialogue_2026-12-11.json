@@ -1,0 +1,3203 @@
+{
+ "date": "2026-12-11",
+ "note": "English conversation items: full printed dialogue restored from the page photos (speaker names, the blank line, lines printed after it); answers unchanged; English 2016 items 84-100 are grammar items and lose the wrongly attached conversation directions",
+ "questions": [
+  {
+   "id": 60,
+   "old_stem_md5": "c33d14576a10760d0456781661b554ac",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 1,
+   "note": "Mekbib's blank line was missing.",
+   "action": "update",
+   "stem": "Teacher: Mekbib, you are not behaving properly in the class today. What is the matter?\nMekbib: ______",
+   "options": [
+    "I don't like students who disturb in the class",
+    "I can't answer the question",
+    "My classmate and I are working on the exercise you told us to do",
+    "I am really sorry, I didn't mean to be a nuisance"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 61,
+   "old_stem_md5": "4b9fed4e58cab979a62e70e2dd15f6fa",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 2,
+   "note": "Participant's blank line was missing.",
+   "action": "update",
+   "stem": "Chairman: I've said repeatedly that we are doing our best to improve the working condition in the organization.\nParticipant: ______",
+   "options": [
+    "I suggest that we end the meeting here and go for lunch",
+    "Excuse me for interrupting, but there is nothing seen in practice",
+    "Our organization is the best of its kind",
+    "We are having a lot of meetings these days"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 62,
+   "old_stem_md5": "8e4a05572f646fef205db5200d5de9a3",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 3,
+   "note": "Shimelis's blank line was missing.",
+   "action": "update",
+   "stem": "Fantahun: It is not clear why the police arrested the manager.\nShimelis: ______",
+   "options": [
+    "Corruption is a widespread practice in many places nowadays",
+    "I just don't understand why people deliberately get involved in criminal acts",
+    "I'm glad that I have never been under police custody",
+    "I think they suspected him of being involved in corruption"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 63,
+   "old_stem_md5": "f0f12315b83ca8316714c928796cde91",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 4,
+   "note": "Bystander's blank line was missing.",
+   "action": "update",
+   "stem": "Police officer: Can you describe the man who snatched the woman's handbag and ran away?\nBystander: ______",
+   "options": [
+    "Some people tried to get hold of him but he ran fast and escaped",
+    "He was a medium-sized young man, wearing a grey jacket and jeans",
+    "I had never seen the man before the incident this morning",
+    "I am sure the police will locate and arrest him before long"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 64,
+   "old_stem_md5": "fb6d95755afed558378fb8cda5369157",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 5,
+   "note": "Girum's blank line was missing, and the word 'that' was missing from Yohannes's line.",
+   "action": "update",
+   "stem": "Yohannes: So, you believe that most people are leading a better life now.\nGirum: ______",
+   "options": [
+    "People do all sorts of things to earn a living",
+    "Tell me how we can lead a better life",
+    "I think we need to work hard to improve our life situations",
+    "You have misunderstood me. That's not what I meant"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 65,
+   "old_stem_md5": "93c7dddf36313c9973d9f6479f997adf",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 6,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Frehiwot: ______\nMekdes: Supermarkets advertise lots of vacancies these days and you can get one if you apply.",
+   "options": [
+    "I'm not doing very well at school lately. Is there anything I can do?",
+    "I'm planning to go and visit some relatives who live in the rural areas.",
+    "I'm running short of money. Do you have any advice for me?",
+    "What are your plans for the coming long break after the exam?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 66,
+   "old_stem_md5": "95b32ed298392933bd992c9717cd4bca",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 7,
+   "note": "Stored stem already shows all lines.",
+   "action": "update",
+   "stem": "Kirubel: Parents have a big influence on what their children become.\nBunaro: What do you mean? Can you illustrate that?\nKirubel: ______, if the father is a doctor, the children are likely to pursue the same career.",
+   "options": [
+    "As a result",
+    "For instance",
+    "As a fact",
+    "Similarly"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 67,
+   "old_stem_md5": "de0dd42fa66726a7d44ce7d7f89dba8e",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 8,
+   "note": "Final Manager line with the blank was missing.",
+   "action": "update",
+   "stem": "Manager: Does anyone have any other questions?\nZeberga: The rule of the bank requires customers to show their Kebele Identification cards but some only have a driving license. What do we do?\nManager: ______, you should accept either of the two.",
+   "options": [
+    "Even when it can be dangerous",
+    "In order to prevent possible fraud",
+    "In this sort of situation",
+    "Whether you like it or not"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 68,
+   "old_stem_md5": "918339165978e4100daa90eed447c9a6",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 9,
+   "note": "Father's blank line was missing.",
+   "action": "update",
+   "stem": "Daughter: Hey, Dad. You are going to retire in six months, right? What are you going to do with the rest of your life?\nFather: ______",
+   "options": [
+    "I think nobody can live on their pension",
+    "I'm not scared of retirement, you know",
+    "I should have travelled around the world",
+    "I'd like to write a book about our family"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 69,
+   "old_stem_md5": "32ca9cf69bcbe36aed74f34bbb381fd0",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 10,
+   "note": "Dugasa's line with the blank and Dabala's last line were missing.",
+   "action": "update",
+   "stem": "Dabala: Most artists around the world have short-lived marriages.\nDugasa: ______ there are some whose marriages have lasted for life.\nDabala: Yes. I know just a few.",
+   "options": [
+    "But don't forget",
+    "I don't understand why",
+    "I don't care if",
+    "Unexpectedly"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 70,
+   "old_stem_md5": "d557e4c3aa02a2ca1279a4e98f5672e5",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 11,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Temesgen: ______?\nKibru: I watch action films but I like love films more than anything else.",
+   "options": [
+    "What film did you watch lately",
+    "Why do you like love films",
+    "What are the benefits of watching films",
+    "What films do you like to watch"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 71,
+   "old_stem_md5": "7e5b2797e7e8707405e989522b7ac547",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 12,
+   "note": "Blen's blank line was missing.",
+   "action": "update",
+   "stem": "Biniyam: What do you think about the use of mobile phones?\nBlen: ______",
+   "options": [
+    "Mobile phones are wonderful devices if they are used wisely",
+    "Mobile phones have become very expensive these days",
+    "Mobile phones can easily be lost or stolen",
+    "I'm not sure how many functions I can perform using my mobile phone"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 72,
+   "old_stem_md5": "841d8b9ab029aecd5dbaabe1fa1d74cc",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 13,
+   "note": "Meklit's blank line was missing.",
+   "action": "update",
+   "stem": "Solomon: Why don't we have some time together this afternoon?\nMeklit: ______",
+   "options": [
+    "I'm sorry, I would have to say 'no' to that.",
+    "The weather is going to be fine this afternoon.",
+    "Tell me, what is your favorite pastime?",
+    "Are you going anywhere this afternoon?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 73,
+   "old_stem_md5": "17c6e6083330c068d58db0f9322db3de",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 14,
+   "note": "Milky's blank line was missing.",
+   "action": "update",
+   "stem": "Kumera: I heard that fifty people died when their boat sank while crossing the Mediterranean Sea.\nMilky: ______",
+   "options": [
+    "Immigrants travel to Europe and America in search of better life.",
+    "Many illegal immigrants use boats to cross the sea and reach Europe.",
+    "What a terrible thing to hear! When did this happen?",
+    "The Mediterranean Sea lies between North Africa and Europe."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 74,
+   "old_stem_md5": "d6d8d09ef41135f9b864eec484b71186",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 15,
+   "note": "Police officer's reply after the blank was missing.",
+   "action": "update",
+   "stem": "Stranger: ______?\nPolice officer: Just turn right at the traffic lights.",
+   "options": [
+    "Tell me, officer, do you have internet connection here",
+    "How can I send an email to my friends in this city",
+    "Do you know if there is an internet café near here",
+    "What time do you think internet cafes open here"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 75,
+   "old_stem_md5": "6fa5b9f161c7ae81356eea462fbfcbb4",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 16,
+   "note": "Obang's blank line was missing.",
+   "action": "update",
+   "stem": "Guluma: Every citizen should join university so we could grow.\nObang: ______",
+   "options": [
+    "I think our universities should work on improving the curriculum.",
+    "Yes, but if Americans don't do it, why should we even think of it?",
+    "I'm sorry I don't agree. A lot of jobs do not require that.",
+    "In my opinion, educated people should not engage in politics."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 76,
+   "old_stem_md5": "32a5a0e3f01180e62bb9c8647f1178c2",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 17,
+   "note": "Banker's blank line was missing.",
+   "action": "update",
+   "stem": "Client: How much is the exchange rate from birr to pound sterling today?\nBanker: ______",
+   "options": [
+    "We don't have sufficient supply of the pound",
+    "The pound sterling is getting weaker against the dollar",
+    "It's 211 *birr* to the pound",
+    "It varies from time to time"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 77,
+   "old_stem_md5": "bc0c6d106066881c292c40507e4d10ff",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 18,
+   "note": "Amogne's blank line was missing.",
+   "action": "update",
+   "stem": "Amogne: Exam results have finally been released.\nShegaw: Oh, yeah? What did Zinash get? She was really scared.\nAmogne: ______",
+   "options": [
+    "I don't know if you believe it or not but she got an A+",
+    "I won't accept this actually happened but she got an A+",
+    "She scored an A+ and I believed it",
+    "Believe it or not, she scored an A+"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 78,
+   "old_stem_md5": "ce7170968cccc0c7e283f239c8604967",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 19,
+   "note": "Stored stem already shows all lines.",
+   "action": "update",
+   "stem": "Momina: Let me summarize what we have covered so far in this meeting. First, we talked about our incomes and then we discussed the expenses. ______?\nMahmoud: Yes, we are following you. Please, continue.",
+   "options": [
+    "Is anyone going along with me",
+    "Do you suggest what I am trying to say",
+    "Are you with me",
+    "Am I just talking to myself"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 79,
+   "old_stem_md5": "ed743a3e453b268189b2cc8993ed4cc0",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 20,
+   "note": "Sisay's line with the blank was missing.",
+   "action": "update",
+   "stem": "Fayisa: I love football and I am a fan of Real Madrid football club.\nSisay: ______. I have been a fan of this club for ages!",
+   "options": [
+    "So am I",
+    "I am also",
+    "The same to you",
+    "Neither am I"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1020,
+   "old_stem_md5": "b6a99357cd9ecf8fe7a6da0c7eb6f2c6",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 53,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Tesfaye: I do not want to eat fatty foods.\nBona: ______",
+   "options": [
+    "Neither do I",
+    "Either do I",
+    "Neither am I",
+    "So am I"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1021,
+   "old_stem_md5": "2bf1861acfb8ace8f5d88963752fcba8",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 54,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Hussen: The problem is that the man does not try to give up smoking.\nAmanuel: ______. It is a bad habit.",
+   "options": [
+    "He has smoked for fifteen years",
+    "He enjoys smoking",
+    "I prefer chewing caat to smoking",
+    "I strongly advise against smoking"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1022,
+   "old_stem_md5": "18416c1d0013182bada8017560c4bace",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 55,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Senait: I would like to invite you to my house for lunch tomorrow.\nSoreti: ______",
+   "options": [
+    "Is it lunch or dinner?",
+    "I am full.",
+    "Thank you but I have another engagement.",
+    "Well done! I am very satisfied."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1023,
+   "old_stem_md5": "b221fb80e17d08171f71678905b79c25",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 56,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Usman: Could I have some basic information about you?\nRoba: ______",
+   "options": [
+    "I am Roba; I was born in East Wallaga in 1999.",
+    "I have three brothers and two sisters.",
+    "My father is a farmer and my mother is a housewife.",
+    "I attended a meeting dealing with basic information."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1024,
+   "old_stem_md5": "126b0edea2ace6b97ffeb18040634f2a",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 57,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Customer: I am really sorry to inform you that I have not received the order so far.\nManager: ______",
+   "options": [
+    "Take it easy. You will have it soon.",
+    "Do not complain bitterly.",
+    "We are really sorry and this will not happen again.",
+    "We are sorry but it happens sometimes."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1025,
+   "old_stem_md5": "6c309aadfd23b56df2a66ace915ced08",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 58,
+   "note": "Stored stem already showed all printed lines.",
+   "action": "update",
+   "stem": "Fatuma: Could you tell me where the Commercial Bank of Ethiopia is?\nChaltu: Of course! ______",
+   "options": [
+    "Commercial Bank is the first Bank in Ethiopia.",
+    "Commercial Bank is everywhere in Ethiopia.",
+    "Keep going straight ahead and turn right at the roundabout.",
+    "Are you looking for the manager of the Bank?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1026,
+   "old_stem_md5": "8625f8ac1e08927c49fce873494628c1",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 59,
+   "note": "Stored stem already showed all printed lines.",
+   "action": "update",
+   "stem": "Customer: I would like to change one hundred British pounds into birr. How much is it?\nTeller: ______",
+   "options": [
+    "Is it British pounds?",
+    "What would you do with Ethiopian birr?",
+    "The value of birr is falling dramatically.",
+    "That will be fifteen thousand Ethiopian birr."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1027,
+   "old_stem_md5": "1ce2e228b56bb20cbf079c48f62f9c81",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 60,
+   "note": "Stored stem already showed all printed lines.",
+   "action": "update",
+   "stem": "Samson: At the present time, adolescents prefer watching movies to reading.\nBirtie: I think so; ______",
+   "options": [
+    "there are huge libraries hosting many adolescents.",
+    "most adolescents are fond of reading books.",
+    "adolescents spend much of their time to become movie stars.",
+    "this happens due to the cultural influence of the West."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1028,
+   "old_stem_md5": "4ee66c5678cc942c325c298fc4528c7e",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 61,
+   "note": "Stored stem already showed all printed lines.",
+   "action": "update",
+   "stem": "Kidist: What are you going to do in your spare time tomorrow?\nSelam: ______",
+   "options": [
+    "No, sorry I have an appointment tomorrow.",
+    "I will be reading the novel I started last week.",
+    "I visit my grandmother once a week.",
+    "I am going to fly to London for good."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1029,
+   "old_stem_md5": "1a5621010b6df5dcbf79bf817c62411d",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 62,
+   "note": "Stored stem already showed all printed lines.",
+   "action": "update",
+   "stem": "Bogale: I am planning to join the Department of Pharmacy. What is your advice?\nHaile: Hmmm... ______",
+   "options": [
+    "You must consider your interest.",
+    "You might be right.",
+    "There are many departments to choose from.",
+    "There are many drug stores in the city."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1030,
+   "old_stem_md5": "d5ddae848701e5b6e387a37d71fdfbd0",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 63,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Journalist: ______?\nManager: We use social media a lot.",
+   "options": [
+    "How do you usually promote your organization",
+    "Do you often promote your organization",
+    "Is social media a good way of promoting a firm",
+    "Why do you have to promote your organization"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1031,
+   "old_stem_md5": "cee479d5fe3c3cf86d3a378c047d1571",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 64,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Aseffa: What should I do to lose some weight?\nUjulu: ______",
+   "options": [
+    "You might be diabetic.",
+    "You should visit a doctor.",
+    "You should do physical exercise.",
+    "You can take appropriate rest."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1032,
+   "old_stem_md5": "cab22b47836ddde22373090755eec3d5",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 65,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Thomas: We have got several comments about the contents of the textbook but we can take further comments, if any. ______\nYenus: I do not have anything more to say.",
+   "options": [
+    "Raise your hand Yenus.",
+    "Yenus doesn't seem to agree.",
+    "Would you like to add anything Yenus?",
+    "Will you speak louder, please?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1033,
+   "old_stem_md5": "629fbee1d5dda968a3d9006305c834c0",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 66,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Genet: While raising their children, parents never refuse their children's demands.\nSifan: ______. Children's demands should be questioned.",
+   "options": [
+    "I entirely agree with this idea",
+    "I am in a dilemma",
+    "Umm, parents should prohibit the excess use of drugs",
+    "I am afraid I cannot agree with you on this"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1034,
+   "old_stem_md5": "f6b0a4eb5dc2c7c07559e8d377e93a98",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 67,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Marga: Hey, did I tell you that Aklilu and I are booked on the same flight, from Addis to Paris?\nTeshome: ______\nMarga: I said Aklilu and I are travelling to Paris together.\nTeshome: Oh... that is great. I hope you will have a good time.",
+   "options": [
+    "Are you travelling to Paris?",
+    "Please, stick to the point.",
+    "Excuse me for interrupting, is it to Paris?",
+    "Sorry, could you please say it again?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1035,
+   "old_stem_md5": "5743e72d33ea1efdf65580e6bf1e451f",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 68,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Mustefe: Where would you like to live: in your country or abroad?\nMomina: ______.",
+   "options": [
+    "I would rather live in my own country",
+    "Most people prefer to live abroad",
+    "I used to live abroad when I was a child",
+    "The USA is the richest of all countries"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1036,
+   "old_stem_md5": "1f4e0838aacc41019699b3a0fcbd418b",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 69,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Habtamu: Your presentation in the English class today was fantastic!\nZinash: ______.",
+   "options": [
+    "It's not unusual for me",
+    "I'm glad you like it",
+    "It's not only in English that I do well, actually",
+    "You really should improve your English"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1037,
+   "old_stem_md5": "e8d61206447d47fef148588db46a52c4",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 70,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Hana: ______\nSofia: I'm afraid you can't. I promised to take the kids to the new park.",
+   "options": [
+    "You should give me your car because I am your friend.",
+    "I wonder if I could possibly use your car on Sunday.",
+    "Can you tell me why you refuse to lend me your car for one day?",
+    "I have the right to borrow your car as I am your best friend."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1038,
+   "old_stem_md5": "4400d3193ab0632f2848d7a690f0d87c",
+   "subject": "english",
+   "year_ec": 2017,
+   "item_no": 71,
+   "note": "Restored missing speaker name, blank line or later printed line.",
+   "action": "update",
+   "stem": "Father: How many times do I tell you not to use TikTok? It's a waste of your valuable time!\nSon: ______",
+   "options": [
+    "My time is not valuable at all.",
+    "You have told me several times.",
+    "What difference does it make to you?",
+    "Please forgive me for not obeying your orders."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1151,
+   "old_stem_md5": "98dd4a5ef17b47f3adfa57284f490d7d",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 53,
+   "note": "Stored stem already shows both names, the blank and the line after it.",
+   "action": "update",
+   "stem": "Interviewer: You said that you left your previous work place because the organization was old-fashioned. What do you mean?\nCandidate: ______. The management is not open to change; they always want to do things the old way.",
+   "options": [
+    "Let me re-phrase what I just said",
+    "I will say that again if you want",
+    "Let me repeat what I just said",
+    "Let me say it again loudly"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1152,
+   "old_stem_md5": "b4986e5e3f488202a5b544177bc7ced3",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 54,
+   "note": "Stored stem already shows both speakers and the blank.",
+   "action": "update",
+   "stem": "Kenan: What do you think will be the next major scientific discovery?\nJojo: ______",
+   "options": [
+    "I will suppose they are discovering a cure for cancer.",
+    "I'm supposing they will discover a cure for cancer.",
+    "I suppose they will discover a cure for cancer.",
+    "I suppose the cancer will be wide spreading."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1153,
+   "old_stem_md5": "5598f4093071ecbb2d85c721e27e6515",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 55,
+   "note": "Stored stem already shows both speakers and the blank.",
+   "action": "update",
+   "stem": "Abraham: ______\nVeronica: I believe both are equally important.",
+   "options": [
+    "Why do you think many people prefer money than love?",
+    "Do you think money is more important than love?",
+    "Do you believe that money can buy love?",
+    "Do you think love is the most important?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1154,
+   "old_stem_md5": "bcd1efc427c94c0802954925bfd4c696",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 56,
+   "note": "Stored stem already shows all three lines, with the blank at the start of the Customer line.",
+   "action": "update",
+   "stem": "Banker: Good morning, sir. How shall I help you?\nCustomer: ______ How much is the rate today?\nBanker: Of course. The exchange rate today is 56 Birr for a dollar.",
+   "options": [
+    "Good morning. I want you to give me some dollars, if you don't mind.",
+    "Good morning. I'm in a hurry. Give me some dollars now, will you?",
+    "Good morning. I'm here to convert some Birr to dollars right now.",
+    "Good morning. I would like to change some dollars, please."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1155,
+   "old_stem_md5": "9cf8b9db002f2c3c2cf3558575eb54d5",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 84,
+   "note": "Grammar item (comparative) wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "Lions can easily kill buffalos, not because lions are stronger but because they are ______.",
+   "options": [
+    "far intelligent",
+    "most intelligent",
+    "much intelligent",
+    "more intelligent"
+   ],
+   "answer": "D",
+   "section": null
+  },
+  {
+   "id": 1157,
+   "old_stem_md5": "3ccedddb7652b04361a906964edd67b2",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 86,
+   "note": "Grammar item (wish clause) wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "Alex joined the natural sciences stream when he was in Grade 10 because his father wanted him to be a doctor. Now he is in Grade 12 and he feels he is more talented in the arts. He says ______",
+   "options": [
+    "I wish I had joined the natural science stream.",
+    "I wish I had joined the social science stream.",
+    "I wish I never listened to my father's advice.",
+    "I wish I joined the social science stream."
+   ],
+   "answer": "B",
+   "section": null
+  },
+  {
+   "id": 1158,
+   "old_stem_md5": "b9e1b7d469b9600e341cc0efa6dd2868",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 87,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "This year, money ______ for the construction of a wider and greener football pitch. The school management has decided to improve the sports field in our school.",
+   "options": [
+    "will be raising",
+    "has raised",
+    "is being raised",
+    "is raising"
+   ],
+   "answer": "C",
+   "section": null
+  },
+  {
+   "id": 1159,
+   "old_stem_md5": "43253f97f82202fdb583ddfafc298bc3",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 88,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "An important message ______ on the famous journalist's burial ceremony by the manager of the organization for which he worked.",
+   "options": [
+    "was being transmitted",
+    "had transmitted",
+    "was transmitted",
+    "transmitted"
+   ],
+   "answer": "C",
+   "section": null
+  },
+  {
+   "id": 1160,
+   "old_stem_md5": "ef310127661232c002520fc0abe94727",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 89,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "My son intends ______ economics when he joins university.",
+   "options": [
+    "to have studied",
+    "to study",
+    "study",
+    "studying"
+   ],
+   "answer": "B",
+   "section": null
+  },
+  {
+   "id": 1161,
+   "old_stem_md5": "32bf519eb3428374b25394f5238967b1",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 90,
+   "note": "Grammar item; the blank is after 'answer,' and before ', you should', not before 'questions' as stored. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "The first thing you should do when you do a reading test is read the questions you are going to answer, ______, you should read the text quickly to get the general idea.",
+   "options": [
+    "While",
+    "After",
+    "Instead",
+    "Then"
+   ],
+   "answer": "D",
+   "section": null
+  },
+  {
+   "id": 1163,
+   "old_stem_md5": "bf2431874cc2ba92080897573dff2810",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 92,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "My spoken English has been improved a lot. Because, I ______ English classes in the evenings consecutively for six months.",
+   "options": [
+    "have been being attended",
+    "have been attend",
+    "have been attended",
+    "have been attending"
+   ],
+   "answer": "D",
+   "section": null
+  },
+  {
+   "id": 1164,
+   "old_stem_md5": "17fdf8e9edd0ecba712512d52451fe35",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 93,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "All of us in my family are teachers. We are all employed by the government. ______ of us has his/her own private company.",
+   "options": [
+    "None",
+    "Each",
+    "Everyone",
+    "All"
+   ],
+   "answer": "A",
+   "section": null
+  },
+  {
+   "id": 1165,
+   "old_stem_md5": "b342764d5002e95b896b84e80ef42af3",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 94,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "Having worked for eight consecutive hours, he ______ exhausted.",
+   "options": [
+    "came",
+    "became",
+    "declared",
+    "shifted"
+   ],
+   "answer": "B",
+   "section": null
+  },
+  {
+   "id": 1166,
+   "old_stem_md5": "cd3a38005dae2457fccd76ad46288280",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 95,
+   "note": "Grammar item (question tag) wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "When you bought me the alarm clock for my last birthday, you were actually trying to tell me that I was wasting too much time sleeping, ______?",
+   "options": [
+    "wasn't I",
+    "weren't I",
+    "didn't you",
+    "weren't you"
+   ],
+   "answer": "D",
+   "section": null
+  },
+  {
+   "id": 1167,
+   "old_stem_md5": "43b6bf02578cfbf706d6a6bd93ed3429",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 96,
+   "note": "Grammar item; printed with a second blank at the end after 'work', missing in the stored stem. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "Many people think that students fail the exam because it is ______ for them to pass. But I believe, it is because most students do not work ______.",
+   "options": [
+    "too difficult/hard enough",
+    "too difficult/hardly",
+    "difficult enough/too hard",
+    "too difficult/ enough hard"
+   ],
+   "answer": "A",
+   "section": null
+  },
+  {
+   "id": 1168,
+   "old_stem_md5": "ea48282679b21f4533f7502b9d2c00c2",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 97,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "My parents have lived in a rented house for a long time, but they are now having their own house constructed. God willing, the construction ______ in six months' time.",
+   "options": [
+    "has been completed",
+    "is being completed",
+    "will have been completed",
+    "will complete"
+   ],
+   "answer": "C",
+   "section": null
+  },
+  {
+   "id": 1169,
+   "old_stem_md5": "5f7b197b372a22bb09c384729bec3166",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 98,
+   "note": "Grammar item; printed without a comma after the blank. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "The president, who led the organization for the last 15 years, is likely to be re-elected ______ there has been a sharp decline in profits.",
+   "options": [
+    "in spite of the fact that",
+    "in spite of",
+    "despite of",
+    "despite"
+   ],
+   "answer": "A",
+   "section": null
+  },
+  {
+   "id": 1170,
+   "old_stem_md5": "dbd0af83228f558b30da46e6cec7cdeb",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 99,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "My brother learnt three languages ______ his stay in prison.",
+   "options": [
+    "for",
+    "during",
+    "when",
+    "while"
+   ],
+   "answer": "B",
+   "section": null
+  },
+  {
+   "id": 1171,
+   "old_stem_md5": "7fe0c027e12331c9803b9e283fa6d9dd",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 100,
+   "note": "Grammar item wrongly placed under the conversation directions. Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed (its own heading was on an unphotographed page).",
+   "action": "update",
+   "stem": "The wet season last year was long and depressing. Not only did it rain ______, but it was also cold and windy.",
+   "options": [
+    "roughly",
+    "hardly",
+    "greatly",
+    "heavily"
+   ],
+   "answer": "D",
+   "section": null
+  },
+  {
+   "id": 1264,
+   "old_stem_md5": "a4d77f73695109c33b3e1974ae876c46",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 96,
+   "note": "Mom's line and blank were missing.",
+   "action": "update",
+   "stem": "Child: What is this? What do you do with it?\nMom: It is a microwave. ______",
+   "options": [
+    "I got it only yesterday.",
+    "You can buy it anywhere.",
+    "It is a new electrical gadget.",
+    "You can use it to heat food."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1265,
+   "old_stem_md5": "2390dc21979ad18dcbe38e90bfaad72f",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 97,
+   "note": "The second speaker 'You' and blank were missing.",
+   "action": "update",
+   "stem": "Brother: I am leaving for Australia to see Orkaido.\nYou: ______",
+   "options": [
+    "Is Australia very beautiful?",
+    "Orkaido called last Thursday.",
+    "How long will you be there?",
+    "Dad is planning to see you next month."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1266,
+   "old_stem_md5": "caa8f46c40033cffc01fc9398eb67eab",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 98,
+   "note": "Melana's blank line was missing.",
+   "action": "update",
+   "stem": "Olonso: Is everything ready? They're coming this Sunday.\nMelana: ______",
+   "options": [
+    "Sunday is a day of worship, of course.",
+    "I doubt they've changed their schedule.",
+    "Do you think you'll be here on Sunday?",
+    "Let's hope they'll bring us some clothes."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1267,
+   "old_stem_md5": "4eb782371650ba31936debbf41237503",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 99,
+   "note": "Nunu's line before and after the blank was missing.",
+   "action": "update",
+   "stem": "Shumie: If you come from a poor family, you almost always end up poor.\nNunu: No! ______ His parents were poor but he's a millionaire.",
+   "options": [
+    "Take, for example, Shola.",
+    "I know somebody like that.",
+    "Biru is not in the business industry.",
+    "If Mamo works hard, he'll be OK."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1268,
+   "old_stem_md5": "36127050a715c58cca3e26924ca01c10",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 100,
+   "note": "Naftai's blank line was missing.",
+   "action": "update",
+   "stem": "Kosif: I have a job interview after tomorrow.\nNaftai: ______",
+   "options": [
+    "Job interviews are frustrating.",
+    "How long have you been jobless?",
+    "I know many people looking for a job.",
+    "If you dress smartly, you'll impress them."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1269,
+   "old_stem_md5": "35c3fc0c88a12afbc4fd7b57e3ee47c3",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 101,
+   "note": "Abdu's blank line was missing.",
+   "action": "update",
+   "stem": "Bacha: Are we going to walk? They're expecting us for lunch.\nAbdu: ______",
+   "options": [
+    "Do you think lunch would be ready by noon?",
+    "I think walking is healthy. So many people do walk.",
+    "We must take a taxi in order to get there before lunch.",
+    "I had late breakfast this morning. I can't think of lunch."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1270,
+   "old_stem_md5": "cf74d81205492ec0702fbdb58ab09c29",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 102,
+   "note": "Teacher's 'Wait!' and blank were missing.",
+   "action": "update",
+   "stem": "Student: Sorry teacher. Can I come in, please?\nTeacher: Wait! ______",
+   "options": [
+    "Can you tell me why you're always late?",
+    "Are you walking or taking a bus to get here?",
+    "May I know if you have done your homework?",
+    "Can you tell me your name and where you live?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1271,
+   "old_stem_md5": "68b597c0883e86d8f1dbf0bdd7976fe7",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 103,
+   "note": "Employee's blank line was missing.",
+   "action": "update",
+   "stem": "Employer: What is your group doing at the moment?\nEmployee: ______",
+   "options": [
+    "We are renovating the old building behind Block A.",
+    "We are only ten now, most of them are out on holiday.",
+    "The group is working day and night, actually, very busy!",
+    "Some of the members are not very well. COVID may be."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1272,
+   "old_stem_md5": "fd30b12e52152c7d9ac3ea1c066aabb1",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 104,
+   "note": "The Security reply printed after the blank was missing.",
+   "action": "update",
+   "stem": "You: ______ the President's Office is?\nSecurity: Walk straight for about three minutes and it is the tall building on your right.",
+   "options": [
+    "How about where",
+    "May I ask you where",
+    "Can you show me the way",
+    "Do you know the place"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1274,
+   "old_stem_md5": "fc60b7213636f0ca96f79e50b35bbc28",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 106,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Yohannes: ______\nKibrom: I got it from the new shopping center around Hayat. You know how much it costs?",
+   "options": [
+    "Where is this camera from?",
+    "How did you get this camera?",
+    "Where did you get this camera from?",
+    "How much did you get this camera for?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1275,
+   "old_stem_md5": "0e9bb0efdfee5fef984afd5d19c6b238",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 107,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Omod: When does the new academic year begin?\nLenjiso: ______",
+   "options": [
+    "May be it will begin next month.",
+    "Some of us don't even know that.",
+    "The school director begins it soon.",
+    "I think you've bought your stationery."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1276,
+   "old_stem_md5": "5c22765535c0bf4e32dc6ce8c06fbcd7",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 108,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Stranger: How do I get to the Ministry of Education?\nYou: ______ until you get to a roundabout. It's on your right.",
+   "options": [
+    "There is a bus",
+    "Get off a taxi",
+    "Go straight",
+    "You can ask"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1277,
+   "old_stem_md5": "20f65b75c8908a5ed76ffcb10b34353a",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 109,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Berhane: How is your sister? I heard she is not feeling well.\nBacha: ______ She seems to need further investigation.",
+   "options": [
+    "She's OK",
+    "Not very well",
+    "She's not here",
+    "Her doctor knows"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1278,
+   "old_stem_md5": "3b01bdf9e1ec30653bae6ca8f2bee2fa",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 110,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Kenubish: It is heavily cloudy. Do you think we can go?\nKenan: ______ Let's make it some other day.",
+   "options": [
+    "So what? That's OK.",
+    "It looks as if it is going to rain.",
+    "You know we've been in the whole day.",
+    "Rain means green. You should really be happy."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1279,
+   "old_stem_md5": "4a7ad52c911d753ce71f2bfa5258e619",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 111,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Friend: The reality is that the world is now full of merciless \"corrugers.\"\nAyele: ______ That sounds a new word.",
+   "options": [
+    "Can I go and buy them?",
+    "What is wrong with \"corrugers?\"",
+    "\"Corrugers\" are everywhere, I guess.",
+    "Sorry, what do you mean by \"corrugers?\""
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1280,
+   "old_stem_md5": "96d63c2f92bbebbb475f9855943937ea",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 112,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Mamo: Why do they blame this lady? She was trying to help them.\nTigist: ______ the fact that they are biased against her.",
+   "options": [
+    "This is due to",
+    "This is because",
+    "It is since",
+    "It depends on"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1281,
+   "old_stem_md5": "8df37070153b1624ff6ba83dffc2dc69",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 113,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Bubu: Nobody likes me because I'm poor. I'll leave this school and find another one.\nKena: What do you mean? I carry around ______ you do. Just keep calm.",
+   "options": [
+    "less money than",
+    "very little money than",
+    "so more little money than",
+    "considerably little money than"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1282,
+   "old_stem_md5": "48b1103d0b9fa16516fe306cc152673c",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 114,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Frehiwot: They tell me the manager is in a hospital. Did you know that?\nYonas: Really? ______ pay him a visit.",
+   "options": [
+    "I hope I",
+    "I like to",
+    "I think I'll",
+    "I am able to"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1283,
+   "old_stem_md5": "ce1be0bf46be80280e0066aae533d172",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 115,
+   "note": "Stem has all lines; only line breaks were joined.",
+   "action": "update",
+   "stem": "Friend: Have you made any decision about selling your car?\nYou: Not really, but ______ it because I have to save a bit more to get a new one.",
+   "options": [
+    "I want to sell",
+    "I intend to keep",
+    "I am selling",
+    "I would decide"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 1284,
+   "old_stem_md5": "5e3f4059bd88cdc8652b99ce08dc5c36",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 116,
+   "note": "Boshera's blank line was missing.",
+   "action": "update",
+   "stem": "Aman: Are you going home for the holiday?\nBoshera: ______",
+   "options": [
+    "No, I'd rather visit Lalibela.",
+    "I hope the holiday will be great.",
+    "How about you? I know you won't go.",
+    "No, I will not go home. Why should I?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1285,
+   "old_stem_md5": "2711ad930fa504f3f3ba48c1132b8493",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 117,
+   "note": "Brother's line and blank were missing.",
+   "action": "update",
+   "stem": "You: I took some antibiotics for my cough.\nBrother: That is good. ______",
+   "options": [
+    "What do they actually do for you?",
+    "Which doctor gave you antibiotics?",
+    "How did you respond to the treatment?",
+    "Are coughs caused by bacteria or virus?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1286,
+   "old_stem_md5": "e44c5ea27e64e9d7f1fd13ab219078fa",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 118,
+   "note": "Berhan's 'No,' and blank were missing.",
+   "action": "update",
+   "stem": "Elsa: Shall we send the money to the children themselves?\nBerhan: No, ______",
+   "options": [
+    "the manager has called about the children just now.",
+    "the children are too many living together in a camp.",
+    "above all, I don't think they can even handle the money.",
+    "for example, how much money do we have in the account?"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 1287,
+   "old_stem_md5": "de1e67bb8a2e7b739fdb00019e3ac9e6",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 119,
+   "note": "Participant's blank and the trailing 'and say a word?' were missing.",
+   "action": "update",
+   "stem": "Chairman: This argument is illogical. Isn't that disrespectful?\nParticipant: ______ and say a word?",
+   "options": [
+    "No, can I really debate",
+    "No, may I come in here",
+    "Sure! We can understand it",
+    "No, Mr. Chairman! Let me talk"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 1288,
+   "old_stem_md5": "34784bb02412ff1f7d9b8571d4e66573",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 120,
+   "note": "Deputy's blank line was missing.",
+   "action": "update",
+   "stem": "Boss: What shall we do to this gentleman who stole the laptop?\nDeputy: ______",
+   "options": [
+    "Is he going to sell it or why did he do it?",
+    "We really should dismiss him. No mercy!",
+    "Shame! He shouldn't have done that at all.",
+    "Stealing laptops has now become a fashion."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 2553,
+   "old_stem_md5": "c4b58f7873691e1a2910265aea80bb13",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 19,
+   "note": "Added the first speaker's reply and the blank, and the closing line.",
+   "action": "update",
+   "stem": "Wheel chair user: Could you tell me where the computer center is in this building?\nYou: Oh sure, the 3rd room from here. ______\nWheel chair user: Thank you indeed.",
+   "options": [
+    "Don't leave your wheelchair in my office.",
+    "Leave your wheelchair in my office.",
+    "You cannot keep your wheelchair in my office.",
+    "Can I help you push the wheelchair?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 2555,
+   "old_stem_md5": "df08c7841d3f56574179d4011e514486",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 21,
+   "note": "Added the line printed after the blank.",
+   "action": "update",
+   "stem": "You: I don't want people standing too close to me, ______.\nStranger: No, I don't, Sir.",
+   "options": [
+    "when you don't mind",
+    "do you mind",
+    "if you don't mind",
+    "if you mind"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2558,
+   "old_stem_md5": "4ff90e8c851f742ad4c54f64abd25d70",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 24,
+   "note": "Added the daughter's closing line.",
+   "action": "update",
+   "stem": "Mother: I don't have much to complain about you, but one thing that ______.\nDaughter: I'm sorry Mom; I promise not to watch any program until my final is over.",
+   "options": [
+    "annoys me most about you is that you spend little time using the social media",
+    "strikes me most about you is that you have very good friends",
+    "pleases me most about you is that you always finish your work before bed time",
+    "bothers me most about you is that you spend much time watching TV"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 2559,
+   "old_stem_md5": "67c83e689843c053bce0530c40d7069f",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 25,
+   "note": "Added the second speaker and blank.",
+   "action": "update",
+   "stem": "You: What does our new English teacher look like?\nFriend: ______.",
+   "options": [
+    "He's short, but well-built",
+    "He speaks English fluently",
+    "He has grey hair",
+    "He's 30 years old, approximately"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 2560,
+   "old_stem_md5": "a4ecf28bf2a9feb321a4878defb28fed",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 26,
+   "note": "Added the students' line after the blank.",
+   "action": "update",
+   "stem": "Instructor: I ______ some of the challenges you face as freshman students.\nStudents: Can we ask questions at the end?",
+   "options": [
+    "would like to give a lecture on",
+    "will like to describe",
+    "would like to describe",
+    "should like to describe"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2561,
+   "old_stem_md5": "0ca5e4de4fdb5c6633ed58f9503af23a",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 27,
+   "note": "Added the second speaker and blank.",
+   "action": "update",
+   "stem": "You: Do you know that there are more girls in schools these days than there were in the past?\nColleague: ______.",
+   "options": [
+    "This is due to the fact that parents are more aware of the need for girls' education",
+    "This is due to the fact that girls need more education these days",
+    "Yes, more boys than girls love schools these days",
+    "Sure, schools are much crowed these days than were in the past"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 2562,
+   "old_stem_md5": "6a818b5890c51c7bb02a3db26859c27b",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 28,
+   "note": "All lines present, only line breaks added.",
+   "action": "update",
+   "stem": "Journalist: Let's talk about marriage culture among this society. To begin with, could you tell me a few things about marriage culture here?\nHost: Sure, in this culture, ______.",
+   "options": [
+    "divorce is strictly prohibited by law in this culture...",
+    "a man cannot have two wives. In other words, ...",
+    "marriage is primarily arranged by go-betweens. This means ...",
+    "a boy and a girl can get married if they wish. What I mean is ..."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2563,
+   "old_stem_md5": "4ee4d37eceeca2761c138d98c14bf25f",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 29,
+   "note": "All lines present, only line breaks added.",
+   "action": "update",
+   "stem": "Father: Hana is a careful girl.\nMother: How about Lulit, her younger sister, I mean?\nFather: Hana is a careful girl, ______.",
+   "options": [
+    "whereas, here sister is more intelligent.",
+    "does her sister take risks?",
+    "when her sister does not take risks?",
+    "whereas, her sister takes risks."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 2564,
+   "old_stem_md5": "f125eece6c634418ecf79302be715735",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 30,
+   "note": "All lines present, only line breaks added.",
+   "action": "update",
+   "stem": "Teacher: ______, but the way you behaved in class.\nStudent: I'm sorry, teacher.",
+   "options": [
+    "What concerns me more about your exam is not what you did",
+    "Your behavior, more than you exam, was my concern",
+    "What concerns me more was about your behavior",
+    "What concerns me more was your score"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 2565,
+   "old_stem_md5": "1b296b98710f39d73861015858333723",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 31,
+   "note": "All lines present; none of the options is ideal, 'So am I' is the closest agreement form.",
+   "action": "update",
+   "stem": "Teacher: Your brother is very honest.\nYou: ______.",
+   "options": [
+    "Me either",
+    "So am I",
+    "So do I",
+    "So I am"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 2566,
+   "old_stem_md5": "9b7140c4f15c7cdc0a0385a417c20e21",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 32,
+   "note": "All lines present.",
+   "action": "update",
+   "stem": "Journalist: How serious was the damage caused by the earthquake?\nCommunity leader: Thousands were left homeless, just ______.",
+   "options": [
+    "to illustrate the details of the disaster",
+    "as an example of the scale of the disaster",
+    "to summarize the scale of the disaster",
+    "to give you an idea of the scale of the disaster"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 2567,
+   "old_stem_md5": "4097cfcd74ff60ea9c4d3e9dc2f08c3a",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 33,
+   "note": "Added the student line and blank.",
+   "action": "update",
+   "stem": "Teacher: Do you plan a marriage before college?\nStudent: ______.",
+   "options": [
+    "No, but marriage is inevitable at some point in the future",
+    "Sure, I love to have two children when I get married",
+    "Congratulations! I'll be 20 ten days from today",
+    "Yes, but nothing precedes college at the moment"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 2568,
+   "old_stem_md5": "c981b912bd2b18e11b831e79c287145c",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 34,
+   "note": "Added the second speaker, 'Yes.' and blank.",
+   "action": "update",
+   "stem": "Sports Journalist: Do you have an athlete to admire?\nYou: Yes. ______",
+   "options": [
+    "Don't you admire Darartu Tulu yourself?",
+    "Athletes work in competitive situations. Admire them.",
+    "Darartu Tulu is a courageous athlete you should admire.",
+    "I admire Darartu Tulu; she is such a well-behaved model athlete of all time."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 2569,
+   "old_stem_md5": "ca95839afdce0d92bc0964c27d4b8dc3",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 35,
+   "note": "Added the cashier line and blank.",
+   "action": "update",
+   "stem": "Customer: I'd like to withdraw 5,000 Birr, please.\nCashier: ______?",
+   "options": [
+    "What is the interest rate on your account",
+    "Could you write your name here, please",
+    "How would you like the money",
+    "Do you want to make a withdrawal"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2570,
+   "old_stem_md5": "e8852f88361bd90ff215c4587fca9a86",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 36,
+   "note": "Added the student's reply; blank restored as six underscores.",
+   "action": "update",
+   "stem": "Teacher: Could you tell me ______?\nStudent: It's an elephant. Despite their clumsy appearance, elephants are very intelligent.",
+   "options": [
+    "why an elephant, an intelligent animal, is your favorite animal",
+    "what intelligent animal is your favorite animal",
+    "why you chose an elephant as your favorite animal",
+    "what your favorite animal is and why you chose the it"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2573,
+   "old_stem_md5": "f81743a9db4d8ee07129fc744d2fb9e2",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 39,
+   "note": "Added the friend line and blank.",
+   "action": "update",
+   "stem": "You: Did you enjoy your flight to Mogadishu?\nFriend: ______.",
+   "options": [
+    "The landing was as safe the take off",
+    "Altogether, there were 250 passengers",
+    "All in all, it was a pleasant flight",
+    "On the whole, it took us 5 hours"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 2574,
+   "old_stem_md5": "cec7e8c84c80ad7c935dbf305d0571a3",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 40,
+   "note": "All lines present.",
+   "action": "update",
+   "stem": "Friend: Can you guess where this huge soup mug was made?\nYou: Not exactly, but I think, it ______.",
+   "options": [
+    "could have been made in Spain",
+    "was probably made in Spain",
+    "must have been made in Spain",
+    "was made in Spain"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 2577,
+   "old_stem_md5": "19e30bc9c308369a67ff5afc5d4188a3",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 43,
+   "note": "Added the second speaker and blank.",
+   "action": "update",
+   "stem": "Neighbor: Help! The building is on fire.\nYou: ______.",
+   "options": [
+    "Can you smell burning?",
+    "Do you need a doctor?",
+    "Call a fire brigade!",
+    "Call an ambulance."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5305,
+   "old_stem_md5": "1c637af4f2db81c7216d2427aa3fe476",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 81,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Samson: How much coffee do you drink?\nTewodros: ______",
+   "options": [
+    "at least five cups",
+    "only after lunch",
+    "I like coffee",
+    "I don't like strong coffee"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5306,
+   "old_stem_md5": "99a65fc46ea437a9b21a8da83563b28d",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 82,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "You: How old are you?\nLidet: ______",
+   "options": [
+    "Twenty-two",
+    "My sister is 18",
+    "old enough for marriage",
+    "I'm the youngest in the family"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5307,
+   "old_stem_md5": "ef9cade70874f4f7fee446aaf8f45296",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 83,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Mother: I'm sick and tired of winter.\nDaughter: ______",
+   "options": [
+    "good idea.",
+    "Don't worry! It'll be spring soon.",
+    "Do you want to eat out this evening?",
+    "Don't you also like going to the cinema?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5308,
+   "old_stem_md5": "079ea3c4041d13d0a95aacebf7ec4d5c",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 84,
+   "note": "Second speaker Student and blank were missing.",
+   "action": "update",
+   "stem": "Secretary: How can I help you?\nStudent: ______",
+   "options": [
+    "What is the director doing?",
+    "Can I use the Director's office?",
+    "Can I talk to the director, please?",
+    "By showing me the Director's office."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5309,
+   "old_stem_md5": "32704a00e96a9f90852a9fe92bfc32cd",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 85,
+   "note": "Second speaker Lulu and blank were missing.",
+   "action": "update",
+   "stem": "Akalu: What was the party like?\nLulu: ______",
+   "options": [
+    "I think, it was OK.",
+    "It started earlier, didn't it?",
+    "Do you think people liked it?",
+    "About a thousand people were invited."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5310,
+   "old_stem_md5": "cfbf85e87ac767519ef8ad00a0d40c1f",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 86,
+   "note": "Line after the blank (Galgalo) was missing.",
+   "action": "update",
+   "stem": "Bachere: ______\nGalgalo: If I were you, I would go home and take rest.",
+   "options": [
+    "What a bad headache. It is like migraine",
+    "How about going home? I have a bad headache.",
+    "I have got a bad headache. I have had it since morning.",
+    "What a bad headache. I have never had this kind before."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5311,
+   "old_stem_md5": "eaa90988c306530fa44a5a27599153fe",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 87,
+   "note": "Line after the blank (Bachu) was missing.",
+   "action": "update",
+   "stem": "Bacha: ______\nBachu: Sure, he is packing.",
+   "options": [
+    "What job does your brother do?",
+    "Is it true he is moving back here?",
+    "Is it good for him to do a packing job?",
+    "What is your brother doing these days?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5312,
+   "old_stem_md5": "ddc7c703d33b1583d0fafc93c37f907d",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 88,
+   "note": "Second speaker Nani and blank were missing.",
+   "action": "update",
+   "stem": "Benti: This is the Toyota car we bought last week. Isn't it beautiful?\nNani: ______",
+   "options": [
+    "Who bought it? You?",
+    "What? Is that really your car?",
+    "Oh no! I know you can't afford it.",
+    "What a great car! Really exciting!"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5313,
+   "old_stem_md5": "439ee95212af3db619932ee07ed10c74",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 89,
+   "note": "Line after the blank (Ariet) was missing.",
+   "action": "update",
+   "stem": "Ujulu: ______\nAriet: Just keep quiet. They say it is his headache again.",
+   "options": [
+    "Getachew has been in bed all day. Anything wrong?",
+    "Getachew didn't greet me today. Did I do anything wrong?",
+    "Getachew is not his usual self today. He speaks angrily to everybody.",
+    "Have you seen Getachew today? Something seems to be upsetting him."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5314,
+   "old_stem_md5": "d214ac668ca936e645b6862088a8f1b3",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 90,
+   "note": "Line after the blank (Yoseph) was missing.",
+   "action": "update",
+   "stem": "You: ______\nYoseph: It is around Arat Kilo, next to Jolly Bar.",
+   "options": [
+    "Is there a post office near here?",
+    "Where is the nearest post office?",
+    "Sorry. How can I get to the nearest post office?",
+    "Excuse me! Does it take long to the nearest post office?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5315,
+   "old_stem_md5": "5b04ea5aa0df4af694c0e5d3c9a7b146",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 91,
+   "note": "Second speaker Berhe and blank were missing.",
+   "action": "update",
+   "stem": "Tolessa: Would you like to eat out this evening.\nBerhe: ______",
+   "options": [
+    "Have you been paid already?",
+    "Sorry. I would rather revise for exam",
+    "Restaurants are very expensive this days.",
+    "Do you remember the meal we had last time?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5316,
+   "old_stem_md5": "7bcc18c8b3608e161bd998d8d574c423",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 92,
+   "note": "Line after the blank (Thomas) was missing.",
+   "action": "update",
+   "stem": "Aleltu: ______?\nThomas: Sorry. I am busy with my assignment.",
+   "options": [
+    "Have you seen the report I compiled?",
+    "Could you help me organize the report?",
+    "Have you finished doing your assignment?",
+    "Would you read the report when you are ready?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5317,
+   "old_stem_md5": "f4bca5109bb7f73325fb0d31d748b50c",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 93,
+   "note": "Line after the blank (You) was missing.",
+   "action": "update",
+   "stem": "Mother: ______?\nYou: I put in just a little.",
+   "options": [
+    "Did you put in salt",
+    "Why did you put in salt",
+    "When did you put in salt",
+    "How much salt did you put in"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5318,
+   "old_stem_md5": "f4bca5109bb7f73325fb0d31d748b50c",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 94,
+   "note": "Line after the blank (Daughter) was missing; no option asks how, so the follow-up question fits best.",
+   "action": "update",
+   "stem": "Mother: ______?\nDaughter: Well, I placed the egg carefully in the jar.",
+   "options": [
+    "What did you do next",
+    "Who placed the egg in the jar",
+    "Did you place the egg in the jar",
+    "When did you place the egg in the jar"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5319,
+   "old_stem_md5": "ed69b215687e701cd6e5cbf4c1becbf9",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 95,
+   "note": "Line after the blank (You) was missing.",
+   "action": "update",
+   "stem": "Stranger: Excuse me, ______\nYou: I'm a stranger here myself.",
+   "options": [
+    "You tell where post office is",
+    "Tell me where is the post office?",
+    "Do you tell me where the post office is?",
+    "Can you tell me where the post office is?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5320,
+   "old_stem_md5": "3d952a525d926a7fe2855c60eb5b94ae",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 96,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "You: Hello. Where do you live?\nStranger: ______",
+   "options": [
+    "I'm from Jimma",
+    "Around Arat Kilo",
+    "I live with my sister",
+    "I come by bus"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5321,
+   "old_stem_md5": "dbedf30a02bd58f7cea72e5e083967ab",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 97,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "You: Are you married, Zahara?\nZahara: ______",
+   "options": [
+    "Before three years",
+    "My husband's name is Jemal",
+    "I'm 30",
+    "No, I'm not"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5322,
+   "old_stem_md5": "bccf1382614f6639e882d8fdb1a563a9",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 98,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Customer: ______?\nShop assistant: It's 1500 birr.",
+   "options": [
+    "Whose is this camera",
+    "Is this camera for sale",
+    "Do you have a camera",
+    "How much is this camera"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5323,
+   "old_stem_md5": "12dea2670123bdd7139d8105c2874118",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 99,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Lilu: Do you speak Italian?\nYou: ______",
+   "options": [
+    "Just a little",
+    "I speak five languages",
+    "I speak Arabic, too",
+    "I've never been to Italy"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5324,
+   "old_stem_md5": "c3ccc2e01f7d6f284488cff7974265f6",
+   "subject": "english",
+   "year_ec": 2006,
+   "item_no": 100,
+   "note": "Stored stem already shows both lines.",
+   "action": "update",
+   "stem": "Mulat: ______?\nYou: Not enough to pay my bills",
+   "options": [
+    "Do you earn much",
+    "How much do you pay",
+    "How much do you earn",
+    "Is it enough to pay your bills"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5410,
+   "old_stem_md5": "2da024910eea00fc3114b09e1490794d",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 66,
+   "note": "The second speaker Amare and the blank line were missing.",
+   "action": "update",
+   "stem": "Belay: My house has been broken into. I am thinking of hiring security.\nAmare: ______",
+   "options": [
+    "when does that happen?",
+    "You may also report to the police.",
+    "Why do they do such a nasty thing?",
+    "In fact, that happens to a number of people."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5411,
+   "old_stem_md5": "ecefb32703daf80914f1508f557c3696",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 67,
+   "note": "The second speaker Ayantu and the blank line were missing.",
+   "action": "update",
+   "stem": "Lemlem: I won a DV lottery. I'm leaving.\nAyantu: ______",
+   "options": [
+    "I hear so many people did.",
+    "You are lucky. All the best!",
+    "We should have tried it ourselves.",
+    "Several people have benefitted from it."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5412,
+   "old_stem_md5": "bdb13d508f0819f14cbc490094aa10ec",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 68,
+   "note": "The second speaker Aster and the blank line were missing.",
+   "action": "update",
+   "stem": "Shito: We're going to Lalibela for a tour next week. Isn't that marvellous?\nAster: ______",
+   "options": [
+    "It might take a few days to get there.",
+    "When are you planning to come back?",
+    "Why do people spend money going around?",
+    "Brilliant. You may also consider seeing BahirDar."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5413,
+   "old_stem_md5": "aaae8e287b76214863e6aebdee2cc08d",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 69,
+   "note": "The line printed after the blank (Nigisti) was missing.",
+   "action": "update",
+   "stem": "Sosina: ______\nNigisti: It may be good to see a doctor.",
+   "options": [
+    "How about my back?",
+    "My back is aching. What shall I do?",
+    "My back seems to be improving a lot.",
+    "I have finished the tablets for my back."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5414,
+   "old_stem_md5": "ad39ffc8cd457b1fa175e1de46d01b44",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 70,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Abebe: Let us contribute to the building of the Renaissance Dam.\nYou: ______",
+   "options": [
+    "Splendid! I can't agree more.",
+    "I was really proud when I visited it.",
+    "What is the position of Egypt now?",
+    "How much if it has been completed?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5415,
+   "old_stem_md5": "8c9d8348bb18f06dfa64e71608c93b9f",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 71,
+   "note": "Stored stem shows both lines (photo spelling 'yo' and 'Vistor' kept).",
+   "action": "update",
+   "stem": "Secretary: How do yo do, sir?\nVistor: ______",
+   "options": [
+    "How do you do?",
+    "I am fine. How are you?",
+    "I am fine. How do you do?",
+    "Very well, how do you do?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5416,
+   "old_stem_md5": "5c3b06a0a313fadcddc804860b5bfcec",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 72,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Shop assistant: What can I help you?\nCustomer: ______",
+   "options": [
+    "I am just looking.",
+    "I don't need any help.",
+    "You don't have to worry.",
+    "Can you give me a jacket?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5417,
+   "old_stem_md5": "945526c41d60bd175bcc488e7d448b4a",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 73,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Babi: ______\nHelen: As a matter of fact, it is expensive.",
+   "options": [
+    "did you buy the jacket?",
+    "You have a new shirt on!",
+    "Look at this! Only 300 birr",
+    "clothes these days are fashionable"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5418,
+   "old_stem_md5": "4a2c63d4f6ec5399aeb722fa10a0f1f6",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 74,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Ali: ______\nAlmaz: That sounds reasonable.",
+   "options": [
+    "Shall we go for coffee?",
+    "Did she buy a new purse?",
+    "Is Mimi doing her homework?",
+    "Isn't Abera coming this evening?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5419,
+   "old_stem_md5": "86fd98949239f10baeec2b0cd3b478fa",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 75,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Bulti: The enemy is approaching. We have to evacuate soon.\nGebrai: ______",
+   "options": [
+    "who else is evacuating?",
+    "This area is ideal for them.",
+    "Perhaps, we might need to do that.",
+    "I think, they have soldiers in excess of us."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5420,
+   "old_stem_md5": "155753d291a3afb5abb28442e7eda9f7",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 76,
+   "note": "Stored stem shows both lines; OCR typo 'Iit' corrected.",
+   "action": "update",
+   "stem": "Sori: It has been wet all day. We just couldn't go out.\nHori: ______",
+   "options": [
+    "wet days can be freezing.",
+    "It was so boring, wasn't it?",
+    "I know. This is your holiday.",
+    "Did you want to go to work?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5421,
+   "old_stem_md5": "19839ff0a47a92a93539b26a4a99ba91",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 77,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Biritu: The prime minister passed away. The news was on the radio.\nGelane: ______",
+   "options": [
+    "who said that he did?",
+    "It could be true, I know he was ill.",
+    "His supporters like him very much.",
+    "He was so popular with his people."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5422,
+   "old_stem_md5": "6fdb38defa0ed8baf4da6782d1713192",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 78,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Teacher: What time do you go to bed?\nStudent: ______",
+   "options": [
+    "very late.",
+    "very early.",
+    "After dinner.",
+    "At ten o'clock."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5423,
+   "old_stem_md5": "dd61ea91bccc20402e867a1a7077483e",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 79,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Your Mom: Whose are all these glasses?\nYou: They're ours, ______",
+   "options": [
+    "we're going for a walk soon.",
+    "We're having a party tonight.",
+    "We're going on holiday tomorrow.",
+    "We're playing tennis this afternoon."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5424,
+   "old_stem_md5": "da89e51a3e8ae4866a212b9f2256878c",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 80,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Kedija: We've got loads of homework tonight, haven't we?\nFayine: ______",
+   "options": [
+    "Yes, in three subjects.",
+    "No, they're all easy.",
+    "Ok. shall we start now?",
+    "Ok. let's start with maths."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5425,
+   "old_stem_md5": "5673232b6ef737df697f710e2d6ac8ac",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 81,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Ojulu: Would you join us for dinner? We are eating out.\nBereket: ______",
+   "options": [
+    "why do you want that?",
+    "Of course, very happily",
+    "Restaurants are mushrooming",
+    "we went to the Hilton last time"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5426,
+   "old_stem_md5": "597b83d8f153eab6ad2c737ff659ce21",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 82,
+   "note": "Stored stem shows both lines; answer is uncertain between A and B.",
+   "action": "update",
+   "stem": "Bontu: Inflation is still on the rise in this country. Don't you think so?\nChaltu: ______",
+   "options": [
+    "I am afraid, it is not.",
+    "Is that still a double digit?",
+    "What did you buy these days?",
+    "How about demand-supply balance?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5427,
+   "old_stem_md5": "f6fe0a5517df0e39ea3fbe6a614592b7",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 83,
+   "note": "Stored stem shows both lines; A and B are both plausible.",
+   "action": "update",
+   "stem": "Liu: We really enjoyed our stay with you. Good food, good hospitality!\nFeven: ______",
+   "options": [
+    "I am happy you did.",
+    "Thank you very much.",
+    "We also liked the food",
+    "we are so pleased to meet you."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5428,
+   "old_stem_md5": "2aa12d6a7455b049ede04fcf84b55546",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 84,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Alemu: She has a bad headache. She always suffers.\nDensamo: ______",
+   "options": [
+    "I hate headaches.",
+    "Shall we give her pain killers?",
+    "Has she been working for long?",
+    "Headaches are sometimes so bad."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5429,
+   "old_stem_md5": "2cbe7cf826311dbc2ab4dca4b4efda1f",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 85,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Stranger: How can I get to the nearest cash point?\nResident: ______",
+   "options": [
+    "why do you ask?",
+    "You will need to walk fast.",
+    "There is a bank around AratKilo.",
+    "Go straight and turn left before the light."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5430,
+   "old_stem_md5": "5e5ffec2828ddc0df841ab8b023bfa8a",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 86,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Teacher: How far is the school from your home?\nStudent: ______",
+   "options": [
+    "3kms.",
+    "2hours.",
+    "I often arrive.",
+    "I always travel by bus."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5431,
+   "old_stem_md5": "1969b6733ced20e9bb7cd008e3b21e31",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 87,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "You: ______\nYour friend: In Gambella.",
+   "options": [
+    "Where did your parents go?",
+    "Where do your parents live?",
+    "Do your parents live in Gambella?",
+    "How often do you see your parents?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5432,
+   "old_stem_md5": "c565ff38fcbd8e03d97b018c5e2c0fb1",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 88,
+   "note": "The line printed after the blank (You: no, thanks.) was missing.",
+   "action": "update",
+   "stem": "Guest: Time for quick smoke, ______\nYou: No, thanks.",
+   "options": [
+    "Do you want any?",
+    "Do you want one?",
+    "Do you have any?",
+    "Do you want some?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5433,
+   "old_stem_md5": "cb5b0a557cd10a3836c195978c571093",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 89,
+   "note": "The second speaker Employee and the blank line were missing.",
+   "action": "update",
+   "stem": "Boss: When will you be able to get back to work?\nEmployee: ______",
+   "options": [
+    "of course, I will.",
+    "In a week or two.",
+    "I'm going abroad.",
+    "Yeah, I will be back."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5434,
+   "old_stem_md5": "8f88ce87bf1ca2e7c1972613a85665ca",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 90,
+   "note": "The second speaker Taxi driver and the blank line were missing.",
+   "action": "update",
+   "stem": "Tourist: Excuse me, do you know where a coffee shop is?\nTaxi driver: ______",
+   "options": [
+    "I actually like tea.",
+    "Sorry, I don't live around here.",
+    "No, thanks. I had my coffee after lunch.",
+    "Coffee shops around here are expensive."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5435,
+   "old_stem_md5": "8ee13d1adc5a3e6ee4c5c42298e66a7a",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 91,
+   "note": "The blank was on the Teacher line and the line printed after it (Sara) was missing.",
+   "action": "update",
+   "stem": "Teacher: ______\nSara: As often as I can.",
+   "options": [
+    "Do you go to the cinema?",
+    "Can you go to the cinema?",
+    "When did you go to the cinema?",
+    "How often do you go to the cinema?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5436,
+   "old_stem_md5": "f9beb89105c0a3c6657bc06c803e184d",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 92,
+   "note": "The line printed after the blank (You: It's Ok...) was missing.",
+   "action": "update",
+   "stem": "Friend: ______\nYou: It's Ok. It's enough to live on.",
+   "options": [
+    "is it a good job?",
+    "What's your job like?",
+    "Do you like your job?",
+    "How much do you earn?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5437,
+   "old_stem_md5": "444a347505e3f70ba3e54cea45ee24e2",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 93,
+   "note": "The second speaker Rahel and the blank line were missing.",
+   "action": "update",
+   "stem": "You: Why did you leave the party early last night?\nRahel: ______",
+   "options": [
+    "I didn't feel well.",
+    "I left at 2 o'clock.",
+    "I left with my husband.",
+    "We had a great evening."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5438,
+   "old_stem_md5": "1981c57ac25c99b846c3be7c06511027",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 94,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Uncle: When are you going to marry?\nYou: ______",
+   "options": [
+    "not until I'm 45.",
+    "I'll have only two children.",
+    "I'm going to college next year.",
+    "I don't actually live here after marriage."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5439,
+   "old_stem_md5": "6b7a66925c69ea62aaf9027a320ad9f2",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 95,
+   "note": "Stored stem shows both lines; B and A are both grammatical.",
+   "action": "update",
+   "stem": "Teacher: We're on page 50, aren't we?\nStudents: ______",
+   "options": [
+    "no, exercise 5.",
+    "yes, exercise 4.",
+    "yes, we've done the homework.",
+    "No, we haven't done the home work."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5440,
+   "old_stem_md5": "e3ea2596c059466867331172525ba89b",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 96,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Son: Dad, can you tell me the year I was born?\nDad: Yes, ______",
+   "options": [
+    "2007.",
+    "February",
+    "you're 10 years old.",
+    "You're my first child."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5441,
+   "old_stem_md5": "e6c152b09b79fcf1ba11990400b553a0",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 97,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "You: I know your favourite pastime.\nYour friend: ______",
+   "options": [
+    "no, you don't.",
+    "No, you aren't.",
+    "I like swimming.",
+    "I don't play tennis."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5442,
+   "old_stem_md5": "97e1d967e41cbd5ab5b1585e80854d3d",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 98,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Teacher: ______\nStudent: 50,000.",
+   "options": [
+    "Do you know if this is a big town?",
+    "Do 50,000 people live in this town?",
+    "Do you know if this is a small town?",
+    "Do you know what the population of this town is?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5443,
+   "old_stem_md5": "47f196d5345531b8c8807b5136aeb06e",
+   "subject": "english",
+   "year_ec": 2007,
+   "item_no": 99,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Teacher: How much time do you spend watching TV a day?\nStudent: ______",
+   "options": [
+    "I like sports news.",
+    "Two hours on average.",
+    "I like the Simpsons very much.",
+    "I don't watch most of the programs."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5771,
+   "old_stem_md5": "458e54cb4d6e975bbcd9fd509386db48",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 67,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Tamrat: do you know who is standing over there?\nLema: ______",
+   "options": [
+    "he is very tall, isn't he?",
+    "who is he talking to?",
+    "no, I don't",
+    "I met him yesterday."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5772,
+   "old_stem_md5": "f0f34d60194b73511840f1f7c2f244d6",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 68,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Chaltu: What begins with T, ends with T and has T in it\nGenet: ______",
+   "options": [
+    "tea party",
+    "teapot",
+    "tinted pot",
+    "tantamount"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5773,
+   "old_stem_md5": "6768ad45413cafb63da1c7a76dd27d98",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 69,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Aunt: ______\nLojo: sure",
+   "options": [
+    "give me the bread.",
+    "you will give me the bread.",
+    "I want the bread.",
+    "pass me the bread, will you?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5774,
+   "old_stem_md5": "0b0a367f1f71c310a58de7aa6445d94c",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 70,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Jemal: what do you make of this painting, Jemila?\nKedija: ______",
+   "options": [
+    "everything",
+    "nothing",
+    "something",
+    "anything"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5775,
+   "old_stem_md5": "ac55ffb5f79c2528a5a76cee03dbaa57",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 71,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Getahun: what was your hliday like?\nFetiha: ______",
+   "options": [
+    "we liked it very much.",
+    "Kedija came to our house.",
+    "rarely so!",
+    "it was nice but the weather was not good."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5776,
+   "old_stem_md5": "d784bc742db1534bda586fa4a2a47747",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 72,
+   "note": "Stored stem shows all four lines.",
+   "action": "update",
+   "stem": "Azeb: have ou heard about the MDGS?\nHaben: yes. I have.\nAzeb: do you think they can be achieved?\nHaben: ______",
+   "options": [
+    "I'm not sure they are based on practical experiences.",
+    "there is abundant research on MDGs.",
+    "developed countries are excluded",
+    "there are people who accept or reject the MDGs."
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5777,
+   "old_stem_md5": "8e27968cfb833fbc7a4b50b6407a5f64",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 73,
+   "note": "Stored stem shows all lines.",
+   "action": "update",
+   "stem": "Temesgen: there is an exhibitioin at the stadium.\nAbera: what's it on?\nTemesgen: charity\nAbera: it may be interesting. Are you planning to go?\nTemesgen: ______",
+   "options": [
+    "how do you know?",
+    "many people are going.",
+    "it will surely be interesting.",
+    "I have a tight schedule, but I may try"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5778,
+   "old_stem_md5": "c360d1faa39679b8e804a74e4b61deb7",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 74,
+   "note": "Stored stem shows both lines; options C and D are printed in swapped order on the photo but labelled C yes I can, D I don't like pizza.",
+   "action": "update",
+   "stem": "Samrawit: do you know how to make pizza?\nKonjit: ______",
+   "options": [
+    "it is easy.",
+    "no, I don't",
+    "yes, I can",
+    "I don't like pizza."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5779,
+   "old_stem_md5": "356a213e0e7e9c07c0518b2abe30a222",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 75,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Husband: there is someone at the door.\nWife: wait, you had better put your shoes ______",
+   "options": [
+    "on after you open it.",
+    "off before you open it",
+    "on before you open it.",
+    "off after you open it."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5780,
+   "old_stem_md5": "6342b16af6e1fa7b80dff65f4bbcc302",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 76,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Daniel: I got the job told you about.\nyou: ______",
+   "options": [
+    "I don't care",
+    "congratulations!",
+    "that's good news",
+    "jobs are not easy to get these days."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5781,
+   "old_stem_md5": "f054f122a6422c1fce9c821713fa458c",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 77,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Father: ______\nSon: but it's good for health.",
+   "options": [
+    "physical exercise is good.",
+    "do you like physical exercise?",
+    "is physical exercise good?",
+    "physical exercise is tiring."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5782,
+   "old_stem_md5": "86130d81bac05a131f82f15d473531e4",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 78,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Friend: ______\nYou: you should loosen you belt.",
+   "options": [
+    "I have got stomach-ache",
+    "I ate too much",
+    "I am terribly hungry",
+    "I am starved to death"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5783,
+   "old_stem_md5": "cb1bad4b21c35190dc9b9a295d0703b8",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 79,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Receptionist: I get mad when someone rings me up late at night.\nGuest: ______",
+   "options": [
+    "yes, that can be annoying but you should try to let it upset you.",
+    "no, that can be annoying, but you should try to let it upset you.",
+    "yes, that can be annoying, but you should try not to let it upset you.",
+    "no, that cannot be annoying, but you should try to let it upset you."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5784,
+   "old_stem_md5": "7a0d866aae43096f57ea9ba37d026030",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 80,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Amir: they took my money, my credit cards, my passport, everything.\nDano: ______",
+   "options": [
+    "you should see a doctor.",
+    "why are you here now?",
+    "why not? Go to the police.",
+    "oh dear! What are you going to do now?"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5785,
+   "old_stem_md5": "cbc8b1ebf08560e17e1fbb55f7f9f347",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 81,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "You: how can I get to the nearest pharmacy, please?\nAhmed: ______",
+   "options": [
+    "why do you ask?",
+    "go straight and turn right",
+    "how long have you had this headache?",
+    "do you want to see a doctor?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5786,
+   "old_stem_md5": "b80e45b4465af7b5c3429e6170eb0700",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 82,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Nardos: I heard you were the only person to get the job. Well done!\nGirma: ______",
+   "options": [
+    "thank you.",
+    "sure, I did",
+    "why expected I would not?",
+    "I knew I did well"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5787,
+   "old_stem_md5": "e56ed2e607aa481365f6446580faa382",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 83,
+   "note": "Stored stem shows all lines.",
+   "action": "update",
+   "stem": "Fetle: can we practices solving riddles?\nKassech: ok, you start.\nFetle: I come once in a year and twice in a week. Who am i?\nKassech: but this is illogical. In a week once, in a year twice!\nFetle: not all riddles follow logic for their solution. Some encourage you to look for other means.\nKassech: I cannot solve your riddle.\nFetle: ______",
+   "options": [
+    "what's logic?",
+    "my father used logic in all his activities.",
+    "sometimes it is possible.",
+    "the letter 'e' now prove that."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5788,
+   "old_stem_md5": "1fc3d92d2529311c923b9bdc03a72384",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 84,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Fasil: are you scared of girls?\nIbrahim: yes, Fasil. ______",
+   "options": [
+    "there are many things to say.",
+    "I can't think of anything to say.",
+    "I know what to do.",
+    "I have four sisters."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5789,
+   "old_stem_md5": "a01847690fdedec5e74dce9fb7c7f41e",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 85,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Mother: may I ask who can take part in your' protect yourself programs?\nDaughter: anyone who wants, but ______",
+   "options": [
+    "rarely it is young women",
+    "interested individuals",
+    "mostly it is young women",
+    "You aren't a girl"
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5790,
+   "old_stem_md5": "fd3b896db8a0ac6446dbceca5e411acf",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 86,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Friend: your cousin has just told me he's getting married next week are you very pleased?\nyou: ______, but he could have told me earlier.",
+   "options": [
+    "I'm absolutely delighted",
+    "no, actually",
+    "I'm not",
+    "where is the wedding to be held"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5791,
+   "old_stem_md5": "7df9868ab77bd47144aa0f5b4cd89bc4",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 87,
+   "note": "Missing the Chaltu reply, the second Gennet line and the final blank line for Chaltu.",
+   "action": "update",
+   "stem": "Gennet: our class is planning for a picnic next week, will you join us?\nChaltu: well, I don't know I have to get permission from my parents.\nGennet: but try hard. Don't miss it.\nChaltu: ______",
+   "options": [
+    "I don't miss it",
+    "I may come.",
+    "my parents like it very much",
+    "I miss it."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5792,
+   "old_stem_md5": "34655dc9c865ecda79f8041112a5131f",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 88,
+   "note": "Missing the second speaker Gemechu and her printed words 'No, no.' before the blank.",
+   "action": "update",
+   "stem": "Dandir: is Addis Ababa getting more and more dangerous? People say there are gangs everywhere.\nGemechu: No, no. ______",
+   "options": [
+    "it's simply an exaggeration",
+    "this kind of behaviour simply won't be tolerated.",
+    "it simply a misunderstanding",
+    "that's simply the best city can afford"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5793,
+   "old_stem_md5": "c6cd5e984dfd2cf6452f7331407039e8",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 89,
+   "note": "Missing the printed line after the blank: 'Father: I will bring you a mob.'",
+   "action": "update",
+   "stem": "Son: oh no! ______\nFather: I will bring you a mob.",
+   "options": [
+    "has the bathroom flooded?",
+    "what has happened?",
+    "the window is open",
+    "the bathroom has flooded"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5794,
+   "old_stem_md5": "0a47441ff07a436c4547eea14661940f",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 90,
+   "note": "Missing the printed line after the blank: 'Mother: you should go on a diet.'",
+   "action": "update",
+   "stem": "Daughter: ______\nMother: you should go on a diet.",
+   "options": [
+    "tell me the best restaurant here.",
+    "I have no appetite.",
+    "I am putting on a lot weight.",
+    "I am losing weight."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5795,
+   "old_stem_md5": "8339f0deaada2807b3027cf905f3c240",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 91,
+   "note": "Missing three dialogue lines (Behailu twice, Agaredech once) and the final blank line for Agaredech.",
+   "action": "update",
+   "stem": "Agaredech: global warming and extreme pollution ae interconnected.\nBehailu: but some argue that the earth is getting aged.\nAgaredech: while this may have some truth, pollution may have hastened the process.\nBehailu: certainly, but there are global efforts to curb pollution.\nAgaredech: ______",
+   "options": [
+    "there is no pollution in backward countries.",
+    "true. But the link between the two should be unequivocally established.",
+    "global warming is inevitable.",
+    "environmentalists tried to influence big international organizations."
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5796,
+   "old_stem_md5": "3aff90b13e0acfe03a080a00880ebb51",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 92,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Guest: the kitchen handle has come off.\nYou: don't worry. ______",
+   "options": [
+    "it has never been like that",
+    "you will buy a replacement",
+    "it's none of your business",
+    "it often does"
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5797,
+   "old_stem_md5": "e0f20fc7590bcb036d1870e28d359ea7",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 93,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Mother: don't you ever run out into the road like that. You could have been knocked over.\nDaughter: ______",
+   "options": [
+    "how come that this ever happens to me?",
+    "oh no! Thank you, Mom.",
+    "what? You could have told me that earlier.",
+    "have I ever been knocked over?"
+   ],
+   "answer": "B"
+  },
+  {
+   "id": 5798,
+   "old_stem_md5": "53f91ac33ced651bf60a1efbe580590d",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 94,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Sara: I have such a bad headache that I can't even open my eyes\nHana: ______",
+   "options": [
+    "where is the nearest clinic?",
+    "do you often have it?",
+    "I hate headaches.",
+    "perhaps you need some break."
+   ],
+   "answer": "D"
+  },
+  {
+   "id": 5799,
+   "old_stem_md5": "1a56734f34437714e62fc4776200bb09",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 95,
+   "note": "Stored stem shows both lines.",
+   "action": "update",
+   "stem": "Teacher: you did not attend class yesterday, did you?\nStudent: ______",
+   "options": [
+    "no, I didn't",
+    "no, you did",
+    "no, I did",
+    "no, you didn't"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 5800,
+   "old_stem_md5": "d568c59ca87d3091d73ffeb96ab77d81",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 96,
+   "note": "Stored stem shows all lines.",
+   "action": "update",
+   "stem": "Student 1: virus attacks are common and the spread of antivirus might tip the balance towards treating them seriously.\nStudent 2: I cannot follow you. Can you please paraphrase it?\nStudent 1: ______",
+   "options": [
+    "there is always an antivirus available to protect you compute.",
+    "how does the virus steal your documents?",
+    "in other words, attention would be given to arresting the effects of the virus.",
+    "wanna cry is a virus that steals document in your computer."
+   ],
+   "answer": "C"
+  },
+  {
+   "id": 5802,
+   "old_stem_md5": "a053e60c0f791ae5e364d0da530038aa",
+   "subject": "english",
+   "year_ec": 2010,
+   "item_no": 98,
+   "note": "Stored stem shows all lines.",
+   "action": "update",
+   "stem": "Guest: what a room service! There is no towel in the bathroom. Could you please bring me one?\nHost: yes, madam. I will bring me soon.\nGuest: ______ the shower does not function, can you please fix it?\nHost: we're sorry, madam, the plumber is on leave. If you don't mind, could you use the common shower next door?",
+   "options": [
+    "oh my god! What a curse.",
+    "alas!",
+    "terrible! I don't understand.",
+    "where's the plumber?"
+   ],
+   "answer": "A"
+  },
+  {
+   "id": 1156,
+   "old_stem_md5": "52f703fb904fd187542ce426204be970",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 85,
+   "note": "Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed.",
+   "action": "update",
+   "stem": "Which one of the following sentences is grammatically accurate?",
+   "options": [
+    "Malaria is one of the diseases that kill the highest number of people.",
+    "Everyone in the school complain about the poor service in the café.",
+    "Either the boy or the girls living next door speaks French.",
+    "Neither the teacher nor the students is good at English."
+   ],
+   "answer": "A",
+   "section": null
+  },
+  {
+   "id": 1162,
+   "old_stem_md5": "3e628aea4aac49061ccf2c456cd951fb",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 91,
+   "note": "Grammar item, not a dialogue: the conversation directions were wrongly attached and are removed.",
+   "action": "update",
+   "stem": "He wrote the essay carelessly. The teacher couldn't read it. Which of the following sentences combines these two sentences correctly?",
+   "options": [
+    "He wrote the essay so carelessly as he didn't want the teacher to read it.",
+    "He wrote the essay so carelessly that the teacher couldn't read it.",
+    "He wrote the essay such carelessly that the teacher couldn't read it.",
+    "He wrote the essay carelessly, so that the teacher couldn't read it."
+   ],
+   "answer": "B",
+   "section": null
+  }
+ ],
+ "passages": []
+}

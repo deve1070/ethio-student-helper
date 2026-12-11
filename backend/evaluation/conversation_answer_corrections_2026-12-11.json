@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-11",
+ "note": "English conversation items whose stored answer was chosen while the dialogue was incomplete; re-answered with the full dialogue by two independent solvers",
+ "corrections": [
+  {
+   "id": 64,
+   "old_key": "C",
+   "new_key": "D",
+   "reason": "full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "Yohannes says 'So, you believe that most people are leading a better life now', which is a summary of what he thinks Girum said. Girum's reply must respond to that summary. 'You have misunderstood me. That's not what I meant' corrects a wrong summary, which is the natural reply. The other options do not respond to being misquoted."
+  },
+  {
+   "id": 69,
+   "old_key": "B",
+   "new_key": "A",
+   "reason": "full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "Dugasa's line continues '... there are some whose marriages have lasted for life', which contrasts with Dabala's claim about short-lived marriages. 'But don't forget' introduces that contrast and completes the sentence correctly. 'I don't understand why', 'I don't care if' and 'Unexpectedly' do not join grammatically with the rest of the line or do not express the contrast."
+  },
+  {
+   "id": 1034,
+   "old_key": "A",
+   "new_key": "D",
+   "reason": "full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "After Teshome's reply, Marga says 'I said Aklilu and I are travelling to Paris together', repeating her news. So Teshome must have asked her to repeat it: 'Sorry, could you please say it again?' Asking 'Are you travelling to Paris?' or 'is it to Paris?' would get a yes or no, not a repetition, and 'stick to the point' is rude and does not fit."
+  },
+  {
+   "id": 1287,
+   "old_key": "D",
+   "new_key": "B",
+   "reason": "full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "The participant's line ends '... and say a word?', so the blank must form a polite request that joins with it. 'No, may I come in here and say a word?' answers the chairman and politely asks to join the discussion. 'Let me talk' does not join with '... and say a word?' as a question, and 'can I really debate' and 'We can understand it' do not fit the request."
+  },
+  {
+   "id": 2570,
+   "old_key": "C",
+   "new_key": "D",
+   "reason": "full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "The student answers with two things: the animal ('It's an elephant') and a reason ('elephants are very intelligent'). So the teacher asked for both: what the favourite animal is and why it was chosen. Option C assumes the teacher already knew it was an elephant, and A and B ask only one thing."
+  },
+  {
+   "id": 5324,
+   "old_key": "D",
+   "new_key": "C",
+   "approved_by": "user 2026-12-11",
+   "reason": "official key changed with user approval 2026-12-11: full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "You reply 'Not enough to pay my bills', which tells how much money you earn. So Mulat asked 'How much do you earn?' 'Do you earn much?' would get a yes or no, 'How much do you pay?' asks about spending, and 'Is it enough to pay your bills?' would be answered 'No, it isn't' rather than with an amount."
+  },
+  {
+   "id": 5432,
+   "old_key": "A",
+   "new_key": "B",
+   "approved_by": "user 2026-12-11",
+   "reason": "official key changed with user approval 2026-12-11: full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "A smoke here means one cigarette, a countable thing, so the guest offers 'Do you want one?' 'Any' and 'some' are used with uncountable or plural nouns, and 'Do you have any?' asks for a cigarette instead of offering one. You reply 'No, thanks', which answers an offer."
+  },
+  {
+   "id": 5439,
+   "old_key": "C",
+   "new_key": "B",
+   "approved_by": "user 2026-12-11",
+   "reason": "official key changed with user approval 2026-12-11: full dialogue restored from the photo; two independent solvers agree",
+   "explanation": "The teacher asks a tag question to check the page: 'We're on page 50, aren't we?' The students confirm and add where they are on that page: 'Yes, exercise 4.' Replies about homework do not answer the question about the page, and 'No, exercise 5' contradicts itself by saying no and then naming the place."
+  }
+ ]
+}

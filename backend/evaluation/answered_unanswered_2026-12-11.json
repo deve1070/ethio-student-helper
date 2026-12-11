@@ -1,0 +1,2492 @@
+{
+ "date": "2026-12-11",
+ "note": "questions that had no answer: re-read from the page photos and answered; only answers two independent solvers agreed on",
+ "questions": [
+  {
+   "id": 4,
+   "old_stem_md5": "9324a400d66eda5123097d2ec1c7bff3",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 4,
+   "note": "Stored stem lacked the three equations and the values of D_x, D_y, D_z; added them from the photo.",
+   "action": "update",
+   "stem": "Consider the system of linear equations:\n\\( 2x - y + z = a \\)\n\\( x - z = b \\)\n\\( y + 2z = c \\)\nwhere \\( a, b \\) and \\( c \\) are constants. If \\( D_x, D_y \\) and \\( D_z \\) are 10, 15 and 0 respectively, then what is the solution set of the system?",
+   "options": [
+    "\\( \\{(3, 1, 2)\\} \\)",
+    "\\( \\{(2, 3, 0)\\} \\)",
+    "\\( \\{(1, 0, 3)\\} \\)",
+    "\\( \\{(3, 1, 0)\\} \\)"
+   ],
+   "answer": "B",
+   "explanation": "The determinant of the coefficient matrix is \\( D = 2(0+1) + 1(2-0) + 1(1-0) = 5 \\). By Cramer's rule \\( x = D_x/D = 10/5 = 2 \\), \\( y = D_y/D = 15/5 = 3 \\) and \\( z = D_z/D = 0 \\). The solution set is therefore \\( \\{(2, 3, 0)\\} \\). The other triples do not match these three quotients."
+  },
+  {
+   "id": 6,
+   "old_stem_md5": "143b7906e524b6616700c006666dcff5",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 6,
+   "note": "Stored stem had garbled wording ('Let Birr 1,000 to Birr 9,000') and the starting income 12,000 was wrong; corrected from the photo.",
+   "action": "update",
+   "stem": "Let the daily income a super market gets from the sale of shaver decreases from Birr 12,000 to Birr 9,000. At the same time the number of shavers sold decreases from 100 to 50. What is the average decrease income, per additional shaver sold in Birr?",
+   "options": [
+    "100",
+    "60",
+    "30",
+    "300"
+   ],
+   "answer": "B",
+   "explanation": "The income falls by \\( 12{,}000 - 9{,}000 = 3{,}000 \\) Birr while the number of shavers sold falls by \\( 100 - 50 = 50 \\). The average change per shaver is \\( 3{,}000 / 50 = 60 \\) Birr. Dividing by 100 or by 10 instead of 50 gives the tempting wrong values."
+  },
+  {
+   "id": 9,
+   "old_stem_md5": "b8d660ff285e5b3352a6ccf948dfc6a5",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 10,
+   "note": "Stored options were empty; read all four augmented matrices from the photo (options were distinct, not identical).",
+   "action": "update",
+   "stem": "Consider the following system of linear equations.\n\\( x - y = 2 \\)\n\\( 3x + y = 4 \\)\n\\( 2x - 2y = 3 \\)\nThen which one of the following matrices is the reduced form of the augmented matrix into triangular matrix?",
+   "options": [
+    "\\( \\left(\\begin{array}{cc|c} 1 & -1 & 2 \\\\ 0 & -2 & -2 \\\\ 0 & 0 & -1 \\end{array}\\right) \\)",
+    "\\( \\left(\\begin{array}{cc|c} -1 & 0 & 0 \\\\ -2 & -2 & 0 \\\\ 1 & -1 & 2 \\end{array}\\right) \\)",
+    "\\( \\left(\\begin{array}{cc|c} -1 & 0 & 0 \\\\ -2 & 4 & 0 \\\\ 1 & -1 & 2 \\end{array}\\right) \\)",
+    "\\( \\left(\\begin{array}{cc|c} 1 & -1 & 2 \\\\ 0 & 4 & -2 \\\\ 0 & 0 & -1 \\end{array}\\right) \\)"
+   ],
+   "answer": "D",
+   "explanation": "The augmented matrix has rows (1, -1 | 2), (3, 1 | 4), (2, -2 | 3). Subtracting 3 times row 1 from row 2 gives (0, 4 | -2), and subtracting 2 times row 1 from row 3 gives (0, 0 | -1). This is the triangular form in option D. Option A has -2 in place of 4 in the second row, so it does not follow from the elimination."
+  },
+  {
+   "id": 16,
+   "old_stem_md5": "0f363d10091fbb6317f2f808abb4b074",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 17,
+   "note": "Stored stem lacked the 25 data values; added them from the photo. Other quartile conventions give 80 or 80.25, but only 80.5 is offered.",
+   "action": "update",
+   "stem": "The following data shows results of 25 students in their model exam in a certain high school.\n74, 82, 70, 64, 58, 94, 76, 46, 52, 90\n88, 49, 81, 73, 69, 78, 80, 75, 57, 74\n42, 66, 70, 91, 52\nWhich one of the following is the third quartile of the above data?",
+   "options": [
+    "78.5",
+    "80.5",
+    "57",
+    "58"
+   ],
+   "answer": "B",
+   "explanation": "Sorted, the 25 scores are 42, 46, 49, 52, 52, 57, 58, 64, 66, 69, 70, 70, 73, 74, 74, 75, 76, 78, 80, 81, 82, 88, 90, 91, 94. The third quartile is at position \\( 3(n+1)/4 = 19.5 \\), midway between the 19th score 80 and the 20th score 81, which is 80.5. The values 57 and 58 are near the first quartile, not the third."
+  },
+  {
+   "id": 18,
+   "old_stem_md5": "4dcee7cbad38f66331a3bcef37bbd4f3",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 19,
+   "note": "Stored stem lacked the frequency table; added it from the photo.",
+   "action": "update",
+   "stem": "Given below the amount of time (in minutes) spent on running each day by a group of 16 students.\nTime spent on running: 1-4, 5-8, 9-12, 13-16, 17-20\nNo. of students: 3, 2, 4, 4, 3\nWhat is the coefficient of quartile deviation of the given data?",
+   "options": [
+    "9/22",
+    "9",
+    "9/2",
+    "11"
+   ],
+   "answer": "A",
+   "explanation": "With class boundaries 0.5-4.5, 4.5-8.5, 8.5-12.5, 12.5-16.5, 16.5-20.5 and \\( N = 16 \\), \\( Q_1 \\) lies at position 4, in the class 4.5-8.5: \\( Q_1 = 4.5 + \\frac{4-3}{2}\\times 4 = 6.5 \\). \\( Q_3 \\) lies at position 12, in the class 12.5-16.5: \\( Q_3 = 12.5 + \\frac{12-9}{4}\\times 4 = 15.5 \\). The coefficient is \\( \\frac{Q_3 - Q_1}{Q_3 + Q_1} = \\frac{9}{22} \\). The value 9 is only \\( Q_3 - Q_1 \\), and 9/2 is the quartile deviation itself."
+  },
+  {
+   "id": 34,
+   "old_stem_md5": "addd9a742a098e3f424cc453e13791f2",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 35,
+   "note": "Stored stem lacked the data list; added it from the photo.",
+   "action": "update",
+   "stem": "Consider the following data:\n6, 11, 4, 15, 26, 11, 4, 10, 2, 9\nWhich of the following is true about the mode of the given data?",
+   "options": [
+    "Multimodal",
+    "No mode",
+    "Unimodal",
+    "Bimodal"
+   ],
+   "answer": "D",
+   "explanation": "The value 11 appears twice and the value 4 appears twice, while every other value appears once. Two values share the highest frequency, so the data set is bimodal. It has a mode, so 'no mode' is wrong, and it has more than one, so 'unimodal' is wrong. 'Multimodal' is normally used for three or more modes."
+  },
+  {
+   "id": 52,
+   "old_stem_md5": "f9e1dcd463d0f4a623ac8ee0be443b9b",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 53,
+   "note": "Stored stem lacked the frequency table; added it from the photo.",
+   "action": "update",
+   "stem": "Given below the ages of 40 people taken to form five football teams in a certain sport field.\nAges: 10-18, 18-26, 26-34, 34-42, 42-50\nNo. of Peoples: 10, 4, 8, 12, 6\nWhat is the class midpoint of the third class?",
+   "options": [
+    "34.5",
+    "30.5",
+    "26",
+    "30"
+   ],
+   "answer": "D",
+   "explanation": "The third class is 26-34. Its midpoint is the average of its two limits, \\( (26+34)/2 = 30 \\). The value 26 is the lower limit of the class, not its midpoint."
+  },
+  {
+   "id": 59,
+   "old_stem_md5": "3b1624c3916c02e7e86f2271b80f26de",
+   "subject": "mathematics",
+   "year_ec": 2018,
+   "item_no": 60,
+   "note": "Stored text had the costs and profits wrong (cost 1,500/6,000, profit 1,200/1,200); corrected from the photo, and options A to D now carry the printed costs and profits.",
+   "action": "update",
+   "stem": "A mobile seller sales Samsung(S) and Motorola(M) mobile phones. The seller has Birr 10,000,000 to invest and has a storage space of at most 600 mobile phones. Samsung costs Birr 18,000 and Motorola costs Birr 16,000. The shop owner can make a profit of Birr 1,500 from the sale of Samsung and Birr 1,200 from the sale of Motorola. Which one of the following represents the linear objective function and constraints of the profit? [let S and M be the numbers of Samsung and Motorola mobile respectively]",
+   "options": [
+    "\\( Z = 1{,}200S + 1{,}500M \\); subject to \\( 16{,}000S + 18{,}000M \\le 10{,}000{,}000 \\), \\( S + M \\le 600 \\), \\( S, M \\ge 0 \\)",
+    "\\( Z = 1{,}200S + 1{,}500M \\); subject to \\( 18{,}000S + 16{,}000M \\le 10{,}000{,}000 \\), \\( S + M \\ge 600 \\), \\( S, M \\ge 0 \\)",
+    "\\( Z = 1{,}500S + 1{,}200M \\); subject to \\( 18{,}000S + 16{,}000M \\le 10{,}000{,}000 \\), \\( S + M \\le 600 \\), \\( S, M \\ge 0 \\)",
+    "\\( Z = 1{,}500S + 1{,}200M \\); subject to \\( 18{,}000S + 16{,}000M \\ge 10{,}000{,}000 \\), \\( S + M \\le 600 \\), \\( S, M \\ge 0 \\)"
+   ],
+   "answer": "C",
+   "explanation": "The profit is 1,500 per Samsung and 1,200 per Motorola, so \\( Z = 1{,}500S + 1{,}200M \\). The money spent, \\( 18{,}000S + 16{,}000M \\), cannot exceed the 10,000,000 available, and the storage limit gives \\( S + M \\le 600 \\). Options A and B swap the profits, B uses \\( \\ge 600 \\), and D uses \\( \\ge \\) for the budget, which would force spending at least the whole budget."
+  },
+  {
+   "id": 141,
+   "old_stem_md5": "9ab3d9bb193884a1b42f598817c33a16",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 82,
+   "note": "Photo matches stored text; passage paragraph 6 (\"The largest enclosed megamall in the United States is Bloomington, Minneapolis's Mall of America\") supports B.",
+   "action": "update",
+   "stem": "Which one of the following is true about the Bloomington Minneapolis Mall?",
+   "options": [
+    "It is undergoing numerous expansion projects.",
+    "It is one of the largest enclosed megamalls in the United States.",
+    "It is located near an airport.",
+    "The owners are concerned about its safety."
+   ],
+   "answer": "B",
+   "explanation": "Paragraph 6 states that the Mall of America in Bloomington is the largest enclosed megamall in the United States, so option B is true. The owners have only proposed expansion projects and have been hampered, so A is wrong. The mall is close to an airport, but the passage says this causes safety concerns that hamper expansion, which does not make C or D a fair description of the owners' present state.",
+   "section": "Section Four: Reading Passage II"
+  },
+  {
+   "id": 147,
+   "old_stem_md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "subject": "english",
+   "year_ec": 2018,
+   "item_no": 88,
+   "note": "Photo shows no printed stem; the four options match the stored text, and the stem is taken from the section instructions. Options as printed: A ends with '?', B with '.', C and D have a capital L in Laptop.",
+   "action": "update",
+   "stem": "Choose the statement that is correctly punctuated and capitalized.",
+   "options": [
+    "I asked Abdul, my friend, how much his new laptop cost him?",
+    "I asked Abdul, my friend, how much his new laptop cost him.",
+    "I asked Abdul my friend how much his new Laptop cost him?",
+    "I asked Abdul my friend how much his new Laptop cost him."
+   ],
+   "answer": "B",
+   "explanation": "The sentence reports a question inside a statement, so it ends with a full stop and not a question mark. The words \"my friend\" are extra information about Abdul and need commas around them. \"Laptop\" is a common noun and stays in lower case, which rules out C and D.",
+   "section": "Section Two: Punctuation and Capitalization | Instructions: Questions 86 - 88 are on punctuation and capitalization. From the given alternatives (A - D), choose the statement which is correctly punctuated and capitalized."
+  },
+  {
+   "id": 191,
+   "old_stem_md5": "48339d05a298ec200c002327a17f14f7",
+   "subject": "history",
+   "year_ec": 2018,
+   "item_no": 32,
+   "note": "Stored text matches the printed item. Egypt (1922) and Sudan (1956) are earlier on strict dates, so the expected answer is Ghana in the sense of first black African state.",
+   "action": "update",
+   "stem": "Which one of the following is the first African state to get its independence from British colonial rule?",
+   "options": [
+    "Nigeria",
+    "Sudan",
+    "Ghana",
+    "Egypt"
+   ],
+   "answer": "C",
+   "explanation": "Ghana (Gold Coast) became independent from Britain in 1957 and was the first state in sub-Saharan Africa to do so. Nigeria followed in 1960. Sudan became independent in 1956 and Egypt in 1922, but both were handled differently (Sudan was ruled jointly with Egypt; Egypt had only nominal independence), so Ghana is the expected answer.",
+   "section": "GENERAL DIRECTIONS:"
+  },
+  {
+   "id": 217,
+   "old_stem_md5": "80117d021c530d3a8aa615aee45d2bd6",
+   "subject": "history",
+   "year_ec": 2018,
+   "item_no": 58,
+   "note": "Stored text matches the printed item.",
+   "action": "update",
+   "stem": "What was the distinctive feature of urbanization in the Gondarine period?",
+   "options": [
+    "Development of public parks and bathes",
+    "Domination of local trade by Arab merchants",
+    "Adoption of Byzantine architectural styles",
+    "Evolution of a large daily market in the city"
+   ],
+   "answer": "D",
+   "explanation": "Gondar was a permanent capital, and its distinctive urban feature was a large daily market that drew traders and residents. The other options describe features not characteristic of Gondar: public parks and baths, Arab domination of trade, and Byzantine architecture.",
+   "section": "GENERAL DIRECTIONS:"
+  },
+  {
+   "id": 311,
+   "old_stem_md5": "2046c57974d4ce16040cd0afc9d9578c",
+   "subject": "economics",
+   "year_ec": 2018,
+   "item_no": 52,
+   "note": "Stored text matches the printed item. Option D (share below the poverty line has declined) is also arguably true over recent decades, so the item is ambiguous.",
+   "action": "update",
+   "stem": "Among the following, which one is correct about poverty in Ethiopia?",
+   "options": [
+    "The country scores/ranks well on account of the Human Development Index.",
+    "The country's rate of Poverty decline is much higher in rural than urban areas.",
+    "The country's smallholder farmers are the largest group of poor people.",
+    "The share of the population living below the poverty line has declined."
+   ],
+   "answer": "C",
+   "explanation": "Most poor Ethiopians live in rural areas and depend on small farms, so smallholder farmers are the largest group of the poor. Ethiopia ranks low, not high, on the Human Development Index, so A is wrong. Option B reverses the rural and urban pattern of decline."
+  },
+  {
+   "id": 333,
+   "old_stem_md5": "5ece6f301fa913e344dbe09fd9d02c3d",
+   "subject": "economics",
+   "year_ec": 2018,
+   "item_no": 74,
+   "note": "Option C was stored as 'It significantly reduces ecological scarcities'; the printed text is 'It insignificantly reduces ecological scarcities'.",
+   "action": "update",
+   "stem": "Which one of the following is correct explanation about green economy?",
+   "options": [
+    "It uses high carbon and it is socially exclusive.",
+    "It insignificantly reduces environmental risks.",
+    "It insignificantly reduces ecological scarcities.",
+    "It results in improved human wellbeing."
+   ],
+   "answer": "D",
+   "explanation": "A green economy aims at low carbon use, efficient resource use and social inclusion, and it improves human wellbeing while lowering environmental risks and ecological scarcities. Options A, B and C either describe the opposite or say the reduction is insignificant, so only D is correct."
+  },
+  {
+   "id": 344,
+   "old_stem_md5": "4815554b598f2517fe065ccb4747f2e7",
+   "subject": "economics",
+   "year_ec": 2018,
+   "item_no": 85,
+   "note": "Stored text matches the printed item.",
+   "action": "update",
+   "stem": "Which one of the following is true about the phases of economic planning and development in the post revolution period under the socialist regime?",
+   "options": [
+    "There was high economic growth during the first phase (1974-1978).",
+    "The economy stagnated during the fourth phase (1985-1990).",
+    "The economy began to recover during the third phase (1980-1985).",
+    "The economy stagnated during the second phase (1978-1980)."
+   ],
+   "answer": "B",
+   "explanation": "Under the Derg the economy performed poorly in the first phase (1974-1978), recovered somewhat in the second phase (1978-1980) and stagnated and declined in the last phase (1985-1990) because of war, drought and the failure of central planning. Option B is the only statement that matches this pattern."
+  },
+  {
+   "id": 354,
+   "old_stem_md5": "43cbb152837394d3dfb6aa8f63088aa2",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 10,
+   "note": "Stored text matches the printed item. Agulhas Current (B) is also a warm current on that coast, so the item is ambiguous; Mozambique Current is the closer match to south-eastern Africa.",
+   "action": "update",
+   "stem": "Which one of the following ocean currents has a warming and wetting effect on Southeastern Africa?",
+   "options": [
+    "Mozambique Current",
+    "Agulhas Current",
+    "Canary Current",
+    "Benguela Current"
+   ],
+   "answer": "A",
+   "explanation": "The Mozambique Current is a warm current that flows south along the south-eastern coast of Africa, warming the air and bringing moisture to the coast. The Benguela and Canary Currents are cold currents, so they bring dry conditions. The Agulhas Current is also warm and continues the same flow further south.",
+   "section": "II. ATTENTION!"
+  },
+  {
+   "id": 355,
+   "old_stem_md5": "256764d411082ada3b0b7cde6481974e",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 11,
+   "note": "Stem was stored as 'about the climate of the Ethiopian highlands' and the options were reworded; the printed stem is 'Which of the following is correct about region?' with options A 'It is characterized by clear boundaries.', B 'It can be natural or man-made.', C 'It has a fixed size and extension.', D 'It has a fixed shape on earth.'",
+   "action": "update",
+   "stem": "Which of the following is correct about region?",
+   "options": [
+    "It is characterized by clear boundaries.",
+    "It can be natural or man-made.",
+    "It has a fixed size and extension.",
+    "It has a fixed shape on earth."
+   ],
+   "answer": "B",
+   "explanation": "A region is an area with shared characteristics, and it can be natural (such as a climatic or vegetation region) or man-made (such as an administrative region). Regions do not always have clear boundaries, and their size and shape are not fixed.",
+   "section": "II. ATTENTION!"
+  },
+  {
+   "id": 437,
+   "old_stem_md5": "821dd759d69d53590a36e6c0c94514cf",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 93,
+   "note": "The stored stem lacked the data table; it was added from the printed table (the month column alignment was read as J F M A M J J A S O N D).",
+   "action": "update",
+   "stem": "Station T, monthly climatic data (month: temperature in degrees C, rainfall in mm):\nJan: 10, 86\nFeb: 10, 72\nMar: 12, 64\nApr: 15, 63\nMay: 18, 48\nJun: 22, 8\nJul: 25, 2\nAug: 26, 9\nSep: 23, 28\nOct: 21, 62\nNov: 16, 95\nDec: 13, 84\nDuring which month does station 'T' has the highest monthly mean temperature?",
+   "options": [
+    "July",
+    "August",
+    "March",
+    "January"
+   ],
+   "answer": "B",
+   "explanation": "Reading the temperature row of the table, the highest value is 26 degrees C in August. July is 25, and March and January are much cooler.",
+   "section": "QUESTION 93 IS BASED ON THE CLIMATIC DATA OF A HYPOTHETICAL REGION GIVEN IN THE TABLE BELOW."
+  },
+  {
+   "id": 438,
+   "old_stem_md5": "5f02d2eb0ed540fffd0fe9b8e38fcf0c",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 94,
+   "note": "The stored stem lacked the demographic table; it was added from the printed table.",
+   "action": "update",
+   "stem": "Demographic data of a hypothetical region:\nTotal population: 19,000,000\nTotal area: 1,250,000 km2\nTotal live births: 825,000\nTotal deaths: 169,000\nReproductive women: 5,500,000\nRural population: 14,000,000\nMale population: 9,536,000\nWhat is the general fertility rate of the region?",
+   "options": [
+    "4.3%",
+    "10%",
+    "15%",
+    "7.5%"
+   ],
+   "answer": "C",
+   "explanation": "General fertility rate = live births divided by women aged 15 to 49, times 1000. That is 825,000 / 5,500,000 x 1000 = 150 per 1000, or 15%. Using total population (4.3%) is the crude birth rate method, not the general fertility rate.",
+   "section": "QUESTIONS 94 AND 95 ARE BASED ON THE DEMOGRAPHIC DATA OF A HYPOTHETICAL REGION GIVEN IN THE TABLE BELOW."
+  },
+  {
+   "id": 441,
+   "old_stem_md5": "c6c4d440a9487801a7c692b36736eb26",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 97,
+   "note": "Stored text matches the printed item. The question depends on a printed contour map (scale 1:400,000) that cannot be written as text; the stem is unchanged.",
+   "action": "update",
+   "stem": "What is the map area of the grassland indicated on the map?",
+   "options": [
+    "8 cm2",
+    "6 cm2",
+    "64 cm2",
+    "128 cm2"
+   ],
+   "answer": "A",
+   "explanation": "The grassland on the map is drawn as a rectangle labelled 4 cm by 2 cm. Map area = 4 cm x 2 cm = 8 cm2. The other options do not follow from these sides.",
+   "section": "QUESTIONS 96-100 ARE BASED ON THE ATTACHED MAP."
+  },
+  {
+   "id": 442,
+   "old_stem_md5": "4bd68fa220f95cdaca8b47f55a7d8fab",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 98,
+   "note": "Stored text matches the printed item. The question depends on a printed contour map (scale 1:400,000) that cannot be written as text; the stem is unchanged.",
+   "action": "update",
+   "stem": "What is the approximate bearing of point 'T' from point 'L'?",
+   "options": [
+    "225°",
+    "180°",
+    "135°",
+    "315°"
+   ],
+   "answer": "D",
+   "explanation": "Point T lies to the upper left of point L on the map, which is north-west of L when the north arrow points up. North-west is a bearing of 315 degrees, measured clockwise from north.",
+   "section": "QUESTIONS 96-100 ARE BASED ON THE ATTACHED MAP."
+  },
+  {
+   "id": 443,
+   "old_stem_md5": "0776fc412730cea1a24e4e724a5761e0",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 99,
+   "note": "Stored text matches the printed item. The question depends on a printed contour map (scale 1:400,000) that cannot be written as text; the stem is unchanged.",
+   "action": "update",
+   "stem": "If the scale of this map is enlarged by two times, what will be the scale of the new map?",
+   "options": [
+    "1 cm to 4 km",
+    "1 cm to 2 km",
+    "1 cm to 1 km",
+    "1 cm to 8 km"
+   ],
+   "answer": "B",
+   "explanation": "The scale is 1:400,000, so 1 cm on the map is 4 km on the ground. Enlarging the map two times halves the denominator to 1:200,000, so 1 cm represents 2 km.",
+   "section": "QUESTIONS 96-100 ARE BASED ON THE ATTACHED MAP."
+  },
+  {
+   "id": 444,
+   "old_stem_md5": "c985435a8d66971afc705acbca8ed279",
+   "subject": "geography",
+   "year_ec": 2018,
+   "item_no": 100,
+   "note": "Stored text matches the printed item. The question depends on a printed contour map (scale 1:400,000) that cannot be written as text; the stem is unchanged. Heights of J (3325 m) and N (2325 m) were read from the contour labels near those points and may be off by one contour interval.",
+   "action": "update",
+   "stem": "If the map distance between points 'J' and 'N' is 6 cm, what will be the gradient between these two points?",
+   "options": [
+    "24%",
+    "7%",
+    "2.5%",
+    "4.2%"
+   ],
+   "answer": "D",
+   "explanation": "Ground distance = 6 cm x 4 km per cm = 24 km = 24,000 m. J lies on the 3325 m contour and N on the 2325 m contour, so the vertical difference is 1000 m. Gradient = 1000 / 24,000 = 1/24, which is about 4.2%.",
+   "section": "QUESTIONS 96-100 ARE BASED ON THE ATTACHED MAP."
+  },
+  {
+   "id": 470,
+   "old_stem_md5": "49fb3690cb8b445b757b8e9ba930b793",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 20,
+   "note": "Options C and D were cut short in the stored text; each printed option has two clauses joined by 'whereas', now restored in full.",
+   "action": "update",
+   "stem": "Which of the following **CORRECTLY** describes conjugate acids and conjugate bases?",
+   "options": [
+    "Conjugate acid has one fewer hydrogen and one more minus charge than the corresponding base.",
+    "Conjugate base has one more hydrogen and one fewer minus charge than the corresponding acid.",
+    "Conjugate acid is a species formed after a removal of a proton from a base whereas conjugate base is formed after addition of proton to an acid.",
+    "Conjugate base is a species formed after removal of a proton from an acid whereas conjugate acid is formed after addition of a proton to a base."
+   ],
+   "answer": "D",
+   "explanation": "A conjugate base is what remains after an acid gives away a proton (H+), and a conjugate acid is what forms when a base accepts a proton. So the conjugate base has one less hydrogen and one more minus charge than its acid, and the conjugate acid has one more hydrogen and one less minus charge than its base. Options A and B state these changes the wrong way round, and option C swaps removal and addition of the proton."
+  },
+  {
+   "id": 484,
+   "old_stem_md5": "497396439ec5a48a470ac9db38613024",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 34,
+   "note": "The four step descriptions were missing from the stored stem and are now added; the wording of Steps 3 and 4 is copied as printed (including spelling). The printed Step 4 is oddly worded, so the choice between A and C is uncertain.",
+   "action": "update",
+   "stem": "Consider the following steps that occur during the nitrogen cycle:\nStep 1: Reduction of nitrate by microbial action\nStep 2: Fixation of nitrogen by bacteria and algae\nStep 3: Nitrification by nitrosomas and nitrobactria\nStep 4: Denitrification of nitrate with acid and formladyde\nWhich of the following is the CORRECT sequence in the nitrogen cycle?",
+   "options": [
+    "Step 2 → Step 3 → Step 1 → Step 4",
+    "Step 1 → Step 3 → Step 4 → Step 2",
+    "Step 2 → Step 3 → Step 4 → Step 1",
+    "Step 1 → Step 2 → Step 3 → Step 4"
+   ],
+   "answer": "A",
+   "explanation": "Nitrogen gas from the air is first fixed into ammonia or ammonium by bacteria and algae (Step 2). Soil bacteria then oxidise this to nitrite and nitrate by nitrification (Step 3). Nitrate is then reduced by microbes (Step 1), and the cycle closes with denitrification that returns nitrogen to the air (Step 4). Options B and D start with reduction or place nitrification before fixation, which cannot happen because nitrification needs the ammonium produced by fixation."
+  },
+  {
+   "id": 491,
+   "old_stem_md5": "5448ef50d62c66a6b1bd73481eaf5b5a",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 41,
+   "note": "The stored stem was a fragment ('ter and fractional distillation of air'); I restored the three step descriptions and the question line.",
+   "action": "update",
+   "stem": "Consider the following three steps:\nStep 1: Electrolysis of water and fractional distillation of air\nStep 2: Passing hot mixture of gases through a condenser\nStep 3: Introducing hydrogen and nitrogen gases in a chamber containing iron particles at a temperature of 300 - 500 °C and a pressure of 15 - 25 MPa\nWhich of the following is the CORRECT sequence involved during the industrial production of ammonia using the Haber process?",
+   "options": [
+    "Step 1 → Step 3 → Step 2",
+    "Step 2 → Step 3 → Step 1",
+    "Step 2 → Step 1 → Step 3",
+    "Step 1 → Step 2 → Step 3"
+   ],
+   "answer": "A",
+   "explanation": "The Haber process first needs its raw materials: hydrogen from the electrolysis of water and nitrogen from fractional distillation of air (Step 1). The gases then react over an iron catalyst at 300 - 500 °C and high pressure (Step 3). Finally the hot mixture is cooled in a condenser so ammonia liquefies and separates from the unreacted gases (Step 2). The printed Step 2 comes after the reaction, so the order is Step 1, Step 3, Step 2."
+  },
+  {
+   "id": 494,
+   "old_stem_md5": "f39f479b8eb87ff5f31a80010a7fe41e",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 44,
+   "note": "Options were cut to three steps in the stored text and the four step descriptions were missing from the stem; all restored as printed.",
+   "action": "update",
+   "stem": "A student collected the following information from the community on the preparation of the local alcoholic drink \"ARAKI\":\nStep 1: Distillation of the liquid mixture in traditional ways\nStep 2: Adding a proportional amount of water to liquidity the tick dough - like mixture and leaving for 1-2 days for further fermentation\nStep 3: \"Bikel\" preparation from barely, the starter (\"Tinses\") preparation by mixing the Bikel with Gesho (Rhamnuspronoides) powder and fermentation of the starter for few days\nStep 4: Baking of bread from different ingredients and breaking down the bread and mixing with the fermented starter and leaving for fermentation for couple of days\nWhich of the following is the correct procedure for the preparation of Araki?",
+   "options": [
+    "Step - 2 → Step - 4 → Step - 3 → Step - 1",
+    "Step - 2 → Step - 3 → Step - 4 → Step - 1",
+    "Step - 3 → Step - 4 → Step - 2 → Step - 1",
+    "Step - 4 → Step - 3 → Step - 2 → Step - 1"
+   ],
+   "answer": "C",
+   "explanation": "The starter (Step 3) must be prepared and fermented first, because the bread in Step 4 is mixed with the fermented starter. The thick mixture is then diluted with water and fermented further (Step 2). Distillation (Step 1) is last because it separates the alcohol from the finished fermented liquid."
+  },
+  {
+   "id": 499,
+   "old_stem_md5": "1f1dd9e785258de6a5aac6d4ded4d8ad",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 49,
+   "note": "The five step statements I to V were missing from the stored stem and are now added.",
+   "action": "update",
+   "stem": "Consider the following five steps during the extraction of aluminum from its bauxite ore by the Hall process:\nI. Treating the mixture of an aqueous solution of sodium silicate and aluminate with an acid\nII. Heating aluminum oxide strongly in a furnace\nIII. Heating the ore with sodium hydroxide solution\nIV. Conversion of aluminum oxide to soluble sodium aluminate\nV. Electrolysis of molten mixture of cryolite and aluminum oxide\nWhich of the following is the CORRECT sequence of production?",
+   "options": [
+    "III, IV, I, II and V",
+    "IV, II, I, III and V",
+    "V, I, II, IV and III",
+    "II, I, III, IV and V"
+   ],
+   "answer": "A",
+   "explanation": "The ore is first heated with sodium hydroxide solution (III), which converts the aluminum oxide to soluble sodium aluminate (IV). Treating the solution with an acid then precipitates aluminum hydroxide (I), and strong heating turns this into pure aluminum oxide (II). The oxide is dissolved in molten cryolite and electrolysed to give aluminum metal (V), which must be the last step."
+  },
+  {
+   "id": 516,
+   "old_stem_md5": "a4c1f5523d34a1232e447f864c4a314d",
+   "subject": "chemistry",
+   "year_ec": 2016,
+   "item_no": 69,
+   "note": "The four stored options were identical because the subscripts and the different endings were lost; I rebuilt them from the photo. The photo text is slanted and the endings of options A and D are slightly hard to read, but only B ends with the pair of filled pi* orbitals.",
+   "action": "update",
+   "stem": "Which of the following is the CORRECT electron configuration of a peroxide ion, \\(O_2^{2-}\\)?",
+   "options": [
+    "\\((\\sigma_{1s})^2(\\sigma^*_{1s})^2(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_x})^2(\\pi_{2p_y}^2=\\pi_{2p_z}^2)(\\pi^*_{2p_y})^2(\\sigma^*_{2p_z})^2\\)",
+    "\\((\\sigma_{1s})^2(\\sigma^*_{1s})^2(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_x})^2(\\pi_{2p_y}^2=\\pi_{2p_z}^2)(\\pi^{*2}_{2p_y}=\\pi^{*2}_{2p_z})\\)",
+    "\\((\\sigma_{1s})^2(\\sigma^*_{1s})^2(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_x})^2(\\pi_{2p_y}^2=\\pi_{2p_z}^2)\\)",
+    "\\((\\sigma_{1s})^2(\\sigma^*_{1s})^2(\\sigma_{2s})^2(\\sigma^*_{2s})^2(\\sigma_{2p_x})^2(\\pi_{2p_y}^2=\\pi_{2p_z}^2)(\\pi^*_{2x})^2\\)"
+   ],
+   "answer": "B",
+   "explanation": "The peroxide ion has 8 + 8 + 2 = 18 electrons. Filling the molecular orbitals in order gives sigma 1s, sigma* 1s, sigma 2s, sigma* 2s, sigma 2px, the two pi 2p orbitals, then the two pi* 2p orbitals, each holding two electrons (2+2+2+2+2+4+4 = 18). Only option B has all 18 electrons with both pi* orbitals filled. Option C has only 14 electrons, option D has 16, and options A and D place electrons in the wrong orbitals."
+  },
+  {
+   "id": 528,
+   "old_stem_md5": "47cf611c9a848104a5c71b82c9c6b13d",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 1,
+   "note": "Stored stem was the placeholder '(instructions)'; replaced with the printed instruction, options unchanged.",
+   "action": "update",
+   "stem": "Three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category.",
+   "options": [
+    "convince",
+    "articulate",
+    "talk",
+    "convey"
+   ],
+   "answer": "A",
+   "explanation": "Articulate, talk and convey all describe putting ideas or words across to someone. Convince is different because it means to win someone over to your view, which goes beyond simply expressing something.",
+   "section": "For questions 1 - 4, three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category."
+  },
+  {
+   "id": 529,
+   "old_stem_md5": "47cf611c9a848104a5c71b82c9c6b13d",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 2,
+   "note": "Stored stem was the placeholder '(instructions)'; replaced with the printed instruction, options unchanged.",
+   "action": "update",
+   "stem": "Three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category.",
+   "options": [
+    "corn",
+    "apple",
+    "grape",
+    "melon"
+   ],
+   "answer": "A",
+   "explanation": "Apple, grape and melon are fruits. Corn is a cereal grain (or a vegetable in cooking), so it does not belong with the fruits.",
+   "section": "For questions 1 - 4, three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category."
+  },
+  {
+   "id": 531,
+   "old_stem_md5": "47cf611c9a848104a5c71b82c9c6b13d",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 4,
+   "note": "Stored stem was the placeholder '(instructions)'; replaced with the printed instruction, options unchanged.",
+   "action": "update",
+   "stem": "Three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category.",
+   "options": [
+    "jog",
+    "sit",
+    "walk",
+    "run"
+   ],
+   "answer": "B",
+   "explanation": "Jog, walk and run are all ways of moving on foot. Sit is a resting posture with no movement, so it does not belong.",
+   "section": "For questions 1 - 4, three of the four words could be categorized under the same classification. Choose the word which does not belong to the same category."
+  },
+  {
+   "id": 541,
+   "old_stem_md5": "09c66d0e2ea0bc2ded0e3e91ff2ac281",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 14,
+   "note": "Stored stem, options and passage match the photo; no change.",
+   "action": "update",
+   "stem": "Which of the following statement is used as evidence for the answer to question number 13?",
+   "options": [
+    "Para 1 [...simply because infrastructure ... does not yet exist.]",
+    "Para 2 [... education ... tool to cutting back on A.I.'s emissions.]",
+    "Para 2 [Beyond improving investments ... carbon footprint.]",
+    "Para 1 [...energy sector is ... the energy needs of data centers...]"
+   ],
+   "answer": "D",
+   "explanation": "Question 13 asks for the central idea, which is that the renewable energy sector is not growing at the level needed. The opening sentence of paragraph 1 states exactly this: the sector is not growing fast enough to meet the energy needs of data centers. The other quotes give a reason for the problem or ways to reduce emissions, not the main claim itself.",
+   "section": "Reading Comprehension (Passage II, questions 13 - 16)"
+  },
+  {
+   "id": 544,
+   "old_stem_md5": "0a274e9a52ba87c049b22acb3b4a5d29",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 17,
+   "note": "Stored stem contained only Statement I; added Statements II to IV and the question line. Options unchanged.",
+   "action": "update",
+   "stem": "Statement I: The victory of Adwa over Italian Fascism is said to be symbolic.\nStatement II: This victory sparked national liberation movements across sub-Saharan Africa.\nStatement III: The victory of Adwa has disproved the racial theory of Western superiority complex.\nStatement IV: More than 26 African countries adopted the tri-color flag of Ethiopia.\nWhat is the relationship among the above statements?",
+   "options": [
+    "Statement III effect; statement I, II and IV causes",
+    "Statements II cause; statement I, III and IV effects",
+    "Statement I cause; statement II, III and IV effects",
+    "Statement IV cause; statement I, II and III effects"
+   ],
+   "answer": "C",
+   "explanation": "Statement I names the victory of Adwa and its symbolic importance, which is the starting event. Sparking liberation movements (II), disproving the racial theory (III) and other countries adopting Ethiopia's flag (IV) all followed from that victory. So I is the cause and II, III and IV are effects.",
+   "section": "Analytical and Logical Reasoning: Questions 17 - 22 deal with logical and analytical reasoning. Read the given set of conditions and assumptions for each question. Then, choose the answer that you think is most appropriate among the given alternatives."
+  },
+  {
+   "id": 547,
+   "old_stem_md5": "bb39c7f526acfc3e8fda7cbcd96b4767",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 20,
+   "note": "Stored stem lacked the statement and the four rules; added them to the stem.",
+   "action": "update",
+   "stem": "School X has a medium-sized football field, and only students in Grades 4 - 8 are allowed to use the field during week days. The football field accommodates a maximum of two grades per day.\nThe following rules are applied:\ni. Students in a grade are allowed to use the field twice a week but not on consecutive days.\nii. Wednesday is set aside for grades 7 and 8.\niii. Students in Grade 4 and 8 have their first turn on Monday.\niv. Students in Grade 6 have their second turn on Friday.\nWhen can Grade 5 students have their first turn?",
+   "options": [
+    "Tuesdays",
+    "Thursdays",
+    "Mondays",
+    "Fridays"
+   ],
+   "answer": "A",
+   "explanation": "Grades 4 to 8 need 10 turns and the week has 5 days with 2 grades each, so every day is full. Monday is full (Grades 4 and 8). Grade 6 plays on Friday, so its first turn cannot be Thursday, Monday is full and Wednesday is for Grades 7 and 8, which leaves Tuesday. Grade 7 takes Wednesday and Friday, and Grade 4 takes Thursday as its second turn, so Grade 5 gets Tuesday and Thursday and its first turn is Tuesday.",
+   "section": "Questions 20 - 22 are based on the statements given below."
+  },
+  {
+   "id": 548,
+   "old_stem_md5": "5e5b46cd876c9f02a2113cc4a4410e9e",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 21,
+   "note": "Stored stem lacked the statement and the four rules; added them to the stem.",
+   "action": "update",
+   "stem": "School X has a medium-sized football field, and only students in Grades 4 - 8 are allowed to use the field during week days. The football field accommodates a maximum of two grades per day.\nThe following rules are applied:\ni. Students in a grade are allowed to use the field twice a week but not on consecutive days.\nii. Wednesday is set aside for grades 7 and 8.\niii. Students in Grade 4 and 8 have their first turn on Monday.\niv. Students in Grade 6 have their second turn on Friday.\nWhen can Grade 4 students have their second turn?",
+   "options": [
+    "Tuesdays",
+    "Thursdays",
+    "Mondays",
+    "Wednesdays"
+   ],
+   "answer": "B",
+   "explanation": "Grades 4 to 8 need 10 turns and the week has 5 days with 2 grades each, so every day is full. Grade 4 starts on Monday, so Tuesday would be consecutive, Wednesday is for Grades 7 and 8, and Friday is already full with Grades 6 and 7. That leaves Thursday for its second turn.",
+   "section": "Questions 20 - 22 are based on the statements given below."
+  },
+  {
+   "id": 549,
+   "old_stem_md5": "d9cd25a3cd8bc8f5850e4b621c375093",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 22,
+   "note": "Stored stem lacked the statement and the four rules; added them to the stem.",
+   "action": "update",
+   "stem": "School X has a medium-sized football field, and only students in Grades 4 - 8 are allowed to use the field during week days. The football field accommodates a maximum of two grades per day.\nThe following rules are applied:\ni. Students in a grade are allowed to use the field twice a week but not on consecutive days.\nii. Wednesday is set aside for grades 7 and 8.\niii. Students in Grade 4 and 8 have their first turn on Monday.\niv. Students in Grade 6 have their second turn on Friday.\nWhen can Grade 6 students have their first turn?",
+   "options": [
+    "Mondays",
+    "Thursdays",
+    "Tuesdays",
+    "Fridays"
+   ],
+   "answer": "C",
+   "explanation": "Grades 4 to 8 need 10 turns and the week has 5 days with 2 grades each, so every day is full. Grade 6 plays second on Friday, so its first turn cannot be Thursday (consecutive) or Friday. Monday is full with Grades 4 and 8 and Wednesday is reserved for Grades 7 and 8. Only Tuesday remains.",
+   "section": "Questions 20 - 22 are based on the statements given below."
+  },
+  {
+   "id": 566,
+   "old_stem_md5": "8612aed62705c06c97b26219d76485d8",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 39,
+   "note": "Stored stem had the relationship reversed (Banana twice Papaya); the photo says Papaya is twice Banana. Options unchanged.",
+   "action": "update",
+   "stem": "At a market, the price of Papaya is twice the price of Banana per kilogram. If I pay Birr 280 for 2 kilograms of Banana and 1 kilogram of Papaya, then how much is the price of Papaya per kilogram in Birr?",
+   "options": [
+    "70",
+    "140",
+    "210",
+    "100"
+   ],
+   "answer": "B",
+   "explanation": "Let the banana price be b Birr per kilogram, so papaya costs 2b. Then 2b + 2b = 280, so b = 70 and papaya costs 2 x 70 = 140 Birr per kilogram. The value 70 is the banana price, not the papaya price.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 568,
+   "old_stem_md5": "9cd7aa3f16c5433673b8dbe79c14c9f5",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 41,
+   "note": "Stored stem lacked the three rules and the option order differed from the photo; added the rules and used the printed option order.",
+   "action": "update",
+   "stem": "A person is given the colors blue, red and green and asked to paint six houses in a row. The rules are\nR1: No two neighboring houses can have the same color.\nR2: The second and the last houses must have same color.\nR3: The third and fifth houses cannot have the same color.\nThen which houses will always have the same color?",
+   "options": [
+    "The fourth and the sixth",
+    "The first and the sixth",
+    "The first and the fourth",
+    "The second and the fifth"
+   ],
+   "answer": "A",
+   "explanation": "The second and sixth houses must match (R2), and the fifth house differs from the sixth (R1) and from the third (R3). Checking all 12 colorings that satisfy the three rules, the fourth and sixth houses have the same color in every one. The other pairs, such as the first and sixth or the second and fifth, differ in some of the colorings.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 570,
+   "old_stem_md5": "1fc82e4981e287981bf1329eab709726",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 43,
+   "note": "Option A was unreadable in storage; it is printed as a slashed zero (same value as B, so it is wrong either way). The stem was rebuilt from the photo; the last bracket is partly hidden by a fold and was read as (1/y - 1/x).",
+   "action": "update",
+   "stem": "For \\( x, y \\neq 0,\\ x \\neq y \\), which one of the following is the simplified form of \\( \\frac{(x-y)^2}{x^2-y^2}\\left[\\left(\\frac{1}{x}+\\frac{1}{y}\\right) \\div \\left(\\frac{1}{y}-\\frac{1}{x}\\right)\\right] \\)?",
+   "options": [
+    "\\( \\varnothing \\) (printed as a zero with a slash)",
+    "0",
+    "-1",
+    "1"
+   ],
+   "answer": "D",
+   "explanation": "The first fraction simplifies to (x - y)/(x + y). Inside the brackets, (1/x + 1/y) = (x + y)/(xy) and (1/y - 1/x) = (x - y)/(xy), so their quotient is (x + y)/(x - y). The product (x - y)/(x + y) times (x + y)/(x - y) equals 1.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 571,
+   "old_stem_md5": "b75e34a78edc6d99e52d6d4c7d3b0703",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 44,
+   "note": "Stored stem omitted the table; added Quantity A = xy and Quantity B = x + y.",
+   "action": "update",
+   "stem": "Let x and y be real numbers such that 0 < x < 1 and 0 < y < 1. Consider the two quantities A and B given in the following table.\nQuantity A: xy\nQuantity B: x + y\nWhich one of the following is true?",
+   "options": [
+    "The two quantities are equal.",
+    "The relationship cannot be determined.",
+    "Quantity A is greater than quantity B.",
+    "Quantity B is greater than quantity A."
+   ],
+   "answer": "D",
+   "explanation": "Since y is less than 1 and positive, xy is less than x. Because y is also positive, x is less than x + y. So xy < x + y for every allowed x and y, and Quantity B is greater.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 574,
+   "old_stem_md5": "eeafd03317fc4d3baefacb9dc24fd44a",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 47,
+   "note": "Stored stem omitted the table contents; added both quantities.",
+   "action": "update",
+   "stem": "Consider the two quantities A and B given in the following table.\nQuantity A: Circumference of a circle with radius 2 units\nQuantity B: Perimeter of an equilateral triangle with side length 4 units\nWhich one of the following is true?",
+   "options": [
+    "Quantity A is greater than quantity B.",
+    "The relationship cannot be determined.",
+    "Quantity B is greater than quantity A.",
+    "The two quantities are equal."
+   ],
+   "answer": "A",
+   "explanation": "The circumference of the circle is 2 x pi x 2 = 4 pi, about 12.57 units. The triangle has three sides of 4 units, so its perimeter is 12 units. Quantity A is slightly larger.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 576,
+   "old_stem_md5": "99e1468c3fed935a7f54b501b40df944",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 49,
+   "note": "Stored options were wrong (they had 'same x-intercept' and no 'intersecting'); replaced with the printed options.",
+   "action": "update",
+   "stem": "Which one of the following is true about the lines 2x - y = 2 and x - 2y = 2?",
+   "options": [
+    "They are parallel lines.",
+    "They are intersecting lines.",
+    "They have the same y-intercept.",
+    "They are perpendicular lines."
+   ],
+   "answer": "B",
+   "explanation": "Rewriting gives y = 2x - 2 (slope 2) and y = x/2 - 1 (slope 1/2). The slopes differ, so the lines are not parallel, and they meet at (2/3, -2/3). The slopes multiply to 1, not -1, so they are not perpendicular, and the y-intercepts are -2 and -1, which differ.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 578,
+   "old_stem_md5": "c90d19b5d72ba2e49e2e5b10d866ff0e",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 51,
+   "note": "Stored options repeated 1/sqrt(2) twice and were wrong (A should be sqrt(2), B 1/2, C 1); the denominator's second term is blurred on the photo and was read as sqrt(8), which gives an option that exists.",
+   "action": "update",
+   "stem": "Which one of the following is the simplified form of the expression \\( \\frac{\\sqrt{6}}{\\sqrt{12}+\\sqrt{8}}\\left(\\frac{1}{\\sqrt{2}}+\\frac{1}{\\sqrt{3}}\\right) \\)?",
+   "options": [
+    "\\( \\sqrt{2} \\)",
+    "\\( \\frac{1}{2} \\)",
+    "1",
+    "\\( \\frac{1}{\\sqrt{2}} \\)"
+   ],
+   "answer": "B",
+   "explanation": "Write \\( \\sqrt{12}+\\sqrt{8} = 2(\\sqrt{3}+\\sqrt{2}) \\) and \\( \\frac{1}{\\sqrt{2}}+\\frac{1}{\\sqrt{3}} = \\frac{\\sqrt{3}+\\sqrt{2}}{\\sqrt{6}} \\). The product is \\( \\frac{\\sqrt{6}}{2(\\sqrt{3}+\\sqrt{2})} \\cdot \\frac{\\sqrt{3}+\\sqrt{2}}{\\sqrt{6}} = \\frac{1}{2} \\).",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 582,
+   "old_stem_md5": "11937e76dfa71636f37b90c9b7591032",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2018,
+   "item_no": 55,
+   "note": "Stored stem was garbled and options A and D were wrong (printed A is 2^x/9, D is 4^x).",
+   "action": "update",
+   "stem": "If 3x - 2y = 1, then what is the value of \\( \\frac{36^{2y+1}}{9^{3x+1}\\cdot 8^{2y-x}} \\)?",
+   "options": [
+    "\\( \\frac{2^x}{9} \\)",
+    "\\( \\frac{8}{9} \\)",
+    "\\( \\frac{2}{9} \\)",
+    "\\( 4^x \\)"
+   ],
+   "answer": "B",
+   "explanation": "Write everything with primes: 36^(2y+1) = 2^(4y+2) 3^(4y+2), 9^(3x+1) = 3^(6x+2) and 8^(2y-x) = 2^(6y-3x). The result is 2^(3x-2y+2) times 3^(4y-6x) = 2^(3x-2y+2) times 3^(-2(3x-2y)). With 3x - 2y = 1 this is 2^3 / 3^2 = 8/9.",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)"
+  },
+  {
+   "id": 935,
+   "old_stem_md5": "5146b2445eed410d49b91b544010746c",
+   "subject": "mathematics",
+   "year_ec": 2017,
+   "item_no": 13,
+   "note": "Stored options were rendered as broken tables with two identical options; the four printed tables are in fact different (v = value, f = frequency), so nothing is defective on the paper.",
+   "action": "update",
+   "stem": "The following is raw data of 15 students in a test:\n9, 6, 6, 10, 6, 10, 9, 7, 7, 5, 9, 7, 10, 7, 7\nWhich one of the following is frequency distribution of the given data?",
+   "options": [
+    "v: 5, 6, 7, 8, 9, 10; f: 1, 3, 5, 1, 3, 2",
+    "v: 5, 6, 7, 9, 10; f: 5, 4, 3, 2, 1",
+    "v: 1, 3, 5, 3, 3; f: 5, 6, 7, 9, 10",
+    "v: 5, 6, 7, 9, 10; f: 1, 3, 5, 3, 3"
+   ],
+   "answer": "D",
+   "explanation": "Counting the 15 values gives 5 once, 6 three times, 7 five times, 9 three times and 10 three times. This matches the table with values 5, 6, 7, 9, 10 and frequencies 1, 3, 5, 3, 3. Option A includes a value 8 that never occurs and its frequencies add to 15 only by accident, option B has the wrong frequencies, and option C puts the frequencies in the value row."
+  },
+  {
+   "id": 1087,
+   "old_stem_md5": "ca545845316b2f7028e15548cf5195c0",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 49,
+   "note": "Stored text matches the photo; the conditions are in the section. The two valid layouts both give S4.",
+   "action": "update",
+   "stem": "Which one of the following students' lives in the other corner home?",
+   "options": [
+    "S6",
+    "S3",
+    "S5",
+    "S4"
+   ],
+   "answer": "D",
+   "explanation": "S1 is at one end and S7 is three homes away. S6 is next to S7, S3 is between S5 and S7, S4 is two homes from S6 and S2 is not next to S1. Only two layouts fit, S1 S5 S3 S7 S6 S2 S4 and its mirror image, and in both S4 lives in the home at the other end.",
+   "section": "Directions: Questions 49 and 50 are based on the conditions given below. Answer each of these questions. Seven students S1, S2, S3, S4, S5, S6 and S7 share a street with lined-up homes. Consider the following conditions: S3 is between S5 and S7. S1 lives at the corner's home. There is only one home between S4 and S6. There are two homes between S1 and S7. S6 is a neighbor of S7. S2 is not a neighbor of S1."
+  },
+  {
+   "id": 1088,
+   "old_stem_md5": "27bbf5d22ef5b4c0b6776dbd3229db41",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 50,
+   "note": "Stored text matches the photo; the conditions are in the section.",
+   "action": "update",
+   "stem": "How many homes are there between home of S3 and home of S4?",
+   "options": [
+    "4",
+    "2",
+    "3",
+    "1"
+   ],
+   "answer": "C",
+   "explanation": "In the layout S1 S5 S3 S7 S6 S2 S4 the homes of S7, S6 and S2 lie between S3 and S4. The mirror-image layout gives the same count, so three homes lie between them.",
+   "section": "Directions: Questions 49 and 50 are based on the conditions given below. Answer each of these questions. Seven students S1, S2, S3, S4, S5, S6 and S7 share a street with lined-up homes. Consider the following conditions: S3 is between S5 and S7. S1 lives at the corner's home. There is only one home between S4 and S6. There are two homes between S1 and S7. S6 is a neighbor of S7. S2 is not a neighbor of S1."
+  },
+  {
+   "id": 1089,
+   "old_stem_md5": "b59c3f3e35c80cd2b9bc0ade2602737b",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 51,
+   "note": "Stored stem omitted the data table; added it to the stem. Options unchanged.",
+   "action": "update",
+   "stem": "Table (Country: Above 50% / Exactly 50% / Below 50%)\nC1: 380 / 223 / 190\nC2: 346 / 182 / 204\nC3: 265 / 367 / 130\nC4: 186 / 205 / 164\nC5: 107 / 298 / 310\nC6: 78 / 189 / 123\nBy what approximate percent is the number of students who scored Above 50% by C1 more than the number of students who scored Exactly 50% by C6?",
+   "options": [
+    "49.7%",
+    "101.1%",
+    "50.3%",
+    "201.1%"
+   ],
+   "answer": "B",
+   "explanation": "C1 scored Above 50% with 380 students and C6 scored Exactly 50% with 189. The excess is 380 - 189 = 191, and 191/189 x 100 is about 101.1%. The option 50.3% is 191 divided by 380, which uses the wrong base.",
+   "section": "Directions: Questions 51 - 55 are based on the data given in the table below. Answer each of these questions based on the given data. The following table shows the number of students who scored above 50%, Exactly 50% and Below 50% after participating in the International Mathematics Test Computation from six countries C1, C2, C3, C4, C5 and C6."
+  },
+  {
+   "id": 1090,
+   "old_stem_md5": "26f596fab09305a55a49e322bbb4dcc4",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 52,
+   "note": "Stored stem omitted the data table; added it to the stem. Options unchanged.",
+   "action": "update",
+   "stem": "Table (Country: Above 50% / Exactly 50% / Below 50%)\nC1: 380 / 223 / 190\nC2: 346 / 182 / 204\nC3: 265 / 367 / 130\nC4: 186 / 205 / 164\nC5: 107 / 298 / 310\nC6: 78 / 189 / 123\nWhat is the ratio of the total number of students of C2 and the total number of students who scored Exactly 50% by all countries?",
+   "options": [
+    "2:3",
+    "3:2",
+    "2:1",
+    "1:2"
+   ],
+   "answer": "D",
+   "explanation": "C2 has 346 + 182 + 204 = 732 students. Exactly 50% over all countries is 223 + 182 + 367 + 205 + 298 + 189 = 1464. The ratio 732 : 1464 is 1 : 2.",
+   "section": "Directions: Questions 51 - 55 are based on the data given in the table below. Answer each of these questions based on the given data. The following table shows the number of students who scored above 50%, Exactly 50% and Below 50% after participating in the International Mathematics Test Computation from six countries C1, C2, C3, C4, C5 and C6."
+  },
+  {
+   "id": 1091,
+   "old_stem_md5": "694a95ca3d355d2197161b329544692f",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 53,
+   "note": "Stored stem omitted the data table; added it to the stem. Options unchanged.",
+   "action": "update",
+   "stem": "Table (Country: Above 50% / Exactly 50% / Below 50%)\nC1: 380 / 223 / 190\nC2: 346 / 182 / 204\nC3: 265 / 367 / 130\nC4: 186 / 205 / 164\nC5: 107 / 298 / 310\nC6: 78 / 189 / 123\nWhat is the difference between the average numbers of student who scored Exactly 50% and the average numbers of student who scored Above 50% from all the countries?",
+   "options": [
+    "17",
+    "144",
+    "27",
+    "244"
+   ],
+   "answer": "A",
+   "explanation": "The Exactly 50% column sums to 1464, an average of 244 over six countries. The Above 50% column sums to 1362, an average of 227. The difference is 244 - 227 = 17.",
+   "section": "Directions: Questions 51 - 55 are based on the data given in the table below. Answer each of these questions based on the given data. The following table shows the number of students who scored above 50%, Exactly 50% and Below 50% after participating in the International Mathematics Test Computation from six countries C1, C2, C3, C4, C5 and C6."
+  },
+  {
+   "id": 1092,
+   "old_stem_md5": "60b42b91856aeed09c953a5c49319921",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 54,
+   "note": "Stored stem omitted the data table; added it to the stem. Options unchanged.",
+   "action": "update",
+   "stem": "Table (Country: Above 50% / Exactly 50% / Below 50%)\nC1: 380 / 223 / 190\nC2: 346 / 182 / 204\nC3: 265 / 367 / 130\nC4: 186 / 205 / 164\nC5: 107 / 298 / 310\nC6: 78 / 189 / 123\nThe number of students who scored Above 50% by C4 is what percent of the number of students who scored Below 50% by C5?",
+   "options": [
+    "88.1%",
+    "50%",
+    "60%",
+    "41.1%"
+   ],
+   "answer": "C",
+   "explanation": "C4 has 186 students Above 50% and C5 has 310 students Below 50%. The percent is 186/310 x 100 = 60%. The figure 88.1% is the C4 ratio of Below 50% to Above 50% and is a different quantity.",
+   "section": "Directions: Questions 51 - 55 are based on the data given in the table below. Answer each of these questions based on the given data. The following table shows the number of students who scored above 50%, Exactly 50% and Below 50% after participating in the International Mathematics Test Computation from six countries C1, C2, C3, C4, C5 and C6."
+  },
+  {
+   "id": 1093,
+   "old_stem_md5": "7b8501a98fecbc5d9b8980a2dc6230be",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 55,
+   "note": "Stored stem omitted the data table; added it to the stem. Options unchanged.",
+   "action": "update",
+   "stem": "Table (Country: Above 50% / Exactly 50% / Below 50%)\nC1: 380 / 223 / 190\nC2: 346 / 182 / 204\nC3: 265 / 367 / 130\nC4: 186 / 205 / 164\nC5: 107 / 298 / 310\nC6: 78 / 189 / 123\nWhich of the following countries has the least ratio of the number students who scored Below 50% to that of the number of students who scored Above 50%?",
+   "options": [
+    "C1",
+    "C3",
+    "C2",
+    "C4"
+   ],
+   "answer": "B",
+   "explanation": "The Below to Above ratios are C1 190/380 = 0.500, C2 204/346 = 0.590, C3 130/265 = 0.491 and C4 164/186 = 0.882. C3 has the smallest ratio, although C1 is very close.",
+   "section": "Directions: Questions 51 - 55 are based on the data given in the table below. Answer each of these questions based on the given data. The following table shows the number of students who scored above 50%, Exactly 50% and Below 50% after participating in the International Mathematics Test Computation from six countries C1, C2, C3, C4, C5 and C6."
+  },
+  {
+   "id": 1099,
+   "old_stem_md5": "b493fcac7091b1b7fe85a5aca2ab5fd9",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 1,
+   "note": "Stored stem omitted the four topic sentences I-IV printed above the question; added them to the stem.",
+   "action": "update",
+   "stem": "I. I believe that being well-educated makes people happier than being rich.\nII. There are several instances that clearly show that an individual can make a big difference in a country's development.\nIII. The theory of relativity is not that difficult to explain.\nIV. You will not believe what happened to me on my 17th birthday!\n\nWhich of the above topic sentences can best be developed using the exemplification method?",
+   "options": [
+    "IV",
+    "II",
+    "III",
+    "I"
+   ],
+   "answer": "B",
+   "explanation": "Exemplification develops a paragraph with examples. Sentence II says there are several instances, so examples are exactly what the paragraph needs. Sentence I states an opinion (argumentative), III asks for an explanation (expository) and IV begins a story (narrative).",
+   "section": "Section One: Paragraph Development Techniques | Instructions: Questions 1-3 are related to paragraph development techniques. Read the four topic sentences (I-IV) given below and decide what technique of paragraph development can best be used for each. From the alternatives (A-D) given for each question, choose the correct answer."
+  },
+  {
+   "id": 1100,
+   "old_stem_md5": "e3d7e285662e78a518a7fa89d795381b",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 2,
+   "note": "Stored stem omitted the four topic sentences I-IV printed above the question; added them to the stem.",
+   "action": "update",
+   "stem": "I. I believe that being well-educated makes people happier than being rich.\nII. There are several instances that clearly show that an individual can make a big difference in a country's development.\nIII. The theory of relativity is not that difficult to explain.\nIV. You will not believe what happened to me on my 17th birthday!\n\nWhich of the above topic sentences can best be developed using the argumentative method?",
+   "options": [
+    "IV",
+    "II",
+    "III",
+    "I"
+   ],
+   "answer": "D",
+   "explanation": "An argumentative paragraph defends an opinion with reasons. Sentence I (\"I believe that being well-educated makes people happier than being rich\") is a claim that must be defended. II needs examples, III needs an explanation and IV needs a story.",
+   "section": "Section One: Paragraph Development Techniques | Instructions: Questions 1-3 are related to paragraph development techniques. Read the four topic sentences (I-IV) given below and decide what technique of paragraph development can best be used for each. From the alternatives (A-D) given for each question, choose the correct answer."
+  },
+  {
+   "id": 1101,
+   "old_stem_md5": "b57e5e962cc312cdc6fd71d354584dc2",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 3,
+   "note": "Stored stem omitted the four topic sentences I-IV printed above the question; added them to the stem.",
+   "action": "update",
+   "stem": "I. I believe that being well-educated makes people happier than being rich.\nII. There are several instances that clearly show that an individual can make a big difference in a country's development.\nIII. The theory of relativity is not that difficult to explain.\nIV. You will not believe what happened to me on my 17th birthday!\n\nWhich of the above topic sentences can best be developed using the expository method?",
+   "options": [
+    "IV",
+    "II",
+    "III",
+    "I"
+   ],
+   "answer": "C",
+   "explanation": "An expository paragraph explains how something works or what it means. Sentence III promises to explain the theory of relativity, so it calls for exposition. The other sentences call for argument, examples or narration.",
+   "section": "Section One: Paragraph Development Techniques | Instructions: Questions 1-3 are related to paragraph development techniques. Read the four topic sentences (I-IV) given below and decide what technique of paragraph development can best be used for each. From the alternatives (A-D) given for each question, choose the correct answer."
+  },
+  {
+   "id": 1104,
+   "old_stem_md5": "46a7ac12b8aaeb4a4d5d8fc23e85c636",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 6,
+   "note": "Stored stem held only sentence a; added sentences b, c and d. Options unchanged.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. The main obstacle is the quality of the roads.\nb. Driving in the city is really difficult.\nc. I hope the city administration is working hard to improve the situation.\nd. The number of cars the city hosts is also much higher than the capacity of the city.",
+   "options": [
+    "b d a c",
+    "a d c b",
+    "d b a c",
+    "b a d c"
+   ],
+   "answer": "A",
+   "explanation": "Sentence b gives the topic (driving is difficult). Sentence d adds one cause, the number of cars, and \"also\" in d signals that a second cause follows. Sentence a names the main obstacle, the roads, and sentence c closes with a hope for improvement.",
+   "section": "Section Three: Paragraph Coherence | Instructions: When you put in the correct order, sentences (a-d) in each of the questions from 6 - 9 make up a complete paragraph. From the alternatives given in each case, choose the one that contains the correct order of the sentences and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1105,
+   "old_stem_md5": "f37dc5141428f46e1553f0d33df02957",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 7,
+   "note": "Stored stem held only sentence a; added b, c, d. Option D was stored as 'd a c b' but is printed 'd a b c'.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. It is, therefore, possible to say that reading with undivided attention for a short time makes people more effective than sitting in a library the whole night.\nb. One reason for this may be that they get distracted frequently by some noise around them or phone calls from their friends.\nc. If they worry too much about the exam while reading their notes, this might also take their concentration away from what they are reading.\nd. Why do some students who study for long hours sometimes fail their exams?",
+   "options": [
+    "d b c a",
+    "b d a c",
+    "a c d b",
+    "d a b c"
+   ],
+   "answer": "A",
+   "explanation": "The paragraph opens with the question (d), then gives a reason (b) and a further reason (c). The conclusion with \"therefore\" (a) must come last, so the order is d, b, c, a.",
+   "section": "Section Three: Paragraph Coherence | Instructions: When you put in the correct order, sentences (a-d) in each of the questions from 6 - 9 make up a complete paragraph. From the alternatives given in each case, choose the one that contains the correct order of the sentences and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1106,
+   "old_stem_md5": "5ace3b3a19d39f66066a4c64e429fb15",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 8,
+   "note": "Stored stem was only a placeholder; added sentences a-d. Options match the print (stored with a leading '| ').",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. The author stated that in an elementary school, teachers were observed paying more attention to cuter children.\nb. I believe being physically attractive is an important factor in determining success in life.\nc. Such children are more likely to love school and hence become more successful.\nd. I came to this conclusion after I read an interesting article.",
+   "options": [
+    "d b c a",
+    "b a c d",
+    "b d a c",
+    "a c d b"
+   ],
+   "answer": "C",
+   "explanation": "Sentence b states the belief, and d says where that belief came from (an article). Sentence a then reports what the author said, and c explains with \"such children\", which refers back to the cuter children in a. The order is b, d, a, c.",
+   "section": "Section Three: Paragraph Coherence | Instructions: When you put in the correct order, sentences (a-d) in each of the questions from 6 - 9 make up a complete paragraph. From the alternatives given in each case, choose the one that contains the correct order of the sentences and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1107,
+   "old_stem_md5": "5ace3b3a19d39f66066a4c64e429fb15",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 9,
+   "note": "Stored stem was only a placeholder; added sentences a-d. Options match the print.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. Others assert that the advantages outweigh the disadvantages.\nb. To support their claim, they point to the frequent unrest being caused by all the fake news being spread every minute.\nc. Some people say that social media is doing more harm than good.\nd. According to them, useful changes happen rapidly all over the world due to social media.",
+   "options": [
+    "d a b c",
+    "c b a d",
+    "c a b d",
+    "b d c a"
+   ],
+   "answer": "B",
+   "explanation": "Sentence c states the first view (social media does more harm). Sentence b gives that group's evidence, \"their claim\" referring to c. Sentence a then introduces the opposing group (\"Others\"), and d gives that group's support with \"them\".",
+   "section": "Section Three: Paragraph Coherence | Instructions: When you put in the correct order, sentences (a-d) in each of the questions from 6 - 9 make up a complete paragraph. From the alternatives given in each case, choose the one that contains the correct order of the sentences and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1108,
+   "old_stem_md5": "ba30e02cc0436c343fd8dfea7915097b",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 10,
+   "note": "Stored stem omitted the letter; added the letter text with numbered blanks.",
+   "action": "update",
+   "stem": "An informal letter\n\nArada Sub-city,\nAddis Ababa.\n(1) ______.\n(2) ______,\nThanks for the invite to your graduation party. I'll be back in Addis Ababa in two days. I've had a fantastic holiday in Bahir Dar. I especially loved the boat ride and visiting the monasteries. By the way, how's your mom? Is she feeling well now? I know how worried you were when she got into hospital. I wish her a speedy recovery.\n(3) ______!\nYour friend\nSamy\n\nThe missing part of the letter in number 2 is ______.",
+   "options": [
+    "receiver's name",
+    "sender's address",
+    "date",
+    "opening salutation"
+   ],
+   "answer": "D",
+   "explanation": "Blank (2) sits at the left margin, ends with a comma and comes just before the body of the letter. That is where the opening salutation (for example \"Dear Almaz,\") goes. The sender's address and date are already placed at the top right.",
+   "section": "Section Four: Letter Writing | Instructions: Questions from 10 - 12 are about letter writing. Look at the letter carefully and decide what the missing parts of the letter are. Choose the answer from the options (A-D) given."
+  },
+  {
+   "id": 1109,
+   "old_stem_md5": "11de3dcb3f252d3d34eba4cce7dd90ef",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 11,
+   "note": "Stored stem omitted the letter; added the letter text. Blank (3) is followed by '!' in print, which fits a closing remark rather than a signature.",
+   "action": "update",
+   "stem": "An informal letter\n\nArada Sub-city,\nAddis Ababa.\n(1) ______.\n(2) ______,\nThanks for the invite to your graduation party. I'll be back in Addis Ababa in two days. I've had a fantastic holiday in Bahir Dar. I especially loved the boat ride and visiting the monasteries. By the way, how's your mom? Is she feeling well now? I know how worried you were when she got into hospital. I wish her a speedy recovery.\n(3) ______!\nYour friend\nSamy\n\nThe missing part of the letter in number 3 is ______.",
+   "options": [
+    "receiver's address",
+    "closing salutation",
+    "sender's address",
+    "sender's signature"
+   ],
+   "answer": "B",
+   "explanation": "Blank (3) comes after the body and just before \"Your friend\" and the name Samy. A short closing phrase there (for example \"Take care!\") is the closing salutation. The signature is already given as \"Samy\", and the addresses belong at the top.",
+   "section": "Section Four: Letter Writing | Instructions: Questions from 10 - 12 are about letter writing. Look at the letter carefully and decide what the missing parts of the letter are. Choose the answer from the options (A-D) given."
+  },
+  {
+   "id": 1110,
+   "old_stem_md5": "27bfab0c7b76e87cfce91d83cd9b5850",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 12,
+   "note": "Stored stem omitted the letter; added the letter text.",
+   "action": "update",
+   "stem": "An informal letter\n\nArada Sub-city,\nAddis Ababa.\n(1) ______.\n(2) ______,\nThanks for the invite to your graduation party. I'll be back in Addis Ababa in two days. I've had a fantastic holiday in Bahir Dar. I especially loved the boat ride and visiting the monasteries. By the way, how's your mom? Is she feeling well now? I know how worried you were when she got into hospital. I wish her a speedy recovery.\n(3) ______!\nYour friend\nSamy\n\nThe missing part of the letter in number 1 is ______.",
+   "options": [
+    "date",
+    "receiver's name",
+    "sender's signature",
+    "sender's address"
+   ],
+   "answer": "A",
+   "explanation": "Blank (1) is on the right, directly under the sender's address (Arada Sub-city, Addis Ababa). The date is written there in an informal letter. The sender's address is already printed above it.",
+   "section": "Section Four: Letter Writing | Instructions: Questions from 10 - 12 are about letter writing. Look at the letter carefully and decide what the missing parts of the letter are. Choose the answer from the options (A-D) given."
+  },
+  {
+   "id": 1273,
+   "old_stem_md5": "b6d99dcfab6a2e605e6cd8bb27861034",
+   "subject": "english",
+   "year_ec": 2016,
+   "item_no": 105,
+   "note": "Stored stem omitted Solome's line printed below the blank; added it.",
+   "action": "update",
+   "stem": "Robenus: ______\nSolome: It is called watphone. It is a watch you can use as a mobile phone.",
+   "options": [
+    "What inventions are there these days?",
+    "When did you buy this beautiful stuff?",
+    "You always like fashionable stuff, don't you?",
+    "What is this little thing you're wearing on your wrist?"
+   ],
+   "answer": "D",
+   "explanation": "Solome answers by naming the object and saying what it is: a watch that works as a phone. Only D is a question about an unknown object being worn, so the reply fits it. The other questions would not be answered by \"It is called watphone\".",
+   "section": "Instruction: Questions 95 - 120 are presented in the form of conversation. The part said by one of the speakers is given, and a blank space is left for the other. Choose the alternative that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1400,
+   "old_stem_md5": "3d6c9b4a0ed612ec5a8da02426fc7fb7",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 56,
+   "note": "Stored stem omitted the table (the page is curved, columns were read carefully); added it. Options unchanged.",
+   "action": "update",
+   "stem": "Table: annual income of five schools in thousands Birr (P / Q / R / S / T)\nTuition fees: 120 / 60 / 210 / 90 / 120\nTerm fees: 24 / 12 / 45 / 24 / 30\nDonations: 54 / 21 / 60 / 51 / 60\nGrants: 60 / 54 / 120 / 42 / 55\nMiscellaneous: 12 / 3 / 15 / 3 / 15\nWhich school has the lowest percentage of income from term fees out of its total income?",
+   "options": [
+    "S",
+    "P",
+    "R",
+    "Q"
+   ],
+   "answer": "D",
+   "explanation": "Total incomes are P 270, Q 150, R 450, S 210 and T 280. Term fees as a share of total are P 8.9%, Q 8.0%, R 10.0%, S 11.4% and T 10.7%. Q has the lowest share.",
+   "section": "Instruction: Questions 56 - 60 are based on the data given in the table below. Answer each of the following questions based on the given data. The table shows the annual income of five schools P, Q, R, S and T in thousands Birr."
+  },
+  {
+   "id": 1401,
+   "old_stem_md5": "582cd87731b113c049a52a46725fa719",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 57,
+   "note": "Stored stem lacked the data table; added it to the stem (table read from a warped photo, column totals P 270, Q 150, R 450, S 210, T 280).",
+   "action": "update",
+   "stem": "Table (annual income in thousands Birr):\nSource of income | P | Q | R | S | T\nTuition fees | 120 | 60 | 210 | 90 | 120\nTerm fees | 24 | 12 | 45 | 24 | 30\nDonations | 54 | 21 | 60 | 51 | 60\nGrants | 60 | 54 | 120 | 42 | 55\nMiscellaneous | 12 | 3 | 15 | 3 | 15\nWhich school has the lowest ratio of miscellaneous to term fees?",
+   "options": [
+    "S",
+    "T",
+    "Q",
+    "R"
+   ],
+   "answer": "A",
+   "explanation": "Miscellaneous divided by term fees is P 12/24 = 0.50, Q 3/12 = 0.25, R 15/45 = 0.33, S 3/24 = 0.125 and T 15/30 = 0.50. School S has the smallest ratio.",
+   "section": "Instruction: Questions 56 - 60 are based on the data given in the table below. Answer each of the following questions based on the given data. The table shows the annual income of five schools P, Q, R, S and T in thousands Birr."
+  },
+  {
+   "id": 1402,
+   "old_stem_md5": "95fe62a1318e13d2dd89383e075821df",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 58,
+   "note": "Stored stem lacked the data table; added it to the stem (table read from a warped photo, column totals P 270, Q 150, R 450, S 210, T 280).",
+   "action": "update",
+   "stem": "Table (annual income in thousands Birr):\nSource of income | P | Q | R | S | T\nTuition fees | 120 | 60 | 210 | 90 | 120\nTerm fees | 24 | 12 | 45 | 24 | 30\nDonations | 54 | 21 | 60 | 51 | 60\nGrants | 60 | 54 | 120 | 42 | 55\nMiscellaneous | 12 | 3 | 15 | 3 | 15\nWhat is the average of the income from tuition fees of the five schools?",
+   "options": [
+    "90",
+    "120",
+    "100",
+    "210"
+   ],
+   "answer": "B",
+   "explanation": "Add the five tuition figures: 120 + 60 + 210 + 90 + 120 = 600. Dividing by 5 schools gives 120.",
+   "section": "Instruction: Questions 56 - 60 are based on the data given in the table below. Answer each of the following questions based on the given data. The table shows the annual income of five schools P, Q, R, S and T in thousands Birr."
+  },
+  {
+   "id": 1403,
+   "old_stem_md5": "aa255913f7f89a5e5024ea783e8017ca",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 59,
+   "note": "Stored stem lacked the data table; added it to the stem (table read from a warped photo, column totals P 270, Q 150, R 450, S 210, T 280).",
+   "action": "update",
+   "stem": "Table (annual income in thousands Birr):\nSource of income | P | Q | R | S | T\nTuition fees | 120 | 60 | 210 | 90 | 120\nTerm fees | 24 | 12 | 45 | 24 | 30\nDonations | 54 | 21 | 60 | 51 | 60\nGrants | 60 | 54 | 120 | 42 | 55\nMiscellaneous | 12 | 3 | 15 | 3 | 15\nWhich school has the lowest income from donations and term fees?",
+   "options": [
+    "S",
+    "R",
+    "Q",
+    "T"
+   ],
+   "answer": "C",
+   "explanation": "Donations plus term fees are P 78, Q 33, R 105, S 75 and T 90. School Q has the lowest total.",
+   "section": "Instruction: Questions 56 - 60 are based on the data given in the table below. Answer each of the following questions based on the given data. The table shows the annual income of five schools P, Q, R, S and T in thousands Birr."
+  },
+  {
+   "id": 1404,
+   "old_stem_md5": "71d7e70169d35d6e16fc8707567e161f",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2016,
+   "item_no": 60,
+   "note": "Stored stem lacked the data table; added it to the stem (table read from a warped photo, column totals P 270, Q 150, R 450, S 210, T 280).",
+   "action": "update",
+   "stem": "Table (annual income in thousands Birr):\nSource of income | P | Q | R | S | T\nTuition fees | 120 | 60 | 210 | 90 | 120\nTerm fees | 24 | 12 | 45 | 24 | 30\nDonations | 54 | 21 | 60 | 51 | 60\nGrants | 60 | 54 | 120 | 42 | 55\nMiscellaneous | 12 | 3 | 15 | 3 | 15\nWhich school has the highest percentage of income from grants out of its total income?",
+   "options": [
+    "P",
+    "S",
+    "Q",
+    "T"
+   ],
+   "answer": "C",
+   "explanation": "Grants divided by total income are P 60/270 = 22.2%, Q 54/150 = 36%, S 42/210 = 20% and T 55/280 = 19.6%. School Q has the highest share.",
+   "section": "Instruction: Questions 56 - 60 are based on the data given in the table below. Answer each of the following questions based on the given data. The table shows the annual income of five schools P, Q, R, S and T in thousands Birr."
+  },
+  {
+   "id": 1459,
+   "old_stem_md5": "1009415075295c9660dbb875d1f4615b",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2017,
+   "item_no": 53,
+   "note": "Stored stem lacked the bar graph; bar heights read from a blurred photo as 10, 7, 7, 5, 3 days (they add up to the stated 32 days); added as lines in the stem.",
+   "action": "update",
+   "stem": "Bar graph \"Study Patterns of a Student\" (x-axis: amount of study per day; y-axis: number of days, recorded over 32 days):\n2 hours: 10 days\n4 hours: 7 days\n6 hours: 7 days\n8 hours: 5 days\n10 hours: 3 days\nHow many days did the student study less than 8 hours?",
+   "options": [
+    "12",
+    "6",
+    "24",
+    "18"
+   ],
+   "answer": "C",
+   "explanation": "Days with less than 8 hours are the 2-hour, 4-hour and 6-hour bars: 10 + 7 + 7 = 24. The 8-hour bar (5 days) is not included because it is not less than 8.",
+   "section": "Instructions: For Questions 53 - 55, use the following information and answer each question based on the information therein. The following bar graph shows the data of a students' study pattern recorded for 32 days."
+  },
+  {
+   "id": 1460,
+   "old_stem_md5": "9d537088889fcf5905f827775b8bb2cc",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2017,
+   "item_no": 54,
+   "note": "Stored stem lacked the bar graph; bar heights read from a blurred photo as 10, 7, 7, 5, 3 days (they add up to the stated 32 days); added as lines in the stem.",
+   "action": "update",
+   "stem": "Bar graph \"Study Patterns of a Student\" (x-axis: amount of study per day; y-axis: number of days, recorded over 32 days):\n2 hours: 10 days\n4 hours: 7 days\n6 hours: 7 days\n8 hours: 5 days\n10 hours: 3 days\nWhich time in hours is the median amount of the study?",
+   "options": [
+    "4",
+    "2",
+    "8",
+    "6"
+   ],
+   "answer": "A",
+   "explanation": "With 32 days, the median lies between the 16th and 17th values in order. The first 10 days are 2 hours and the next 7 days (days 11 to 17) are 4 hours, so both middle values are 4 hours.",
+   "section": "Instructions: For Questions 53 - 55, use the following information and answer each question based on the information therein. The following bar graph shows the data of a students' study pattern recorded for 32 days."
+  },
+  {
+   "id": 1461,
+   "old_stem_md5": "879da5c94dde536032651ee8838e0c1a",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2017,
+   "item_no": 55,
+   "note": "Stored stem lacked the bar graph; bar heights read from a blurred photo as 10, 7, 7, 5, 3 days (they add up to the stated 32 days); added as lines in the stem.",
+   "action": "update",
+   "stem": "Bar graph \"Study Patterns of a Student\" (x-axis: amount of study per day; y-axis: number of days, recorded over 32 days):\n2 hours: 10 days\n4 hours: 7 days\n6 hours: 7 days\n8 hours: 5 days\n10 hours: 3 days\nHow many days did the student study more than the average amount of the study?",
+   "options": [
+    "15",
+    "8",
+    "17",
+    "5"
+   ],
+   "answer": "A",
+   "explanation": "Total study is 2(10) + 4(7) + 6(7) + 8(5) + 10(3) = 160 hours over 32 days, so the average is 5 hours. Days above 5 hours are the 6-, 8- and 10-hour bars: 7 + 5 + 3 = 15.",
+   "section": "Instructions: For Questions 53 - 55, use the following information and answer each question based on the information therein. The following bar graph shows the data of a students' study pattern recorded for 32 days."
+  },
+  {
+   "id": 1596,
+   "old_stem_md5": "5ea7c8ee54d904025da6abbe9a6cd0df",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 14,
+   "note": "Stored stem lacked the five numbered statements; added them.",
+   "action": "update",
+   "stem": "Find the two statements that together prove: \"Abeba has black hair.\"\n1: Abeba has long hair.\n2: Almaz has black hair.\n3: Almaz is ten years old.\n4: Abeba's hair is the same colour as Almaz's.\n5: Almaz has short hair.",
+   "options": [
+    "1 & 5",
+    "2 & 3",
+    "1 & 2",
+    "2 & 4"
+   ],
+   "answer": "D",
+   "explanation": "If Almaz has black hair (statement 2) and Abeba's hair is the same colour as Almaz's (statement 4), then Abeba's hair is black. The other statements are about hair length or age, which say nothing about colour.",
+   "section": "Analytical and Logical Reasoning Questions (13-20)"
+  },
+  {
+   "id": 1608,
+   "old_stem_md5": "ab4a2dfbaa4d869013ecf7d2f8a8eadc",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 26,
+   "note": "Stored text and passage match the photo (first sentence: 'There are essentially seven issues associated with human security.'); no change needed.",
+   "action": "update",
+   "stem": "The word essentially in sentence one of the above reading passage implies",
+   "options": [
+    "Banking is business and has nothing to do with human security.",
+    "Human security is comprehensive and includes more issues.",
+    "Human security is limited to the seven issues discussed in the text.",
+    "Neighborly relation in communities is personal security."
+   ],
+   "answer": "B",
+   "explanation": "The first sentence says there are essentially seven issues, meaning the seven main issues listed. This suggests human security is broad and covers many matters, with the seven categories as the main ones. Options A and D are unrelated to the sentence, and C is wrong because the passage does not claim the seven are the only issues.",
+   "section": "Reading Comprehension II (26-30) | Directions: Read the passage carefully and answer questions 26-30. Each question will be based on the information stated or implied in the passage. Then blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 1636,
+   "old_stem_md5": "d9af188f9d56e33ea281203c67551c3f",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 54,
+   "note": "Stored stem was only 'Quantity A | Quantity B'; added the two quantities as printed.",
+   "action": "update",
+   "stem": "Quantity A: The number of two-digit positive integers for which the unit's digit is equal to the tens digit.\nQuantity B: 10",
+   "options": [
+    "The two quantities are equal.",
+    "A relationship cannot be determined",
+    "Quantity A is greater than Quantity B.",
+    "Quantity B is greater than quantity A."
+   ],
+   "answer": "D",
+   "explanation": "The two-digit numbers with equal digits are 11, 22, 33, 44, 55, 66, 77, 88 and 99, which is 9 numbers. Quantity A is 9, which is less than Quantity B = 10.",
+   "section": "Directions: Questions 54 and 55 each consist of two quantities: Quantity A and Quantity B. Compare the two quantities and answer the questions by choosing the alternative that best explains the relationship between the two quantities."
+  },
+  {
+   "id": 1637,
+   "old_stem_md5": "3b4486328086b6ed11c080168de55d0e",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 55,
+   "note": "Stored stem lacked Quantity A and Quantity B; added them.",
+   "action": "update",
+   "stem": "Four people donated money to a charity and the average of four donations was 7000 birr and two of the donations were 9000 birr and 5000 birr.\nQuantity A: The average of the other two donations.\nQuantity B: 7000 birr.",
+   "options": [
+    "The two quantities are equal.",
+    "A relationship cannot be determined.",
+    "Quantity A is greater than Quantity B.",
+    "Quantity B is greater than quantity A."
+   ],
+   "answer": "A",
+   "explanation": "The four donations total 4 x 7000 = 28000 birr. The two known donations add to 14000, so the other two add to 14000 and average 7000. Quantity A equals Quantity B.",
+   "section": "Directions: Questions 54 and 55 each consist of two quantities: Quantity A and Quantity B. Compare the two quantities and answer the questions by choosing the alternative that best explains the relationship between the two quantities."
+  },
+  {
+   "id": 1638,
+   "old_stem_md5": "4a81e97adfff1b49aebeb9f26dbca1af",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 56,
+   "note": "Stored stem lacked Table 1; added it (values read from the photo).",
+   "action": "update",
+   "stem": "Table 1: production of six cement factories (million tonnes), September to January.\nMonth | F1 | F2 | F3 | F4 | F5 | F6\nSeptember | 310 | 180 | 169 | 137 | 140 | 120\nOctober | 318 | 179 | 177 | 162 | 140 | 122\nNovember | 320 | 160 | 188 | 173 | 135 | 139\nDecember | 326 | 167 | 187 | 180 | 146 | 130\nJanuary | 327 | 150 | 185 | 178 | 145 | 128\nIn which month was the total production of cement in all the factories maximum?",
+   "options": [
+    "November",
+    "December",
+    "September",
+    "October"
+   ],
+   "answer": "B",
+   "explanation": "Monthly totals are September 1056, October 1098, November 1115, December 1136 and January 1113. December has the highest total.",
+   "section": "Use the information in Table 1 to answer Questions 56-60."
+  },
+  {
+   "id": 1639,
+   "old_stem_md5": "b8d898b73f17b1164b7b680592f307a8",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 57,
+   "note": "Stored stem lacked Table 1; added it (values read from the photo).",
+   "action": "update",
+   "stem": "Table 1: production of six cement factories (million tonnes), September to January.\nMonth | F1 | F2 | F3 | F4 | F5 | F6\nSeptember | 310 | 180 | 169 | 137 | 140 | 120\nOctober | 318 | 179 | 177 | 162 | 140 | 122\nNovember | 320 | 160 | 188 | 173 | 135 | 139\nDecember | 326 | 167 | 187 | 180 | 146 | 130\nJanuary | 327 | 150 | 185 | 178 | 145 | 128\nIn which month does factory F2 has a contribution of approximately 17% of the total production of the same month?",
+   "options": [
+    "November",
+    "December",
+    "September",
+    "October"
+   ],
+   "answer": "C",
+   "explanation": "F2 share of each month is September 180/1056 = 17.0%, October 16.3%, November 14.4% and December 14.7%. Only September is about 17%.",
+   "section": "Use the information in Table 1 to answer Questions 56-60."
+  },
+  {
+   "id": 1640,
+   "old_stem_md5": "6f897e9e98ef5438c046477b715b34be",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 58,
+   "note": "Stored stem lacked Table 1; added it (values read from the photo).",
+   "action": "update",
+   "stem": "Table 1: production of six cement factories (million tonnes), September to January.\nMonth | F1 | F2 | F3 | F4 | F5 | F6\nSeptember | 310 | 180 | 169 | 137 | 140 | 120\nOctober | 318 | 179 | 177 | 162 | 140 | 122\nNovember | 320 | 160 | 188 | 173 | 135 | 139\nDecember | 326 | 167 | 187 | 180 | 146 | 130\nJanuary | 327 | 150 | 185 | 178 | 145 | 128\nWhich one of the following factories shows continuous increase in production of cement from September to January?",
+   "options": [
+    "F5",
+    "F6",
+    "F1",
+    "F2"
+   ],
+   "answer": "C",
+   "explanation": "F1 rises every month: 310, 318, 320, 326, 327. F2 falls overall, F5 drops in November, and F6 drops in December and January.",
+   "section": "Use the information in Table 1 to answer Questions 56-60."
+  },
+  {
+   "id": 1641,
+   "old_stem_md5": "397a1d5f7b9d0b1698858bf4b1e085b7",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 59,
+   "note": "Stored stem lacked Table 1; added it (values read from the photo).",
+   "action": "update",
+   "stem": "Table 1: production of six cement factories (million tonnes), September to January.\nMonth | F1 | F2 | F3 | F4 | F5 | F6\nSeptember | 310 | 180 | 169 | 137 | 140 | 120\nOctober | 318 | 179 | 177 | 162 | 140 | 122\nNovember | 320 | 160 | 188 | 173 | 135 | 139\nDecember | 326 | 167 | 187 | 180 | 146 | 130\nJanuary | 327 | 150 | 185 | 178 | 145 | 128\nWhich of the following factories has a share of less than 12% from the total production in the given five months?",
+   "options": [
+    "F5",
+    "F6",
+    "F1",
+    "F2"
+   ],
+   "answer": "B",
+   "explanation": "The five-month grand total is 5518. F6 produced 120 + 122 + 139 + 130 + 128 = 639, which is 11.6% of the total. F5 is 12.8%, F2 15.2%, and F1 29.0%, so only F6 is below 12%.",
+   "section": "Use the information in Table 1 to answer Questions 56-60."
+  },
+  {
+   "id": 1642,
+   "old_stem_md5": "dc4b1f4afe680a3bbe43d90ee1fe510a",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 60,
+   "note": "Stored stem lacked Table 1; added it (values read from the photo).",
+   "action": "update",
+   "stem": "Table 1: production of six cement factories (million tonnes), September to January.\nMonth | F1 | F2 | F3 | F4 | F5 | F6\nSeptember | 310 | 180 | 169 | 137 | 140 | 120\nOctober | 318 | 179 | 177 | 162 | 140 | 122\nNovember | 320 | 160 | 188 | 173 | 135 | 139\nDecember | 326 | 167 | 187 | 180 | 146 | 130\nJanuary | 327 | 150 | 185 | 178 | 145 | 128\nIn which month was the total production of all the factories minimum?",
+   "options": [
+    "November",
+    "December",
+    "September",
+    "October"
+   ],
+   "answer": "C",
+   "explanation": "September total is 1056, lower than October 1098, November 1115 and December 1136. September is the minimum among the options.",
+   "section": "Use the information in Table 1 to answer Questions 56-60."
+  },
+  {
+   "id": 1799,
+   "old_stem_md5": "8a1ca15b6a29bd4b435d503cd9cd2af1",
+   "subject": "biology",
+   "year_ec": 2016,
+   "item_no": 57,
+   "note": "The six-item list was missing from the stored stem and the question line 'From the above list, which numbers indicate only organic molecules?' was missing; both added.",
+   "action": "update",
+   "stem": "This item is based on the following list of biochemical molecules.\n1. Carbon dioxide\n2. Glycine\n3. Calcium carbonate\n4. Linoleic acid\n5. Water\n6. Lactic acid\nFrom the above list, which numbers indicate only organic molecules?",
+   "options": [
+    "2, 4 and 6",
+    "1, 3 and 4",
+    "4, 5 and 6",
+    "1, 2 and 3"
+   ],
+   "answer": "A",
+   "explanation": "Organic molecules are carbon compounds built on carbon-hydrogen frameworks, such as amino acids and fatty acids. Glycine (2), linoleic acid (4) and lactic acid (6) all fit. Carbon dioxide (1) and calcium carbonate (3) are classed as inorganic carbon compounds, and water (5) contains no carbon."
+  },
+  {
+   "id": 1801,
+   "old_stem_md5": "69e5e7e863608b5fe8312b81d5ce2b83",
+   "subject": "biology",
+   "year_ec": 2016,
+   "item_no": 59,
+   "note": "The three listed functions and the question line were missing from the stored stem; added.",
+   "action": "update",
+   "stem": "This item is based on the following list of the importance of organic molecules.\n- Membrane channels\n- Thermal insulation\n- Energy storage\nWhich of the following list of organic molecules correctly matches the above functions respectively?",
+   "options": [
+    "Proteins, lipids, carbohydrates",
+    "Lipids, proteins, carbohydrates",
+    "Proteins, carbohydrates, lipids",
+    "Carbohydrates, lipids, proteins"
+   ],
+   "answer": "A",
+   "explanation": "Membrane channels are made of proteins. Thermal insulation is provided by lipids, for example the fat layer under the skin. Carbohydrates such as starch and glycogen are the main short-term energy store. The other options assign these three functions to the wrong molecule types."
+  },
+  {
+   "id": 1804,
+   "old_stem_md5": "dec8798ba2d99714f89ee4309ea52fa2",
+   "subject": "biology",
+   "year_ec": 2016,
+   "item_no": 62,
+   "note": "The four notes I to IV and the question line were missing from the stored stem; added.",
+   "action": "update",
+   "stem": "This item is based on the following observations, hypothesis and procedures written on a student note book.\nI. Some plants in a maize farm showed wilting.\nII. Two groups of maize plants were set aside; one was treated with fungicide and another left untreated.\nIII. The wilt might be caused by fungal infection.\nIV. Treated plants recovered from the wilt while untreated ones didn't.\nAccording to the steps of the scientific method, which of the above notes is correctly ordered?",
+   "options": [
+    "III, II, I, IV",
+    "IV, I, II, III",
+    "II, I, III, IV",
+    "I, III, II, IV"
+   ],
+   "answer": "D",
+   "explanation": "The scientific method starts with an observation (I, the wilting). A hypothesis is then proposed to explain it (III, fungal infection). The hypothesis is tested with a controlled experiment (II, treated and untreated groups), and the result is recorded (IV). So the order is I, III, II, IV."
+  },
+  {
+   "id": 1848,
+   "old_stem_md5": "9e33d907a776f0db9b897cb4c76a9a4d",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 6,
+   "note": "The exponent digit of the rate constant is blurred in the photo (a minus sign and an unreadable digit); the stored 10^-3 gives 0.36 M, which is not an option, while 10^-2 gives 0.13 M (option D), so I used 10^-2.",
+   "action": "update",
+   "stem": "The reaction X \\(\\rightarrow\\) products is second order in X and has a rate constant of \\(3.5\\times 10^{-2}\\text{ M}^{-1}\\text{s}^{-1}\\). If the reaction mixture is initially \\(0.45\\text{ M}\\) in X, what is the concentration of X after 155 seconds?",
+   "options": [
+    "\\(0.76\\text{ M}\\)",
+    "\\(0.67\\text{ M}\\)",
+    "\\(0.01\\text{ M}\\)",
+    "\\(0.13\\text{ M}\\)"
+   ],
+   "answer": "D",
+   "explanation": "For a second-order reaction in X, \\(1/[X] = 1/[X]_0 + kt\\). With \\([X]_0 = 0.45\\text{ M}\\), \\(k = 3.5\\times10^{-2}\\text{ M}^{-1}\\text{s}^{-1}\\) and \\(t = 155\\text{ s}\\), \\(1/[X] = 2.22 + 5.43 = 7.65\\text{ M}^{-1}\\), so \\([X] = 0.13\\text{ M}\\). The other options do not satisfy this equation."
+  },
+  {
+   "id": 1860,
+   "old_stem_md5": "4fda79ed394aaad01e9f7c585293a60e",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 18,
+   "note": "The five data lines were missing from the stored stem and are now added.",
+   "action": "update",
+   "stem": "From the given data calculate the enthalpy change during the formation of the ionic compound cesium fluoride, CsF(s)\n- Sublimation energy of Cs(s) = 77 kJ/mol\n- Bond energy of F\\(_2\\)(g) = 159 kJ/mol\n- Ionization energy of Cs(g) = 376 kJ/mol\n- Electron affinity of F(g) = -328 kJ/mol\n- Lattice energy of CsF(s) = -756 kJ/mol",
+   "options": [
+    "-551.5 kJ/mol",
+    "-712.3 kJ/mol",
+    "-474.1 kJ/mol",
+    "-632.9 kJ/mol"
+   ],
+   "answer": "A",
+   "explanation": "Use a Born-Haber cycle: add the energy to vaporise Cs (77), to break half a mole of F2 into atoms (159/2 = 79.5), to ionise Cs (376), the electron affinity of F (-328) and the lattice energy (-756). The sum is 77 + 79.5 + 376 - 328 - 756 = -551.5 kJ/mol. Using the full 159 kJ instead of half would give the wrong value, because only one mole of F atoms is needed per CsF."
+  },
+  {
+   "id": 1865,
+   "old_stem_md5": "753da2a9c926150336ff9eb165c78137",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 23,
+   "note": "Stored text matches the photo; the exact result is 11.8 atm and 12.2 atm is the nearest option (it results from rounding the molar mass to 60 g/mol).",
+   "action": "update",
+   "stem": "What is the osmotic pressure of a solution containing \\(1.50\\text{ g}\\) ethylene glycol (\\(\\text{C}_2\\text{H}_6\\text{O}_2\\)) in \\(50.0\\text{ mL}\\) of solution at \\(25\\ ^\\circ\\text{C}\\)? (\\(\\text{R}=0.082\\text{ L.atm/mol.K}\\))",
+   "options": [
+    "\\(24.4\\text{ atm}\\)",
+    "\\(12.2\\text{ atm}\\)",
+    "\\(6.12\\text{ atm}\\)",
+    "\\(48.8\\text{ atm}\\)"
+   ],
+   "answer": "B",
+   "explanation": "Osmotic pressure is \\(\\Pi = MRT\\). The molar mass of ethylene glycol is about 62 g/mol, so 1.50 g is 0.0242 mol and the molarity in 0.0500 L is 0.483 M. With T = 298 K, \\(\\Pi = 0.483 \\times 0.082 \\times 298 \\approx 11.8\\) atm, so the closest option is 12.2 atm. The other options are about double or half this value."
+  },
+  {
+   "id": 1883,
+   "old_stem_md5": "16c0818333978b30bd57800653b77d78",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 41,
+   "note": "The formula was garbled in the stored stem (CH\\(_{3CONH}\\)\\(_2\\)); corrected to CH3CONH2. The options are loosely worded, so D is the best match rather than a precise one (strictly the bond is N-H...O).",
+   "action": "update",
+   "stem": "In compound given CH\\(_3\\)CONH\\(_2\\), hydrogen bond is exist between",
+   "options": [
+    "carbon and oxygen.",
+    "oxygen and nitrogen.",
+    "carbon and hydrogen.",
+    "nitrogen and hydrogen."
+   ],
+   "answer": "D",
+   "explanation": "A hydrogen bond forms when a hydrogen atom attached to a very electronegative atom (N, O or F) is attracted to a lone pair on another such atom. In acetamide the hydrogens are attached to nitrogen in the N-H bonds, so the nitrogen and hydrogen pair is the one involved. Carbon-oxygen and carbon-hydrogen pairs do not take part, and oxygen and nitrogen alone do not form a hydrogen bond without the hydrogen."
+  },
+  {
+   "id": 1891,
+   "old_stem_md5": "d9796a21b7f376f720dfd99cbd2f67a1",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 49,
+   "note": "Stored text matches the photo; no option is perfectly worded (A is loose because a move between states does involve energy change), so A is chosen as the best of four.",
+   "action": "update",
+   "stem": "Which of the following statements is correct according to Bohr's postulates?",
+   "options": [
+    "The electron in hydrogen atom moves to another stationary state without absorbing or emitting energy.",
+    "The model failed to explain the spectrum of radiation emitted by hydrogen atom in gas-discharge tube.",
+    "The hydrogen atom emits energy when its electron jumps from the first orbit to the second.",
+    "The hydrogen atom absorbs energy when its electron moves from the second orbit to the first."
+   ],
+   "answer": "A",
+   "explanation": "In Bohr's model an electron stays in a fixed stationary orbit without radiating energy. Moving to a higher orbit needs energy to be absorbed and moving to a lower orbit releases energy, so the statements in C and D have the directions reversed. Bohr's model did explain the line spectrum of hydrogen, so B is false. Option A is the closest to the postulate that electrons in stationary states do not emit energy."
+  },
+  {
+   "id": 2362,
+   "old_stem_md5": "bc52ebee7c218b8982e3374e24c0f830",
+   "subject": "geography",
+   "year_ec": 2017,
+   "item_no": 95,
+   "note": "Stored stem omitted the table it depends on; added it to the stem (section heading for items 94-95 is the climatic data table).",
+   "action": "update",
+   "stem": "Using the table below (station K, temperature in °C by month: J 31, F 32, M 32, A 30, M 29, J 30, J 29, A 29, S 30, O 29, N 28, D 30; rainfall in mm: J 2, F 1, M 19, A 110, M 46, J 2, J 1, A 1, S 2, O 87, N 79, D 15), during which month does the station 'K' have the lowest average temperature record?",
+   "options": [
+    "March",
+    "November",
+    "May",
+    "February"
+   ],
+   "answer": "B",
+   "explanation": "The table gives the average temperature of station K for each month. The lowest value is 28 degrees Celsius, recorded in November. February and March are 32, and May is 29.",
+   "section": "QUESTIONS 94 AND 95 ARE BASED ON THE CLIMATIC DATA OF A HYPOTHETICAL REGION GIVEN IN THE TABLE BELOW. THESE QUESTIONS SHOULD BE DONE ONLY BY NON-BLIND CANDIDATES."
+  },
+  {
+   "id": 2522,
+   "old_stem_md5": "115b9c7558842ba6dcc897ea29b90722",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 48,
+   "note": "Stored stem lacked the table; added it (values read from a small photo and matching the page text).",
+   "action": "update",
+   "stem": "Table: percentage distribution of the population of six towns by poverty line and by sex (M:F = males to females).\nTown | % of population below poverty line | Below poverty line M:F | Above poverty line M:F\nA | 16 | 4:3 | 3:2\nB | 18 | 3:4 | 5:7\nC | 26 | 2:3 | 4:5\nD | 28 | 5:6 | 1:2\nE | 12.5 | 3:2 | 6:5\nF | 36 | 4:5 | 2:3\nWhat will be the number of females below poverty line in town C if the population of town C is 5000?",
+   "options": [
+    "785",
+    "780",
+    "875",
+    "870"
+   ],
+   "answer": "B",
+   "explanation": "Below the poverty line in town C: 26% of 5000 = 1300 people. Females are 3 of every 5 (ratio 2:3), so 1300 x 3/5 = 780.",
+   "section": "Questions 48-52 are based on the table below, which gives the percentage istribution of the population of six towns A, B, C, D, E and F on the basis of poverty line and also on the basis of sex."
+  },
+  {
+   "id": 2523,
+   "old_stem_md5": "d652bd9f0b23eeb1cd6c4bc9ad1fb353",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 49,
+   "note": "Stored stem lacked the table; added it (values read from a small photo and matching the page text).",
+   "action": "update",
+   "stem": "Table: percentage distribution of the population of six towns by poverty line and by sex (M:F = males to females).\nTown | % of population below poverty line | Below poverty line M:F | Above poverty line M:F\nA | 16 | 4:3 | 3:2\nB | 18 | 3:4 | 5:7\nC | 26 | 2:3 | 4:5\nD | 28 | 5:6 | 1:2\nE | 12.5 | 3:2 | 6:5\nF | 36 | 4:5 | 2:3\nWhat will be the approximate number of females above poverty line in town A if it is known that the population of town A is 4400?",
+   "options": [
+    "1487",
+    "1484",
+    "1578",
+    "1478"
+   ],
+   "answer": "D",
+   "explanation": "Above the poverty line in town A: 84% of 4400 = 3696 people. Females are 2 of every 5 (ratio 3:2), so 3696 x 2/5 = 1478.4, about 1478.",
+   "section": "Questions 48-52 are based on the table below, which gives the percentage istribution of the population of six towns A, B, C, D, E and F on the basis of poverty line and also on the basis of sex."
+  },
+  {
+   "id": 2524,
+   "old_stem_md5": "e525f5e2c1d6c4154fbf9083b0be1b3e",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 50,
+   "note": "Stored stem lacked the table; added it (values read from a small photo and matching the page text).",
+   "action": "update",
+   "stem": "Table: percentage distribution of the population of six towns by poverty line and by sex (M:F = males to females).\nTown | % of population below poverty line | Below poverty line M:F | Above poverty line M:F\nA | 16 | 4:3 | 3:2\nB | 18 | 3:4 | 5:7\nC | 26 | 2:3 | 4:5\nD | 28 | 5:6 | 1:2\nE | 12.5 | 3:2 | 6:5\nF | 36 | 4:5 | 2:3\nIf the male population above poverty line for town B is 4100, then what is the total population of town B?",
+   "options": [
+    "12000",
+    "14000",
+    "13000",
+    "12500"
+   ],
+   "answer": "A",
+   "explanation": "In town B, 82% are above the line and males are 5 of 12 of them, so males above the line are 0.82 x 5/12 = 0.34167 of the population. 4100 / 0.34167 = 12000.",
+   "section": "Questions 48-52 are based on the table below, which gives the percentage istribution of the population of six towns A, B, C, D, E and F on the basis of poverty line and also on the basis of sex."
+  },
+  {
+   "id": 2525,
+   "old_stem_md5": "a7db1b52b732c7da7808a4efba7583cf",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 51,
+   "note": "Stored stem lacked the table; added it (values read from a small photo and matching the page text).",
+   "action": "update",
+   "stem": "Table: percentage distribution of the population of six towns by poverty line and by sex (M:F = males to females).\nTown | % of population below poverty line | Below poverty line M:F | Above poverty line M:F\nA | 16 | 4:3 | 3:2\nB | 18 | 3:4 | 5:7\nC | 26 | 2:3 | 4:5\nD | 28 | 5:6 | 1:2\nE | 12.5 | 3:2 | 6:5\nF | 36 | 4:5 | 2:3\nIf the male population below poverty line for town F is 2000, then what is the population of females above poverty line in that town?",
+   "options": [
+    "3900",
+    "4200",
+    "4800",
+    "3800"
+   ],
+   "answer": "C",
+   "explanation": "In town F, 36% are below the line and males are 4 of 9 of them, so males below the line are 0.36 x 4/9 = 0.16 of the population. The population is 2000 / 0.16 = 12500. Above the line are 64%, i.e. 8000, and females are 3 of 5 of them (ratio 2:3), giving 4800.",
+   "section": "Questions 48-52 are based on the table below, which gives the percentage istribution of the population of six towns A, B, C, D, E and F on the basis of poverty line and also on the basis of sex."
+  },
+  {
+   "id": 2526,
+   "old_stem_md5": "62be83b14f67ba5203d24249ba20f1ee",
+   "subject": "scholastic_aptitude_test",
+   "year_ec": 2014,
+   "item_no": 52,
+   "note": "Stored stem lacked the table; added it (values read from a small photo and matching the page text).",
+   "action": "update",
+   "stem": "Table: percentage distribution of the population of six towns by poverty line and by sex (M:F = males to females).\nTown | % of population below poverty line | Below poverty line M:F | Above poverty line M:F\nA | 16 | 4:3 | 3:2\nB | 18 | 3:4 | 5:7\nC | 26 | 2:3 | 4:5\nD | 28 | 5:6 | 1:2\nE | 12.5 | 3:2 | 6:5\nF | 36 | 4:5 | 2:3\nIf the population of males below poverty line for town C is 624 and that for town E is 675, then the total population of town C and E are in the ratio:",
+   "options": [
+    "2:3",
+    "3:4",
+    "3:5",
+    "2:5"
+   ],
+   "answer": "A",
+   "explanation": "Town C: males below the line are 0.26 x 2/5 = 0.104 of the population, so the population is 624 / 0.104 = 6000. Town E: 0.125 x 3/5 = 0.075, so the population is 675 / 0.075 = 9000. The ratio 6000 : 9000 is 2:3.",
+   "section": "Questions 48-52 are based on the table below, which gives the percentage istribution of the population of six towns A, B, C, D, E and F on the basis of poverty line and also on the basis of sex."
+  },
+  {
+   "id": 2540,
+   "old_stem_md5": "b754f32c08e491df2df5ea1b6a0cb1a1",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 6,
+   "note": "Stored stem held only sentence a; added b, c, d. Options match the print.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. You can use it to talk with your friends or family, for example.\nb. A mobile phone is a very useful device to get connected with others.\nc. A mobile phone call can be made in so many ways.\nd. These days, everyone has a mobile phone.",
+   "options": [
+    "b d a c",
+    "c a b d",
+    "d c a b",
+    "a d b c"
+   ],
+   "answer": "A",
+   "explanation": "Sentence b introduces the mobile phone and its use. Sentence d adds that everyone has one, and a gives an example of use (\"it\" is the phone). Sentence c ends by saying calls can be made in many ways. The other options start with a sentence that needs earlier context.",
+   "section": "Section Three: Paragraph Coherence | Directions: When you put in the correct order, sentences a-d in each of items from 6 -9 make up a complete paragraph. From the alternatives given in each case, choose the letter that contains the correct order of the sentences and blacken the corresponding letter provided in the answer"
+  },
+  {
+   "id": 2541,
+   "old_stem_md5": "0800321233246cc162c174fef599dced",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 7,
+   "note": "Stored stem held only sentence a; added b, c, d. Options match the print.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. The first thing you need is egg.\nb. Omelet is one of my most favorite food items.\nc. It is one of the easiest things to do in the kitchen.\nd. Today, I will show you how to make an omelet.",
+   "options": [
+    "d c a b",
+    "c a d b",
+    "b c d a",
+    "b d c a"
+   ],
+   "answer": "D",
+   "explanation": "The paragraph begins by naming omelet as a favorite food (b). Then the speaker says what will be shown today (d), notes it is easy (c), and begins the steps with the first thing needed (a).",
+   "section": "Section Three: Paragraph Coherence | Directions: When you put in the correct order, sentences a-d in each of items from 6 -9 make up a complete paragraph. From the alternatives given in each case, choose the letter that contains the correct order of the sentences and blacken the corresponding letter provided in the answer"
+  },
+  {
+   "id": 2542,
+   "old_stem_md5": "5698814acb1a66679b9d4b76014b0f23",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 8,
+   "note": "Stored stem held only sentence a; added b, c, d. Options match the print.",
+   "action": "update",
+   "stem": "Put the sentences in the correct order.\na. Schools help us to be consistent, punctual, and obedient.\nb. In short, we learn how to be better people in schools.\nc. For example, we learn how to read and write in schools.\nd. School is the place where we learn new things",
+   "options": [
+    "b d c a",
+    "d c a b",
+    "c a d b",
+    "d b a c"
+   ],
+   "answer": "B",
+   "explanation": "Sentence d is the general topic. Sentence c gives an example (\"For example\"), a adds another benefit, and b closes the paragraph with \"In short\". The options starting with b or c cannot be right because \"In short\" and \"For example\" need earlier sentences.",
+   "section": "Section Three: Paragraph Coherence | Directions: When you put in the correct order, sentences a-d in each of items from 6 -9 make up a complete paragraph. From the alternatives given in each case, choose the letter that contains the correct order of the sentences and blacken the corresponding letter provided in the answer"
+  },
+  {
+   "id": 2556,
+   "old_stem_md5": "e5fec7248be34f441f4b949b839b5b43",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 22,
+   "note": "Stored stem omitted the Student's reply printed below the blank; added it.",
+   "action": "update",
+   "stem": "Teacher: ______?\nStudent: Yes. Horses, mules and donkeys are the main ones. There are also 'Bajaj' and motor cycles in some areas of the village.",
+   "options": [
+    "Are Bajaj and motor cycles used for transportation in your village",
+    "What are the means of transportation in your village",
+    "Are horse and mules used for transportation in your village",
+    "Can you tell us the means of transportation in your village"
+   ],
+   "answer": "D",
+   "explanation": "The student begins with \"Yes\", so the teacher asked a yes/no question, and then lists all the means of transport. D is a polite request to list the means, which the list answers fully. A and C each name only one kind of transport, while the reply lists several. B is a wh-question and cannot be answered with \"Yes\".",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2557,
+   "old_stem_md5": "1657794bba588969c5605452cadcb54a",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 23,
+   "note": "Stored stem omitted Misrak's reply printed below the blank; added it.",
+   "action": "update",
+   "stem": "Samson: ______\nMisrak: Correct. He has enormous musical talent.",
+   "options": [
+    "If I were him, I wouldn't study music.",
+    "If I were him, I'd study music further.",
+    "What does he study?",
+    "Why does he study music?"
+   ],
+   "answer": "B",
+   "explanation": "Misrak says \"Correct\", agreeing with an opinion, and adds the reason that he has great musical talent. Only B is an opinion that talent supports: he should study music further. A is opposite to the reason, and C and D are questions that \"Correct\" cannot answer.",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2571,
+   "old_stem_md5": "7f11bd72ab656cc34f794dfc2b24703c",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 37,
+   "note": "Stored stem omitted the Friend's second sentence printed after the blank; added it.",
+   "action": "update",
+   "stem": "You: I'm going to sell my car. What's your advice?\nFriend: I ______. The price of used cars has tremendously declined.",
+   "options": [
+    "don't care",
+    "agree",
+    "argue",
+    "disagree"
+   ],
+   "answer": "D",
+   "explanation": "The friend gives a reason against selling now: used car prices have fallen a lot, so selling would lose money. That reason supports disagreeing with the plan. \"Agree\" would not be followed by this warning, and \"don't care\" does not fit giving a reason.",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2574,
+   "old_stem_md5": "fd33eaa566dbfb8e3d76c5cc788d3b27",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 40,
+   "note": "Stored stem omitted the line 'You: Not exactly, but I think, it ______'; added it. B is also arguable.",
+   "action": "update",
+   "stem": "Friend: Can you guess where this huge soup mug was made?\nYou: Not exactly, but I think it ______.",
+   "options": [
+    "could have been made in Spain",
+    "was probably made in Spain",
+    "must have been made in Spain",
+    "was made in Spain"
+   ],
+   "answer": "A",
+   "explanation": "The speaker is only guessing (\"not exactly\"), so a modal of possibility fits: \"could have been made\". \"Must have been\" expresses strong certainty and \"was made\" states a fact, both unlike a guess. \"Was probably made\" is possible but doubles the hedge after \"I think\".",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2575,
+   "old_stem_md5": "f1322d014edcec9b5d92e8a643c0df55",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 41,
+   "note": "Stored stem omitted the friend's final reply printed after the blank; added it.",
+   "action": "update",
+   "stem": "Friend: We haven't met Blen over the last six weeks, have we?\nYou: No. ______\nFriend: Good idea! That's exactly what I have in mind.",
+   "options": [
+    "Perhaps we could ask her for dinner this evening.",
+    "Does she have a very tight work schedule?",
+    "I met her last Saturday at the cinema.",
+    "Blen is your best friend, isn't she?"
+   ],
+   "answer": "A",
+   "explanation": "The friend replies \"Good idea!\", so the missing line must be a suggestion. Only A suggests something to do (invite Blen to dinner). B and D are questions and C contradicts \"No\".",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2576,
+   "old_stem_md5": "61d21a2073f3b7623c9246944afad812",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 42,
+   "note": "Photo matches stored text (speaker label 'Samrawit' and final full stop added to the stem). The best option is a judgement.",
+   "action": "update",
+   "stem": "Bezawit: When do you wash your clothes? I think you haven't time in the afternoon.\nSamrawit: ______.",
+   "options": [
+    "I think it is too cold to wash clothes",
+    "I have washed it when the sun rises",
+    "I will have washed it by the evening",
+    "It is not time to wash clothes"
+   ],
+   "answer": "C",
+   "explanation": "The answer should say when the washing is done, in a correct tense. C uses the future perfect (\"will have washed ... by the evening\") correctly to say the job will be finished by a given time. B mixes a present perfect with a habit (\"when the sun rises\"), A and D do not answer when.",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. For each of the blank spaces, four alternative answers A-D are given. Choose from the alternatives that is most appropriate to complete the dialogue and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2603,
+   "old_stem_md5": "d6c4862dea9b7c4ff3a07001a71458e6",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 69,
+   "note": "Photo matches stored text. Foster and sponsor are both defensible, so the answer is a judgement.",
+   "action": "update",
+   "stem": "Worldwide, a large number of organizations ______ children who have lost their parents in death.",
+   "options": [
+    "foster",
+    "respect",
+    "offer",
+    "sponsor"
+   ],
+   "answer": "D",
+   "explanation": "Organizations that help orphans usually pay for their food, schooling and care, which is what \"sponsor\" means. \"Respect\" and \"offer\" do not fit with children as the object. \"Foster\" means to raise a child in a family home, which organizations do less often.",
+   "section": "Directions: Items 67-74 are incomplete. There are four alternative words, A-D, given below each sentence. Choose the word that best completes the sentence and blacken the letter of your choice on the separate answer sheet provided."
+  },
+  {
+   "id": 2697,
+   "old_stem_md5": "2a3d0e6b0040d0c06fc12ca58006b79b",
+   "subject": "biology",
+   "year_ec": 2014,
+   "item_no": 43,
+   "note": "Stored stem lacked the four student lists and the final question; added from the photo.",
+   "action": "update",
+   "stem": "Four students wanted to conduct chemical tests on unknown food particles and used the following chemicals and materials.\nStudent A: Test tubes and biuret solution\nStudent B: Test tubes, ethanol, water, filter paper\nStudent C: Test tubes, benedict's solution, water bath\nStudent D: Test tubes and iodine solution\nWhich of the above students planned a test for lipids?",
+   "options": [
+    "Student B",
+    "Student D",
+    "Student C",
+    "Student A"
+   ],
+   "answer": "A",
+   "explanation": "The emulsion test for lipids dissolves the food in ethanol and then pours the solution into water, and a cloudy white emulsion shows fat is present. Filter paper can also be used for the grease-spot test, so Student B has the lipid test. Biuret tests protein, Benedict's tests reducing sugar and iodine tests starch."
+  },
+  {
+   "id": 2699,
+   "old_stem_md5": "b19234f2ff736c891b37ef4fa1878e25",
+   "subject": "biology",
+   "year_ec": 2014,
+   "item_no": 45,
+   "note": "Stored stem lacked the three numbered reaction types; added from the photo.",
+   "action": "update",
+   "stem": "The following are reaction types catalyzed by different classes of enzymes.\n1. Transfering hydrogen and oxygen atoms\n2. Changing of the molecular form of the substrate\n3. Joining of two molecules by the formation of new bonds\nWhich classes of enzymes catalyze the above reactions according to their consecutive order?",
+   "options": [
+    "Transferases, hydrolases, lyases",
+    "Oxidoreductases, isomerases, ligases",
+    "Oxidoreductases, hydrolases, lyases",
+    "Transferases, isomerases, ligases"
+   ],
+   "answer": "B",
+   "explanation": "Moving hydrogen or oxygen atoms between molecules is oxidation-reduction, done by oxidoreductases. Changing the molecular form of a substrate is done by isomerases. Joining two molecules with a new bond, using energy, is done by ligases. Hydrolases split molecules with water and lyases remove groups without water, so they do not fit."
+  },
+  {
+   "id": 2709,
+   "old_stem_md5": "e93660d61916da8668d83c369f6f8ea4",
+   "subject": "biology",
+   "year_ec": 2014,
+   "item_no": 55,
+   "note": "Stored stem lacked the four numbered statements; added from the photo.",
+   "action": "update",
+   "stem": "Consider the following statements.\nI. Genetically determined and common to all members of the species.\nII. The behavior may be modified by new experiences.\nIII. Behavior is fully functional at the first attempt.\nIV. Generally there is no modification of the behavior.\nWhich numbers describe innate and learned behaviors?",
+   "options": [
+    "Innate: III, IV and Learned: I, II",
+    "Innate: I, II and Learned: III, IV",
+    "Innate: II, III, IV and Learned: I",
+    "Innate: I, III, IV and Learned: II"
+   ],
+   "answer": "D",
+   "explanation": "Innate behavior is inherited, shared by the whole species, works fully the first time and is not changed by experience, which are statements I, III and IV. Learned behavior is changed by new experiences, which is statement II. Only the last option puts them this way."
+  },
+  {
+   "id": 2711,
+   "old_stem_md5": "1ddcebe85e3c9035878bdf32dd168cab",
+   "subject": "biology",
+   "year_ec": 2014,
+   "item_no": 57,
+   "note": "Stored stem lacked the reaction line and the question sentence; added from the photo.",
+   "action": "update",
+   "stem": "Consider the following reaction.\nReactant A + Reactant B + Enzyme -> Intermediate -> Product AB + Enzyme\nAt which point are the chemical bonds weakened? At the:",
+   "options": [
+    "intermediate",
+    "reactant A",
+    "reactant B",
+    "product AB"
+   ],
+   "answer": "A",
+   "explanation": "An enzyme binds the reactants into an enzyme-substrate complex, the intermediate. In that complex the enzyme strains the substrate bonds, which lowers the activation energy. The free reactants have not yet bound the enzyme, and the product has already been released with its new bond formed."
+  },
+  {
+   "id": 2784,
+   "old_stem_md5": "89861373c05e84209cddd2234e39ba4d",
+   "subject": "chemistry",
+   "year_ec": 2014,
+   "item_no": 36,
+   "note": "Text matches the photo; only the equation arrow was reformatted.",
+   "action": "update",
+   "stem": "What is the mole ratio of oxygen gas to carbon dioxide gas in the following reaction?\nC3H8 (g) + 5O2 (g) -> 3CO2 (g) + 4H2O (l)",
+   "options": [
+    "2 mole oxygen gas to 3 mole carbon dioxide",
+    "7 mole oxygen gas to 5 mole carbon dioxide",
+    "10 mole oxygen gas to 6 mole carbon dioxide",
+    "5 mole oxygen gas to 3 mole carbon dioxide"
+   ],
+   "answer": "D",
+   "explanation": "The balanced equation shows 5 mol of O2 reacting for every 3 mol of CO2 formed, so the ratio is 5 to 3. The other options come from the wrong coefficients or from doubling only one of them."
+  },
+  {
+   "id": 2917,
+   "old_stem_md5": "7c2de77150aacd0ade743b05b55aa5a4",
+   "subject": "mathematics",
+   "year_ec": 2014,
+   "item_no": 57,
+   "note": "Option A is printed (3, 1) in the photo (stored text said (5, 1)); the photo is low resolution so this reading is medium confidence.",
+   "action": "update",
+   "stem": "Consider the points A(-2, 1), B(3, 0), C(3, -1) and D(1, 1) in xy-plane. If \\( u = \\vec{AB} \\) and \\( v = \\vec{CD} \\), then which one of the following is equal to \\( u + v \\)?",
+   "options": [
+    "(3, 1)",
+    "(-7, 3)",
+    "(-3, 1)",
+    "(7, -3)"
+   ],
+   "answer": "A",
+   "explanation": "The vector \\( \\vec{AB} = B - A = (3-(-2),\\, 0-1) = (5, -1) \\) and \\( \\vec{CD} = D - C = (1-3,\\, 1-(-1)) = (-2, 2) \\). Their sum is \\( (3, 1) \\). The other options come from subtracting points in the wrong order or adding the points themselves."
+  },
+  {
+   "id": 2938,
+   "old_stem_md5": "c55deda8af59b2d21a8732cd8fafe2fb",
+   "subject": "mathematics",
+   "year_ec": 2014,
+   "item_no": 13,
+   "note": "Stored text matches the photo, including the printed duplicate 'y > 2x + 1' in option C; no figure accompanies the item.",
+   "action": "update",
+   "stem": "Which one of the following statements is NOT true about the graph of the given linear inequality?",
+   "options": [
+    "The graph of the linear inequality \\( y > 2x - 1 \\) contains all points of the line \\( y = 2x \\)",
+    "The graph of the linear inequality \\( y \\le 2x + 1 \\) is below the line \\( y = x \\) on the interval \\( (-\\infty, -1) \\)",
+    "The graph of the linear inequality \\( y > 2x + 1 \\) \\( y > 2x + 1 \\) contains no points of the line \\( y = 2x - 3 \\)",
+    "The graph of the linear inequality \\( y \\le x - 1 \\) is above the line \\( y = 2x \\) on the interval \\( (-\\infty, -1) \\)"
+   ],
+   "answer": "D",
+   "explanation": "Statement A is true because every point \\( (x, 2x) \\) satisfies \\( 2x > 2x - 1 \\). Statement B is true because for \\( x < -1 \\) we have \\( 2x + 1 < x \\). Statement C is true because \\( 2x - 3 > 2x + 1 \\) is never satisfied. Statement D is false because the region \\( y \\le x - 1 \\) extends below the line \\( y = x - 1 \\), so it also contains points below \\( y = 2x \\)."
+  },
+  {
+   "id": 2969,
+   "old_stem_md5": "c8fe03462daf8900db944515af6dcc9f",
+   "subject": "mathematics",
+   "year_ec": 2014,
+   "item_no": 44,
+   "note": "Stored text matches the photo; options B and C differ only in whether the interval includes -1, and B (the domain of f) is chosen, so medium confidence.",
+   "action": "update",
+   "stem": "Let \\( f(x) = 2\\sqrt{x+1} \\). Which one of the following indicates the interval and its derivative of f respectively?",
+   "options": [
+    "\\( [0, \\infty) \\), \\( (x+1)^{3/2} \\)",
+    "\\( [-1, \\infty) \\), \\( \\dfrac{1}{\\sqrt{x+1}} \\)",
+    "\\( (-1, \\infty) \\), \\( \\dfrac{1}{\\sqrt{x+1}} \\)",
+    "\\( (-\\infty, -1) \\), \\( (x+1)^{-3/2} \\)"
+   ],
+   "answer": "B",
+   "explanation": "The function \\( 2\\sqrt{x+1} \\) is defined when \\( x + 1 \\ge 0 \\), so its interval (domain) is \\( [-1, \\infty) \\). Its derivative is \\( 2\\cdot\\frac{1}{2}(x+1)^{-1/2} = \\frac{1}{\\sqrt{x+1}} \\). Options A and D give the wrong domain and the wrong power, and option C gives the open interval where the derivative exists rather than the domain of f."
+  },
+  {
+   "id": 2984,
+   "old_stem_md5": "cd75378e79fb89264a1ba901a4a855c7",
+   "subject": "mathematics",
+   "year_ec": 2014,
+   "item_no": 59,
+   "note": "Stored stem wrote the sequence as (1 + 1/n)^n-style with a wrong upper index; the photo shows the sequence {1 + 1/n} for n = 1 to infinity, corrected.",
+   "action": "update",
+   "stem": "Consider the sequence \\( \\left\\{1 + \\frac{1}{n}\\right\\}_{n=1}^{\\infty} \\). Which one of the following is true about the sequence?",
+   "options": [
+    "2 is its lower bound",
+    "\\( \\frac{3}{2} \\) is its lower bound",
+    "4 is its upper bound",
+    "\\( \\frac{6}{5} \\) is its upper bound"
+   ],
+   "answer": "C",
+   "explanation": "The terms are 2, 3/2, 4/3, 5/4, ... and they decrease toward 1, so the largest term is 2 and every term is at most 2, hence at most 4. Option C is true. The term 3/2 is below 2, and later terms such as 4/3 are below 3/2, so options A and B fail. The first term 2 is above 6/5, so option D fails."
+  },
+  {
+   "id": 2988,
+   "old_stem_md5": "f9bdbb2b51f510916326554f94cbb07c",
+   "subject": "mathematics",
+   "year_ec": 2014,
+   "item_no": 63,
+   "note": "Options C and D were unreadable in the stored text; the photo shows 18 cm^3 and 27 cm^3 (partly covered by a watermark, so medium confidence).",
+   "action": "update",
+   "stem": "A carpenter wants to design a closed box that has a square base and total surface area of 54 cm\\(^{2}\\). What is the maximum volume that can be constructed with the given total surface area?",
+   "options": [
+    "12 cm\\(^{3}\\)",
+    "13.5 cm\\(^{3}\\)",
+    "18 cm\\(^{3}\\)",
+    "27 cm\\(^{3}\\)"
+   ],
+   "answer": "D",
+   "explanation": "Let the base side be \\( x \\) and the height \\( h \\). Then \\( 2x^2 + 4xh = 54 \\), so \\( h = \\frac{27 - x^2}{2x} \\) and \\( V = x^2 h = \\frac{27x - x^3}{2} \\). Setting \\( V' = \\frac{27 - 3x^2}{2} = 0 \\) gives \\( x = 3 \\) and \\( h = 3 \\), so the box is a cube with volume \\( 27 \\text{ cm}^3 \\). The smaller values are volumes of boxes that are not optimal."
+  },
+  {
+   "id": 3060,
+   "old_stem_md5": "df8c45c3f202c48339a3d54a6684c595",
+   "subject": "geography",
+   "year_ec": 2014,
+   "item_no": 70,
+   "note": "Stored text matches the photo (item 70, page 14). Option C is narrow (agricultural crops) but is the only quantitative one.",
+   "action": "update",
+   "stem": "Which one of the following describes the concept of economic growth?",
+   "options": [
+    "It measures the well-being of human society in a country.",
+    "It involves the qualitative improvement of life in a country.",
+    "It states how fast the production of agricultural crops increases.",
+    "It describes the structural growth and technological advancement."
+   ],
+   "answer": "C",
+   "explanation": "Economic growth is a quantitative increase in the output of goods and services over time, so it describes how fast production rises. Well-being, qualitative improvement of life, and structural and technological change describe economic development, not simple growth."
+  },
+  {
+   "id": 3082,
+   "old_stem_md5": "f7aeae301da3a2861ce31057d794307a",
+   "subject": "geography",
+   "year_ec": 2014,
+   "item_no": 92,
+   "note": "Stored stem omitted the demographic table (total population 11,818,619; live births 196,189 etc.); added it. Options are as printed. Per 1000 the rate is 16.6 (option D); as a true percentage it is 1.66% (option C), so the paper mixes units and the answer is a judgement between C and D.",
+   "action": "update",
+   "stem": "Using the table below, what is the Crude Birth Rate of the region?\nTotal Population: 11,818,619\nMale Population: 5,862,035\nFemale Population: 5,956,584\nRural population: 3,597,189\nAge Dependency Ratio: 43%\nLive Births: 196,189\nDeath Rate: 5.5 /1000\nTotal Area: 163,610 km²\nCultivated Land: 97,430 km²",
+   "options": [
+    "17.5 %",
+    "6.6 %",
+    "1.7 %",
+    "16.6 %"
+   ],
+   "answer": "D",
+   "explanation": "Crude birth rate is live births divided by total population, times 1000: 196,189 / 11,818,619 x 1000 = 16.6 births per 1000 people. Of the options, 16.6 is the value printed with the correct digits, and 1.7% is the same rate written per hundred. Because the answer choices are written in percent, the figure 16.6 matches the standard per-1000 rate and is the expected choice.",
+   "section": "QUESTIONS 91-94 ARE BASED ON THE DEMOGRAPHIC DATA OF A HYPOTHETICAL REGION GIVEN IN THE TABLE BELOW. THESE QUESTIONS SHOULD BE DONE ONLY BY NON-BLIND CANDIDATES."
+  },
+  {
+   "id": 3113,
+   "old_stem_md5": "a29df83a9eb1392009449df7e51d60cc",
+   "subject": "history",
+   "year_ec": 2014,
+   "item_no": 9,
+   "note": "Stored text matches the photo (item 9, page 3).",
+   "action": "update",
+   "stem": "Which of the following is correct about the establishment of the United Nations Organization (UNO)?",
+   "options": [
+    "The UN Security Council has five permanent members from the very beginning in 1945.",
+    "The idea of replacing the League of Nations by another organization was first expressed in the Atlantic Charter.",
+    "The Soviet Union preferred the continuation of the League of Nations to the UNO.",
+    "It was established in November 1944 at the Dumbarton Oaks near Washington."
+   ],
+   "answer": "A",
+   "explanation": "The five permanent members of the Security Council (USA, USSR, UK, France, China) were fixed in the UN Charter of 1945. The UN was founded in October 1945, not in November 1944; Dumbarton Oaks was only a planning conference. The Soviet Union supported a new organization, so C is wrong."
+  },
+  {
+   "id": 3122,
+   "old_stem_md5": "f5ff9d839d5d04a49cc9af451f5e2faa",
+   "subject": "history",
+   "year_ec": 2014,
+   "item_no": 18,
+   "note": "Stored text matches the photo (item 18, page 5).",
+   "action": "update",
+   "stem": "Which one of the following was a result of the Hewett Treaty between Ethiopia and Britain of 1884?",
+   "options": [
+    "It made the Mahdist Sudan hostile to the Ethiopian state.",
+    "It discouraged diplomatic relations between Ethiopia and France.",
+    "It prevented the restoration of Egyptian controlled Bogos to Ethiopia.",
+    "It allowed Ethiopia free transit of goods through Massawa."
+   ],
+   "answer": "D",
+   "explanation": "Under the Hewett Treaty of 1884 Britain allowed Ethiopia to pass goods, including arms, freely through the port of Massawa. It did not make Ethiopia hostile to the Mahdists, and it did not stop the return of Bogos to Ethiopia."
+  },
+  {
+   "id": 3141,
+   "old_stem_md5": "2676ac0b49b01797337572ca47a8430d",
+   "subject": "history",
+   "year_ec": 2014,
+   "item_no": 37,
+   "note": "Stored text matches the photo (item 37, page 8). Every option is imperfect; B is the closest to the textbook account, so confidence is low.",
+   "action": "update",
+   "stem": "Which of the following is true about the Ethio-Eritrean federation and subsequent union?",
+   "options": [
+    "The union enabled Eritreans to enjoy democratic rights.",
+    "The federation required Eritrea to adopt the Ethiopian flag.",
+    "The federation was demanded by the Unionist Party.",
+    "The federation was formed on the basis of a referendum."
+   ],
+   "answer": "B",
+   "explanation": "The federation of 1952 was set up by a UN resolution and used the Ethiopian flag as the federal flag in Eritrea. It was not based on a referendum, and the Unionist Party wanted full union rather than federation. The later union did not bring democratic rights."
+  },
+  {
+   "id": 3150,
+   "old_stem_md5": "ed57954ba8c94d600260ea31eb2b2ae2",
+   "subject": "history",
+   "year_ec": 2014,
+   "item_no": 46,
+   "note": "Stored text matches the photo (item 46, page 11).",
+   "action": "update",
+   "stem": "Which of the following is true about the achievements of the Gondarine Period?",
+   "options": [
+    "The establishment of Gondar led to the integration of Shewa with the Christian Kingdom.",
+    "Gondar city constructed new buildings quite different in style from the Aksumite architecture.",
+    "The capital city was so busy with trade activity to give attention to paintings and calligraphy.",
+    "The establishment of permanent capital made Gondar the main center of education and music."
+   ],
+   "answer": "D",
+   "explanation": "Gondar became the permanent capital in the 17th century, and its stability allowed churches and schools to flourish, making it a main centre of Church education, music and painting. It did not integrate Shewa into the kingdom, and its trade did not stop art."
+  },
+  {
+   "id": 3195,
+   "old_stem_md5": "fda30ad413fc55ea1906f97199019a5b",
+   "subject": "history",
+   "year_ec": 2014,
+   "item_no": 91,
+   "note": "Stored text matches the photo (item 91, page 20).",
+   "action": "update",
+   "stem": "Which one of the following was a feature of the foreign relations of the Aksumite State?",
+   "options": [
+    "The vast majority of the Aksumite society was engaged in commerce.",
+    "The Aksumite State controlled South Arabia from the 3rd to the 6th centuries.",
+    "The Aksumite civilization was derived from directly from immigrants from South Arabia.",
+    "The major source of rivalry between Aksum and Meroe was ivory trade."
+   ],
+   "answer": "B",
+   "explanation": "From about the 3rd to the 6th century Aksum extended its power across the Red Sea into parts of South Arabia. Most Aksumites were farmers, not traders, and Aksum's civilization developed locally. Its rivalry with Meroe was over control of trade routes to the Red Sea, not just ivory."
+  },
+  {
+   "id": 3296,
+   "old_stem_md5": "796228d2eb453d14894c36f774b62401",
+   "subject": "mathematics",
+   "year_ec": 2013,
+   "item_no": 27,
+   "note": "Stored matrix B had +1 in the bottom-left; the photo shows -1, which changes the correct result.",
+   "action": "update",
+   "stem": "Let \\( A = \\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix} \\) and \\( B = \\begin{pmatrix} 2 & -1 \\\\ -1 & 3 \\end{pmatrix} \\). Then which of the following is equal to \\( 3A + 2B \\)?",
+   "options": [
+    "\\( \\begin{pmatrix} 7 & 4 \\\\ 7 & 18 \\end{pmatrix} \\)",
+    "\\( \\begin{pmatrix} 7 & 1 \\\\ 7 & 7 \\end{pmatrix} \\)",
+    "\\( \\begin{pmatrix} 3 & 1 \\\\ 2 & 7 \\end{pmatrix} \\)",
+    "\\( \\begin{pmatrix} 3 & 4 \\\\ 2 & 18 \\end{pmatrix} \\)"
+   ],
+   "answer": "A",
+   "explanation": "Multiply each entry: \\( 3A = \\begin{pmatrix} 3 & 6 \\\\ 9 & 12 \\end{pmatrix} \\) and \\( 2B = \\begin{pmatrix} 4 & -2 \\\\ -2 & 6 \\end{pmatrix} \\). Adding entry by entry gives \\( \\begin{pmatrix} 7 & 4 \\\\ 7 & 18 \\end{pmatrix} \\). Options C and D come from an error in the first column, and option B has the wrong entries in the second column."
+  },
+  {
+   "id": 3313,
+   "old_stem_md5": "7433755ec8911fe2e23c08358aba6c33",
+   "subject": "mathematics",
+   "year_ec": 2013,
+   "item_no": 44,
+   "note": "Stored stem omitted the bar (complex conjugate) over w in the second term; added it from the photo.",
+   "action": "update",
+   "stem": "If z = -1 + i and w = 1 - 3i, what is the simplified form of \\( \\dfrac{5z}{w} + |z|^{2}\\,\\overline{w} \\)?",
+   "options": [
+    "4i",
+    "5i",
+    "4 + 5i",
+    "5 + 4i"
+   ],
+   "answer": "B",
+   "explanation": "Here \\( \\overline{w} = 1 + 3i \\) is the conjugate of w. Then \\( \\frac{5z}{w} = \\frac{5(-1+i)(1+3i)}{10} = -2 - i \\) and \\( |z|^2 \\overline{w} = 2(1+3i) = 2 + 6i \\). The sum is \\( 5i \\). Using w instead of its conjugate in the second term would give -7i, which is not an option."
+  },
+  {
+   "id": 4678,
+   "old_stem_md5": "7caba031e4a6b0bf59f8487a361b2caf",
+   "subject": "physics",
+   "year_ec": 2010,
+   "item_no": 14,
+   "note": "Stored option D was a stray line from item 15; the real option D is 'Sphere, solid cylinder, ring'. The figure (inclined plane at 20 degrees with the three bodies) is not written as text.",
+   "action": "update",
+   "stem": "A ring, a solid cylinder and a solid sphere, all having the same mass and the same radius, are held at the top of an inclined plane (20 degrees) as shown in the figure below (sphere, solid cylinder and ring side by side at the top). If the objects roll without slipping and the coefficient of static friction between each object and the plane is 0.3, which one of the following shows the order in which they will get to the bottom of the inclined plane?",
+   "options": [
+    "All will reach the bottom at the same time",
+    "Ring, solid cylinder, sphere",
+    "Solid cylinder, sphere, ring",
+    "Sphere, solid cylinder, ring"
+   ],
+   "answer": "D",
+   "explanation": "For rolling without slipping the acceleration is g sin(theta) / (1 + I/(mR^2)). The sphere has I = 2/5 mR^2, the cylinder 1/2 mR^2 and the ring mR^2, so the sphere accelerates most and the ring least. The friction needed (about 0.1 for the sphere) is below 0.3, so none slips, and the order is sphere, solid cylinder, ring."
+  },
+  {
+   "id": 5916,
+   "old_stem_md5": "9e135da750ed09cf9aaff11c5d0b4cfc",
+   "subject": "biology",
+   "year_ec": 2017,
+   "item_no": 92,
+   "note": "Stored stem lacked the four listed events and the question sentence; added from the photo.",
+   "action": "update",
+   "stem": "This item is based on the following list of events that happen during hearing.\nI. Transmission of amplified sound waves to the ear ossicles\nII. Movement of sensory hair as a result of vibration of the fluid in the cochlea\nIII. Transmission of nerve impulse into the brain and response to the sound stimulus\nIV. The pinna directs sound waves into the eardrum\nBased on the above lists, which alternative shows the correct steps of the events of hearing?",
+   "options": [
+    "IV -> III -> II -> I",
+    "I -> II -> III -> IV",
+    "I -> IV -> II -> III",
+    "IV -> I -> II -> III"
+   ],
+   "answer": "D",
+   "explanation": "The pinna first directs sound into the eardrum (IV), and the vibrations are then amplified by the ossicles (I). The fluid in the cochlea moves the sensory hair cells (II), and the nerve impulse then goes to the brain (III). That gives IV, I, II, III.",
+   "section": "This item is based on the following list of events that happen during hearing."
+  },
+  {
+   "id": 5936,
+   "old_stem_md5": "9e135da750ed09cf9aaff11c5d0b4cfc",
+   "subject": "biology",
+   "year_ec": 2018,
+   "item_no": 12,
+   "note": "Stored stem lacked the five listed events and the question sentence; added from the photo.",
+   "action": "update",
+   "stem": "This item is based on the following list of events that happen during hearing.\nI. Movement of hair-like sensory cells due to vibration of stapes\nII. Interpretation of the information by the brain\nIII. Amplification of sound waves by the ear ossicles\nIV. Production of nerve impulse in the sensory neurons of the ears\nV. Direction of sound waves into the eardrum\nWhich one of the following alternatives contains the correct events of the mechanism of hearing?",
+   "options": [
+    "III -> V -> I -> IV -> II",
+    "III -> I -> V -> IV -> II",
+    "V -> IV -> I -> III -> II",
+    "V -> III -> I -> IV -> II"
+   ],
+   "answer": "D",
+   "explanation": "Sound is first directed into the eardrum (V) and then amplified by the ossicles (III). The stapes vibration moves the hair-like cells in the cochlea (I), which start nerve impulses (IV), and the brain finally interprets them (II). The order is V, III, I, IV, II.",
+   "section": "This item is based on the following list of events that happen during hearing."
+  },
+  {
+   "id": 5992,
+   "old_stem_md5": "7fc764ddf0aab7ca3aa5273149e3cf0e",
+   "subject": "biology",
+   "year_ec": 2018,
+   "item_no": 68,
+   "note": "Stored stem lacked the five statements and the question; added from the photo. Statement IV depends on the ATP yield per NADH used by the textbook (24 with the older values 3 and 2); only option B contains V without also containing the correct statement III, so B is the best fit.",
+   "action": "update",
+   "stem": "A student sumarized the process of Kreb's cycle for a glucose molecule as indicated below.\nI. Takes place in the matrix of mitochondria\nII. Produce 2 ATP molecules by substrate level phosphorylation.\nIII. Reduce eight coenzyme molecules that can be used by other reactions.\nIV. Produce a total of 24 ATP molecules through substrate level and oxidative phosphorylation\nV. Release a total of six CO2 molecules\nWhich numbers in the above list contain WRONGLY summarized events under the Kreb's cycle?",
+   "options": [
+    "III, IV and V",
+    "IV and V",
+    "III and IV",
+    "I, II and IV"
+   ],
+   "answer": "B",
+   "explanation": "The Krebs cycle runs in the mitochondrial matrix (I), and two turns per glucose make 2 ATP directly (II) and reduce 6 NAD and 2 FAD, which is eight coenzymes (III). Two turns release only 4 CO2, not 6, since the other 2 come from the link reaction, so V is wrong. The cycle's 6 NADH and 2 FADH2 give about 15 + 3 ATP by oxidative phosphorylation, so about 20 ATP in total, not 24, which makes IV wrong."
+  },
+  {
+   "id": 6203,
+   "old_stem_md5": "00e709270313719ff622b3a1b6943770",
+   "subject": "mathematics",
+   "year_ec": 2017,
+   "item_no": 43,
+   "note": "Stored matrix (1, -1, 3; 2, 5, 2; 2, 4, 9) and options -1/2, -1/8 were wrong; the photo shows a matrix with fractional entries and positive options 1/2 and 1/8.",
+   "action": "update",
+   "stem": "What is the determinant of the matrix \\( \\begin{pmatrix} \\frac{1}{2} & 1 & \\frac{3}{2} \\\\ 2 & \\frac{5}{2} & 3 \\\\ \\frac{7}{2} & 4 & \\frac{9}{2} \\end{pmatrix} \\)?",
+   "options": [
+    "0",
+    "\\( \\frac{1}{2} \\)",
+    "\\( \\frac{1}{8} \\)",
+    "1"
+   ],
+   "answer": "A",
+   "explanation": "Subtracting row 1 from row 2 gives \\( (\\frac{3}{2}, \\frac{3}{2}, \\frac{3}{2}) \\), and subtracting row 2 from row 3 gives the same row. Two rows that differ by the same amount mean the rows are linearly dependent (row 3 = 2 \\times row 2 - row 1). A matrix with linearly dependent rows has determinant 0."
+  },
+  {
+   "id": 2582,
+   "old_stem_md5": "8ad1b9b1ad1fa99a6b6d1a908b65ade8",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 48,
+   "note": "Photo matches stored text. The stored reading_passage lacks paragraphs 1 and 2; paragraph 2 on the photo starts \"Particles and chemicals are not the only environmental concerns of the paper industry. The paper they produce is a growing environmental problem.\" (released after the passage repair)",
+   "action": "update",
+   "stem": "Which of the following is true according to paragraph 2?",
+   "options": [
+    "The paper produced, particles and chemicals are the environmental concerns of the paper industry.",
+    "Chemicals, corrugated cardboard and the paper produced are the environmental concerns of the paper industry.",
+    "Particles, wax-coated cellophane and chemicals are the environmental concerns of the paper industry.",
+    "Cleaner burning fuels, chemicals and the paper produced are the environmental concerns of the paper industry."
+   ],
+   "answer": "A",
+   "explanation": "Paragraph 2 begins: \"Particles and chemicals are not the only environmental concerns of the paper industry. The paper they produce is a growing environmental problem.\" So the concerns are particles, chemicals and the paper produced, which is A. Corrugated cardboard, wax-coated cellophane and cleaner burning fuels are not named as concerns.",
+   "section": "Section One: Reading Passage I"
+  },
+  {
+   "id": 2588,
+   "old_stem_md5": "2446d3637741db2ca3d61f3849ff3fe4",
+   "subject": "english",
+   "year_ec": 2014,
+   "item_no": 54,
+   "note": "Photo matches stored text. Stored reading_passage lacks paragraph 2, quoted: \"Many kinds of paper packaging contain wax or wax-coated cellophane. This makes them non-recyclable.\" (released after the passage repair)",
+   "action": "update",
+   "stem": "What does them as used in This makes them non-recyclable. . . (Paragraph 2) refer to?",
+   "options": [
+    "newspapers",
+    "corrugated boxes",
+    "kinds of paper packaging",
+    "food packaging"
+   ],
+   "answer": "C",
+   "explanation": "The sentence before says: \"Many kinds of paper packaging contain wax or wax-coated cellophane. This makes them non-recyclable.\" \"Them\" therefore refers to the kinds of paper packaging. Newspapers and corrugated boxes are listed earlier as recyclable.",
+   "section": "Section One: Reading Passage I"
+  }
+ ],
+ "passages": [],
+ "held": {
+  "3243": "first solver: printed question faulty",
+  "3277": "first solver: printed question faulty",
+  "3294": "first solver: printed question faulty",
+  "2875": "first solver: printed question faulty",
+  "2926": "first solver: printed question faulty",
+  "2966": "first solver: printed question faulty",
+  "1592": "solvers disagree (B vs A)",
+  "1593": "both solvers low confidence",
+  "1600": "first solver: printed question faulty",
+  "1634": "second solver: two correct options",
+  "6132": "options unreadable",
+  "2662": "second solver: two correct options",
+  "2721": "second solver: no correct option",
+  "2724": "both solvers low confidence",
+  "2766": "second solver: two correct options",
+  "2848": "first solver: printed question faulty",
+  "3997": "solvers disagree (D vs C)",
+  "4225": "first solver: printed question faulty",
+  "4548": "first solver: printed question faulty",
+  "1358": "solvers disagree (A vs C)",
+  "2543": "solvers disagree (A vs D)",
+  "2586": "solvers disagree (D vs A)",
+  "2635": "first solver: printed question faulty",
+  "6289": "solvers disagree (A vs B)",
+  "3085": "second solver: figure unreadable",
+  "3087": "second solver: figure unreadable",
+  "3088": "second solver: figure unreadable",
+  "3203": "solvers disagree (B vs A)",
+  "3016": "both solvers low confidence",
+  "3022": "solvers disagree (A vs D)",
+  "3044": "both solvers low confidence",
+  "3061": "both solvers low confidence",
+  "3072": "both solvers low confidence",
+  "3083": "both solvers low confidence",
+  "1920": "first solver: printed question faulty",
+  "1857": "first solver: printed question faulty",
+  "1869": "solvers disagree (D vs A)",
+  "197": "solvers disagree (B vs C)",
+  "267": "solvers disagree (A vs C)",
+  "412": "both solvers low confidence",
+  "429": "both solvers low confidence"
+ }
+}

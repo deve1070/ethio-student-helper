@@ -1,0 +1,894 @@
+{
+ "date": "2026-12-11",
+ "what": "figure questions held back with needs_figure, checked by an independent solver that read each page photo",
+ "approve": [
+  {
+   "id": 24,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 619,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 639,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 663,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 672,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 685,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 698,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 703,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 724,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 777,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 786,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 792,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 795,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 796,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 818,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 832,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 869,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 875,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 888,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 904,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 908,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 912,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 915,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 919,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 933,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 934,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 949,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 965,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1074,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1084,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1389,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1390,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1392,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1445,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1651,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1654,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1682,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1687,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1690,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1693,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1721,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1742,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1931,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1939,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1960,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 1984,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 2254,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 2258,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 2262,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 2363,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 2365,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 3207,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 3230,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 3236,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 3237,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4022,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4088,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4091,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4105,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4117,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4123,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4166,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4170,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4198,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4207,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4220,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4244,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4285,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4286,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4372,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4426,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4444,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4446,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4459,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4463,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4473,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4476,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4486,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4490,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4491,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4502,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4524,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4531,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4532,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4533,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4538,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4555,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4561,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4575,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4577,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4578,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4603,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4616,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4651,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4654,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4659,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4667,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4676,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4682,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4685,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4691,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4697,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4741,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4750,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4751,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4761,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4790,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4815,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4826,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4889,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4890,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4915,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4919,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4935,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4975,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4980,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 4981,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5002,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5003,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5005,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5006,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5052,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5056,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5058,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5100,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5821,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5822,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5823,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5824,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5834,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5839,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5851,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5863,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5958,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6019,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6037,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6038,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6072,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6082,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6118,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6125,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6126,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6133,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6137,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6139,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6151,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6157,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6163,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6164,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6170,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6175,
+   "key": "B",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6193,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6197,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6233,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6234,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6237,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6250,
+   "key": "C",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6251,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6258,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6268,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6278,
+   "key": "D",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 6281,
+   "key": "A",
+   "reason": "independent solver agreed after reading the page photo"
+  },
+  {
+   "id": 5988,
+   "key": "C",
+   "reason": "checked against the photo: invertebrates have no axial skeleton, so rows 1 and 4 are the correct comparisons"
+  }
+ ],
+ "corrections": [
+  {
+   "id": 2744,
+   "old_key": "B",
+   "new_key": "D",
+   "reason": "checked against the photo: X shrinks (hypertonic), Y bursts (hypotonic), Z unchanged (isotonic)",
+   "explanation": "Red blood cells shrink in a hypertonic solution because water leaves them by osmosis, so X is hypertonic. They swell and burst in a hypotonic solution because water enters them, so Y is hypotonic. With no change, the solution is isotonic, so Z is isotonic. The order X, Y, Z is therefore hypertonic, hypotonic, isotonic."
+  },
+  {
+   "id": 4598,
+   "old_key": "B",
+   "new_key": "C",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: the lowest point of the hearing curve is labelled B, which is option C",
+   "explanation": "The ear is most sensitive where the threshold of hearing is lowest, because the faintest sound can be heard there. On the curve the lowest threshold, below 0 dB at about 3,000 Hz, is at the point labelled B. Points C and D lie higher on the curve, and A is at low frequency where the threshold is high."
+  },
+  {
+   "id": 4637,
+   "old_key": "B",
+   "new_key": "C",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: only graph C is continuous with a flat stop",
+   "explanation": "Abeba's displacement rises steadily from 0 to 1000 m in the first 15 minutes, stays at 1000 m while she talks for 5 minutes, then rises steadily again by 800 m over the next 10 minutes. Graph C shows exactly this: a sloped line, a flat section, then another sloped line. Graph A drops back to zero and graph B jumps up instantly, and displacement cannot change without time passing."
+  },
+  {
+   "id": 4395,
+   "old_key": "A",
+   "new_key": "D",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: T1 peaks at lower energy, so T1 < T2 and fewer molecules at T1 exceed EA",
+   "explanation": "The curve for T1 peaks at a lower kinetic energy than the curve for T2, so T1 is the lower temperature: T1 < T2. The area under each curve to the right of the activation energy E_A is the fraction of molecules with enough energy to react, and it is smaller for T1. So at the lower temperature a smaller fraction of molecules can react. The two curves are clearly different, so T1 = T2 is wrong."
+  },
+  {
+   "id": 4441,
+   "old_key": "D",
+   "new_key": "B",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: near side current parallel to the wire is attracted more than the far side is repelled",
+   "explanation": "The side of the loop nearest the wire carries current in the same direction as the wire, so it is attracted toward the wire. The far side carries current in the opposite direction, so it is repelled, but it is farther away where the wire's magnetic field is weaker, so the repulsion is smaller. The forces on the top and bottom sides cancel. The net force pulls the loop toward the wire."
+  },
+  {
+   "id": 4535,
+   "old_key": "B",
+   "new_key": "A",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: moments about the left end give T2 = 325 N, T1 = 675 N",
+   "explanation": "The bar's weight is 30.0 kg x 10 m/s\\(^{2}\\) = 300 N, acting at its centre, 1.0 m from the left end. Taking moments about the left end: T\\(_{2}\\) x 2.0 = 700 x 0.50 + 300 x 1.0 = 650, so T\\(_{2}\\) = 325 N. The ropes together hold 700 + 300 = 1000 N, so T\\(_{1}\\) = 1000 - 325 = 675 N. The left rope carries more because the weight hangs close to it."
+  },
+  {
+   "id": 4674,
+   "old_key": "D",
+   "new_key": "B",
+   "approved_by": "user 2026-12-11",
+   "reason": "checked against the photo: the path ends almost level with its start, to the right",
+   "explanation": "The resultant displacement is the single arrow from the starting point of the path to its finishing point. The bird starts at the left end of the top arrow and finishes at the tip of the last arrow, which is far to the right and almost at the same height. So the resultant points horizontally to the right. The other arrows point up, down-left or steeply down-right, which do not join the start to the finish."
+  }
+ ],
+ "held": {
+  "794": "solver found two correct options (A, C and D all true)",
+  "6041": "solver found two correct options (pentane and n-hexane itself are both not isomers)",
+  "4135": "structure printed on another page; not confirmable",
+  "4601": "stored D, independent solver B (medium): The negative rod repels electrons to the far side, leaving positive charge near the rod; figure B (option D) and figure D (option B) both show plus on the rod side and minus on the far side, A is reve",
+  "4711": "stored C, independent solver A (low): The cell in the R4 branch has no printed value; assuming it is 3 V (polarity as drawn) the three-branch node equation gives I2 = (15 - 2*3)/12 = 0.75 A, the only option reachable with 6 V and 9 V cell",
+  "714": "stored B, independent solver A (high): R1 and R2 are in series with the source, and R3 and R4 form a parallel block; R1 is in series with that block (R2 is too), so only A is true.",
+  "746": "stored A, independent solver C (high): With a positive, current would go through RL then the diode against its arrow (reverse bias, no load voltage) in the first half-cycle; in the second half-cycle the diode is forward biased and current ",
+  "1945": "stored C, independent solver A (medium): Cl-35 neutral: 17p, 18n, 17 electrons as 2,8,7; counting dots, diagram A has 2/8/7 on its three shells.",
+  "4165": "stored A, independent solver B (low): A ketone with NaOH does not give an acid; B (COOH and OH ortho) is the only option with both groups converted, A and C contain a typo 'ON'.",
+  "5004": "stored B, independent solver None (low): Both the image and text show lim sinx cos2x/(x^2+3x) with no parameter a, which equals 1/3; none of the options (all in terms of a) matches, so the item is garbled.",
+  "5914": "stored A, independent solver C (medium): Pointer III ends at the iris opening in front of the lens; the iris muscles control pupil diameter.",
+  "1681": "stored A, independent solver B (medium): Enzyme M has optimum 30 C; above the optimum enzymes denature and rate falls, so it cannot enhance further. A contradicts X's optimum of 37 C; C ignores that the enzymes differ; D is wrong.",
+  "1714": "stored C, independent solver B (low): Among the options, velocity is lowest at 0.1-0.2 (about 40-57) and rises toward the plateau of about 75 at 0.5-0.6; 'minimum' rate picks 0.1-0.2, though the wording is ambiguous.",
+  "4512": "stored C, independent solver A (medium): The second battery has no printed value in the photo; the option set (0.64, 0.15, 0.49) matches a 12 V second battery: node voltage 10.23 V so I3 = 10.23/16 = 0.64 A, I1 = 0.49 A, I2 = 0.15 A."
+ }
+}
