@@ -378,6 +378,9 @@ class EsslceSession:
         self.current = q = self.queue.pop(0)
         body = "\n".join(f"{L}) {clip(opt, 200)}" for L, opt in zip(LETTERS, q["options"]))
         passage = f"{clip(q['passage_text'], 700)}\n\n" if q.get("passage_text") else ""
+        # The printed directions above the item ("presented in the form of conversations ... complete the
+        # dialogue") are part of the question: without them a conversation item reads as a bare statement.
+        directions = f"📋 {clip(q['section'], 300)}\n\n" if q.get("section") else ""
         # A has_diagram item's stem/options alone are incomplete (they refer to a figure/table the vision
         # model couldn't transcribe as text) - its real source page photo is sent as its own message, same
         # self-contained-caption pattern as _feedback_screen's explanation image (a photo upload can land
@@ -389,16 +392,16 @@ class EsslceSession:
         diagram_image = q.get("diagram_image_base64")
         stem_image = None if diagram_image else q.get("stem_image_base64")
         if diagram_image:
-            text = f"{self._header(q)}\n\n{passage}{clip(q['stem'], 500)}\n\n{body}"
+            text = f"{self._header(q)}\n\n{directions}{passage}{clip(q['stem'], 500)}\n\n{body}"
             image_caption = f"{self._header(q)}\n\n{clip(q['stem'], 300)}\n\n{body}"
         elif stem_image:
             # Unlike the diagram case, the stem/options text here is actually BROKEN (raw, unrendered
             # LaTeX) - showing it even briefly while the photo uploads would show the bug this feature
             # exists to fix, so the text edit stays header-only instead.
-            text = self._header(q)
+            text = f"{self._header(q)}\n\n{directions}".rstrip()
             image_caption = f"{self._header(q)}\n\n{clip(q['stem'], 300)}\n\n{body}"
         else:
-            text = f"{self._header(q)}\n\n{passage}{clip(q['stem'], 500)}\n\n{body}"
+            text = f"{self._header(q)}\n\n{directions}{passage}{clip(q['stem'], 500)}\n\n{body}"
             image_caption = None
         image = diagram_image or stem_image
         return Screen(

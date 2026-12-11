@@ -13,7 +13,9 @@ from sqlalchemy.pool import StaticPool  # noqa: E402
 
 from db.models import Base  # noqa: E402
 from exams.models import EsslceAttempt, EsslcePaper, EsslcePassage, EsslceQuestion, EsslceTopicLink  # noqa: E402
+from scripts.add_missing_questions import add as add_missing  # noqa: E402
 from scripts.apply_key_corrections import apply as apply_keys  # noqa: E402
+from scripts.approve_checked_questions import approve as approve_checked  # noqa: E402
 from scripts.apply_reextracted_questions import HIDE_FLAG, md5  # noqa: E402
 from scripts.apply_reextracted_questions import apply as apply_text  # noqa: E402
 
@@ -68,7 +70,7 @@ record = {
 }
 r = apply_text(db, record)
 db.commit()
-assert r == {"updated": 1, "printed_issue": 0, "hidden": 1, "already_applied": 0, "passages_created": 1,
+assert r == {"updated": 1, "printed_issue": 0, "hidden": 1, "already_applied": 0, "passages_created": 1, "passages_repaired": 0,
              "conflict": [stale.id], "missing": []}, r
 db.expire_all()
 g = db.get(EsslceQuestion, garbled.id)
@@ -96,4 +98,71 @@ f = db.get(EsslceQuestion, faulty.id)
 assert (f.answer_index, f.printed_issue, f.review_status, f.flags, f.options) == (
     None, issue, "approved", None, ["p", "q", "r", "q"]), f.__dict__
 assert apply_text(db, record)["already_applied"] == 2
+# ---- skipped questions added from the photos: inserted unanswered, existing items and bad references reported
+missing = {
+    "passages": [{"paper_id": paper.id, "passage_key": "P9", "title": "Rivers", "text": "Rivers flow."}],
+    "questions": [
+        {"paper_id": paper.id, "item_no": 9, "stem": "What flows?", "options": ["a", "b", "c", "d"],
+         "printed_page": 4, "passage_key": "P9"},
+        {"paper_id": paper.id, "item_no": 10, "stem": "Graph?", "options": ["a", "b", "c", "d"], "has_diagram": True,
+         "diagram_note": "a v-t graph", "answer": "B", "explanation": "Because."},
+        {"paper_id": paper.id, "item_no": 1, "stem": "dup", "options": ["a", "b", "c", "d"]},
+        {"paper_id": paper.id, "item_no": 11, "stem": "x", "options": ["a", "b", "c", "d"], "passage_key": "nope"},
+        {"paper_id": 999, "item_no": 1, "stem": "x", "options": ["a", "b", "c", "d"]},
+    ],
+}
+r = add_missing(db, missing)
+db.commit()
+assert r == {"added": 2, "passages_created": 1, "already_present": [f"{paper.id}#1"],
+             "missing_paper": ["999#1"], "missing_passage": [f"{paper.id}#11"]}, r
+new = db.query(EsslceQuestion).filter_by(paper_id=paper.id, item_no=9).one()
+assert (new.answer_index, new.review_status, new.passage_id is not None) == (None, "needs_key", True)
+answered = db.query(EsslceQuestion).filter_by(paper_id=paper.id, item_no=10).one()
+assert answered.has_diagram and (answered.answer_index, answered.answer_source, answered.review_status) == (
+    1, "ai_derived", "approved")
+r = add_missing(db, missing)
+assert (r["added"], r["passages_created"], len(r["already_present"])) == (0, 0, 3), r
+# ---- approval of independently checked answers: only while the stored answer still equals the checked one
+held = db.query(EsslceQuestion).filter_by(paper_id=paper.id, item_no=10).one()
+held.answer_index, held.review_status = 2, "needs_review"  # the item added above, re-held for this check
+db.commit()
+r = approve_checked(db, [{"id": held.id, "key": "C"}, {"id": new.id, "key": "A"}, {"id": 99999, "key": "A"}])
+assert r == {"approved": 1, "already_approved": 0, "conflict": [new.id], "missing": [99999]}, r
+assert held.review_status == "approved" and held.answer_index == 2
+assert approve_checked(db, [{"id": held.id, "key": "C"}])["already_approved"] == 1
+# ---- re-extraction of a question that had no answer: filled as double-solved, heading replaced, not a key correction
+blank = EsslceQuestion(paper_id=paper.id, item_no=40, stem="Half a stem", options=["a", "b", "c", "d"],
+                       section="wrong heading", review_status="needs_key")
+db.add(blank)
+db.commit()
+r = apply_text(db, {"questions": [{"id": blank.id, "old_stem_md5": md5("Half a stem"), "action": "update",
+                                    "stem": "Whole stem", "options": ["a", "b", "c", "d"], "section": "Map items",
+                                    "answer": "C", "explanation": "Because."}]})
+assert r["updated"] == 1, r
+assert (blank.stem, blank.section, blank.answer_index, blank.answer_source, blank.cross_check_status,
+        blank.reviewed_by, blank.review_status) == ("Whole stem", "Map items", 2, "ai_derived", "agreed",
+                                                    "double_solve", "approved")
+# ---- passage repair: replaced only while the stored text is the one that was checked
+from exams.models import EsslcePassage  # noqa: E402
+bad = EsslcePassage(paper_id=paper.id, passage_key="R1", title="", text="Real text. Stray sentence.")
+db.add(bad)
+db.commit()
+fix = {"questions": [], "passage_repairs": [{"paper_id": paper.id, "passage_key": "R1", "text": "Real text.",
+                                             "old_text_md5": md5("Real text. Stray sentence.")}]}
+r = apply_text(db, fix)
+assert (r["passages_repaired"], bad.text) == (1, "Real text."), r
+assert apply_text(db, fix)["already_applied"] == 1
+fix["passage_repairs"][0].update(text="Other.", old_text_md5=md5("not the stored text"))
+assert apply_text(db, fix)["conflict"] == [f"passage {paper.id}/R1"]
+# ---- a wrongly attached heading is removed when the record gives section null
+r = apply_text(db, {"questions": [{"id": blank.id, "old_stem_md5": md5("Whole stem"), "action": "update", "section": None,
+                                   "stem": "Whole stem again", "options": ["a", "b", "c", "d"], "answer": "C",
+                                   "explanation": "Because."}]})
+assert r["updated"] == 1 and blank.section is None, (r, blank.section)
+# ---- a text-only repair without "explanation" keeps the stored explanation
+blank.explanation = "Kept."
+db.commit()
+r = apply_text(db, {"questions": [{"id": blank.id, "old_stem_md5": md5("Whole stem again"), "action": "update",
+                                   "stem": "Repaired stem", "options": ["a", "b", "c", "d"], "answer": "C"}]})
+assert r["updated"] == 1 and (blank.stem, blank.explanation) == ("Repaired stem", "Kept."), r
 print("EXAM DATA FIX TESTS PASSED")
