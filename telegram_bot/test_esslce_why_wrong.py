@@ -1,4 +1,5 @@
-"""The ESSLCE feedback screen's "why did my choice look right" note (esslce_flow.py), with a fake API.
+"""The ESSLCE feedback screen's "why did my choice look right" note and the question screen's printed directions
+(esslce_flow.py), with a fake API.
 Run from the repo root:   backend/venv/bin/python telegram_bot/test_esslce_why_wrong.py"""
 
 import os
@@ -44,4 +45,13 @@ assert "🤔 Why C looked right:" in stored.text and "ew|" not in str(stored.but
 
 right = s._feedback_screen(q, 1, {**wrong, "is_correct": True})
 assert "ew|" not in str(right.buttons) and "🤔" not in right.text
+
+# the question screen carries the printed directions, so a conversation item is not a bare statement
+s.subject = "english"
+s.queue = [{"id": 42, "item_no": 3, "stem": "Fantahun: Why was he arrested?\nShimelis: ______",
+            "options": ["a", "b", "c", "d"], "section": "Directions: complete the dialogue."}]
+ask = s._question_screen()
+assert "📋 Directions: complete the dialogue.\n\nFantahun:" in ask.text, ask.text
+s.queue = [{"id": 43, "item_no": 4, "stem": "Plain", "options": ["a", "b", "c", "d"]}]
+assert "📋" not in s._question_screen().text
 print("ESSLCE WHY-WRONG TESTS PASSED")
