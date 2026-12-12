@@ -66,7 +66,7 @@ class Settings(BaseSettings):
     TELEGRAM_CHANNEL_URL: str = "https://t.me/ethio_student_helper"
     TELEGRAM_BOT_URL: str = "https://t.me/esh_bot"
     # The web app's address, for links the bot posts (the channel posts' "Open the app" buttons)
-    WEB_APP_URL: str = "https://ethio-student-helper.vercel.app"
+    WEB_APP_URL: str = "https://esh.fidelhub.com"
 
     # The subscriber-only private group the daily mass-practice event runs in (telegram_bot/
     # mass_challenge.py) - a negative chat id once the owner creates the group and adds the bot as

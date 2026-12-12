@@ -8,20 +8,40 @@ manifest from `vite-plugin-pwa`), so students on any phone can add it to their h
 
 The backend's `WEB_APP_URL` must be the deployed address: password-reset messages and shared links use it.
 
+## Domain (fidelhub.com, DNS at Porkbun)
+
+| Name | Serves | DNS record in Porkbun |
+|---|---|---|
+| `esh.fidelhub.com` | web app (Vercel) | CNAME `esh` → `cname.vercel-dns.com` |
+| `api.esh.fidelhub.com` | backend (Railway) | CNAME `api.esh` → the target Railway shows under Settings → Networking → Custom Domain |
+| `phonics.fidelhub.com` | reserved for the phonics app | none yet |
+
+1. In Vercel, add `esh.fidelhub.com` under Project → Settings → Domains, and set the environment variable
+   `VITE_API_BASE_URL=https://api.esh.fidelhub.com`, then redeploy (the API address is built into the bundle).
+2. In Railway, add the custom domain `api.esh.fidelhub.com` to the backend service.
+3. In Porkbun, delete the parking records (the ALIAS/CNAME entries pointing at Porkbun's parking page) and add
+   the two CNAMEs above.
+4. In Railway, set `WEB_APP_URL=https://esh.fidelhub.com` and
+   `ALLOWED_ORIGINS=https://esh.fidelhub.com,https://ethio-student-helper.vercel.app` (the old address keeps
+   working for installed copies until they reload), then redeploy.
+5. Nothing changes in BotFather. If the bot runs as its own Railway service, its `BACKEND_BASE_URL` can stay on
+   Railway's internal address; change it to `https://api.esh.fidelhub.com` only if it currently uses the old
+   public Railway URL.
+
 ## Email (password-reset codes and support address)
 
 Password-reset codes are emailed through Resend (free plan: 100 emails a day, 3,000 a month, no card) and also
 sent to the student's Telegram when it is linked. Without the two settings below, codes go only to Telegram.
 
 1. Create a Resend account, add the domain (for example `fidelhub.com`) under Domains, and copy the DNS
-   records it shows (SPF, DKIM and the MX record for bounces) into Cloudflare DNS. Wait until Resend shows the
+   records it shows (SPF, DKIM and the MX record for bounces) into Porkbun DNS. Wait until Resend shows the
    domain as verified.
 2. Create an API key with "sending access" only.
 3. In Railway, set `RESEND_API_KEY` to that key and `EMAIL_FROM` to
    `Ethiopian Student Helper <no-reply@fidelhub.com>`, then redeploy.
-4. Add a DMARC record in Cloudflare DNS: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:support@fidelhub.com`.
-5. For a support address, turn on Cloudflare Email Routing and forward `support@fidelhub.com` to your own
-   inbox. It only receives; replies go out from your own address.
+4. Add a DMARC record in Porkbun DNS: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:support@fidelhub.com`.
+5. For a support address, open Porkbun → Domain → Email Forwarding and forward `support@fidelhub.com` to your
+   own inbox. Porkbun adds its MX records itself. It only receives; replies go out from your own address.
 
 Check: request a reset for an account with your email and confirm the code arrives in the inbox, not spam.
 
@@ -56,8 +76,8 @@ app, which the app links to for the privacy policy.
 ```
 cd mobile
 flutter build appbundle --release \
-  --dart-define=API_BASE_URL=https://<production backend> \
-  --dart-define=WEB_BASE_URL=https://ethio-student-helper.vercel.app
+  --dart-define=API_BASE_URL=https://api.esh.fidelhub.com \
+  --dart-define=WEB_BASE_URL=https://esh.fidelhub.com
 ```
 
 The file to upload is `build/app/outputs/bundle/release/app-release.aab`. Raise `version:` in `pubspec.yaml`
@@ -72,7 +92,7 @@ To test on a phone first: `flutter build apk --release --dart-define=...` and in
 - App name: Ethiopian Student Helper
 - Category: Education. Contains ads: no. In-app purchases: no (subscriptions are paid outside the app by
   Telebirr or bank transfer and checked by receipt).
-- Privacy policy URL: `https://ethio-student-helper.vercel.app/privacy`
+- Privacy policy URL: `https://esh.fidelhub.com/privacy`
 - Target audience: 13–17 and 18+ (secondary school students). Choosing under-13 brings in the Families policy; leave
   it out unless that is intended.
 

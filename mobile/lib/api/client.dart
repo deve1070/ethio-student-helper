@@ -6,11 +6,11 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 
-/// Set at build time: flutter build apk --dart-define=API_BASE_URL=https://api.example.com
+/// Set at build time: flutter build apk --dart-define=API_BASE_URL=https://api.esh.fidelhub.com
 const String apiBaseUrl = String.fromEnvironment('API_BASE_URL', defaultValue: 'http://10.0.2.2:8000');
 
 /// The web app (settings.WEB_APP_URL on the backend); the privacy policy is its public /privacy page.
-const String webBaseUrl = String.fromEnvironment('WEB_BASE_URL', defaultValue: 'https://ethio-student-helper.vercel.app');
+const String webBaseUrl = String.fromEnvironment('WEB_BASE_URL', defaultValue: 'https://esh.fidelhub.com');
 
 class ApiError implements Exception {
   ApiError(this.status, this.message);
