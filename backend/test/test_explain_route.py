@@ -110,6 +110,11 @@ class FakeWorkflow:
 
 
 stub("agents.workflow", AgentWorkflow=FakeWorkflow)
+metrics = []  # (endpoint, grade, subject, outcome) - the route must never pass the question or the user
+# outcome_for's own rules are tested against the real module in test_exam_route.py; here only the wiring
+stub("agents.metrics", outcome_for=lambda result: "answered",
+     record_answer_metric=lambda db, endpoint, grade, subject, outcome, started, result=None:
+     metrics.append((endpoint, grade, subject, outcome)))
 stub("llm.retry", LLMUnavailableError=type("LLMUnavailableError", (Exception,), {}))
 
 import api.routes_explain as R
@@ -143,6 +148,7 @@ assert events[-1] == {
     "citations": [{"textbook": "Chemistry Grade 9", "unit": "Unit 1", "page": None}],
 }, events[-1]
 assert entitlement_state["recorded"] == [("explain", None)], entitlement_state  # charged on real success
+assert metrics == [("explain", 9, "chemistry", "answered")], metrics
 
 # --- mid-stream failure: an error event, not an HTTP error status (already 200); no free action
 # consumed, since check_entitlement's True only authorizes a charge AFTER a real success ---
@@ -153,6 +159,7 @@ assert r.status_code == 200, r.text
 events = parse_sse(r.text)
 assert events == [{"done": True, "error": "The AI service is busy or unreachable right now. Please try again in a minute."}], events
 assert entitlement_state["recorded"] == []
+assert metrics[-1] == ("explain", 9, "chemistry", "llm_unavailable"), metrics
 workflow_state["fail"] = False
 
 # --- quota exhausted: a real HTTP 402 BEFORE the stream starts, not an SSE error event ---
@@ -160,6 +167,7 @@ entitlement_state["blocked"] = True
 r = c.post("/v1/explain", json={"grade": 9, "subject": "chemistry", "question": "What is an atom?"})
 assert r.status_code == 402, r.text
 assert r.json()["detail"]["used"] == 8 and r.json()["detail"]["quota"] == 8, r.text
+assert len(metrics) == 2  # refused before any answer was attempted: nothing recorded
 entitlement_state["blocked"] = False
 
 print("EXPLAIN ROUTE SSE TESTS PASSED")

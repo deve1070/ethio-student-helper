@@ -25,16 +25,9 @@ jobs:
         # Each test/test_*.py is a standalone script (not pytest - see
         # test_esslce_route.py's docstring) that provisions its own in-memory
         # SQLite, so no database service container is needed here.
-        # test_exam_route.py is skipped: a pre-existing, unrelated fixture gap
-        # (FakeBuilder stub missing .embeddings), tracked separately, not a CI
-        # regression to silently hide.
         run: |
           set -e
           for f in test/test_*.py; do
-            if [ "$f" = "test/test_exam_route.py" ]; then
-              echo "skipping $f (known pre-existing fixture gap)"
-              continue
-            fi
             echo "=== $f ==="
             python "$f"
           done

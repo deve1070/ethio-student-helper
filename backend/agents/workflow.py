@@ -37,6 +37,7 @@ class AgentState(TypedDict):
     research_attempts: int
     verification_status: str  # "PASS" | "FAIL" | "ERROR" | "" (not run yet)
     verification_feedback: str  # what the verifier rejected, fed to the retry
+    mode: str  # "explain" (answer the question) | "tutor" (help the student solve it; no final answer)
 
 
 class AgentWorkflow:
@@ -97,7 +98,10 @@ class AgentWorkflow:
         logger.debug(f"_decide_after_relevance_check -> {decision}")
         return decision
 
-    def full_pipeline(self, question: str, retriever) -> dict:
+    def full_pipeline(self, question: str, retriever, mode: str = "explain") -> dict:
+        """mode "explain" answers the question; "tutor" (used by /v1/exam/solve for questions that are not
+        past exam questions) teaches the concept, the method and a similar worked example, and the verifier
+        fails any draft that gives the final answer to the student's own question."""
         try:
             logger.debug(f"Starting full_pipeline with question='{question}'")
             documents = retriever.invoke(question)
@@ -113,6 +117,7 @@ class AgentWorkflow:
                 research_attempts=0,
                 verification_status="",
                 verification_feedback="",
+                mode=mode,
             )
             # NOTE: compiled LangGraph graphs expose .invoke(), not .run() —
             # the original code called a method that doesn't exist on
@@ -126,6 +131,8 @@ class AgentWorkflow:
                 # verification_status: "PASS" | "FAIL" | "ERROR" | "" (not run)
                 "is_relevant": bool(final_state.get("is_relevant")),
                 "verification_status": final_state.get("verification_status", ""),
+                "research_attempts": final_state.get("research_attempts", 0),
+                "documents_retrieved": len(final_state.get("documents") or []),
             }
         except Exception as e:
             logger.error(f"Workflow execution failed: {e}")
@@ -154,6 +161,7 @@ class AgentWorkflow:
                 research_attempts=0,
                 verification_status="",
                 verification_feedback="",
+                mode="explain",
             )
             for step in self.compiled_workflow.stream(running_state):
                 node_name, delta = next(iter(step.items()))
@@ -165,6 +173,8 @@ class AgentWorkflow:
                 "verification_report": running_state.get("verification_report"),
                 "is_relevant": bool(running_state.get("is_relevant")),
                 "verification_status": running_state.get("verification_status", ""),
+                "research_attempts": running_state.get("research_attempts", 0),
+                "documents_retrieved": len(running_state.get("documents") or []),
             }
         except Exception as e:
             logger.error(f"Streaming workflow execution failed: {e}")
@@ -180,6 +190,7 @@ class AgentWorkflow:
             question=state["question"],
             documents=state["documents"],
             feedback=state.get("verification_feedback") or None,
+            mode=state.get("mode", "explain"),
         )
         logger.debug("Researcher returned draft answer.")
         return {
@@ -200,14 +211,22 @@ class AgentWorkflow:
     def _verification_step(self, state: AgentState) -> dict:
         logger.debug("Entered _verification_step. Verifying the draft answer...")
         result = self.verifier.check(
-            state["draft_answer"], state["documents"], question=state["question"]
+            state["draft_answer"], state["documents"], question=state["question"],
+            mode=state.get("mode", "explain"),
         )
         status = result["status"]
         problems = result["incorrect_claims"] + result["contradictions"]
+        if result.get("gives_final_answer"):
+            problems = problems + ["It gives the final answer to the student's own question. Remove the final "
+                                   "result and any statement of which option is correct; keep the method and "
+                                   "the similar worked example."]
+        # true, perhaps, but not in the textbook: the retry moves them under "Explained further" or drops them
+        moved = [f"Not in the textbook excerpts, so it may only appear under \"Explained further\": {c}"
+                 for c in result.get("unsupported_claims", [])]
         update = {
             "verification_report": result["verification_report"],
             "verification_status": status,
-            "verification_feedback": "\n".join(f"- {p}" for p in problems),
+            "verification_feedback": "\n".join(f"- {p}" for p in problems + moved),
         }
 
         if (
@@ -217,6 +236,9 @@ class AgentWorkflow:
             note = "\n\n> Note: a fact-check flagged some details in this answer. Please check them in your textbook."
             if problems:
                 note += " Flagged: " + "; ".join(problems)
+            unsupported = result.get("unsupported_claims", [])
+            if unsupported:
+                note += " Not found in your textbook excerpts: " + "; ".join(unsupported)
             update["draft_answer"] = state["draft_answer"] + note
 
         if status == "ERROR":

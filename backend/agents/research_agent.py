@@ -30,7 +30,7 @@ class ResearchAgent:
         return response_text.strip()
 
     def generate_prompt(
-        self, question: str, context: str, feedback: str | None = None
+        self, question: str, context: str, feedback: str | None = None, mode: str = "explain"
     ) -> str:
         """
         Generate a structured prompt for the LLM to generate a precise and factual answer.
@@ -44,6 +44,8 @@ class ResearchAgent:
                 f"reasons:\n{feedback}\n"
                 "Write a new answer that corrects or removes every rejected statement.\n"
             )
+        if mode == "tutor":
+            return self.tutor_prompt(question, context, feedback_block)
         return f"""
             You are a patient teacher helping an Ethiopian high-school student understand a topic from their textbook.
             The context below is excerpts from that textbook.
@@ -68,14 +70,46 @@ class ResearchAgent:
 
         """
 
+    @staticmethod
+    def tutor_prompt(question: str, context: str, feedback_block: str) -> str:
+        """For a question the student must solve themselves (homework, or a question that is not a past exam
+        question): teach what is needed to solve it, without solving it."""
+        return f"""
+            You are a patient teacher helping an Ethiopian high-school student learn to solve a question on
+            their own. The context below is excerpts from their textbook. Do NOT solve the student's question:
+            never give its final result, and if it has options never say which option is correct or rule
+            options out.
+
+            Write three parts:
+            1. First, the idea the question tests, the way the textbook states it: its definitions, laws,
+               formulas and terms, taken from the context.
+            2. Then a section headed "**Explained further**" containing:
+               - "How to approach it": the steps to take for this question, as instructions ("find ...",
+                 "substitute ...", "compare ..."), without carrying out the final step or stating the result.
+               - "A similar worked example": a different example (different numbers or a different case) solved
+                 completely, so the student can follow the same method.
+               - "Check yourself": one short question the student can use to test their own result.
+               Here you may use your own knowledge, but only what is correct, at the student's grade level and
+               consistent with the textbook.
+
+            - If the context does not cover the idea, say plainly which part the excerpts do not cover.
+            - Be clear and well organised.
+            {MATH_RULES}
+            {feedback_block}
+            Question:{question}
+            Context:{context}
+            Provide your answer below
+
+        """
+
     def generate(
-        self, question: str, documents: list[Document], feedback: str | None = None
+        self, question: str, documents: list[Document], feedback: str | None = None, mode: str = "explain"
     ) -> dict:
         """
         Generate an answer using the provided documents.
         """
         context = "\n\n".join([doc.page_content for doc in documents])
-        prompt = self.generate_prompt(question, context, feedback)
+        prompt = self.generate_prompt(question, context, feedback, mode)
         started = time.monotonic()
         try:
             response = self.model.chat(messages=[{"role": "user", "content": prompt}])

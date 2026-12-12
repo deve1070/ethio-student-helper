@@ -31,8 +31,9 @@ class Unavailable(RuntimeError):
 class FakeWorkflow:
     citation_agent = types.SimpleNamespace(resolve_chunk_ids=lambda ids: [])
 
-    def full_pipeline(self, question, retriever):
+    def full_pipeline(self, question, retriever, mode="explain"):
         state["pipeline_calls"] += 1
+        state["mode"] = mode
         nxt = state["next"]
         if isinstance(nxt, Exception):
             raise nxt
@@ -41,6 +42,11 @@ class FakeWorkflow:
 
 stub("agents")
 stub("agents.workflow", AgentWorkflow=FakeWorkflow)
+# the REAL agents.metrics (its rows are checked in step 9), loaded by path because "agents" is stubbed above
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location("agents.metrics", os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agents", "metrics.py"))
+sys.modules["agents.metrics"] = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(sys.modules["agents.metrics"])
 stub("auth")
 stub("auth.dependencies", get_current_user=lambda: None)
 stub("db.session", get_db=lambda: None)
@@ -74,6 +80,18 @@ class FakeCache:
 
 
 stub("exams.cache", ExamCache=FakeCache)
+
+
+class FakeBank:
+    # text -> a past-paper question; the real matching rules are tested in test_exam_bank_lookup.py
+    hits = {}
+
+    def find(self, db, text, subject):
+        return FakeBank.hits.get(text)
+
+
+stub("exams.bank_lookup", ExamBank=FakeBank,
+     answer_text=lambda q: f"This question is from the ESSLCE {q.year} exam. **Answer:** {q.answer}")
 
 
 class FakeBuilder:
@@ -162,13 +180,6 @@ def free_actions_used():
     return n
 
 
-def submissions():
-    s = Session()
-    n = s.query(M.ExamQuestionSubmission).count()
-    s.close()
-    return n
-
-
 GOOD = {
     "draft_answer": "An ion is a charged atom.",
     "citations": [],
@@ -180,7 +191,7 @@ GOOD = {
 # 1) unknown / mistyped subject -> 400 with a suggestion; nothing recorded or charged
 r = solve("chemisty")
 assert r.status_code == 400 and "Did you mean 'chemistry'" in r.json()["detail"], r.text
-assert state["pipeline_calls"] == 0 and free_actions_used() == 0 and submissions() == 0
+assert state["pipeline_calls"] == 0 and free_actions_used() == 0
 # 2) a fresh verified answer: generated, cached, one free action consumed
 state["next"] = GOOD
 r = solve()
@@ -192,13 +203,14 @@ assert (
     and b["exam_question_id"]
 ), b
 assert free_actions_used() == 1 and state["pipeline_calls"] == 1
+assert state["mode"] == "tutor"  # a question not in the past-paper bank is taught, not solved (D16)
 # 3) the same question again, written with a different subject spelling: served from the cache, free, no model call
 r = solve("  Chemistry ")
 b = r.json()
 assert (
     b["source"] == "cache" and state["pipeline_calls"] == 1 and free_actions_used() == 1
 ), b
-# 4) the textbooks have nothing on it: not cached, not charged, no id; the submission is still recorded
+# 4) the textbooks have nothing on it: not cached, not charged, no id
 state["next"] = {
     "draft_answer": "This question isn't related (or there's no data) for your query.",
     "citations": [],
@@ -206,7 +218,6 @@ state["next"] = {
     "verification_status": "",
     "verification_report": "",
 }
-before = submissions()
 r = solve(q="Who won the world cup?")
 b = r.json()
 assert (
@@ -215,7 +226,6 @@ assert (
     and b["exam_question_id"] is None
     and free_actions_used() == 1
 ), b
-assert submissions() == before + 1
 solve(q="Who won the world cup?")
 assert (
     state["pipeline_calls"] == 3
@@ -270,8 +280,34 @@ state["next"] = GOOD
 r = solve(q="Yet another brand new question?")
 assert r.status_code == 402, r.text  # 9th action: blocked
 assert solve().json()["source"] == "cache"  # cached answers are never gated, even now
+# 8a) a question found in the past-paper bank: the bank's answer, free, no model call, nothing cached
+FakeBank.hits["Which gas is inert?"] = types.SimpleNamespace(id=4242, year=2008, answer="Neon")
+calls, free = state["pipeline_calls"], free_actions_used()
+r = solve(q="Which gas is inert?")
+b = r.json()
+assert r.status_code == 200 and b["source"] == "exam_bank" and b["exam_bank_question_id"] == 4242, b
+assert "Neon" in b["answer"] and b["exam_question_id"] is None and b["citations"] == [], b
+assert state["pipeline_calls"] == calls and free_actions_used() == free
+assert ("Which gas is inert?", 12, "chemistry") not in FakeCache.store
 # 8) the IT subject works with spaces and capitals
 assert solve("Information Technology", q="What is a file?").status_code != 400
+# 9) one content-free metric row per answer attempt that reached the model or the cache (the 400 and the
+# 402 above recorded nothing), and the table has no column that could hold the question or the student
+s = Session()
+outcomes = [m.outcome for m in s.query(M.AnswerMetric).order_by(M.AnswerMetric.id)]
+s.close()
+assert outcomes[:3] == ["answered", "cache", "no_match"], outcomes
+assert "llm_unavailable" in outcomes and outcomes.count("cache") >= 2, outcomes
+assert "exam_bank" in outcomes, outcomes
+assert all(o in {"answered", "cache", "no_match", "unverified", "llm_unavailable", "exam_bank"} for o in outcomes), outcomes
+cols = {c.name for c in M.AnswerMetric.__table__.columns}
+outcome_for = sys.modules["agents.metrics"].outcome_for
+assert outcome_for({"draft_answer": ""}) == "no_answer"
+assert outcome_for({"draft_answer": "x", "is_relevant": False}) == "no_match"
+assert outcome_for({"draft_answer": "x", "is_relevant": True, "verification_status": "FAIL"}) == "unverified"
+assert outcome_for({"draft_answer": "x", "is_relevant": True, "verification_status": "ERROR"}) == "unverified"
+assert outcome_for({"draft_answer": "x", "is_relevant": True, "verification_status": "PASS"}) == "answered"
+assert not cols & {"question", "question_text", "answer", "answer_text", "user_id", "raw_text"}, cols
 print(
-    "EXAM ROUTE TESTS PASSED (400 typo, cache, no_match, unverified, 503, shared-quota 402, spelling-insensitive cache)"
+    "EXAM ROUTE TESTS PASSED (400 typo, cache, no_match, unverified, 503, shared-quota 402, spelling-insensitive cache, exam bank)"
 )

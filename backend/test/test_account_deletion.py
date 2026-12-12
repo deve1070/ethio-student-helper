@@ -83,7 +83,6 @@ db.add_all([
     M.Payment(user_id=sara.id, gateway="manual", gateway_tx_ref="tx-wait", amount_etb=300, status="pending",
               receipt_photo_path="receipts/wait.jpg"),
     M.PasswordResetCode(user_id=sara.id, code_hash="x", expires_at=now + timedelta(minutes=5)),
-    M.ExamQuestionSubmission(submitted_by=sara.id, grade=12, subject="physics", raw_text="a question she sent"),
 ])
 db.commit()
 
@@ -119,7 +118,6 @@ check("waiting payment closed", next(p for p in payments if p.gateway_tx_ref == 
 check("receipt photos removed", sorted(removed_receipts) == ["receipts/done.jpg", "receipts/wait.jpg"] and all(p.receipt_photo_path is None for p in payments))
 payout = db.query(M.ReferralPayout).one()
 check("paid payout record kept, without the person", payout.user_id is None and payout.status == "paid")
-check("submitted exam question kept, without the person", db.query(M.ExamQuestionSubmission).one().submitted_by is None)
 check("referred friend kept, link cleared", db.get(M.User, friend.id) is not None and db.get(M.User, friend.id).referred_by_user_id is None)
 check("removed from the private group", 555 in removed_from_group)
 check("old login token no longer works", c.get("/v1/auth/me", headers=auth).status_code == 401)

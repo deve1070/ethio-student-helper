@@ -1,9 +1,12 @@
+import time
 import uuid
 
+from agents.metrics import record_answer_metric
 from agents.workflow import AgentWorkflow
 from auth.dependencies import get_current_user
-from db.models import ExamQuestionSubmission, Textbook, User
+from db.models import Textbook, User
 from db.session import get_db
+from exams import bank_lookup
 from exams.cache import ExamCache
 from exams.ocr import extract_text_from_base64_image
 from fastapi import APIRouter, Depends, HTTPException
@@ -22,6 +25,7 @@ router = APIRouter(prefix="/v1/exam", tags=["exam"])
 _retriever_builder = RetrieverBuilder()
 _workflow = AgentWorkflow()
 _cache = ExamCache()
+_bank = bank_lookup.ExamBank()
 # Splits broad questions ("what are the trends in...") into separate searches.
 _planner_llm = LLMClient(temperature=0, max_tokens=800)
 
@@ -49,7 +53,10 @@ class Citation(BaseModel):
 class ExamSolveResponse(BaseModel):
     exam_question_id: (
         uuid.UUID | None
-    )  # None when the answer was not stored (no_match / unverified)
+    )  # None when the answer was not stored (no_match / unverified / exam_bank)
+    # set when the question was found in the past-paper bank (source "exam_bank"): the EsslceQuestion id, so a
+    # client can open that question's own explain-more / ask flow
+    exam_bank_question_id: int | None = None
     answer: str
     citations: list[Citation]
 
@@ -62,6 +69,7 @@ def solve(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> ExamSolveResponse:
+    started = time.monotonic()
     available = sorted(
         {
             s
@@ -85,15 +93,17 @@ def solve(
         request.image_base64
     )
 
-    submission = ExamQuestionSubmission(
-        submitted_by=user.id,
-        grade=request.grade,
-        subject=subject,
-        exam_year=request.exam_year,
-        raw_text=question_text,
-    )
-    db.add(submission)
-    db.flush()
+    banked = _bank.find(db, question_text, subject)
+    if banked is not None:
+        # A past ESSLCE question with an approved answer: served from the bank, free, no model call.
+        record_answer_metric(db, "exam_solve", request.grade, subject, "exam_bank", started)
+        return ExamSolveResponse(
+            exam_question_id=None,
+            exam_bank_question_id=banked.id,
+            answer=bank_lookup.answer_text(banked),
+            citations=[],
+            source="exam_bank",
+        )
 
     cached = _cache.find_cached_answer(db, question_text, request.grade, subject)
     if cached is not None:
@@ -101,8 +111,8 @@ def solve(
         # costs nothing beyond the DB lookup; never gated, never consumes a free action.
         question, answer = cached
         _cache.bump_times_asked(db, question)
-        submission.matched_question_id = question.id
         db.commit()
+        record_answer_metric(db, "exam_solve", request.grade, subject, "cache", started)
 
         return ExamSolveResponse(
             exam_question_id=question.id,
@@ -131,14 +141,17 @@ def solve(
         retriever, _planner_llm
     )  # broad questions -> several searches
     try:
-        result = _workflow.full_pipeline(question=question_text, retriever=retriever)
+        # not a past exam question: teach how to solve it instead of solving it (D16, educational policy)
+        result = _workflow.full_pipeline(question=question_text, retriever=retriever, mode="tutor")
     except LLMUnavailableError as e:
         # The AI service was busy or unreachable: nothing is cached, nothing is charged.
+        record_answer_metric(db, "exam_solve", request.grade, subject, "llm_unavailable", started)
         raise HTTPException(
             status_code=503,
             detail="The AI service is busy or unreachable right now. Please try again in a minute.",
         ) from e
     if not result.get("draft_answer"):
+        record_answer_metric(db, "exam_solve", request.grade, subject, "no_answer", started, result)
         raise HTTPException(
             status_code=422, detail="Could not generate an answer for this question."
         )
@@ -147,7 +160,7 @@ def solve(
         # The textbooks have nothing on this. The "not related" reply must not become the
         # cached canonical answer for this question, and the student must not be charged a
         # free action for it.
-        db.commit()  # keep the submission row: it shows which topics students ask about that we lack
+        record_answer_metric(db, "exam_solve", request.grade, subject, "no_match", started, result)
         return ExamSolveResponse(
             exam_question_id=None,
             answer=result["draft_answer"],
@@ -162,7 +175,7 @@ def solve(
         # fixing it - previously this fell through to the exact same caching/charging path
         # as a passed answer despite being self-flagged as unsupported. Neither is cached as
         # the canonical answer, and the student is not charged a free action for either.
-        db.commit()
+        record_answer_metric(db, "exam_solve", request.grade, subject, "unverified", started, result)
         return ExamSolveResponse(
             exam_question_id=None,
             answer=result["draft_answer"],
@@ -182,10 +195,10 @@ def solve(
         answer_text=result["draft_answer"],
         citation_chunk_ids=chunk_ids,
     )
-    submission.matched_question_id = question.id
     db.commit()
     if needs_charge:
         record_free_action(db, user, "exam_solve", None)
+    record_answer_metric(db, "exam_solve", request.grade, subject, "answered", started, result)
 
     return ExamSolveResponse(
         exam_question_id=question.id,

@@ -46,8 +46,15 @@ class VerificationAgent:
         # at 1000 the reply was cut off mid-JSON
         self.model = GeminiLLMClient(temperature=0, max_tokens=4000, timeout=25, retry_attempts=1)
 
-    def generate_prompt(self, answer: str, context: str, question: str | None) -> str:
+    def generate_prompt(self, answer: str, context: str, question: str | None, mode: str = "explain") -> str:
         question_block = f"QUESTION:\n{question}\n\n" if question else ""
+        tutor_rule = (
+            "- This ANSWER must help the student solve the QUESTION without solving it. "
+            '"gives_final_answer" is true if it states the final result of the QUESTION itself, '
+            "or says which option is correct, or rules out options until one is left. A fully solved "
+            "DIFFERENT example is allowed and does not count.\n"
+            if mode == "tutor" else ""
+        )
         return (
             "You are a careful fact-checker for a school study tool. The ANSWER "
             "explains a topic to a high-school student. Its first part should follow "
@@ -55,18 +62,24 @@ class VerificationAgent:
             "further' part may add examples and detail beyond the textbook.\n\n"
             "Rules:\n"
             "- Split the ANSWER into individual factual claims and check each one.\n"
+            "- The part BEFORE the 'Explained further' heading is presented to the "
+            "student as what the textbook says. Each factual claim there must be "
+            "stated in, or follow directly from, the CONTEXT. List every claim in "
+            "that part that the CONTEXT does not support as unsupported, even if it "
+            "is true. Claims in the 'Explained further' part are never unsupported.\n"
             "- A claim that conflicts with the CONTEXT is a contradiction.\n"
             "- A claim that is factually wrong is incorrect. Judge claims the "
             "CONTEXT does not mention with your own knowledge. A correct claim is "
             "fine even if the CONTEXT never mentions it, so do not report it.\n"
             '- "relevant" is true only if the ANSWER actually addresses the '
             "QUESTION.\n"
+            f"{tutor_rule}"
             "- Quote or closely paraphrase each contradiction and incorrect claim "
             "so it can be fixed.\n\n"
             "Return ONLY one JSON object, with no markdown fences and no other "
             "text, in exactly this shape:\n"
-            '{"contradictions": [], "incorrect_claims": [], "relevant": true, '
-            '"notes": "one short sentence"}\n\n'
+            '{"contradictions": [], "incorrect_claims": [], "unsupported_claims": [], '
+            '"relevant": true, "gives_final_answer": false, "notes": "one short sentence"}\n\n'
             f"{question_block}"
             f"ANSWER:\n{answer}\n\n"
             f"CONTEXT:\n{context}\n"
@@ -87,7 +100,9 @@ class VerificationAgent:
         return {
             "incorrect_claims": _as_list(data.get("incorrect_claims")),
             "contradictions": _as_list(data.get("contradictions")),
+            "unsupported_claims": _as_list(data.get("unsupported_claims")),
             "relevant": _as_bool(data.get("relevant", True)),
+            "gives_final_answer": _as_bool(data.get("gives_final_answer", False)),
             "notes": str(data.get("notes", "")).strip(),
         }
 
@@ -97,12 +112,14 @@ class VerificationAgent:
         return (
             f"Incorrect Claims: {'; '.join(v['incorrect_claims']) or 'None'}\n"
             f"Contradictions: {'; '.join(v['contradictions']) or 'None'}\n"
+            f"Not In Textbook: {'; '.join(v['unsupported_claims']) or 'None'}\n"
             f"Relevant: {'YES' if v['relevant'] else 'NO'}\n"
+            f"Gives Final Answer: {'YES' if v.get('gives_final_answer') else 'NO'}\n"
             f"Additional Details: {v['notes'] or 'None'}\n"
         )
 
     def check(
-        self, answer: str, documents: list[Document], question: str | None = None
+        self, answer: str, documents: list[Document], question: str | None = None, mode: str = "explain"
     ) -> dict:
         """
         Returns:
@@ -114,10 +131,13 @@ class VerificationAgent:
                                        about the answer, so callers shouldn't
                                        treat it as a failed answer.
           incorrect_claims, contradictions
+          gives_final_answer   mode "tutor" only: the answer solved the student's own question (FAIL)
+          unsupported_claims   claims in the textbook part (before "Explained further") that the
+                               retrieved chunks do not support; any of them makes the status FAIL
           context_used
         """
         context = "\n\n".join(doc.page_content for doc in documents)
-        prompt = self.generate_prompt(answer, context, question)
+        prompt = self.generate_prompt(answer, context, question, mode)
         logger.info(
             "VerificationAgent.check: %d documents, %d chars of context",
             len(documents),
@@ -131,6 +151,8 @@ class VerificationAgent:
                 "status": "ERROR",
                 "incorrect_claims": [],
                 "contradictions": [],
+                "unsupported_claims": [],
+                "gives_final_answer": False,
                 "context_used": context,
             }
 
@@ -152,7 +174,13 @@ class VerificationAgent:
         if parsed is None:
             return error_result("the reply was not valid JSON")
 
-        passed = parsed["relevant"] and not parsed["incorrect_claims"] and not parsed["contradictions"]
+        passed = (
+            parsed["relevant"]
+            and not parsed["incorrect_claims"]
+            and not parsed["contradictions"]
+            and not parsed["unsupported_claims"]
+            and not (mode == "tutor" and parsed["gives_final_answer"])
+        )
         report = self.format_verification_report(parsed)
         logger.info("Verification %s | %s", "PASS" if passed else "FAIL", report.strip().replace("\n", " | "))
         return {
@@ -160,5 +188,7 @@ class VerificationAgent:
             "status": "PASS" if passed else "FAIL",
             "incorrect_claims": parsed["incorrect_claims"],
             "contradictions": parsed["contradictions"],
+            "unsupported_claims": parsed["unsupported_claims"],
+            "gives_final_answer": mode == "tutor" and parsed["gives_final_answer"],
             "context_used": context,
         }

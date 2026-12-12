@@ -1,3 +1,6 @@
+import time
+
+from agents.metrics import outcome_for, record_answer_metric
 from agents.workflow import AgentWorkflow
 from auth.dependencies import get_current_user
 from config import constants
@@ -47,7 +50,8 @@ class Citation(BaseModel):
     page: str | None = None
 
 
-def _explain_events(question: str, retriever, db: Session, user: User, needs_charge: bool):
+def _explain_events(question: str, retriever, db: Session, user: User, needs_charge: bool,
+                    grade: int, subject: str, started: float):
     """Generator of SSE-formatted strings for the /explain stream below. Validation
     (grade/subject, entitlement) already happened in explain() before this starts, since those
     are plain HTTP 400s/402s - once streaming starts, the response is already HTTP 200, so any
@@ -59,6 +63,7 @@ def _explain_events(question: str, retriever, db: Session, user: User, needs_cha
                 yield format_sse_event({"stage": item})
                 continue
             result = item
+            record_answer_metric(db, "explain", grade, subject, outcome_for(result), started, result)
             if not result.get("draft_answer"):
                 yield format_sse_event({"done": True, "error": "Could not generate an answer for this question."})
                 return
@@ -70,6 +75,7 @@ def _explain_events(question: str, retriever, db: Session, user: User, needs_cha
                 "citations": [Citation(**c).model_dump() for c in result.get("citations", [])],
             })
     except LLMUnavailableError:
+        record_answer_metric(db, "explain", grade, subject, "llm_unavailable", started)
         yield format_sse_event({
             "done": True,
             "error": "The AI service is busy or unreachable right now. Please try again in a minute.",
@@ -82,6 +88,7 @@ def explain(
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> StreamingResponse:
+    started = time.monotonic()
     if request.grade not in constants.SUPPORTED_GRADES:
         raise HTTPException(
             status_code=400, detail=f"Unsupported grade: {request.grade}"
@@ -111,6 +118,6 @@ def explain(
         retriever, _planner_llm
     )  # broad questions -> several searches
     return StreamingResponse(
-        _explain_events(request.question, retriever, db, user, needs_charge),
+        _explain_events(request.question, retriever, db, user, needs_charge, request.grade, subject, started),
         media_type="text/event-stream",
     )
