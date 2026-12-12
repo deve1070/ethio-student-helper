@@ -22,7 +22,6 @@ import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { TelegramIcon } from "../../components/ui/icons/TelegramIcon"
 import { useAuth } from "../../lib/auth"
 import { auth, errorMessage, type StreamSubjects } from "../../lib/api"
-import { LanguageSwitch, useI18n } from "../../lib/i18n"
 import "./onboarding.css"
 
 type Step = "welcome" | "stream" | "subjects" | "examDate" | "goal" | "done"
@@ -61,7 +60,6 @@ const stagger = (i: number) => ({ "--i": i }) as CSSProperties
 
 export function OnboardingPage() {
   const { gradeLevel, fullProfile, refreshProfile } = useAuth()
-  const { t } = useI18n()
   const navigate = useNavigate()
 
   const steps = useMemo<Step[]>(() => {
@@ -169,7 +167,7 @@ export function OnboardingPage() {
           {showChrome ? (
             <button
               onClick={goBack}
-              aria-label={t("Back")}
+              aria-label="Back"
               className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
             >
               <ArrowLeft className="size-4" aria-hidden />
@@ -180,7 +178,7 @@ export function OnboardingPage() {
           <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
             <div className="ob-progress-fill h-full rounded-full" style={{ width: `${Math.max(progress, 4)}%` }} />
           </div>
-          {step === "welcome" ? <LanguageSwitch className="shrink-0" /> : <div className="size-9 shrink-0" />}
+          <div className="size-9 shrink-0" />
         </header>
 
         {error && (
@@ -201,13 +199,13 @@ export function OnboardingPage() {
                   </div>
                 </div>
                 <p className="ob-rise-in text-sm font-medium tracking-wide text-brand-200" style={stagger(0)}>
-                  {t("Welcome to")}
+                  Welcome to
                 </p>
                 <h1 className="ob-rise-in ob-shimmer mt-1 text-3xl leading-tight font-bold sm:text-4xl" style={stagger(1)}>
-                  {t("Ethiopian Student Helper")}
+                  Ethiopian Student Helper
                 </h1>
                 <p className="ob-rise-in mt-3 max-w-xs text-[15px] text-white/70" style={stagger(2)}>
-                  {t("Everything you need to pass the ESSLCE, in one place.")}
+                  Everything you need to pass the ESSLCE, in one place.
                 </p>
               </div>
 
@@ -217,8 +215,8 @@ export function OnboardingPage() {
                     <div className={`mb-2.5 flex size-10 items-center justify-center rounded-xl bg-gradient-to-br ${f.color} shadow-lg`}>
                       <f.icon className="size-5 text-white" aria-hidden />
                     </div>
-                    <p className="text-sm leading-snug font-semibold">{t(f.title)}</p>
-                    <p className="mt-0.5 text-xs leading-snug text-white/60">{t(f.description)}</p>
+                    <p className="text-sm leading-snug font-semibold">{f.title}</p>
+                    <p className="mt-0.5 text-xs leading-snug text-white/60">{f.description}</p>
                   </div>
                 ))}
               </div>
@@ -227,7 +225,7 @@ export function OnboardingPage() {
                 {/* A bare goNext(), not saveAndNext: update_me marks onboarding complete on its first
                     call, and a student who only sees this screen has not completed it. */}
                 <Cta onClick={goNext} style={stagger(10)} className="ob-rise-in">
-                  {t("Get started")} <ArrowRight className="size-5" aria-hidden />
+                  Get started <ArrowRight className="size-5" aria-hidden />
                 </Cta>
               </div>
             </div>
@@ -235,12 +233,12 @@ export function OnboardingPage() {
 
           {step === "stream" && (
             <StepLayout
-              title={t("What's your stream?")}
-              subtitle={t("Grade {n} splits into two streams. Pick yours.", { n: gradeLevel })}
+              title="What's your stream?"
+              subtitle={`Grade ${gradeLevel} splits into two streams. Pick yours.`}
               onSkip={finish}
               cta={
                 <Cta disabled={!stream} loading={saving} onClick={() => saveAndNext({ stream: stream! })}>
-                  {t("Continue")}
+                  Continue
                 </Cta>
               }
             >
@@ -256,7 +254,7 @@ export function OnboardingPage() {
                       <s.icon className="size-7 text-white" aria-hidden />
                     </div>
                     <div className="flex-1">
-                      <p className="text-lg font-semibold">{t(s.name)}</p>
+                      <p className="text-lg font-semibold">{s.name}</p>
                       <p className="text-sm text-white/60">{s.subjects}</p>
                     </div>
                   </ChoiceCard>
@@ -267,14 +265,14 @@ export function OnboardingPage() {
 
           {step === "subjects" && (
             <StepLayout
-              title={t("Which subjects are you focusing on?")}
-              subtitle={t("You can change this later from your profile.")}
+              title="Which subjects are you focusing on?"
+              subtitle="You can change this later from your profile."
               onSkip={finish}
               cta={
                 <Cta loading={saving} onClick={() => saveAndNext({ subjects_selected: subjectsSelected })}>
                   {subjectsSelected.length > 0
-                    ? t("Continue with {n} subjects", { n: subjectsSelected.length })
-                    : t("Continue")}
+                    ? `Continue with ${subjectsSelected.length} subjects`
+                    : "Continue"}
                 </Cta>
               }
             >
@@ -306,12 +304,12 @@ export function OnboardingPage() {
 
           {step === "examDate" && (
             <StepLayout
-              title={t("When is your ESSLCE?")}
-              subtitle={t("We'll count down with you and plan your revision. Leave it blank if you're not sure yet.")}
+              title="When is your ESSLCE?"
+              subtitle="We'll count down with you and plan your revision. Leave it blank if you're not sure yet."
               onSkip={finish}
               cta={
                 <Cta loading={saving} onClick={() => saveAndNext(examDate ? { exam_date: examDate } : {})}>
-                  {t("Continue")}
+                  Continue
                 </Cta>
               }
             >
@@ -322,7 +320,7 @@ export function OnboardingPage() {
                   </span>
                 </div>
                 <p className="mt-1 text-sm font-medium text-white/70">
-                  {daysLeft === null ? t("Pick your exam date") : t("days to go")}
+                  {daysLeft === null ? "Pick your exam date" : "days to go"}
                 </p>
                 <input
                   type="date"
@@ -337,12 +335,12 @@ export function OnboardingPage() {
 
           {step === "goal" && (
             <StepLayout
-              title={t("How much time can you study each day?")}
-              subtitle={t("Small daily sessions beat last-minute cramming.")}
+              title="How much time can you study each day?"
+              subtitle="Small daily sessions beat last-minute cramming."
               onSkip={finish}
               cta={
                 <Cta loading={saving} onClick={() => saveAndNext({ daily_goal_minutes: dailyGoalMinutes })}>
-                  {t("Continue")}
+                  Continue
                 </Cta>
               }
             >
@@ -359,8 +357,8 @@ export function OnboardingPage() {
                     <span className="text-2xl" aria-hidden>
                       {g.emoji}
                     </span>
-                    <p className="mt-1 font-semibold">{t(g.label)}</p>
-                    <p className="text-xs leading-snug text-white/60">{t(g.description)}</p>
+                    <p className="mt-1 font-semibold">{g.label}</p>
+                    <p className="text-xs leading-snug text-white/60">{g.description}</p>
                   </button>
                 ))}
               </div>
@@ -375,18 +373,18 @@ export function OnboardingPage() {
                 <path d="M34 57 l14 14 l28 -30" fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" className="ob-draw-tick" />
               </svg>
               <h1 className="ob-rise-in ob-shimmer mt-6 text-3xl font-bold" style={stagger(8)}>
-                {t("You're all set!")}
+                You're all set!
               </h1>
               <p className="ob-rise-in mt-2 text-white/70" style={stagger(9)}>
-                {t("Your study plan is ready. Let's get started.")}
+                Your study plan is ready. Let's get started.
               </p>
 
               <div className="mt-7 flex w-full flex-wrap justify-center gap-2">
                 {[
-                  stream && t(stream === "natural_science" ? "Natural Science" : "Social Science"),
-                  subjectsSelected.length > 0 && t("{n} subjects", { n: subjectsSelected.length }),
-                  daysLeft !== null && t("{n} days to your ESSLCE", { n: daysLeft }),
-                  t(GOAL_OPTIONS.find((g) => g.minutes === dailyGoalMinutes)?.label ?? "") + " / " + t("day"),
+                  stream && (stream === "natural_science" ? "Natural Science" : "Social Science"),
+                  subjectsSelected.length > 0 && `${subjectsSelected.length} subjects`,
+                  daysLeft !== null && `${daysLeft} days to your ESSLCE`,
+                  (GOAL_OPTIONS.find((g) => g.minutes === dailyGoalMinutes)?.label ?? "") + " / day",
                 ]
                   .filter(Boolean)
                   .map((chip, i) => (
@@ -398,7 +396,7 @@ export function OnboardingPage() {
 
               <div className="mt-auto w-full pt-10">
                 <Cta loading={saving} onClick={finish} className="ob-rise-in" style={stagger(14)}>
-                  {t("Go to Dashboard")} <ArrowRight className="size-5" aria-hidden />
+                  Go to Dashboard <ArrowRight className="size-5" aria-hidden />
                 </Cta>
               </div>
             </div>
@@ -439,7 +437,6 @@ function StepLayout({
   cta: ReactNode
   onSkip: () => void
 }) {
-  const { t } = useI18n()
   return (
     <div className="flex flex-1 flex-col">
       <h1 className="ob-rise-in text-2xl leading-tight font-bold" style={stagger(0)}>
@@ -452,7 +449,7 @@ function StepLayout({
       <div className="mt-auto flex flex-col gap-3 pt-8">
         {cta}
         <button onClick={onSkip} className="text-center text-sm font-medium text-white/45 transition hover:text-white/80">
-          {t("Skip for now")}
+          Skip for now
         </button>
       </div>
     </div>
@@ -507,7 +504,6 @@ function Cta({
 
 // A ring that fills toward a 3-hour day; the arc length animates through the stroke-dashoffset transition.
 function GoalRing({ minutes }: { minutes: number }) {
-  const { t } = useI18n()
   const r = 54
   const circumference = 2 * Math.PI * r
   const fraction = Math.min(minutes / 180, 1)
@@ -542,7 +538,7 @@ function GoalRing({ minutes }: { minutes: number }) {
             {minutes >= 180 && "+"}
           </span>
           <span className="text-xs font-medium tracking-wide text-white/60 uppercase">
-            {hours < 1 ? t("minutes") : hours === 1 ? t("hour") : t("hours")}
+            {hours < 1 ? "minutes" : hours === 1 ? "hour" : "hours"}
           </span>
         </div>
       </div>

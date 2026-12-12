@@ -9,7 +9,6 @@ import { StudyPlanTaskRow } from "../components/ui/StudyPlanTaskRow"
 import { useAuth } from "../lib/auth"
 import { esslce, studyPlan, type StudyPlanResponse, type StudyPlanTask } from "../lib/api"
 import { taskHref, todayIso } from "../lib/studyPlanTasks"
-import { useI18n } from "../lib/i18n"
 
 function daysUntil(dateStr: string): number {
   const ms = new Date(dateStr + "T00:00:00").getTime() - new Date().setHours(0, 0, 0, 0)
@@ -19,7 +18,6 @@ function daysUntil(dateStr: string): number {
 export function DashboardPage() {
   const navigate = useNavigate()
   const { gradeLevel, fullProfile } = useAuth()
-  const { t } = useI18n()
   const [week, setWeek] = useState<StudyPlanResponse | null | undefined>(undefined)
   const [installDismissed, setInstallDismissed] = useState(() => {
     try {
@@ -75,10 +73,10 @@ export function DashboardPage() {
 
   // Practice and the ESSLCE bank are tabs in the bottom bar, so the shortcuts here are the rest.
   const tiles = [
-    { icon: MessageCircleQuestion, title: t("Ask a question"), hint: t("From your Grade {n} textbooks", { n: gradeLevel }), to: "/explain", color: "bg-brand-600" },
-    { icon: BookText, title: t("Study notes"), hint: t("Summaries and formulas"), to: "/notes", color: "bg-emerald-600" },
-    { icon: CalendarDays, title: t("Study plan"), hint: t("Your week at a glance"), to: "/study-plan", color: "bg-accent-500" },
-    { icon: BarChart3, title: t("Progress"), hint: t("Accuracy and weak units"), to: "/progress", color: "bg-zinc-800" },
+    { icon: MessageCircleQuestion, title: "Ask a question", hint: `From your Grade ${gradeLevel} textbooks`, to: "/explain", color: "bg-brand-600" },
+    { icon: BookText, title: "Study notes", hint: "Summaries and formulas", to: "/notes", color: "bg-emerald-600" },
+    { icon: CalendarDays, title: "Study plan", hint: "Your week at a glance", to: "/study-plan", color: "bg-accent-500" },
+    { icon: BarChart3, title: "Progress", hint: "Accuracy and weak units", to: "/progress", color: "bg-zinc-800" },
   ]
 
   return (
@@ -104,8 +102,8 @@ export function DashboardPage() {
           <div>
             <p className="text-lg font-semibold leading-tight">
               {daysUntil(fullProfile.exam_date) >= 0
-                ? t("{n} days to your ESSLCE", { n: daysUntil(fullProfile.exam_date) })
-                : t("Your ESSLCE date has passed")}
+                ? `${daysUntil(fullProfile.exam_date)} days to your ESSLCE`
+                : "Your ESSLCE date has passed"}
             </p>
             <p className="text-sm text-white/80">{fullProfile.exam_date}</p>
           </div>
@@ -117,10 +115,10 @@ export function DashboardPage() {
       {review.length > 0 && (
         <Card className="flex flex-col gap-2 p-4">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
-            <RotateCcw className="size-4 text-brand-600" aria-hidden /> {t("Due for review today")}
+            <RotateCcw className="size-4 text-brand-600" aria-hidden /> Due for review today
           </p>
           <p className="text-sm text-zinc-500">
-            {t("Questions you got wrong come back after 1, 3 and 7 days until you get them right.")}
+            Questions you got wrong come back after 1, 3 and 7 days until you get them right.
           </p>
           <div className="flex flex-wrap gap-2">
             {review.map((r) => (
@@ -141,22 +139,22 @@ export function DashboardPage() {
       <Card className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between">
           <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
-            <Sparkles className="size-4 text-brand-600" aria-hidden /> {t("Today's study plan")}
+            <Sparkles className="size-4 text-brand-600" aria-hidden /> Today's study plan
           </p>
-          {week && <button onClick={() => navigate("/study-plan")} className="text-xs font-medium text-brand-600">{t("View full week")}</button>}
+          {week && <button onClick={() => navigate("/study-plan")} className="text-xs font-medium text-brand-600">View full week</button>}
         </div>
         {loading ? (
           <div className="flex justify-center py-4">
             <Spinner />
           </div>
         ) : !plan ? (
-          <p className="text-sm text-zinc-500">{t("Set up your profile to get a personalized plan here.")}</p>
+          <p className="text-sm text-zinc-500">Set up your profile to get a personalized plan here.</p>
         ) : (
           <div className="flex flex-col gap-2">
             {today?.rationale && <p className="text-xs text-zinc-500">{today.rationale}</p>}
             {week && !week.realistic && (
               <p className="rounded-lg bg-amber-50 px-2.5 py-1.5 text-xs text-amber-800">
-                {t("There isn't quite enough time to cover everything before your exam - this plan prioritizes what's tested most.")}
+                There isn't quite enough time to cover everything before your exam - this plan prioritizes what's tested most.
               </p>
             )}
             {plan.map((t, i) => (

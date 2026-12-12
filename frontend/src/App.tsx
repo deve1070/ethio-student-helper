@@ -27,6 +27,7 @@ const EsslceSessionPage = lazy(() => import("./pages/esslce/EsslceSession").then
 const EsslceSummaryPage = lazy(() => import("./pages/esslce/EsslceSummary").then((m) => ({ default: m.EsslceSummaryPage })))
 const CreditsPage = lazy(() => import("./pages/payments/CreditsPage").then((m) => ({ default: m.CreditsPage })))
 const BuyPage = lazy(() => import("./pages/payments/BuyPage").then((m) => ({ default: m.BuyPage })))
+const PrivacyPage = lazy(() => import("./pages/legal/PrivacyPage").then((m) => ({ default: m.PrivacyPage })))
 const ProfilePage = lazy(() => import("./pages/Profile").then((m) => ({ default: m.ProfilePage })))
 const DeleteAccountPage = lazy(() => import("./pages/account/DeleteAccountPage").then((m) => ({ default: m.DeleteAccountPage })))
 const StudyPlanPage = lazy(() => import("./pages/studyplan/StudyPlanPage").then((m) => ({ default: m.StudyPlanPage })))
@@ -62,6 +63,7 @@ export default function App() {
   return (
     <Suspense fallback={<FullPageSpinner />}>
     <Routes>
+      <Route path="/privacy" element={<PrivacyPage />} />
       <Route
         path="/login"
         element={

@@ -201,12 +201,13 @@ export function EsslceSessionPage() {
               />
             )}
             <p className="text-xs font-medium text-zinc-400">
-              {current.year_ec} E.C.{current.booklet_code ? ` · Booklet ${current.booklet_code}` : ""}
+              {current.paper_title}{current.booklet_code ? ` · Booklet ${current.booklet_code}` : ""}
             </p>
-            <p className="text-[17px] leading-relaxed text-zinc-900">
+            {/* a div, not a p: a stem may hold a table; pre-line keeps a dialogue's turns on their own lines */}
+            <div className="whitespace-pre-line text-[17px] leading-relaxed text-zinc-900">
               <span className="mr-1.5 text-zinc-400">{current.item_no}.</span>
               <MathText text={current.stem} />
-            </p>
+            </div>
           </Card>
 
           <OptionList

@@ -82,6 +82,7 @@ export interface Profile {
   daily_goal_minutes: number | null
   onboarding_completed: boolean
   referral_code: string
+  invite_link: string
   telegram_channel_url: string | null
   telegram_bot_url: string | null
   private_group_url: string | null
@@ -110,7 +111,10 @@ export interface PublicConfig {
   payment_cbe_account: string
 }
 export interface PasswordResetRequestResponse {
-  status: "code_sent" | "no_telegram_link"
+  // code_sent: the code reached `channels`. no_channel: no email and no linked Telegram (or no such account).
+  // email_busy: email is the only channel and today's sending limit is reached. too_many: 3 codes in the last hour.
+  status: "code_sent" | "no_channel" | "email_busy" | "too_many"
+  channels: ("email" | "telegram")[]
 }
 export const auth = {
   publicConfig: () => get<PublicConfig>("/v1/auth/public-config"),
@@ -244,9 +248,12 @@ export const practice = {
 }
 
 // ---------------------------------------------------------------- esslce
+export type ExamKind = "national" | "pilot" | "model"
 export interface EsslceQuestion {
   id: number
   item_no: number
+  paper_title: string
+  exam_kind: ExamKind
   year_ec: number
   booklet_code: string | null
   section: string | null
@@ -260,6 +267,9 @@ export interface EsslceQuestion {
 }
 export interface EsslcePaper {
   id: number
+  title: string
+  exam_kind: ExamKind
+  provider: string
   subject: string
   stream: string | null
   year_ec: number
@@ -330,6 +340,8 @@ export interface EsslceProgress {
 export interface EsslceMistake {
   question_id: number
   item_no: number
+  paper_title: string
+  exam_kind: ExamKind
   year_ec: number
   booklet_code: string | null
   section: string | null
@@ -362,6 +374,9 @@ export interface ExamSummary {
 }
 export interface EsslceExamCover {
   paper_id: number
+  title: string
+  exam_kind: ExamKind
+  provider: string
   subject: string
   year_ec: number
   stream: string | null

@@ -158,12 +158,12 @@ export function MistakesPage() {
                   )}
                   {m.passage_text && <ReadingPassage title={m.passage_title} text={m.passage_text} />}
                   <p className="text-xs font-medium text-zinc-400">
-                    {m.year_ec} E.C.{m.booklet_code ? ` · Booklet ${m.booklet_code}` : ""}
+                    {m.paper_title}{m.booklet_code ? ` · Booklet ${m.booklet_code}` : ""}
                   </p>
-                  <p className="text-[15px] leading-relaxed text-zinc-900">
+                  <div className="whitespace-pre-line text-[15px] leading-relaxed text-zinc-900">
                     <span className="mr-1.5 text-zinc-400">{m.item_no}.</span>
                     <MathText text={m.stem} />
-                  </p>
+                  </div>
                   <OptionList options={m.options} selected={m.chosen_index} correctIndices={m.correct_indices} onSelect={() => {}} disabled />
                   {m.answer_note && <PrintedIssueNote note={m.answer_note} />}
                   {m.explanation && (

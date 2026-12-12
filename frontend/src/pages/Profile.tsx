@@ -7,7 +7,6 @@ import {
   Check,
   ChevronRight,
   Clock,
-  Globe,
   Heart,
   LogOut,
   Megaphone,
@@ -22,7 +21,6 @@ import { ReferralCard } from "../components/profile/ReferralCard"
 import { BotTipsSwitch, SchoolPicker } from "../components/profile/SettingsRows"
 import { useAuth } from "../lib/auth"
 import { payments } from "../lib/api"
-import { LanguageSwitch, useI18n } from "../lib/i18n"
 
 function daysUntil(dateStr: string): number {
   const ms = new Date(dateStr + "T00:00:00").getTime() - new Date().setHours(0, 0, 0, 0)
@@ -40,7 +38,6 @@ function telegramHandle(url: string): string {
 
 export function ProfilePage() {
   const { logout, gradeLevel, fullProfile } = useAuth()
-  const { t } = useI18n()
   const [subscribed, setSubscribed] = useState<boolean | null>(null)
   const [showLinkHelp, setShowLinkHelp] = useState(false)
 
@@ -56,10 +53,10 @@ export function ProfilePage() {
   const setupChips = [
     p?.exam_date && {
       icon: Calendar,
-      text: daysUntil(p.exam_date) >= 0 ? t("{n} days to go", { n: daysUntil(p.exam_date) }) : t("Exam date has passed"),
+      text: daysUntil(p.exam_date) >= 0 ? `${daysUntil(p.exam_date)} days to go` : "Exam date has passed",
     },
-    p?.daily_goal_minutes && { icon: Clock, text: t(GOAL_LABELS[p.daily_goal_minutes] ?? `${p.daily_goal_minutes} minutes`) + " / " + t("day") },
-    p?.subjects_selected?.length && { icon: Check, text: t("{n} subjects", { n: p.subjects_selected.length }) },
+    p?.daily_goal_minutes && { icon: Clock, text: (GOAL_LABELS[p.daily_goal_minutes] ?? `${p.daily_goal_minutes} minutes`) + " / day" },
+    p?.subjects_selected?.length && { icon: Check, text: `${p.subjects_selected.length} subjects` },
   ].filter(Boolean) as { icon: typeof Calendar; text: string }[]
 
   return (
@@ -70,17 +67,17 @@ export function ProfilePage() {
             {initial}
           </div>
           <div className="min-w-0 flex-1">
-            <p className="truncate font-semibold text-zinc-900">{p?.full_name || t("Student")}</p>
+            <p className="truncate font-semibold text-zinc-900">{p?.full_name || "Student"}</p>
             <p className="truncate text-sm text-zinc-500">
-              {t("Grade {n}", { n: gradeLevel })}
-              {p?.stream && ` · ${t(STREAM_LABELS[p.stream])}`}
+              {`Grade ${gradeLevel}`}
+              {p?.stream && ` · ${STREAM_LABELS[p.stream]}`}
             </p>
           </div>
           <Link
             to="/onboarding?edit=1"
             className="flex shrink-0 items-center gap-1 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200"
           >
-            <Pencil className="size-3.5" aria-hidden /> {t("Edit")}
+            <Pencil className="size-3.5" aria-hidden /> Edit
           </Link>
         </div>
         {setupChips.length > 0 && (
@@ -94,32 +91,32 @@ export function ProfilePage() {
         )}
       </Card>
 
-      <Section title={t("Your account")}>
+      <Section title="Your account">
         <Row
           to="/subscription"
           icon={Wallet}
-          label={t("Subscription")}
-          value={subscribed === null ? undefined : subscribed ? t("Active") : t("Free plan")}
+          label="Subscription"
+          value={subscribed === null ? undefined : subscribed ? "Active" : "Free plan"}
           valueTone={subscribed ? "good" : undefined}
         />
-        <Row to="/progress" icon={BarChart3} label={t("Progress")} />
+        <Row to="/progress" icon={BarChart3} label="Progress" />
         {p?.telegram_bot_url && (
           <>
             <Row
               icon={Bot}
-              label={t("Telegram bot")}
-              value={p.telegram_linked ? t("Connected") : t("Connect")}
+              label="Telegram bot"
+              value={p.telegram_linked ? "Connected" : "Connect"}
               valueTone={p.telegram_linked ? "good" : "action"}
               onClick={p.telegram_linked ? undefined : () => setShowLinkHelp((v) => !v)}
             />
             {!p.telegram_linked && showLinkHelp && (
               <div className="flex flex-col gap-2 px-4 pb-4 text-sm text-zinc-600">
-                <p>{t("Link your account to practise from the bot and to reset your password through Telegram. Open the bot and send:")}</p>
+                <p>Link your account to practise from the bot and to reset your password through Telegram. Open the bot and send:</p>
                 <p className="rounded-lg bg-zinc-100 px-3 py-2 font-mono text-xs text-zinc-800">
                   /login {p.email || p.phone_number || "<phone or email>"} &lt;your password&gt;
                 </p>
                 <a href={p.telegram_bot_url} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
-                  {t("Open {handle}", { handle: telegramHandle(p.telegram_bot_url) })} →
+                  {`Open ${telegramHandle(p.telegram_bot_url)}`} →
                 </a>
               </div>
             )}
@@ -127,36 +124,30 @@ export function ProfilePage() {
         )}
       </Section>
 
-      {p?.referral_code && <ReferralCard code={p.referral_code} />}
+      {p?.referral_code && <ReferralCard code={p.referral_code} inviteLink={p.invite_link} />}
 
       {(p?.telegram_channel_url || p?.private_group_url) && (
-        <Section title={t("Community")}>
+        <Section title="Community">
           {p.telegram_channel_url && (
             <Row
               href={p.telegram_channel_url}
               icon={Megaphone}
-              label={t("Our Telegram channel")}
-              hint={t("Updates, exam tips and announcements")}
+              label="Our Telegram channel"
+              hint="Updates, exam tips and announcements"
             />
           )}
           {p.private_group_url && (
             <Row
               href={p.private_group_url}
               icon={Trophy}
-              label={t("Daily mass practice group")}
-              hint={t("Subscribers only. Link the bot first so your join request is approved.")}
+              label="Daily mass practice group"
+              hint="Subscribers only. Link the bot first so your join request is approved."
             />
           )}
         </Section>
       )}
 
-      <Section title={t("Settings")}>
-        <div className="flex items-center justify-between gap-3 px-4 py-3">
-          <span className="flex items-center gap-3 text-sm font-medium text-zinc-900">
-            <Globe className="size-4.5 text-zinc-500" aria-hidden /> {t("Language")}
-          </span>
-          <LanguageSwitch />
-        </div>
+      <Section title="Settings">
         <SchoolPicker />
         <BotTipsSwitch />
       </Section>
@@ -164,16 +155,16 @@ export function ProfilePage() {
       <InstallAppCard />
 
       <Button variant="secondary" onClick={logout}>
-        <LogOut className="size-4" aria-hidden /> {t("Log out")}
+        <LogOut className="size-4" aria-hidden /> Log out
       </Button>
 
       <Link to="/delete-account" className="text-center text-sm font-medium text-red-600 hover:text-red-700">
-        {t("Delete account")}
+        Delete account
       </Link>
 
       <p className="flex items-center justify-center gap-1.5 pb-2 text-xs text-zinc-400">
-        {t("Ethiopian Student Helper")} · {t("Made with")} <Heart className="size-3 fill-current text-rose-400" aria-hidden />{" "}
-        {t("by Dawit and Betsinat")}
+        Ethiopian Student Helper · Made with <Heart className="size-3 fill-current text-rose-400" aria-hidden />{" "}
+        by Dawit and Betsinat
       </p>
     </div>
   )

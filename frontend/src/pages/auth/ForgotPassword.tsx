@@ -4,15 +4,23 @@ import { GraduationCap } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/ui/Primitives"
 import { useAuth } from "../../lib/auth"
-import { auth as authApi, errorMessage } from "../../lib/api"
+import { auth as authApi, errorMessage, type PasswordResetRequestResponse } from "../../lib/api"
 import { usePublicConfig } from "../../lib/publicConfig"
 
-type Step = "identifier" | "no_link" | "code"
+type Step = "identifier" | "code" | Exclude<PasswordResetRequestResponse["status"], "code_sent">
+
+// where the code went, in the words shown above the code box
+function sentTo(channels: PasswordResetRequestResponse["channels"]): string {
+  if (channels.length === 2) return "We sent a code to your email and your Telegram."
+  if (channels[0] === "email") return "We sent a code to your email. Check your spam folder if you don't see it."
+  return "We sent a code to your Telegram."
+}
 
 export function ForgotPasswordPage() {
   const { confirmPasswordReset } = useAuth()
   const navigate = useNavigate()
   const [step, setStep] = useState<Step>("identifier")
+  const [channels, setChannels] = useState<PasswordResetRequestResponse["channels"]>([])
   const [identifier, setIdentifier] = useState("")
   const [code, setCode] = useState("")
   const [newPassword, setNewPassword] = useState("")
@@ -27,7 +35,8 @@ export function ForgotPasswordPage() {
     setLoading(true)
     try {
       const res = await authApi.requestPasswordReset(identifier)
-      setStep(res.status === "code_sent" ? "code" : "no_link")
+      setChannels(res.channels)
+      setStep(res.status === "code_sent" ? "code" : res.status)
     } catch (err) {
       setError(errorMessage(err))
     } finally {
@@ -60,8 +69,8 @@ export function ForgotPasswordPage() {
             <h1 className="text-xl font-semibold text-zinc-900">Reset your password</h1>
             <p className="mt-1 text-sm text-zinc-500">
               {step === "code"
-                ? "Check Telegram for your code."
-                : "We'll send a code to your linked Telegram account."}
+                ? sentTo(channels)
+                : "We'll send a code to your email or your linked Telegram."}
             </p>
           </div>
         </div>
@@ -85,18 +94,32 @@ export function ForgotPasswordPage() {
           </form>
         )}
 
-        {step === "no_link" && (
+        {(step === "email_busy" || step === "too_many") && (
           <div className="flex flex-col gap-4">
             <p className="text-sm text-zinc-700">
-              We can't send a reset code for this account yet - Telegram-based reset only works once
-              you've linked your Telegram account. Open our Telegram bot and send:
+              {step === "email_busy"
+                ? "We can't send email right now because many students are resetting passwords today. Please try again in a few hours, or link your Telegram account to get codes there."
+                : "You've asked for several codes in the last hour. Please wait an hour and try again, and use the newest code you received."}
+            </p>
+            <Button variant="secondary" fullWidth onClick={() => setStep("identifier")}>
+              Back
+            </Button>
+          </div>
+        )}
+
+        {step === "no_channel" && (
+          <div className="flex flex-col gap-4">
+            <p className="text-sm text-zinc-700">
+              We can't send a reset code for this account. Codes go to the email on your account or to
+              your linked Telegram, and this account has neither. If you still know your password, open
+              our Telegram bot and send:
             </p>
             <p className="rounded-lg bg-zinc-100 px-3 py-2 font-mono text-sm text-zinc-800">
               /login {identifier || "<phone or email>"} &lt;your current password&gt;
             </p>
             <p className="text-sm text-zinc-700">
-              Then come back and try again. If you don't remember your password at all and have never
-              linked Telegram, we can't recover it automatically{channelUrl ? " - reach us" : "."}
+              Then come back and try again. If you don't remember your password and the account has no
+              email or Telegram, we can't recover it automatically{channelUrl ? " - reach us" : "."}
               {channelUrl && (
                 <>
                   {" "}through our{" "}

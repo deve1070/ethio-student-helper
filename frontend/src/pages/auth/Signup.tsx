@@ -5,21 +5,23 @@ import { Button } from "../../components/ui/Button"
 import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/ui/Primitives"
 import { useAuth } from "../../lib/auth"
 import { errorMessage } from "../../lib/api"
-import { LanguageSwitch, useI18n } from "../../lib/i18n"
+import { rememberedReferralCode } from "../../lib/signupSource"
 
 const GRADES = [9, 10, 11, 12]
 
 export function SignupPage() {
   const { signup } = useAuth()
-  const { t } = useI18n()
   const navigate = useNavigate()
   const [fullName, setFullName] = useState("")
   const [identifier, setIdentifier] = useState("")
   const [password, setPassword] = useState("")
   const [grade, setGrade] = useState(12)
   const [params] = useSearchParams()
-  // a shared link (a friend's card, a question sent from the bot) carries the friend's code as ?ref=
-  const [referralCode, setReferralCode] = useState(() => (params.get("ref") ?? "").trim().toUpperCase().slice(0, 16))
+  // a friend's invite link or share card carries their code as ?ref=; one opened earlier on this device and
+  // remembered (lib/signupSource.ts) fills it in when the student reaches signup from another page
+  const [referralCode, setReferralCode] = useState(() =>
+    (params.get("ref") ?? rememberedReferralCode() ?? "").trim().toUpperCase().slice(0, 16),
+  )
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -48,25 +50,22 @@ export function SignupPage() {
   return (
     <div className="flex min-h-dvh items-center justify-center bg-[#f7f8f7] px-5 py-10">
       <div className="w-full max-w-sm">
-        <div className="mb-4 flex justify-end">
-          <LanguageSwitch />
-        </div>
         <div className="mb-8 flex flex-col items-center gap-3 text-center">
           <div className="flex size-14 items-center justify-center rounded-2xl bg-brand-600">
             <GraduationCap className="size-7 text-white" aria-hidden />
           </div>
           <div>
-            <h1 className="text-xl font-semibold text-zinc-900">{t("Create your account")}</h1>
-            <p className="mt-1 text-sm text-zinc-500">{t("It only takes a minute.")}</p>
+            <h1 className="text-xl font-semibold text-zinc-900">Create your account</h1>
+            <p className="mt-1 text-sm text-zinc-500">It only takes a minute.</p>
           </div>
         </div>
 
         <form onSubmit={onSubmit} className="flex flex-col gap-4">
           {error && <ErrorBanner message={error} />}
-          <Field label={t("Full name")} htmlFor="fullName">
+          <Field label="Full name" htmlFor="fullName">
             <TextInput id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </Field>
-          <Field label={t("Phone or email")} htmlFor="identifier">
+          <Field label="Phone or email" htmlFor="identifier">
             <TextInput
               id="identifier"
               autoComplete="username"
@@ -75,7 +74,7 @@ export function SignupPage() {
               required
             />
           </Field>
-          <Field label={t("Password")} htmlFor="password">
+          <Field label="Password" htmlFor="password">
             <PasswordInput
               id="password"
               autoComplete="new-password"
@@ -85,7 +84,7 @@ export function SignupPage() {
               required
             />
           </Field>
-          <Field label={t("Grade")} htmlFor="grade">
+          <Field label="Grade" htmlFor="grade">
             <div className="grid grid-cols-4 gap-2">
               {GRADES.map((g) => (
                 <button
@@ -99,12 +98,12 @@ export function SignupPage() {
                       : "border-zinc-300 text-zinc-600 hover:bg-zinc-50")
                   }
                 >
-                  {t("Grade {n}", { n: g })}
+                  {`Grade ${g}`}
                 </button>
               ))}
             </div>
           </Field>
-          <Field label={t("Referral code (optional)")} htmlFor="referralCode">
+          <Field label="Referral code (optional)" htmlFor="referralCode">
             <TextInput
               id="referralCode"
               value={referralCode}
@@ -113,14 +112,20 @@ export function SignupPage() {
             />
           </Field>
           <Button type="submit" size="lg" fullWidth loading={loading}>
-            {t("Create account")}
+            Create account
           </Button>
         </form>
 
         <p className="mt-6 text-center text-sm text-zinc-500">
-          {t("Already have an account?")}{" "}
+          Already have an account?{" "}
           <Link to="/login" className="font-medium text-brand-700 hover:underline">
-            {t("Log in")}
+            Log in
+          </Link>
+        </p>
+        <p className="mt-3 text-center text-xs text-zinc-400">
+          By creating an account you agree to our{" "}
+          <Link to="/privacy" className="underline">
+            privacy policy
           </Link>
         </p>
       </div>

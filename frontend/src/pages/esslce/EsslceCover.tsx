@@ -7,14 +7,6 @@ import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { MathText } from "../../components/ui/MathText"
 import { errorMessage, esslce, type EsslceExamCover } from "../../lib/api"
 
-function regionLabel(cover: EsslceExamCover): string {
-  const bits = [`${cover.year_ec} E.C.`]
-  if (cover.stream) bits.push(cover.stream.replace(/_/g, " "))
-  if (cover.region) bits.push(cover.region)
-  if (cover.round) bits.push(cover.round)
-  return bits.join(" · ")
-}
-
 // The real printed cover of these past papers (NEAEA / EUEE) - confirmed against the source scans -
 // only ever shows "BOOKLET CODE: 00" / "TIME ALLOWED: 00" as unfilled placeholders, never a real
 // value, so this page shows only what the paper actually carries: its own identity and its own
@@ -66,7 +58,7 @@ export function EsslceCoverPage() {
             <p className="mt-2 text-lg font-bold capitalize text-zinc-900">
               {subject.replace(/_/g, " ")} Examination
             </p>
-            <p className="text-sm text-zinc-500">{regionLabel(cover)}</p>
+            <p className="text-sm text-zinc-500">{cover.title}</p>
             <div className="mt-3 w-full border-t border-zinc-100 pt-3 text-sm text-zinc-600">
               Number of items: <span className="font-semibold text-zinc-900">{cover.item_count}</span>
             </div>

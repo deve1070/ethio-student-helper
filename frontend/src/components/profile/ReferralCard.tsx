@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react"
-import { Check, Copy, Users, Wallet } from "lucide-react"
+import { Check, Copy, Link2, Send, Users, Wallet } from "lucide-react"
 import { Button } from "../ui/Button"
 import { Card } from "../ui/Card"
 import { Badge, ErrorBanner, Field, TextInput } from "../ui/Primitives"
@@ -11,11 +11,14 @@ const METHOD_LABEL = { telebirr: "Telebirr", cbe: "CBE" } as const
 
 const etb = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} ETB`
 
-// Referral code, earnings and payouts. A student withdraws their whole available balance to a
+const INVITE_TEXT = "Join me on Ethiopian Student Helper to practise past ESSLCE exams:"
+
+// Referral code and invite link, earnings and payouts. A friend who signs up from the link (or types the code)
+// counts once their first payment is approved. A student withdraws their whole available balance to a
 // Telebirr number or CBE account; an admin sends it by hand and marks it paid from the bot.
-export function ReferralCard({ code }: { code: string }) {
+export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: string }) {
   const [summary, setSummary] = useState<ReferralSummary | null>(null)
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState<"code" | "link" | null>(null)
   const [formOpen, setFormOpen] = useState(false)
   const [method, setMethod] = useState<"telebirr" | "cbe">("telebirr")
   const [accountNumber, setAccountNumber] = useState("")
@@ -27,14 +30,28 @@ export function ReferralCard({ code }: { code: string }) {
     referrals.summary().then(setSummary).catch(() => {})
   }, [])
 
-  async function copyCode() {
+  async function copy(what: "code" | "link") {
     try {
-      await navigator.clipboard.writeText(code)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(what === "code" ? code : inviteLink)
+      setCopied(what)
+      setTimeout(() => setCopied(null), 2000)
     } catch {
-      // clipboard access can fail (older browser, insecure context); the code stays on screen to copy by hand
+      // clipboard access can fail (older browser, insecure context); the text stays on screen to copy by hand
     }
+  }
+
+  // the phone's own share sheet where the browser has one; otherwise Telegram's share page
+  async function share() {
+    if (navigator.share) {
+      try {
+        await navigator.share({ text: INVITE_TEXT, url: inviteLink })
+        return
+      } catch {
+        return // the student closed the share sheet
+      }
+    }
+    const url = `https://t.me/share/url?url=${encodeURIComponent(inviteLink)}&text=${encodeURIComponent(INVITE_TEXT)}`
+    window.open(url, "_blank", "noopener")
   }
 
   async function submit(e: React.FormEvent) {
@@ -64,16 +81,34 @@ export function ReferralCard({ code }: { code: string }) {
         {reward !== undefined && <Badge tone="brand">{reward} ETB / friend</Badge>}
       </div>
       <p className="text-sm text-zinc-600">
-        Share your code. When a friend signs up with it and becomes a paying student, you earn{" "}
+        Share your invite link or code. When a friend signs up with it and becomes a paying student, you earn{" "}
         {reward !== undefined ? `${reward} ETB` : "a reward"}.
       </p>
-      <button
-        onClick={copyCode}
-        className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2.5"
-      >
-        <span className="font-mono text-base font-semibold tracking-wider text-zinc-900">{code}</span>
-        {copied ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4 text-zinc-400" aria-hidden />}
-      </button>
+      <div className="flex flex-col gap-2">
+        <button
+          onClick={() => copy("link")}
+          className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left"
+          aria-label="Copy invite link"
+        >
+          <Link2 className="size-4 shrink-0 text-brand-600" aria-hidden />
+          <span className="min-w-0 flex-1 truncate text-sm text-zinc-700">{inviteLink}</span>
+          {copied === "link" ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4 text-zinc-400" aria-hidden />}
+        </button>
+        <Button onClick={share}>
+          <Send className="size-4" aria-hidden /> Share invite link
+        </Button>
+        <button
+          onClick={() => copy("code")}
+          className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2"
+          aria-label="Copy referral code"
+        >
+          <span className="text-xs text-zinc-500">Or share your code</span>
+          <span className="flex items-center gap-2">
+            <span className="font-mono text-base font-semibold tracking-wider text-zinc-900">{code}</span>
+            {copied === "code" ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4 text-zinc-400" aria-hidden />}
+          </span>
+        </button>
+      </div>
 
       {summary && (
         <>

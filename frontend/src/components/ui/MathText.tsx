@@ -57,7 +57,74 @@ function plainSegments(text: string, keyPrefix: string): React.ReactNode[] {
  * visually distinct from inline math woven into a sentence (\(...\)/$...$, rendered bare) - the
  * content-type coloring is one consistent rule here, not something each caller decides for itself
  * (see docs/dev_plans/notes_colors_and_pdf.md). */
+// A table printed with a question is stored one row per line ("| 1 | 0.5 | 10 |", or "Tuition fees | 120 | 60" in
+// older records): two or more such lines in a row render as a table, each cell through MathText.
+function isRow(line: string): boolean {
+  const t = line.trim()
+  return t.startsWith("|") || t.split(" | ").length >= 3
+}
+
+function cells(line: string): string[] {
+  return line.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim())
+}
+
+type Block = { table: false; text: string } | { table: true; rows: string[][] }
+
+export function splitTables(text: string): Block[] {
+  const blocks: Block[] = []
+  let run: string[] = []
+  const addText = (line: string) => {
+    const prev = blocks[blocks.length - 1]
+    if (prev && !prev.table) prev.text += "\n" + line
+    else blocks.push({ table: false, text: line })
+  }
+  const flush = () => {
+    if (run.length >= 2) blocks.push({ table: true, rows: run.map(cells) })
+    else run.forEach(addText)
+    run = []
+  }
+  for (const line of text.split("\n")) {
+    if (isRow(line)) run.push(line)
+    else {
+      flush()
+      addText(line)
+    }
+  }
+  flush()
+  return blocks
+}
+
 export function MathText({ text, className }: { text: string; className?: string }) {
+  const blocks = useMemo(() => splitTables(text), [text])
+  if (blocks.length === 1 && !blocks[0].table) return <InlineMath text={text} className={className} />
+  return (
+    <span className={className}>
+      {blocks.map((b, k) =>
+        b.table ? (
+          <span key={k} className="my-2 block overflow-x-auto">
+            <table className="min-w-full border-collapse text-sm">
+              <tbody>
+                {b.rows.map((row, r) => (
+                  <tr key={r} className={r === 0 ? "bg-zinc-50 font-medium" : undefined}>
+                    {row.map((cell, c) => (
+                      <td key={c} className="border border-zinc-200 px-2 py-1 text-left align-top">
+                        <InlineMath text={cell} />
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </span>
+        ) : (
+          <InlineMath key={k} text={b.text} />
+        ),
+      )}
+    </span>
+  )
+}
+
+function InlineMath({ text, className }: { text: string; className?: string }) {
   const nodes = useMemo(() => {
     const parts: React.ReactNode[] = []
     let last = 0
