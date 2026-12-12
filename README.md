@@ -152,8 +152,8 @@ python -m telegram_bot.bot               # run from the repository root
 ```
 
 Run a single bot process: login sessions live in one file, which is not safe to share
-between processes. Commands: `/start /login /logout /practice /progress /esslce /explain
-/exam /remind /catchup /status /subscribe /help /language`.
+between processes. Students use the button keyboard; `/start` shows it, and the older typed
+commands (`/login /practice /esslce /explain /exam /remind /status /subscribe /help` and others) still work.
 
 ### Loading content
 
