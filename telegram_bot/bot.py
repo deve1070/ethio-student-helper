@@ -125,8 +125,6 @@ def build_application() -> Application:
     app.add_handler(InlineQueryHandler(inline_quiz.on_inline_query))
     app.add_handler(CallbackQueryHandler(channel_posts.post_now_callback, pattern=r"^cp\|"))
     app.add_handler(CommandHandler("help", menu.help_command))
-    app.add_handler(CommandHandler("language", menu.language_command))
-    app.add_handler(CallbackQueryHandler(menu.language_callback, pattern=r"^lang\|"))
     app.add_handler(CallbackQueryHandler(payment_review_callback, pattern=r"^PM\|"))
     app.add_handler(CallbackQueryHandler(payout_review_callback, pattern=r"^RP\|"))
     app.add_handler(MessageHandler(filters.PHOTO, exam_photo_handler))

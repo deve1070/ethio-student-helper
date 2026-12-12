@@ -5,8 +5,9 @@ Or just /exam with nothing after it — a button picks the grade, then the subje
 either type the question or send a photo (no caption needed at that point: the grade and
 subject are already known from the buttons).
 
-All paths hit the same cache-first /v1/exam/solve endpoint, so a question another student
-already asked comes back instantly regardless of which way this one was submitted.
+All paths hit the same /v1/exam/solve endpoint, which first looks the question up in the past ESSLCE
+papers, then among questions other students already asked, so either comes back instantly regardless
+of which way this one was submitted.
 """
 
 import asyncio
@@ -18,6 +19,8 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
+from telegram_bot.esslce_flow import EsslceSession
+from telegram_bot.handlers.esslce_handler import SESSION_KEY
 from telegram_bot.handlers.explain_handler import UNEXPECTED_ERROR, format_answer, friendly_error
 
 logger = logging.getLogger(__name__)
@@ -64,7 +67,7 @@ async def exam_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> No
     subject = args[1]
     question = " ".join(args[2:])
     await _solve_and_reply(
-        update, telegram_user_id, grade, subject, question_text=question
+        update, context, telegram_user_id, grade, subject, question_text=question
     )
 
 
@@ -144,7 +147,7 @@ async def exam_photo_handler(
     image_base64 = base64.b64encode(bytes(image_bytes)).decode()
 
     await _solve_and_reply(
-        update, telegram_user_id, grade, subject, image_base64=image_base64
+        update, context, telegram_user_id, grade, subject, image_base64=image_base64
     )
 
 
@@ -160,11 +163,12 @@ async def exam_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) 
     telegram_user_id = update.effective_user.id
     grade, subject = flow["grade"], flow["subject"]
     context.user_data.pop(FLOW_KEY, None)  # one-shot: the next message needs a fresh /exam
-    await _solve_and_reply(update, telegram_user_id, grade, subject, question_text=update.message.text)
+    await _solve_and_reply(update, context, telegram_user_id, grade, subject, question_text=update.message.text)
 
 
 async def _solve_and_reply(
     update: Update,
+    context: ContextTypes.DEFAULT_TYPE,
     telegram_user_id: int,
     grade: int,
     subject: str,
@@ -197,11 +201,22 @@ async def _solve_and_reply(
         return
 
     prefix = {
-        "cache": "(Answered before, instant)",
-        "generated": "(New answer, generated just now)",
-        "unverified": "(New answer. It could not be double-checked, so it didn't cost you a free preview)",
+        "cache": "(Asked before, instant)",
+        "exam_bank": "(Found in a past ESSLCE exam, instant)",
+        "generated": "(Here's how to work it out yourself)",
+        "unverified": "(Here's how to work it out. It could not be double-checked, so it didn't cost you a free preview)",
         "no_match": "(Your textbooks don't cover this question, so it didn't cost you a free preview)",
     }.get(result["source"], "(New answer)")
+    markup = None
+    if result.get("exam_bank_question_id"):
+        # A past exam question: the same "explain more" / "ask about this" buttons as /esslce, served by that
+        # flow's session (its on_elaborate / on_ask_start read no earlier state, so a fresh session works).
+        qid = result["exam_bank_question_id"]
+        context.user_data[SESSION_KEY] = EsslceSession(api_client, telegram_user_id)
+        markup = InlineKeyboardMarkup([
+            [InlineKeyboardButton("🔍 Explain more", callback_data=f"ee|{qid}")],
+            [InlineKeyboardButton("💬 Ask about this", callback_data=f"eq|{qid}")],
+        ])
     await update.message.reply_text(
-        f"{prefix}\n\n" + format_answer(result["answer"], result["citations"])
+        f"{prefix}\n\n" + format_answer(result["answer"], result["citations"]), reply_markup=markup
     )

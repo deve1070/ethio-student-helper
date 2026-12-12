@@ -126,6 +126,7 @@ assert q.answers[0] == ("You didn't take part in this one.", True)
 IQ.api_client.public_config = lambda: {"web_app_url": "https://app.example/"}
 IQ.api_client.profile = lambda uid: {"referral_code": "SARA12"}
 IQ.api_client.inline_questions = lambda text: [{"question_id": 41, "subject": "chemistry", "year_ec": 2015,
+                                                "paper_title": "Chemistry National Exam 2015 E.C.",
                                                 "stem": "Which gas is a noble gas?", "options": ["Neon", "Oxygen", "Nitrogen", "Hydrogen"]}]
 answered = []
 
@@ -141,7 +142,7 @@ class Inline:
 run(IQ.on_inline_query(types.SimpleNamespace(inline_query=Inline(5)), None))
 results, personal = answered[-1]
 r = results[0]
-assert personal and r.id == "41" and r.title.startswith("Chemistry 2015: Which gas")
+assert personal and r.id == "41" and r.title.startswith("Chemistry National Exam 2015 E.C.: Which gas")
 assert "A) Neon" in r.input_message_content.message_text and "Only you will see" in r.input_message_content.message_text
 row1, row2 = r.reply_markup.inline_keyboard
 assert [b.callback_data for b in row1] == ["iq|41|0", "iq|41|1", "iq|41|2", "iq|41|3"]
@@ -178,7 +179,8 @@ class ChannelBot(FakeBot):
 
 
 CP.api_client.public_config = lambda: config
-CP.api_client.channel_question_of_the_day = lambda: {"question_id": 1, "subject": "biology", "year_ec": 2016, "stem": "Q?",
+CP.api_client.channel_question_of_the_day = lambda: {"question_id": 1, "subject": "biology", "year_ec": 2016,
+                                                   "paper_title": "Biology National Exam 2016 E.C.", "stem": "Q?",
                                                     "options": ["a", "b", "c", "d"], "correct_index": 0, "explanation": None}
 CP.api_client.school_ranking = lambda: ranking
 CP.CHANNEL_CHAT_ID, CP.CHANNEL_FEATURE_DAYS = "@ch", "tue,thu,sat"

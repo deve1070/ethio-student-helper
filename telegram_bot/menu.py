@@ -29,7 +29,6 @@ from telegram import (
 from telegram.ext import ApplicationHandlerStop, ContextTypes
 
 from telegram_bot import api_client, channel_posts, mass_challenge
-from telegram_bot import store as bot_store
 from telegram_bot.api_client import BackendError
 from telegram_bot.config import TELEGRAM_CHANNEL_URL
 from telegram_bot.handlers import exam_handler, explain_handler
@@ -51,7 +50,6 @@ from telegram_bot.handlers.payment_handler import (
 from telegram_bot.handlers.practice_handler import practice_command, progress_command
 from telegram_bot.handlers.reminder_handler import remind_command
 from telegram_bot.handlers.schools_handler import add_school, make_ambassador, schools_command
-from telegram_bot.i18n import AM, tr
 
 logger = logging.getLogger(__name__)
 
@@ -64,7 +62,7 @@ COMMANDS = [BotCommand("start", "Show the menu")]
 
 LOGGED_OUT_ROWS = [
     [("🔐 Login", "login")],
-    [("🆘 Help", "help"), ("🌐 Language", "language")],
+    [("🆘 Help", "help")],
 ]
 STUDENT_ROWS = [
     [("📝 Practice", "practice"), ("🎓 ESSLCE past papers", "esslce")],
@@ -78,7 +76,7 @@ ACCOUNT_ROWS = [
     [("💳 My status", "status"), ("🛒 Subscribe", "subscribe")],
     [("📤 Send payment receipt", "receipt")],
     [("🌙 Today's group practice", "catchup")],
-    [("🌐 Language", "language"), ("🚪 Logout", "logout")],
+    [("🚪 Logout", "logout")],
 ]
 ADMIN_ROWS = [
     [("💰 Pending payments", "a_payments"), ("💸 Pending payouts", "a_payouts")],
@@ -90,32 +88,22 @@ ADMIN_ROWS = [
 GRANT_DAYS = (30, 90, 180, 365)
 
 
-def _label_actions() -> dict:
-    """Every reply-keyboard label, in English and Amharic, mapped to its action."""
-    out = {}
-    for rows in (LOGGED_OUT_ROWS, STUDENT_ROWS, [ADMIN_ROW]):
-        for row in rows:
-            for label, action in row:
-                out[label] = action
-                out[AM.get(label, label)] = action
-    return out
+# Every reply-keyboard label mapped to its action.
+LABEL_ACTIONS = {label: action for rows in (LOGGED_OUT_ROWS, STUDENT_ROWS, [ADMIN_ROW]) for row in rows for label, action in row}
 
 
-LABEL_ACTIONS = _label_actions()
-
-
-def keyboard_for(uid: int, logged_in: bool, is_admin: bool) -> ReplyKeyboardMarkup:
+def keyboard_for(logged_in: bool, is_admin: bool) -> ReplyKeyboardMarkup:
     rows = STUDENT_ROWS + ([ADMIN_ROW] if is_admin else []) if logged_in else LOGGED_OUT_ROWS
     return ReplyKeyboardMarkup(
-        [[KeyboardButton(tr(uid, label)) for label, _ in row] for row in rows],
+        [[KeyboardButton(label) for label, _ in row] for row in rows],
         resize_keyboard=True,
         is_persistent=True,
     )
 
 
-def _inline(uid: int, rows) -> InlineKeyboardMarkup:
+def _inline(rows) -> InlineKeyboardMarkup:
     return InlineKeyboardMarkup(
-        [[InlineKeyboardButton(tr(uid, label), callback_data=f"m|{action}") for label, action in row] for row in rows]
+        [[InlineKeyboardButton(label, callback_data=f"m|{action}") for label, action in row] for row in rows]
     )
 
 
@@ -141,7 +129,7 @@ async def send_keyboard(update: Update, context: ContextTypes.DEFAULT_TYPE, text
     is_admin = await refresh_role(uid, context)
     context.user_data[KEYBOARD_SENT_KEY] = True
     await update.effective_chat.send_message(
-        text, reply_markup=keyboard_for(uid, api_client.is_logged_in(uid), is_admin)
+        text, reply_markup=keyboard_for(api_client.is_logged_in(uid), is_admin)
     )
 
 
@@ -155,52 +143,32 @@ def cancel_pending_input(context: ContextTypes.DEFAULT_TYPE) -> None:
         session.asking_question_id = None
 
 
-# ---------------------------------------------------------------------------- start, help, language
+# ---------------------------------------------------------------------------- start, help
 WELCOME = (
     "Welcome to the Ethiopian Student Helper! Everything is on the buttons at the bottom of the chat.\n\n"
     "Tip: tap 🔐 Login once even if you already use the app. It links this chat to your account, which "
-    "is also what lets you reset your password from the app if you ever forget it."
+    "is also what lets you get password-reset codes here if you ever forget it."
 )
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     cancel_pending_input(context)
-    await send_keyboard(update, context, tr(update.effective_user.id, WELCOME))
+    await send_keyboard(update, context, WELCOME)
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """The channel link is the same setting the app's Profile page shows (TELEGRAM_CHANNEL_URL)."""
-    uid = update.effective_user.id
-    parts = [tr(uid, "Use the buttons at the bottom of the chat. Not logged in yet? Tap 🔐 Login. "
-                     "Have a question about your textbook? Tap ❓ Ask the textbook.")]
+    parts = ["Use the buttons at the bottom of the chat. Not logged in yet? Tap 🔐 Login. "
+             "Have a question about your textbook? Tap ❓ Ask the textbook."]
     if TELEGRAM_CHANNEL_URL:
-        parts.append(tr(uid, "Follow our channel for updates and study tips:\n{url}", url=TELEGRAM_CHANNEL_URL))
-    parts.append(tr(uid, "Developed by Dawit and Betsinat."))
+        parts.append(f"Follow our channel for updates and study tips:\n{TELEGRAM_CHANNEL_URL}")
+    parts.append("Developed by Dawit and Betsinat.")
     await update.effective_message.reply_text("\n\n".join(parts))
-
-
-async def language_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    keyboard = InlineKeyboardMarkup(
-        [[InlineKeyboardButton("English", callback_data="lang|en"), InlineKeyboardButton("አማርኛ", callback_data="lang|am")]]
-    )
-    await update.effective_message.reply_text(tr(update.effective_user.id, "Choose your language:"), reply_markup=keyboard)
-
-
-async def language_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    query = update.callback_query
-    lang = query.data.split("|", 1)[1]
-    uid = query.from_user.id
-    bot_store.get_store().set_lang(uid, lang)
-    await query.answer()
-    await query.edit_message_reply_markup(reply_markup=None)
-    # the keyboard's labels are in the chosen language, so it is sent again
-    await send_keyboard(update, context, tr(uid, "Language set to Amharic." if lang == "am" else "Language set to English."))
 
 
 # ---------------------------------------------------------------------------- sub-menus
 async def account_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    uid = update.effective_user.id
-    await update.effective_message.reply_text(tr(uid, "Your account:"), reply_markup=_inline(uid, ACCOUNT_ROWS))
+    await update.effective_message.reply_text("Your account:", reply_markup=_inline(ACCOUNT_ROWS))
 
 
 async def admin_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -208,7 +176,7 @@ async def admin_menu(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None
     if not await refresh_role(uid, context):
         await update.effective_message.reply_text("This menu is for admins only.")
         return
-    await update.effective_message.reply_text("Admin tools:", reply_markup=_inline(uid, ADMIN_ROWS))
+    await update.effective_message.reply_text("Admin tools:", reply_markup=_inline(ADMIN_ROWS))
 
 
 async def _ask(update: Update, context: ContextTypes.DEFAULT_TYPE, kind: str, prompt: str, **extra) -> None:
@@ -255,7 +223,6 @@ ACTIONS = {
     "remind": remind_command,
     "account": account_menu,
     "help": help_command,
-    "language": language_command,
     "admin": admin_menu,
     # Account sub-menu
     "status": status_command,
@@ -371,4 +338,4 @@ async def first_message_keyboard(update: Update, context: ContextTypes.DEFAULT_T
         return
     if (update.effective_message.text or "").startswith("/start"):
         return  # start_command sends it
-    await send_keyboard(update, context, tr(update.effective_user.id, "👇 Everything is on the buttons below now."))
+    await send_keyboard(update, context, "👇 Everything is on the buttons below now.")

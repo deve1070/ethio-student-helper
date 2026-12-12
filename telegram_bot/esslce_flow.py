@@ -14,6 +14,8 @@ from telegram_bot.practice_flow import FlowError, Screen, clip, pretty_subject, 
 
 LETTERS = ("A", "B", "C", "D")
 BATCH = 5
+# the backend's exam_kind values, in list order, with the names students see
+PAPER_KINDS = {"national": "Past national exams", "pilot": "Pilot exams", "model": "Model exams"}
 
 
 class EsslceSession:
@@ -21,9 +23,10 @@ class EsslceSession:
         self.api, self.user_id = api, user_id
         self.mode = None  # "practice" | "exam"
         self.subjects, self.papers = [], []
+        self.all_papers, self.papers_back = [], "em|exam"
         self.subject = None
         self.paper_id = None  # set only when scoped to one specific year (exam mode, or practice "pick a year")
-        self.paper_year = None
+        self.paper_title = None
         self.units: list = []
         self.unit = self.unit_grade = None  # set only when scoped to one unit (practice "pick a unit")
         self.skills: list = []
@@ -59,6 +62,10 @@ class EsslceSession:
             return self.on_subject(int(rest[0]))
         if kind == "ep" and rest:
             return self.on_paper(int(rest[0]))
+        if kind == "ept" and rest:
+            if rest[0] == "back":
+                return self._papers_screen(self.papers_back)
+            return self.on_paper_kind(rest[0])
         if kind == "epc" and rest:
             return self.on_practice_choice(rest[0])
         if kind == "eu" and rest:
@@ -84,7 +91,7 @@ class EsslceSession:
     # ---- menus -----------------------------------------------------------------------------------------------
     def on_mode(self, mode: str) -> Screen:
         self.mode = mode
-        self.paper_id = self.paper_year = None  # a fresh mode choice starts fresh, no stale year carried over
+        self.paper_id = self.paper_title = None  # a fresh mode choice starts fresh, no stale paper carried over
         self.unit = self.unit_grade = None
         self.skill = None
         self.incorrect_only = False
@@ -143,22 +150,22 @@ class EsslceSession:
             self.review_due = False
             return self._papers_screen(back="em|practice")
         if choice == "unit":
-            self.paper_id = self.paper_year = None
+            self.paper_id = self.paper_title = None
             self.skill = None
             self.incorrect_only = False
             self.review_due = False
             return self._units_screen()
         if choice == "skill":
-            self.paper_id = self.paper_year = None
+            self.paper_id = self.paper_title = None
             self.unit = self.unit_grade = None
             self.incorrect_only = False
             self.review_due = False
             return self._skills_screen()
         if choice == "progress":
-            self.paper_id = self.paper_year = None
+            self.paper_id = self.paper_title = None
             return self._progress_screen()
         if choice == "review":
-            self.paper_id = self.paper_year = None
+            self.paper_id = self.paper_title = None
             self.unit = self.unit_grade = None
             self.skill = None
             self.incorrect_only = False
@@ -173,7 +180,7 @@ class EsslceSession:
                 )
             return self._question_screen()
         if choice == "incorrect":
-            self.paper_id = self.paper_year = None
+            self.paper_id = self.paper_title = None
             self.unit = self.unit_grade = None
             self.skill = None
             self.incorrect_only = True
@@ -189,7 +196,7 @@ class EsslceSession:
         # "mixed": reset any year/unit/skill/incorrect-only previously chosen (e.g. from an earlier
         # exam-mode or scoped run in this same session) so on_next's empty-queue check doesn't mistake
         # this for a scoped queue
-        self.paper_id = self.paper_year = None
+        self.paper_id = self.paper_title = None
         self.unit = self.unit_grade = None
         self.skill = None
         self.incorrect_only = False
@@ -204,14 +211,32 @@ class EsslceSession:
         return self._question_screen()
 
     def _papers_screen(self, back: str) -> Screen:
-        self.papers = self.api.esslce_papers(self.user_id, self.subject)["papers"]
-        if not self.papers:
+        """Past national, pilot and model exams are separate lists: with more than one kind ready, the kind is
+        chosen first (ept|<kind>), then a paper from that list (ep|<index into self.papers>)."""
+        self.all_papers = self.api.esslce_papers(self.user_id, self.subject)["papers"]
+        self.papers_back = back
+        if not self.all_papers:
             return Screen(f"No {pretty_subject(self.subject)} papers are ready yet.", [[("‹ Back", back)]])
+        kinds = [k for k in PAPER_KINDS if any(p["exam_kind"] == k for p in self.all_papers)]
+        if len(kinds) == 1:
+            return self._paper_list(kinds[0], back)
+        rows = [[(f"{PAPER_KINDS[k]} ({sum(p['exam_kind'] == k for p in self.all_papers)})", f"ept|{k}")] for k in kinds]
+        rows.append([("‹ Back", back)])
+        return Screen(f"{pretty_subject(self.subject)}: which exams?", rows)
+
+    def on_paper_kind(self, kind: str) -> Screen:
+        if kind not in PAPER_KINDS or not getattr(self, "all_papers", None):
+            raise FlowError("This menu has expired. Send /esslce to start again.")
+        return self._paper_list(kind, "ept|back")
+
+    def _paper_list(self, kind: str, back: str) -> Screen:
+        self.papers = [p for p in self.all_papers if p["exam_kind"] == kind]
         rows = [
-            [(f"{p['year_ec']} E.C. ({p['ready_for_students']} items)", f"ep|{i}")]
+            [(f"{clip(p['title'], 52)} ({p['ready_for_students']})", f"ep|{i}")]
             for i, p in enumerate(self.papers)
         ]
-        return Screen(f"{pretty_subject(self.subject)}: choose a year", rows)
+        rows.append([("‹ Back", back)])
+        return Screen(f"{pretty_subject(self.subject)} {PAPER_KINDS[kind].lower()}: choose a paper", rows)
 
     def _units_screen(self) -> Screen:
         self.units = self.api.esslce_units(self.user_id, self.subject)["units"]
@@ -317,7 +342,7 @@ class EsslceSession:
         rec = self._recommendation
         if not rec:
             raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
-        self.paper_id = self.paper_year = None
+        self.paper_id = self.paper_title = None
         self.incorrect_only = False
         self.review_due = False
         if rec["kind"] == "unit":
@@ -339,7 +364,7 @@ class EsslceSession:
         if not 0 <= index < len(self.papers):
             raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         self.paper_id = self.papers[index]["id"]
-        self.paper_year = self.papers[index]["year_ec"]
+        self.paper_title = self.papers[index]["title"]
         self.unit = self.unit_grade = None
         self.skill = None
         self.incorrect_only = False
@@ -598,7 +623,7 @@ class EsslceSession:
                 # eligible item of that one paper at once, so an empty queue means that whole paper is
                 # done, not "try refilling from somewhere else"
                 return Screen(
-                    f"\U0001f389 You've finished every question in the {self.paper_year} E.C. paper.\n\n"
+                    f"\U0001f389 You've finished every question in {self.paper_title}.\n\n"
                     + self._summary(),
                     [[("‹ Choose another subject", "em|practice")]],
                 )

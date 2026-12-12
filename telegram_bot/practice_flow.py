@@ -233,7 +233,7 @@ class PracticeSession:
         text = (
             f"{verdict}\n\n{clip(q['question'], 500)}\n\n"
             + "\n".join(lines)
-            + f"\n\nWhy: {clip(res['explanation'], 600)}\nBook: {format_page(res['citation'])}"
+            + f"\n\nWhy: {clip(res['explanation'], 1200)}\nBook: {format_page(res['citation'])}"
         )
         self.current = None
         buttons = [

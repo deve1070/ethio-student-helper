@@ -46,51 +46,37 @@ FEATURE_POSTS = [
     (
         "📚 Every ESSLCE past paper, with answers and explanations\n\n"
         "Practise real national exam questions by subject, by year or by unit. Every answer comes "
-        "with an explanation, so you learn from each question, not just your score.",
-        "📚 ሁሉም ያለፉ የESSLCE ፈተናዎች፣ ከመልሶቻቸውና ከማብራሪያዎቻቸው ጋር\n"
-        "በትምህርት፣ በዓመት ወይም በምዕራፍ ይለማመዱ። እያንዳንዱ መልስ ማብራሪያ አለው።",
+        "with an explanation, so you learn from each question, not just your score."
     ),
     (
         "🤔 Why did your wrong answer look right?\n\n"
         "When you pick a wrong option, the app explains what made it tempting and what is wrong "
-        "with it. That is how you stop making the same mistake in the real exam.",
-        "🤔 የተሳሳተው መልስ ለምን ትክክል መሰለዎት?\n"
-        "የተሳሳተ አማራጭ ሲመርጡ፣ ለምን እንደሳበዎትና ስህተቱ ምን እንደሆነ መተግበሪያው ያብራራል።",
+        "with it. That is how you stop making the same mistake in the real exam."
     ),
     (
         "🏆 Practise together every evening\n\n"
         "Subscribers join a private group where everyone answers the same ESSLCE questions at the "
-        "same time, then sees the results and the leaderboard. Keep your streak going every day.",
-        "🏆 በየምሽቱ አብረው ይለማመዱ\n"
-        "ተመዝጋቢዎች ሁሉም አንድ አይነት ጥያቄዎችን በአንድ ጊዜ የሚመልሱበት የግል ቡድን ውስጥ ይገባሉ፤ ከዚያም ውጤቱንና ደረጃውን ያያሉ።",
+        "same time, then sees the results and the leaderboard. Keep your streak going every day."
     ),
     (
         "💬 Ask about any question\n\n"
         "Stuck on a question or a topic from your textbook? Ask, and get an explanation based on "
-        "the Ethiopian textbooks, with the page it comes from.",
-        "💬 ስለማንኛውም ጥያቄ ይጠይቁ\n"
-        "ጥያቄ ወይም ርዕስ ግራ ገባዎት? ይጠይቁ፤ በኢትዮጵያ መማሪያ መጽሐፍት ላይ የተመሰረተ ማብራሪያ ከገጹ ጋር ያገኛሉ።",
+        "the Ethiopian textbooks, with the page it comes from."
     ),
     (
         "🗓 A study plan for your exam date\n\n"
         "Tell the app your exam date and how long you can study each day. It plans your units, "
-        "reminds you daily, and sends you a progress report every Sunday.",
-        "🗓 ለፈተናዎ ቀን የሚሆን የጥናት እቅድ\n"
-        "የፈተና ቀንዎንና በቀን ስንት ሰዓት እንደሚያጠኑ ይንገሩት፤ እቅድ ያወጣል፣ በየቀኑ ያስታውሳል፣ በየእሁዱ የእድገት ሪፖርት ይልካል።",
+        "reminds you daily, and sends you a progress report every Sunday."
     ),
     (
         "🎯 Find your weak units before the exam does\n\n"
         "The app tracks every answer, shows which units you are weakest in, and brings back the "
-        "questions you missed a few days later so they stick.",
-        "🎯 ደካማ ምዕራፎችዎን ከፈተናው በፊት ይወቁ\n"
-        "መተግበሪያው እያንዳንዱን መልስ ይከታተላል፣ ደካማ ምዕራፎችዎን ያሳያል፣ የሳቷቸውን ጥያቄዎች ከጥቂት ቀናት በኋላ መልሶ ያመጣል።",
+        "questions you missed a few days later so they stick."
     ),
     (
         "🎁 Invite friends, earn {reward} ETB each\n\n"
-        "Share your referral code from the Profile page. When a friend you invited subscribes, you "
-        "earn {reward} ETB, paid to your Telebirr or CBE account.",
-        "🎁 ጓደኞችዎን ይጋብዙ፣ ለእያንዳንዳቸው {reward} ብር ያግኙ\n"
-        "የጋባዥ ኮድዎን ያጋሩ፤ የጋበዙት ጓደኛ ሲመዘገብ {reward} ብር ወደ ቴሌብር ወይም ሲቢኢ ሂሳብዎ ይከፈልዎታል።",
+        "Share your invite link or code from the Profile page. When a friend you invited subscribes, you "
+        "earn {reward} ETB, paid to your Telebirr or CBE account."
     ),
 ]
 
@@ -128,12 +114,8 @@ def feature_index(day: date, days: tuple[str, ...]) -> int:
 
 
 def feature_text(index: int, config: dict) -> str:
-    english, amharic = FEATURE_POSTS[index]
     values = {"price": _number(config["subscription_price_etb"]), "reward": _number(config["referral_reward_etb"])}
-    return (
-        f"{english.format(**values)}\n\n{amharic.format(**values)}\n\n"
-        f"Free to try. A full year of everything: {values['price']} ETB."
-    )
+    return f"{FEATURE_POSTS[index].format(**values)}\n\nFree to try. A full year of everything: {values['price']} ETB."
 
 
 SCHOOLS_DAY = "sun"  # the weekly top-schools post follows Sunday's quiz

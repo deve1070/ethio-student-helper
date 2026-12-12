@@ -16,7 +16,7 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
-from telegram_bot.practice_flow import LETTERS, clip, pretty_subject
+from telegram_bot.practice_flow import LETTERS, clip
 
 logger = logging.getLogger(__name__)
 
@@ -49,7 +49,7 @@ def practise_link(code: str | None) -> str:
 def question_text(q: dict) -> str:
     options = "\n".join(f"{L}) {o}" for L, o in zip(LETTERS, q["options"]))
     return (
-        f"📝 ESSLCE {pretty_subject(q['subject'])}, {q['year_ec']} E.C.\n\n{q['stem']}\n\n{options}\n\n"
+        f"📝 {q['paper_title']}\n\n{q['stem']}\n\n{options}\n\n"
         "Tap your answer. Only you will see if you're right."
     )
 
@@ -65,7 +65,7 @@ def build_results(questions: list, code: str | None) -> list:
     return [
         InlineQueryResultArticle(
             id=str(q["question_id"]),
-            title=f"{pretty_subject(q['subject'])} {q['year_ec']}: {clip(q['stem'], 60)}",
+            title=f"{q['paper_title']}: {clip(q['stem'], 60)}",
             description=clip(" · ".join(q["options"]), 90),
             input_message_content=InputTextMessageContent(question_text(q)),
             reply_markup=question_markup(q, code),

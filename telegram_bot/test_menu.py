@@ -88,12 +88,12 @@ for action in ("practice", "login", "explain"):
     menu.ACTIONS[action] = record
 
 # ---- keyboards
-check("logged out: only login, help, language",
-      labels(menu.keyboard_for(9, False, False)) == [["🔐 Login"], ["🆘 Help", "🌐 Language"]])
-student = labels(menu.keyboard_for(8, True, False))
+check("logged out: only login and help",
+      labels(menu.keyboard_for(False, False)) == [["🔐 Login"], ["🆘 Help"]])
+student = labels(menu.keyboard_for(True, False))
 check("student: no admin row", ["🛠 Admin"] not in student and ["📝 Practice", "🎓 ESSLCE past papers"] in student)
-check("admin: the student rows plus admin", labels(menu.keyboard_for(7, True, True)) == student + [["🛠 Admin"]])
-check("Amharic labels map to the same actions", menu.LABEL_ACTIONS["📝 ልምምድ"] == "practice" and menu.LABEL_ACTIONS["🛠 አስተዳዳሪ"] == "admin")
+check("admin: the student rows plus admin", labels(menu.keyboard_for(True, True)) == student + [["🛠 Admin"]])
+check("labels map to their actions", menu.LABEL_ACTIONS["📝 Practice"] == "practice" and menu.LABEL_ACTIONS["🛠 Admin"] == "admin")
 
 u, c = upd(), ctx()
 run(menu.send_keyboard(u, c, "hi"))
