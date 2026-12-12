@@ -113,6 +113,11 @@ hook points, and `auth/security.py`'s password hashing helpers.
   best-effort error handling, same `settings.TELEGRAM_BOT_TOKEN` setting.
   Returns `False` (nothing sent) if the token isn't configured, the user
   has no link, or the push fails.
+> Changed 2026-12-12: reset codes now also go to the account's email through Resend
+> (`auth/email_notify.py`), the status values are `code_sent` (with `channels`), `no_channel`,
+> `email_busy` and `too_many`, and a code is spent after 5 wrong guesses. The description below is the
+> original Telegram-only design.
+
 - `api/routes_auth.py` gets two new endpoints, both rate-limited like
   `/login` (`@limiter.limit("5/minute")`):
   - `POST /auth/password-reset/request` `{identifier}` - finds the user by

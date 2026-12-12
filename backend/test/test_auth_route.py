@@ -135,11 +135,21 @@ assert len(b["referral_code"]) == 8 and b["referral_code"].isupper()
 r = c.post("/v1/auth/signup", json={"email": "carol@example.com", "password": "longenough123"})
 assert r.status_code == 200, r.text
 carol_token, carol_id = r.json()["access_token"], r.json()["user_id"]
-carol_code = c.get("/v1/auth/me", headers={"Authorization": f"Bearer {carol_token}"}).json()["referral_code"]
+carol_me = c.get("/v1/auth/me", headers={"Authorization": f"Bearer {carol_token}"}).json()
+carol_code = carol_me["referral_code"]
 
+# carol's invite link is the signup page carrying her code; dave signs up from it (the web page sends the
+# ref and src query values as referral_code and signup_source)
+from urllib.parse import parse_qs, urlparse
+
+invite = urlparse(carol_me["invite_link"])
+assert invite.path == "/signup", carol_me["invite_link"]
+query = {k: v[0] for k, v in parse_qs(invite.query).items()}
+assert query == {"ref": carol_code, "src": "invite"}, query
 r = c.post(
     "/v1/auth/signup",
-    json={"email": "dave@example.com", "password": "longenough123", "referral_code": carol_code},
+    json={"email": "dave@example.com", "password": "longenough123", "referral_code": query["ref"],
+          "signup_source": query["src"]},
 )
 assert r.status_code == 200, r.text
 
@@ -154,13 +164,24 @@ db2 = Session()
 assert db2.query(M.User).filter(M.User.email == "erin@example.com").one_or_none() is None
 dave = db2.query(M.User).filter(M.User.email == "dave@example.com").one()
 assert str(dave.referred_by_user_id) == carol_id, (dave.referred_by_user_id, carol_id)
+assert dave.signup_source == "invite"
 
-# ---- 3e. password reset via Telegram: only works for a student with a linked account (alice, from
-# section 3) - the Telegram push itself is stubbed (no real network call), capturing whatever 6-digit
-# code the real endpoint generated so this test uses the REAL code rather than a hardcoded one --------
+# ---- 3e. password reset: the code goes to the account's email and its linked Telegram chat. Both pushes are
+# stubbed (no network), capturing the real 6-digit code the endpoint generated. This section makes more requests
+# than the 5/minute IP limit allows, so the limiter is paused here and switched back on for section 4 ----------
 import re as _re
 
-sent_codes: dict[str, str] = {}
+from config.settings import settings as _settings
+
+R.limiter.enabled = False
+sent_codes: dict[str, str] = {}  # Telegram, by user id
+emailed: dict[str, list[str]] = {}  # email, by address
+email_mode = {"result": "sent"}
+
+
+def _code_in(text):
+    m = _re.search(r"\b(\d{6})\b", text)
+    return m.group(1) if m else None
 
 
 def _fake_send_text(db, user, text):
@@ -168,29 +189,43 @@ def _fake_send_text(db, user, text):
     # to stub is only to avoid a live network call to Telegram, not to skip that check).
     if db.query(M.TelegramLink).filter(M.TelegramLink.user_id == user.id).first() is None:
         return False
-    m = _re.search(r"\b(\d{6})\b", text)
-    sent_codes[str(user.id)] = m.group(1) if m else None
+    sent_codes[str(user.id)] = _code_in(text)
     return True
 
 
-R.send_text = _fake_send_text
+def _fake_send_email(to, subject, text):
+    if email_mode["result"] == "sent":
+        emailed.setdefault(to, []).append(_code_in(text))
+    return email_mode["result"]
 
-r = c.post("/v1/auth/password-reset/request", json={"identifier": "alice@example.com"})
-assert r.status_code == 200 and r.json()["status"] == "code_sent", r.text
+
+R.send_text = _fake_send_text
+R.send_email = _fake_send_email
+
+
+def _request(identifier):
+    r = c.post("/v1/auth/password-reset/request", json={"identifier": identifier})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def _confirm(identifier, code, new_password="newlongpassword1"):
+    return c.post("/v1/auth/password-reset/confirm",
+                  json={"identifier": identifier, "code": code, "new_password": new_password})
+
+
+# alice has an email and a linked Telegram chat: the same code reaches both
+assert _request("alice@example.com") == {"status": "code_sent", "channels": ["email", "telegram"]}
 alice = db2.query(M.User).filter(M.User.email == "alice@example.com").one()
 code = sent_codes[str(alice.id)]
-assert code and len(code) == 6, sent_codes
+assert code and len(code) == 6 and emailed["alice@example.com"] == [code], (sent_codes, emailed)
 
-r = c.post(
-    "/v1/auth/password-reset/confirm",
-    json={"identifier": "alice@example.com", "code": "000000", "new_password": "newlongpassword1"},
-)
-assert r.status_code == 401, r.text  # wrong code
+# asking again straight away sends nothing new and points to where the code already went
+assert _request("alice@example.com") == {"status": "code_sent", "channels": ["email", "telegram"]}
+assert emailed["alice@example.com"] == [code], "a repeat tap must not send another email"
 
-r = c.post(
-    "/v1/auth/password-reset/confirm",
-    json={"identifier": "alice@example.com", "code": code, "new_password": "newlongpassword1"},
-)
+assert _confirm("alice@example.com", "000000").status_code == 401  # wrong code
+r = _confirm("alice@example.com", code)
 assert r.status_code == 200 and r.json()["access_token"], r.text  # right code logs the student in
 
 # confirm the password actually changed - checked directly (not via /login, which has its own
@@ -201,20 +236,38 @@ db2.expire_all()
 alice = db2.query(M.User).filter(M.User.email == "alice@example.com").one()
 assert not verify_password("correcthorsebattery", alice.password_hash)  # old password no longer works
 assert verify_password("newlongpassword1", alice.password_hash)  # new password does
+assert _confirm("alice@example.com", code, "yetanotherpw2").status_code == 401  # single-use: no replay
 
-r = c.post(
-    "/v1/auth/password-reset/confirm",
-    json={"identifier": "alice@example.com", "code": code, "new_password": "yetanotherpw2"},
-)
-assert r.status_code == 401, r.text  # single-use: the same code can't be replayed
+# carol never linked Telegram: email alone is enough now
+assert _request("carol@example.com") == {"status": "code_sent", "channels": ["email"]}
+assert carol_id not in sent_codes and len(emailed["carol@example.com"]) == 1
 
-# carol has no linked Telegram account - same response as "no account at all", on purpose
-r = c.post("/v1/auth/password-reset/request", json={"identifier": "carol@example.com"})
-assert r.status_code == 200 and r.json()["status"] == "no_telegram_link", r.text
-assert carol_id not in sent_codes
+# a code is spent after PASSWORD_RESET_MAX_ATTEMPTS wrong guesses, even if the right code comes next
+carol_code = emailed["carol@example.com"][0]
+for _ in range(_settings.PASSWORD_RESET_MAX_ATTEMPTS):
+    assert _confirm("carol@example.com", "999999" if carol_code != "999999" else "111111").status_code == 401
+assert _confirm("carol@example.com", carol_code).status_code == 401, "a guessed-out code must stay spent"
 
-r = c.post("/v1/auth/password-reset/request", json={"identifier": "nosuchuser@example.com"})
-assert r.status_code == 200 and r.json()["status"] == "no_telegram_link", r.text
+# at most PASSWORD_RESET_MAX_PER_HOUR codes per account per hour (the repeat window is shortened to 0 here)
+_settings.PASSWORD_RESET_RESEND_SECONDS = 0
+for _ in range(_settings.PASSWORD_RESET_MAX_PER_HOUR - 1):
+    assert _request("carol@example.com")["status"] == "code_sent"
+assert _request("carol@example.com") == {"status": "too_many", "channels": []}
+_settings.PASSWORD_RESET_RESEND_SECONDS = 120
+
+# when the email provider's limit is reached and there is no Telegram, the student is told email is busy
+email_mode["result"] = "busy"
+assert _request("dave@example.com") == {"status": "email_busy", "channels": []}
+# ... but a linked Telegram still delivers the code
+assert _request("alice@example.com") == {"status": "code_sent", "channels": ["telegram"]}
+email_mode["result"] = "sent"
+
+# no account, or an account with no email and no Telegram: the same answer, so existence is not confirmed
+db2.add(M.User(phone_number="+251911000999", password_hash="x"))
+db2.commit()
+assert _request("+251911000999") == {"status": "no_channel", "channels": []}
+assert _request("nosuchuser@example.com") == {"status": "no_channel", "channels": []}
+R.limiter.enabled = True
 
 # ---- 4. rate limiting: /login allows 5 attempts per minute per IP, then 429 (burns remaining capacity, do last) -
 # section 2 already spent 2 of the 5 (one success, one failure) - 3 more get through before 429 kicks in

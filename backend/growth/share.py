@@ -12,8 +12,11 @@ from exams.models import EsslceAttempt, MassChallenge
 from practice.selection import local_date, study_streak, today_local
 
 
-def signup_link(user: User) -> str:
-    return f"{settings.WEB_APP_URL.rstrip('/')}/signup?" + urlencode({"ref": user.referral_code, "src": "share"})
+def signup_link(user: User, source: str) -> str:
+    """The web signup page with the student's referral code filled in: a friend who signs up from it is their
+    referral, credited once the friend's first payment is approved (payments/referral.py). source tags the
+    signup for /channel_stats: "share" for a share card, "invite" for the invite link on the Profile page."""
+    return f"{settings.WEB_APP_URL.rstrip('/')}/signup?" + urlencode({"ref": user.referral_code, "src": source})
 
 
 def telegram_share_url(text: str, link: str) -> str:
@@ -22,7 +25,7 @@ def telegram_share_url(text: str, link: str) -> str:
 
 
 def _card(text: str, user: User) -> dict:
-    link = signup_link(user)
+    link = signup_link(user, "share")
     return {"text": text, "link": link, "share_url": telegram_share_url(text, link)}
 
 

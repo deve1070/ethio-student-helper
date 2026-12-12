@@ -58,19 +58,6 @@ CREATE TABLE chunks (
     vector_id TEXT NOT NULL            -- id in Chroma/pgvector
 );
 
--- Raw exam question submissions, before dedup against the canonical cache
-CREATE TABLE exam_question_submissions (
-    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    submitted_by UUID REFERENCES users(id),
-    grade SMALLINT,
-    subject TEXT,
-    exam_year SMALLINT,
-    raw_text TEXT,                     -- OCR'd or typed text
-    image_path TEXT,                   -- original photo, if submitted as an image
-    matched_question_id UUID,          -- filled in once deduped
-    created_at TIMESTAMPTZ DEFAULT now()
-);
-
 -- Canonical, deduplicated exam questions — the reusable cache
 CREATE TABLE exam_questions (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -185,14 +172,17 @@ POST /v1/exam/solve
 
 200 →
 {
-  "exam_question_id": "uuid",
+  "exam_question_id": "uuid" | null,     // null unless the answer is stored in the solve cache
+  "exam_bank_question_id": 123 | null,   // set when source is "exam_bank": the esslce_questions id
   "answer": "step-by-step explanation...",
   "citations": [...],
-  "source": "cache" | "generated",
-  "credits_charged": 0 | 1
+  "source": "exam_bank" | "cache" | "generated" | "unverified" | "no_match"
 }
 ```
-Flow inside this endpoint: OCR if image → embed question text → similarity search against `exam_questions` → cache hit returns the stored `exam_answers` row (charges 0 or a reduced credit) → cache miss runs the full agent workflow, stores the new canonical question + answer, charges 1 credit.
+Flow inside this endpoint: OCR if image →
+1. **Past-paper bank** (`exams/bank_lookup.py`): the nearest questions in the `esslce_exams` index (same subject) are re-checked against the database. One is served when it is approved and keyed, every one of its options appears in the student's text, and the student's numbers are exactly the question's (plus at most the item number and the paper's year). Free, no model call, nothing stored.
+2. **Solve cache** (`exams/cache.py`): a stored answer whose question is within distance 0.15 and has the same numbers in the same order. Free.
+3. Otherwise the full agent workflow runs. A verified answer is stored in the cache and uses one free action; `no_match` and `unverified` answers are neither stored nor charged.
 
 ### Entitlements & payments (manual receipt + admin approval, not a gateway)
 | Method | Path | Purpose |

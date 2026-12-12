@@ -8,3 +8,6 @@ document_cache/
 receipts/  # students' real payment receipt photos - personal financial data, never committed
 .vscode
 /.vscode
+.env.*
+!.env.example
+evaluation/reports/

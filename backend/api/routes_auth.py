@@ -1,5 +1,5 @@
-import random
 import re
+import secrets
 from datetime import date, datetime, timedelta, timezone
 from typing import Literal
 from uuid import UUID
@@ -14,7 +14,9 @@ from auth.dependencies import get_current_user, require_admin
 from auth.identifiers import normalize_email, normalize_identifier, normalize_phone
 from auth.referral import generate_referral_code
 from auth.security import create_access_token, hash_password, verify_password
+from auth.email_notify import send_email
 from auth.telegram_notify import send_text
+from growth.share import signup_link
 from growth.trial import start_trial_if_eligible
 from payments.entitlement import has_active_subscription
 from config.constants import (
@@ -182,7 +184,16 @@ class PasswordResetRequestBody(BaseModel):
 
 
 class PasswordResetRequestResponse(BaseModel):
-    status: Literal["code_sent", "no_telegram_link"]
+    # code_sent: a code reached the channels listed. no_channel: nothing could be sent - no such account, or an
+    # account with no email and no linked Telegram (the same answer for both, so this does not confirm that an
+    # account exists). email_busy: email is the only channel and the provider's sending limit is reached.
+    # too_many: this account already received PASSWORD_RESET_MAX_PER_HOUR codes in the last hour.
+    status: Literal["code_sent", "no_channel", "email_busy", "too_many"]
+    channels: list[Literal["email", "telegram"]] = []
+
+
+def _utc(moment: datetime) -> datetime:
+    return moment if moment.tzinfo else moment.replace(tzinfo=timezone.utc)
 
 
 @router.post("/password-reset/request", response_model=PasswordResetRequestResponse)
@@ -190,41 +201,67 @@ class PasswordResetRequestResponse(BaseModel):
 def request_password_reset(
     request: Request, body: PasswordResetRequestBody, db: Session = Depends(get_db)
 ) -> PasswordResetRequestResponse:
-    """Telegram-based reset only: this app has no email/SMS provider, so the reset code can only ever
-    go somewhere real if the student has linked their Telegram account at least once (the bot's own
-    /login does this as a side effect). "no_telegram_link" covers BOTH "no account with this identifier"
-    and "account exists but isn't linked" - deliberately the same response either way, so this endpoint
-    doesn't confirm or deny that an account exists, only whether Telegram-based reset is available."""
+    """Send a 6-digit reset code to the account's email (auth/email_notify.py) and to its linked Telegram
+    chat (auth/telegram_notify.py), whichever it has; the response names the channels the code reached, and
+    a channel that failed is never claimed. A second request within PASSWORD_RESET_RESEND_SECONDS of a code
+    that is still valid sends nothing new and points to the same channels, so repeated taps do not use up
+    the email provider's daily limit; a new code invalidates the previous one."""
     user = _find_user_by_identifier(db, body.identifier)
     if user is None:
-        return PasswordResetRequestResponse(status="no_telegram_link")
+        return PasswordResetRequestResponse(status="no_channel")
 
-    code = f"{random.randint(0, 999_999):06d}"
-    sent = send_text(
-        db,
-        user,
+    now = datetime.now(timezone.utc)
+    recent = [
+        r
+        for r in db.query(PasswordResetCode)
+        .filter(PasswordResetCode.user_id == user.id)
+        .order_by(PasswordResetCode.created_at.desc())
+        .limit(settings.PASSWORD_RESET_MAX_PER_HOUR + 1)
+        if _utc(r.created_at) > now - timedelta(hours=1)
+    ]
+    latest = recent[0] if recent else None
+    if (
+        latest is not None
+        and latest.used_at is None
+        and _utc(latest.expires_at) > now
+        and _utc(latest.created_at) > now - timedelta(seconds=settings.PASSWORD_RESET_RESEND_SECONDS)
+    ):
+        return PasswordResetRequestResponse(status="code_sent", channels=latest.sent_via or [])
+    if len(recent) >= settings.PASSWORD_RESET_MAX_PER_HOUR:
+        return PasswordResetRequestResponse(status="too_many")
+
+    code = f"{secrets.randbelow(1_000_000):06d}"
+    text = (
         f"Your Ethiopian Student Helper password reset code is {code}. It expires in "
-        f"{settings.PASSWORD_RESET_CODE_EXPIRE_MINUTES} minutes. If you didn't request this, ignore it.",
+        f"{settings.PASSWORD_RESET_CODE_EXPIRE_MINUTES} minutes. If you didn't request this, ignore it."
     )
-    if not sent:
-        # never promise a code that didn't actually go out - same response as "not linked at all"
-        return PasswordResetRequestResponse(status="no_telegram_link")
+    sent_via: list[str] = []
+    email_result = None
+    if user.email:
+        email_result = send_email(user.email, "Your password reset code", text)
+        if email_result == "sent":
+            sent_via.append("email")
+    if send_text(db, user, text):
+        sent_via.append("telegram")
+    if not sent_via:
+        return PasswordResetRequestResponse(status="email_busy" if email_result == "busy" else "no_channel")
 
     # Only one active code at a time - a fresh request invalidates whatever was outstanding, so an
     # old, still-unexpired code can't be used after the student asked for a new one.
     db.query(PasswordResetCode).filter(
         PasswordResetCode.user_id == user.id, PasswordResetCode.used_at.is_(None)
-    ).update({"used_at": datetime.now(timezone.utc)})
+    ).update({"used_at": now})
     db.add(
         PasswordResetCode(
             user_id=user.id,
             code_hash=hash_password(code),
-            expires_at=datetime.now(timezone.utc)
-            + timedelta(minutes=settings.PASSWORD_RESET_CODE_EXPIRE_MINUTES),
+            expires_at=now + timedelta(minutes=settings.PASSWORD_RESET_CODE_EXPIRE_MINUTES),
+            sent_via=sent_via,
+            created_at=now,
         )
     )
     db.commit()
-    return PasswordResetRequestResponse(status="code_sent")
+    return PasswordResetRequestResponse(status="code_sent", channels=sent_via)
 
 
 class PasswordResetConfirmBody(BaseModel):
@@ -238,25 +275,34 @@ class PasswordResetConfirmBody(BaseModel):
 def confirm_password_reset(
     request: Request, body: PasswordResetConfirmBody, db: Session = Depends(get_db)
 ) -> TokenResponse:
+    """A wrong code counts against the active code; after PASSWORD_RESET_MAX_ATTEMPTS wrong guesses the code
+    is spent and the student asks for a new one, so a 6-digit code cannot be guessed within its lifetime."""
     invalid = HTTPException(status_code=401, detail="Invalid or expired code.")
     user = _find_user_by_identifier(db, body.identifier)
     if user is None:
         raise invalid
 
+    now = datetime.now(timezone.utc)
     reset = (
         db.query(PasswordResetCode)
         .filter(
             PasswordResetCode.user_id == user.id,
             PasswordResetCode.used_at.is_(None),
-            PasswordResetCode.expires_at > datetime.now(timezone.utc),
+            PasswordResetCode.expires_at > now,
         )
         .order_by(PasswordResetCode.created_at.desc())
         .first()
     )
-    if reset is None or not verify_password(body.code.strip(), reset.code_hash):
+    if reset is None:
+        raise invalid
+    if not verify_password(body.code.strip(), reset.code_hash):
+        reset.attempts = (reset.attempts or 0) + 1
+        if reset.attempts >= settings.PASSWORD_RESET_MAX_ATTEMPTS:
+            reset.used_at = now
+        db.commit()
         raise invalid
 
-    reset.used_at = datetime.now(timezone.utc)
+    reset.used_at = now
     user.password_hash = hash_password(body.new_password)
     db.commit()
     return TokenResponse(access_token=create_access_token(user.id), user_id=user.id)
@@ -357,6 +403,7 @@ class ProfileResponse(BaseModel):
     daily_goal_minutes: int | None
     onboarding_completed: bool
     referral_code: str
+    invite_link: str  # the signup page with referral_code filled in (growth/share.py signup_link)
     telegram_channel_url: str | None
     telegram_bot_url: str | None
     private_group_url: str | None  # the subscriber-only practice group; None unless subscribed
@@ -383,6 +430,7 @@ def _profile_response(db: Session, user: User) -> ProfileResponse:
         daily_goal_minutes=user.daily_goal_minutes,
         onboarding_completed=user.onboarding_completed_at is not None,
         referral_code=user.referral_code,
+        invite_link=signup_link(user, "invite"),
         telegram_channel_url=settings.TELEGRAM_CHANNEL_URL or None,
         telegram_bot_url=settings.TELEGRAM_BOT_URL or None,
         private_group_url=(
