@@ -60,12 +60,10 @@ weekly study plan, and a daily group practice in Telegram with a leaderboard.
   a vision model checks it against the amount and transaction id, and an admin approves or
   rejects the rest from Telegram. Before subscribing, every account has a small shared
   allowance of free AI actions.
-- Referral codes, with earnings shown on the profile.
+- Referral codes and invite links, with earnings shown on the profile.
 
 **Everywhere**
-- English and Amharic. The web app's navigation, login, sign-up and dashboard and the bot's main
-  menu are translated (switch in Profile, on the login page, or with `/language`); other screens
-  and all exam content stay in English for now.
+- English throughout, the language the ESSLCE itself is set in.
 - Notes, the study plan, mistakes and progress stay readable offline once opened; practice needs
   a connection, since answers are graded on the server.
 
@@ -169,7 +167,7 @@ python -m ingestion.textbook_ingest
 
 # one past paper, end to end
 python -m exams.cli extract "Biology 2016 ESSLCE.pdf" --subject biology --year-ec 2016 \
-    --provider gemini --vision-model gemini-3.5-flash-lite --out exams_out
+    --vision-provider gemini --vision-model gemini-3.5-flash-lite --out exams_out
 python -m exams.cli load  exams_out/biology_2016
 python -m exams.cli solve biology 2016         # propose answers and textbook links
 python -m exams.cli approve biology 2016 --all-clean
