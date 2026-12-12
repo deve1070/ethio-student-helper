@@ -70,8 +70,8 @@ record = {
 }
 r = apply_text(db, record)
 db.commit()
-assert r == {"updated": 1, "printed_issue": 0, "hidden": 1, "already_applied": 0, "passages_created": 1, "passages_repaired": 0,
-             "conflict": [stale.id], "missing": []}, r
+assert r == {"updated": 1, "printed_issue": 0, "hidden": 1, "photo_checked": 0, "already_applied": 0,
+             "passages_created": 1, "passages_repaired": 0, "conflict": [stale.id], "missing": []}, r
 db.expire_all()
 g = db.get(EsslceQuestion, garbled.id)
 assert (g.stem, g.options, g.answer_index, g.answer_source, g.explanation) == (
@@ -98,6 +98,39 @@ f = db.get(EsslceQuestion, faulty.id)
 assert (f.answer_index, f.printed_issue, f.review_status, f.flags, f.options) == (
     None, issue, "approved", None, ["p", "q", "r", "q"]), f.__dict__
 assert apply_text(db, record)["already_applied"] == 2
+# ---- photo_checked marks a fault printed that way; hold repairs the text but keeps the question unserved
+printed_dup = keyed(6, "Printed with two equal options", 0)
+key_misfit = keyed(7, "Sign lost ? here", 1)
+key_misfit.flags = ["the model marked unreadable text [?]", "needs_figure"]
+db.commit()
+checks = {"questions": [
+    {"id": printed_dup.id, "old_stem_md5": md5("Printed with two equal options"), "action": "photo_checked",
+     "codes": ["identical_options"]},
+    {"id": key_misfit.id, "old_stem_md5": md5("Sign lost ? here"), "action": "update", "stem": "Sign lost - here",
+     "options": ["a", "b", "c", "d"], "answer": "B", "hold": "official key does not fit the printed numbers"},
+]}
+r = apply_text(db, checks)
+db.commit()
+assert (r["photo_checked"], r["updated"]) == (1, 1), r
+db.expire_all()
+d = db.get(EsslceQuestion, printed_dup.id)
+assert (d.flags, d.review_status, d.stem) == (["photo_checked: identical_options"], "approved",
+                                              "Printed with two equal options"), d.__dict__
+k = db.get(EsslceQuestion, key_misfit.id)
+assert (k.stem, k.answer_index, k.answer_source, k.review_status, k.flags) == (
+    "Sign lost - here", 1, "official_key", "needs_review",
+    ["needs_figure", "hold: official key does not fit the printed numbers"]), k.__dict__
+assert apply_text(db, checks)["already_applied"] == 2, "second run must be a no-op"
+# the held question is then served as printed with no correct option: the hold flag goes, the old key is dropped
+served = {"questions": [{"id": key_misfit.id, "old_stem_md5": md5("Sign lost - here"), "action": "printed_issue",
+                         "stem": "Sign lost - here", "options": ["a", "b", "c", "d"], "old_key": "B",
+                         "printed_issue": {"kind": "no_correct_option", "correct_answer": "e"}, "explanation": "Because e."}]}
+assert apply_text(db, served)["printed_issue"] == 1
+db.commit()
+db.expire_all()
+k = db.get(EsslceQuestion, key_misfit.id)
+assert (k.answer_index, k.review_status, k.flags) == (None, "approved", ["needs_figure"]), k.__dict__
+
 # ---- skipped questions added from the photos: inserted unanswered, existing items and bad references reported
 missing = {
     "passages": [{"paper_id": paper.id, "passage_key": "P9", "title": "Rivers", "text": "Rivers flow."}],

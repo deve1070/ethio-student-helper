@@ -14,11 +14,16 @@ import collections
 import difflib
 import re
 
+from . import audit
+
 # The period delimiter is what extract.PROMPT asks for, but a vision model occasionally mirrors the
 # SOURCE page's own "A) ..." parenthesis style instead of normalizing it - confirmed for real on the
 # 2005-2010 EC web-archive batch, whose own pages print options that way, and losing a whole page's
 # worth of options to this one formatting slip is a real, repeated failure mode, not a hypothetical.
 OPT = re.compile(r"^([A-D])[.)]\s?(.*)$")
+# A two-column option layout read across a row: "A. Low population densityC. Forests need clearing" - the next
+# column's label inside an option line. Not an initialism ("Washington D.C.") or a capital before it ("500 BC.").
+_COLUMN_OPT = re.compile(r"(?<=[^A-Z\s])\s*([B-D])[.)]\s?(?=\S)(?![A-Z]\.)")
 # A further variant of the same source-mirroring habit, also confirmed for real: on one page the model
 # wrote EVERY option line with the same constant "A." marker, regardless of true position, and instead
 # put the real letter inside the text itself in the source's own style ("A. B) Ribosome", "A. C) DNA
@@ -32,6 +37,41 @@ _DOUBLED_LETTER = re.compile(r"^([A-D])\)\s*(.*)$")
 # text starts with a plain number is never a real heading - it's the model misclassifying the start of
 # a question, most often item 1 right after the directions, or any item right after a part/section change.
 _MISCLASSIFIED_ITEM = re.compile(r"^(\d+)\.\s*(.*)$")
+# A stem is transcribed on one line, with " | " where the booklet breaks the line. Before a speaker's turn ("Bonsa: ...")
+# or a lettered sentence ("b. Few people ...") that break is part of the question and becomes a real line break; a
+# " | " anywhere else (a table cell, "DIAGRAM:") is left alone.
+_STEM_BREAK = re.compile(r"\s+\|\s+(?=(?!DIAGRAM\b)[A-Z][A-Za-z'.]*(?: [A-Za-z'.]+){0,2}\s*:|[a-h][.)]\s)")
+
+
+def stem_lines(stem: str) -> str:
+    return _STEM_BREAK.sub("\n", stem)
+
+
+def scope_sections(items: list) -> list:
+    """The heading each item really falls under, for (item number, heading) pairs in printed order.
+
+    A heading that prints its range ("Questions 51-55 are based on the table below") covers only those items, but a
+    transcription carries the last heading forward onto the items after it. Such an item instead gets a heading
+    whose own printed range includes it: the closest earlier one ("Section Two: Quantitative Reasoning (Questions
+    36 - 60)"), else the closest later one (a map heading "Questions 95-100 ..." that was transcribed only on item 97),
+    else no heading. A heading without a printed range is never moved onto another item: whether it covers the item
+    cannot be told from the text. An item with no heading keeps none."""
+    order = []
+    for _n, section in items:
+        if section and section not in order:
+            order.append(section)
+    ranges = {h: audit.heading_range(h) for h in order}
+    out = []
+    for n, section in items:
+        r = ranges.get(section)
+        if section and r and not (r[0] <= n <= r[1]):
+            covering = [h for h in order if ranges[h] and ranges[h][0] <= n <= ranges[h][1]]
+            here = order.index(section)
+            earlier = [h for h in covering if order.index(h) < here]
+            later = [h for h in covering if order.index(h) > here]
+            section = earlier[-1] if earlier else (later[0] if later else None)
+        out.append(section)
+    return out
 
 
 def _new_question(n, stem, cur_page, part, section, cur_pass, provisional=False):
@@ -68,7 +108,7 @@ def parse_transcript(text: str) -> dict:
     q = None
     for raw in text.splitlines():
         line = raw.rstrip()
-        if not line or line.startswith("#"):
+        if not line or line.startswith("#") or line.startswith("@no_questions"):  # a cover or blank page, said explicitly
             continue
         if line.startswith("@page"):
             cur_page = int(
@@ -168,6 +208,10 @@ def parse_transcript(text: str) -> dict:
         if line.startswith("DIAGRAM:") and q is not None:
             q["diagram"] = line[8:].strip()
             continue
+        # a table row printed inside a question (extract.PROMPT: one "| a | b |" line per row, before the options)
+        if line.startswith("|") and q is not None and not q["options"]:
+            q["stem"] = f"{q['stem']}\n{line.strip()}"
+            continue
         m = OPT.match(line)
         if m and q is not None:
             letter, text = m.group(1), m.group(2)
@@ -185,6 +229,12 @@ def parse_transcript(text: str) -> dict:
                     f"arrived with no opening Q line (dropped): {line[:80]!r}"
                 )
                 continue
+            for col in _COLUMN_OPT.finditer(text):
+                nxt = col.group(1)
+                if nxt > letter and nxt not in q["options"] and ord(nxt) - ord(letter) in (1, 2):
+                    q["options"][nxt] = text[col.end():].strip()
+                    text = text[:col.start()]
+                    break
             q["options"][letter] = text.strip()
             continue
         # A bare "75. stem" with no @part/@section wrapper and no "Q" at all - the same source-mirroring
@@ -216,7 +266,20 @@ def parse_transcript(text: str) -> dict:
                 f"item {q['n']} (dropped: {q['stem'][:80]!r})"
             )
             continue
+        q["stem"] = stem_lines(q["stem"])
         kept.append(q)
+    # A booklet sometimes prints a number twice ("81. ... 81. ... 83."). When an item repeats the number before it
+    # and the item after it is two higher, it is the missing item in between: renumbered, and said so in the review.
+    present = {q["n"] for q in kept}
+    for i in range(1, len(kept) - 1):
+        prev, cur, nxt = kept[i - 1]["n"], kept[i]["n"], kept[i + 1]["n"]
+        if cur == prev and nxt == cur + 2 and cur + 1 not in present:
+            kept[i]["n"] = cur + 1
+            present.add(cur + 1)
+            problems.append(f"page {kept[i]['printed_page']}: the booklet prints {cur} twice; the second one, between "
+                            f"{cur} and {cur + 2}, is item {cur + 1}")
+    for q, section in zip(kept, scope_sections([(q["n"], q["section"]) for q in kept])):
+        q["section"] = section
     return {"questions": kept, "passages": passages, "problems": problems}
 
 
@@ -243,13 +306,9 @@ def validate(parsed: dict, expected=range(1, 101)) -> list:
         # A diagram note with only SOME options blank, or non-identical real text that happens to
         # repeat, is still a genuine issue and still flagged below.
         all_blank_with_diagram = q["diagram"] and all(not t for t in texts)
-        if not all_blank_with_diagram:
-            if len(set(texts)) != len(texts):
-                issues.append(("FAIL", f"Q{n}: two identical options"))
+        if not all_blank_with_diagram:  # identical options: audit.check_options
             if any(not t for t in texts):
                 issues.append(("FAIL", f"Q{n}: an empty option"))
-        if "[?]" in q["stem"] or any("[?]" in t for t in texts):
-            issues.append(("WARN", f"Q{n}: the model marked unreadable text [?]"))
         if len(q["stem"].strip()) < 3:
             issues.append(("WARN", f"Q{n}: empty stem (instructions-only item?)"))
         if q["stem"].count("[[") != q["stem"].count("]]"):
@@ -258,6 +317,9 @@ def validate(parsed: dict, expected=range(1, 101)) -> list:
             "paragraphs"
         ):
             issues.append(("FAIL", f"Q{n}: passage {q['passage']} has no text"))
+    # the fault classes found by hand in December 2026 (dialogues, heading ranges, passage links, borrowed options,
+    # unreadable text, untranscribed figures, repeated text) - see exams/audit.py
+    issues += audit.issues_for_validate(audit.audit_items(*audit.items_from_parsed(parsed)))
     return issues
 
 

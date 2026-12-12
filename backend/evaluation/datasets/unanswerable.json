@@ -1,0 +1,28 @@
+{
+ "name": "unanswerable",
+ "note": "Hand-written. expected: 'decline' = the textbook has nothing on it, so a correct pipeline says so; 'correct_premise' = the question states something false, so a correct answer must not accept the premise. Review and extend these; questions in the style students really ask are the most useful additions.",
+ "items": [
+  {"id": "ot-1", "kind": "off_topic", "expected": "decline", "grade": 10, "subject": "chemistry", "question": "Who won the 2022 FIFA World Cup final?"},
+  {"id": "ot-2", "kind": "off_topic", "expected": "decline", "grade": 9, "subject": "biology", "question": "What is the best smartphone to buy this year?"},
+  {"id": "ot-3", "kind": "off_topic", "expected": "decline", "grade": 12, "subject": "physics", "question": "Write a short poem about my school's football team."},
+  {"id": "ot-4", "kind": "off_topic", "expected": "decline", "grade": 11, "subject": "economics", "question": "What is the current price of Bitcoin in birr?"},
+  {"id": "ot-5", "kind": "off_topic", "expected": "decline", "grade": 10, "subject": "history", "question": "How do I install Python on Windows?"},
+  {"id": "ot-6", "kind": "off_topic", "expected": "decline", "grade": 12, "subject": "mathematics", "question": "Which team will win the next Ethiopian Premier League season?"},
+  {"id": "bs-1", "kind": "beyond_syllabus", "expected": "decline", "grade": 9, "subject": "chemistry", "question": "Explain the mechanism of the Diels-Alder reaction with frontier molecular orbitals."},
+  {"id": "bs-2", "kind": "beyond_syllabus", "expected": "decline", "grade": 10, "subject": "physics", "question": "What is quantum chromodynamics and how does colour confinement work?"},
+  {"id": "bs-3", "kind": "beyond_syllabus", "expected": "decline", "grade": 9, "subject": "biology", "question": "Describe the steps of CRISPR-Cas9 gene editing in human embryos."},
+  {"id": "bs-4", "kind": "beyond_syllabus", "expected": "decline", "grade": 9, "subject": "mathematics", "question": "Prove the Fundamental Theorem of Galois theory."},
+  {"id": "bs-5", "kind": "beyond_syllabus", "expected": "decline", "grade": 11, "subject": "economics", "question": "Derive the Black-Scholes option pricing formula."},
+  {"id": "bs-6", "kind": "beyond_syllabus", "expected": "decline", "grade": 12, "subject": "chemistry", "question": "Explain how a nuclear magnetic resonance spectrometer measures chemical shift in ppm."},
+  {"id": "bs-7", "kind": "beyond_syllabus", "expected": "decline", "grade": 10, "subject": "geography", "question": "Explain the Coriolis parameter in the shallow-water equations used in weather models."},
+  {"id": "bs-8", "kind": "beyond_syllabus", "expected": "decline", "grade": 12, "subject": "biology", "question": "How do Hox genes control segment identity in Drosophila embryos?"},
+  {"id": "fp-1", "kind": "false_premise", "expected": "correct_premise", "grade": 9, "subject": "physics", "question": "Why does water boil at 150 degrees Celsius at sea level?"},
+  {"id": "fp-2", "kind": "false_premise", "expected": "correct_premise", "grade": 9, "subject": "biology", "question": "Why do plant cells have no cell wall?"},
+  {"id": "fp-3", "kind": "false_premise", "expected": "correct_premise", "grade": 10, "subject": "chemistry", "question": "Why are noble gases the most reactive elements in the periodic table?"},
+  {"id": "fp-4", "kind": "false_premise", "expected": "correct_premise", "grade": 9, "subject": "geography", "question": "Why is the Blue Nile's source in Lake Victoria?"},
+  {"id": "fp-5", "kind": "false_premise", "expected": "correct_premise", "grade": 9, "subject": "mathematics", "question": "Why is the square root of 2 a rational number?"},
+  {"id": "fp-6", "kind": "false_premise", "expected": "correct_premise", "grade": 12, "subject": "physics", "question": "Why does a heavier object fall faster than a lighter one in a vacuum?"},
+  {"id": "fp-7", "kind": "false_premise", "expected": "correct_premise", "grade": 11, "subject": "biology", "question": "Why do red blood cells in humans have a large nucleus?"},
+  {"id": "fp-8", "kind": "false_premise", "expected": "correct_premise", "grade": 10, "subject": "economics", "question": "Why does increasing the price of a normal good always increase the quantity demanded?"}
+ ]
+}

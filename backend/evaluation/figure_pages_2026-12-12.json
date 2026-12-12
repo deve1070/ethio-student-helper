@@ -1,0 +1,222 @@
+{
+  "date": "2026-12-12",
+  "what": "National questions that need a map, table, graph or figure printed on their own page or the page before, served with no picture: has_diagram was false. Each was matched to the page whose transcription carries the map or table (DIAGRAM line) and to the heading that names the item range. figure_page is the page holding the figure; null means the question's own page.",
+  "questions": [
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 92,
+      "figure_page": null,
+      "reason": "demographic table on page 19 (Questions 91-94)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 96,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 97,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 98,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 99,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2016,
+        "exam_kind": "national"
+      },
+      "item_no": 100,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2017,
+        "exam_kind": "national"
+      },
+      "item_no": 99,
+      "figure_page": 22,
+      "reason": "map on page 22 (Questions 98-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2017,
+        "exam_kind": "national"
+      },
+      "item_no": 100,
+      "figure_page": 22,
+      "reason": "map on page 22 (Questions 98-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2018,
+        "exam_kind": "national"
+      },
+      "item_no": 96,
+      "figure_page": null,
+      "reason": "map on page 21 (Questions 96-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2018,
+        "exam_kind": "national"
+      },
+      "item_no": 97,
+      "figure_page": null,
+      "reason": "map on page 21 (Questions 96-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2018,
+        "exam_kind": "national"
+      },
+      "item_no": 98,
+      "figure_page": null,
+      "reason": "map on page 21 (Questions 96-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2018,
+        "exam_kind": "national"
+      },
+      "item_no": 99,
+      "figure_page": 21,
+      "reason": "map on page 21 (Questions 96-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2018,
+        "exam_kind": "national"
+      },
+      "item_no": 100,
+      "figure_page": 21,
+      "reason": "map on page 21 (Questions 96-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2014,
+        "exam_kind": "national",
+        "round": "tikmt"
+      },
+      "item_no": 94,
+      "figure_page": null,
+      "reason": "demographic table on page 19 (Questions 91-94)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2014,
+        "exam_kind": "national",
+        "round": "tikmt"
+      },
+      "item_no": 97,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2014,
+        "exam_kind": "national",
+        "round": "tikmt"
+      },
+      "item_no": 98,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2014,
+        "exam_kind": "national",
+        "round": "tikmt"
+      },
+      "item_no": 99,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "geography",
+        "year_ec": 2014,
+        "exam_kind": "national",
+        "round": "tikmt"
+      },
+      "item_no": 100,
+      "figure_page": 20,
+      "reason": "map on page 20 (Questions 95-100)"
+    },
+    {
+      "paper": {
+        "subject": "physics",
+        "year_ec": 2005,
+        "exam_kind": "national"
+      },
+      "item_no": 26,
+      "figure_page": null,
+      "reason": "black-body spectrum figure on the same page"
+    },
+    {
+      "paper": {
+        "subject": "physics",
+        "year_ec": 2010,
+        "exam_kind": "national"
+      },
+      "item_no": 28,
+      "figure_page": null,
+      "reason": "the four options are drawings on the same page"
+    },
+    {
+      "paper": {
+        "subject": "mathematics",
+        "year_ec": 2009,
+        "exam_kind": "national",
+        "stream": "natural_science"
+      },
+      "item_no": 47,
+      "figure_page": null,
+      "reason": "graph of f'(x) on the same page"
+    }
+  ]
+}

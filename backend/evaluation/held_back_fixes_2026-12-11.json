@@ -1,0 +1,3410 @@
+{
+ "note": "Held-back questions re-read from the page photos and solved twice independently (2026-12-11); only agreed results, official keys untouched.",
+ "questions": [
+  {
+   "id": 5,
+   "old_stem_md5": "26417c6b582f7d633dc689b07933f9b5",
+   "action": "update",
+   "stem": "Suppose an object moves so that its distance f(t) (in meters) is given by the equation \\(f(t) = t^2 - 3t + 5\\) where t is time in seconds. What is the average rate of change of f when t increases from 2 to 5?",
+   "options": [
+    "12",
+    "3",
+    "4",
+    "10"
+   ],
+   "answer": "C",
+   "explanation": "The average rate of change from t = 2 to t = 5 is (f(5) - f(2)) / (5 - 2). Here f(5) = 25 - 15 + 5 = 15 and f(2) = 4 - 6 + 5 = 3, so the rate is 12 / 3 = 4. Option A, 12, is the change in f itself and has not been divided by the length of the interval.",
+   "note": "Options were stored as '12/3', '[?]', '4', '10'; printed options are 12, 3, 4, 10."
+  },
+  {
+   "id": 267,
+   "old_stem_md5": "c16536f2482775d8b2dff38043f00036",
+   "action": "update",
+   "stem": "Which one of the following is correct about the difference between the new classical and new Keynesians School of thought?",
+   "options": [
+    "New classicals stress mathematical techniques while New Keynesians stresses the existence of nominal rigidities.",
+    "New classicals stress the existence of nominal rigidities whereas new Keynesians stress mathematical techniques.",
+    "New Keynesians argues for government to stabilize the economy while new classicals came with policy effectiveness propositions.",
+    "New Keynesians accepted the policy ineffectiveness proposition whereas new classicals rejected flexible prices and wages."
+   ],
+   "answer": "A",
+   "explanation": "The new classical school built its models on rational expectations and mathematical techniques. The new Keynesian school kept the Keynesian view and explained unemployment and output swings through nominal rigidities, meaning wages and prices that adjust slowly. Options B and D swap or misstate these positions, and C reverses who argued policy ineffectiveness.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 377,
+   "old_stem_md5": "3cb134c8f146540c52bdc8710e5d7a53",
+   "action": "update",
+   "stem": "Which part of Ethiopia is mainly covered by igneous rocks?",
+   "options": [
+    "Central part",
+    "Southeastern part",
+    "Eastern part",
+    "Southern part"
+   ],
+   "answer": "A",
+   "explanation": "Igneous rocks, mostly Tertiary volcanic basalts, cover large parts of the central highlands of Ethiopia and the plateaus on either side of the Rift Valley. The southeastern part is mainly covered by Mesozoic sedimentary rocks. The eastern and southern parts are not mainly volcanic.",
+   "note": "Option C was unreadable in the stored text; the photo prints C as Eastern part and D as Southern part (stored text had D as Eastern part)."
+  },
+  {
+   "id": 429,
+   "old_stem_md5": "7cbdbfbc0db741f3363eacaa01ba942f",
+   "action": "update",
+   "stem": "What is the environmentally beneficial traditional activity mainly practiced by the Gumuz People of Ethiopia?",
+   "options": [
+    "Terracing",
+    "Folk medicinal practice",
+    "Agroforestry",
+    "Shifting cultivation"
+   ],
+   "answer": "C",
+   "explanation": "The Gumuz of western Ethiopia are known for keeping and planting useful trees around their fields and homesteads, which is agroforestry and protects the environment. Terracing is typical of other highland peoples, and shifting cultivation is not regarded as environmentally beneficial.",
+   "note": "Stored text matches the photo; answer is a textbook judgment (agroforestry vs shifting cultivation)."
+  },
+  {
+   "id": 497,
+   "old_stem_md5": "8cc684b70e278002eaa7a5cef4324160",
+   "action": "update",
+   "stem": "Which of the following salts is used in the treatment of waste water?",
+   "options": [
+    "CaCO\\(_3\\)",
+    "BaSO\\(_4\\)",
+    "FeCl\\(_3\\)",
+    "KNO\\(_3\\)"
+   ],
+   "answer": "C",
+   "explanation": "Iron(III) chloride is used as a coagulant in waste water treatment. Fe3+ ions neutralise the charge on tiny suspended particles and form Fe(OH)3 flocs that trap them so they settle out. CaCO3 and BaSO4 are insoluble and do not do this, and KNO3 is a fertiliser salt that adds nitrate to water.",
+   "note": "Stem was truncated to 'dium hydroxide solution'; the printed question is item 47 'Which of the following salts is used in the treatment of waste water?'."
+  },
+  {
+   "id": 510,
+   "old_stem_md5": "159c127b4e9c9d4f782b8bc0069e72ea",
+   "action": "update",
+   "stem": "Which of the following is the CORRECT structure of benzene?",
+   "options": [
+    "A fused two-ring structure (naphthalene-like) with a circle in one ring",
+    "A saturated six-membered ring with single bonds only (cyclohexane)",
+    "A six-membered ring with a circle inside (benzene)",
+    "A six-membered ring with alternating double bonds missing one double bond (cyclohexadiene-type ring)"
+   ],
+   "answer": "C",
+   "explanation": "Benzene is a flat six-carbon ring with delocalised pi electrons, drawn as a hexagon with a circle inside. The two-ring drawing is naphthalene, the ring with only single bonds is cyclohexane, and the ring with only two double bonds is cyclohexadiene.",
+   "note": "Options are structure drawings stored as blank text; I described each drawing in words (A naphthalene-like, B cyclohexane, C hexagon with circle, D cyclohexadiene), the real drawings cannot be written as text."
+  },
+  {
+   "id": 515,
+   "old_stem_md5": "9414e15ad8d1124f57cb0a21e99add5f",
+   "action": "update",
+   "stem": "The hybridization of the central atom xenon (Xe) in xenon tetrafluoride, XeF\\(_4\\), is sp\\(^3\\)d\\(^2\\). Which of the following is the shape of XeF\\(_4\\)?",
+   "options": [
+    "Octahedral",
+    "Square planar",
+    "Tetrahedral",
+    "Seesaw shape"
+   ],
+   "answer": "B",
+   "explanation": "Xe in XeF4 has four bonding pairs and two lone pairs, so six electron pairs arrange octahedrally. The two lone pairs sit opposite each other, leaving the four fluorine atoms in one plane at the corners of a square. The molecule is therefore square planar, not octahedral, which would need six atoms.",
+   "note": "Stem was missing the first part ('central atom xenon (Xe) in xenon tetrafluoride') and the question wording; restored from the photo."
+  },
+  {
+   "id": 563,
+   "old_stem_md5": "76e1962e28150daa355ddf538265f29f",
+   "action": "update",
+   "stem": "A shop sale a shoe at a price of Birr 1225 with a 30% discount notice. How much was the original price of the shoe in Birr?",
+   "options": [
+    "1592.50",
+    "3675",
+    "1750",
+    "1432.50"
+   ],
+   "answer": "C",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)",
+   "explanation": "After a 30% discount the shop receives 70% of the original price, so 0.70 x original = 1225. The original price is 1225 / 0.70 = 1750 Birr. Option A comes from adding 30% of 1225 to 1225, which wrongly takes the discount from the sale price.",
+   "note": "Stored text matches the printed item 36 (including the original wording)."
+  },
+  {
+   "id": 614,
+   "old_stem_md5": "87811019e4b29dd536658f1ce8fbc64d",
+   "action": "update",
+   "stem": "Identify the correct mechanism of bacterial reproduction by conjugation.",
+   "options": [
+    "The recipient bacteria use their pili to pull the donor bacteria during plasmid transfer.",
+    "Mitotic spindles are produced to separate bacterial DNA into two equal parts.",
+    "Bacteria take up genetic materials of dead organisms and integrate into their DNA.",
+    "A pair of bacteria come together and exchanges their plasmids."
+   ],
+   "answer": "D",
+   "explanation": "In conjugation two living bacteria join and DNA, usually a plasmid, passes from one to the other. Option D describes this. Option B describes mitosis, which bacteria do not have, and option C describes transformation, where DNA is taken from dead cells. Option A reverses the roles, because the donor's pilus pulls the recipient close.",
+   "note": "Option A printed 'during plasmid transfer' (stored 'through'); the page edge cuts the end of the line, other text matches."
+  },
+  {
+   "id": 656,
+   "old_stem_md5": "01c551e32e9291ff5ed9bf6b153677a1",
+   "action": "update",
+   "stem": "What will happen to a plant if the apical dominance is removed through repeated pruning? The",
+   "options": [
+    "plant elongates and bends to one direction.",
+    "plant shades its leaves to withstand the condition.",
+    "side shoots grow quickly and the plant becomes bushy.",
+    "growth of the lateral shoots will be inhibited."
+   ],
+   "answer": "C",
+   "explanation": "The tip of the shoot makes auxin that stops the side buds from growing. Cutting the tip removes this signal, so the side shoots grow and the plant becomes bushy. Option D says the opposite.",
+   "note": "Option D was empty; printed 'growth of the lateral shoots will be inhibited.'"
+  },
+  {
+   "id": 674,
+   "old_stem_md5": "88cda9bc46ff2e8e5c7aae8b0bd54a08",
+   "action": "update",
+   "stem": "As compared to the exhaled air, the inhaled air contains",
+   "options": [
+    "16% oxygen, 4% carbon dioxide and 80% nitrogen.",
+    "70% oxygen, 0.03% carbon dioxide and 30% nitrogen.",
+    "80% oxygen, 20% carbon dioxide and 0.04% nitrogen.",
+    "21% oxygen, 0.04% carbon dioxide and 80% nitrogen."
+   ],
+   "answer": "D",
+   "explanation": "Inhaled air has about 21% oxygen and a very small amount of carbon dioxide (0.04%), with nitrogen making up most of the rest. Exhaled air has less oxygen (about 16%) and more carbon dioxide (about 4%), which is option A. Options B and C have oxygen or carbon dioxide values far from real air.",
+   "note": "Stem began 'air contains' and options were mixed up; restored the full stem and options as printed (D prints 80% nitrogen)."
+  },
+  {
+   "id": 679,
+   "old_stem_md5": "31c6548122ed0250b3c5b6811364b924",
+   "action": "update",
+   "stem": "Which one of the following plant species is endemic to Ethiopia?",
+   "options": [
+    "Aurocaria baramuleta",
+    "Percica papaya",
+    "Eucaliptus globulose",
+    "Guizotia abyssinica"
+   ],
+   "answer": "D",
+   "explanation": "Guizotia abyssinica is noug, an oil crop that is native to Ethiopia. Papaya comes from tropical America, eucalyptus from Australia and Araucaria from South America or Australasia.",
+   "note": "Only the printed species spellings differ from the stored text."
+  },
+  {
+   "id": 686,
+   "old_stem_md5": "6531126b40ea5c81d18943ad39244c54",
+   "action": "update",
+   "stem": "Potato slices of equal weight were immersed in four different concentrations of salt solutions. The solutions were 1.5, 1.0, 0.5, and 0.1 molars. After a day, the potato slices were reweighed. Which potato slice weighs the least? The one from",
+   "options": [
+    "1.5 molars",
+    "0.1 molars",
+    "0.5 molars",
+    "1.0 molars"
+   ],
+   "answer": "A",
+   "explanation": "Water leaves the potato by osmosis when the surrounding solution is more concentrated than the potato cells. The 1.5 molar solution is the most concentrated, so the slice loses the most water and weighs the least. The 0.1 molar slice gains water.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 794,
+   "old_stem_md5": "c0f1cbe91d78df598f027033e0cd04e8",
+   "action": "update",
+   "stem": "Consider two parallel long straight conductors carrying equal current I along the positive y direction as shown in below.",
+   "options": [
+    "zero at a point midway between the conductors.",
+    "in the direction of the currents in the region between the two wires (at point Q)",
+    "directed out of the page of the paper at point R",
+    "directed in to the page of the paper at point P."
+   ],
+   "answer": "A",
+   "explanation": "Each wire's field circles the wire by the right-hand rule. Midway between the two wires the two fields have equal size and point in opposite directions (one into the page, one out), so they cancel. A field circles a wire, so it is never along the current direction, which rules out B. At R (right of both wires) the net field points into the page, and at P (left of both wires) it points out of the page, so C and D are reversed.",
+   "note": "Stem in the stored text had 'The net magnetic field ... is' as part of the stem; the print has the figure first and then 'The net magnetic field due to the two current carrying conductors is' above the options. Options match; the figure (wires 1 and 2 with points P, Q, R) cannot be written as text."
+  },
+  {
+   "id": 923,
+   "old_stem_md5": "593b85cfcf895996cfed4bf24b0a469d",
+   "action": "update",
+   "stem": "What is the result when \\(3\\sqrt{2} - 7\\sqrt{6}\\) is subtracted from \\(2\\sqrt{2} + 4\\sqrt{3}\\)?",
+   "options": [
+    "\\(-\\sqrt{2} + (4 + 7\\sqrt{2})\\sqrt{3}\\)",
+    "\\(\\sqrt{2} + (-7\\sqrt{2})\\sqrt{3}\\)",
+    "\\(\\sqrt{2} - \\sqrt{3}(7\\sqrt{2} + 4)\\)",
+    "\\(-\\sqrt{2} + 11\\sqrt{2}\\sqrt{3}\\)"
+   ],
+   "answer": "A",
+   "explanation": "Subtracting gives (2\\(\\sqrt{2}\\) + 4\\(\\sqrt{3}\\)) - (3\\(\\sqrt{2}\\) - 7\\(\\sqrt{6}\\)) = -\\(\\sqrt{2}\\) + 4\\(\\sqrt{3}\\) + 7\\(\\sqrt{6}\\). Since \\(\\sqrt{6} = \\sqrt{2}\\sqrt{3}\\), this equals -\\(\\sqrt{2}\\) + (4 + 7\\(\\sqrt{2}\\))\\(\\sqrt{3}\\), which is option A. The other options have a wrong sign or wrong coefficient on the \\(\\sqrt{3}\\) terms.",
+   "note": "Option A was garbled in the stored text ('-\\sqrt2+4+7\\sqrt2\\sqrt3'); the printed form is -\\sqrt{2} + (4 + 7\\sqrt{2})\\sqrt{3}, and option C is printed as \\sqrt{2} - \\sqrt{3}(7\\sqrt{2}+4)."
+  },
+  {
+   "id": 942,
+   "old_stem_md5": "b0dd362db43b3fbae73c24b00a1f4846",
+   "action": "update",
+   "stem": "Which one of the following graphs represents \\(f(x) = \\log_4 x\\)?  (Each option is a graph.)",
+   "options": [
+    "Graph: decreasing curve through (1, 0) that rises steeply toward the y-axis (a logarithm with base less than 1)",
+    "Graph: increasing exponential curve through (0, 1)",
+    "Graph: increasing curve through (1, 0) with the y-axis as a vertical asymptote, rising slowly to the right (a logarithm with base greater than 1)",
+    "Graph: decreasing exponential curve through (0, 1)"
+   ],
+   "answer": "C",
+   "explanation": "The function log base 4 of x is defined only for x > 0, passes through (1, 0), and increases slowly because the base 4 is greater than 1. Its graph approaches the y-axis from the right without touching it. Option C is the only graph with these features; B and D are exponential curves through (0, 1), and A is a logarithm that decreases.",
+   "note": "Stored options were empty because they are graphs; I described the four printed graphs. Option C also seems to show a second faint curve, which I ignored."
+  },
+  {
+   "id": 957,
+   "old_stem_md5": "eb7337392e59319391140b118c46ad0a",
+   "action": "update",
+   "stem": "The system of linear equations\nx + z = 0\n2x + y = 1\nx + 2y + z = 0\nin matrix form is equal to:",
+   "options": [
+    "\\(\\begin{pmatrix} 1 & 0 & 1 \\\\ 2 & 1 & 0 \\\\ 1 & 2 & 1 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}\\)",
+    "\\(\\begin{pmatrix} 1 & 1 & 0 \\\\ 2 & 1 & 0 \\\\ 1 & 2 & 1 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}\\)",
+    "\\(\\begin{pmatrix} 1 & 1 & 1 \\\\ 2 & 1 & 0 \\\\ 1 & 2 & 1 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}\\)",
+    "\\(\\begin{pmatrix} 1 & 0 & 1 \\\\ 2 & 1 & 1 \\\\ 1 & 0 & 1 \\end{pmatrix}\\begin{pmatrix} x \\\\ y \\\\ z \\end{pmatrix} = \\begin{pmatrix} 0 \\\\ 1 \\\\ 0 \\end{pmatrix}\\)"
+   ],
+   "answer": "A",
+   "explanation": "Each row of the coefficient matrix lists the coefficients of x, y, z in one equation. The equations give the rows (1, 0, 1), (2, 1, 0) and (1, 2, 1), and the right-hand side is (0, 1, 0). Only option A has all three rows correct; the others change a coefficient in the first row or the second or third row.",
+   "note": "Stored options B and C were identical and D was wrong; printed B has first row (1 1 0), C has first row (1 1 1), D has rows (1 0 1), (2 1 1), (1 0 1)."
+  },
+  {
+   "id": 971,
+   "old_stem_md5": "39e62a819f093c76a3e7fe333bbddbfd",
+   "action": "update",
+   "stem": "Which of the following is NOT a valid reason for a person to save money?",
+   "options": [
+    "For down payment of a house",
+    "To buy shares from private banks",
+    "To support life after retirement",
+    "To give loan to other people and collect profit"
+   ],
+   "answer": "D",
+   "explanation": "Saving means setting money aside for future personal needs, such as a down payment on a house, buying shares, or living costs after retirement. Lending money to other people to collect profit is running a lending business, not a reason for saving. Option D is therefore the one that is not a valid reason to save.",
+   "note": "Stored text matches the printed question; the answer is a judgment call because buying bank shares (B) is also an investment, but lending for profit (D) fits the question least."
+  },
+  {
+   "id": 985,
+   "old_stem_md5": "a950d60d1c292db03696700df84eae51",
+   "action": "update",
+   "stem": "(Choose the statement which is correctly punctuated and capitalized)",
+   "options": [
+    "His plan is to do his first degree at Addis Ababa University and then move to the United Kingdom.",
+    "His plan is to do his first degree at Addis Ababa university and then move to the united Kingdom.",
+    "His plan is to do his first degree at Addis Ababa University and then move to the united kingdom.",
+    "His plan is to do his first degree at addis ababa university and then move to the United Kingdom."
+   ],
+   "answer": "A",
+   "section": "Section Five: Punctuation and Capitalization. Choose the statement which is correctly punctuated and capitalized.",
+   "explanation": "Only option A writes the names of the university and the country with capital letters: Addis Ababa University and United Kingdom. The other options leave a proper noun in lower case.",
+   "note": "Stored options B, C and D were wrong; the printed ones differ only in which of 'university', 'Addis Ababa' and 'United Kingdom' lose their capitals. The item has no stem other than the section instruction."
+  },
+  {
+   "id": 1358,
+   "old_stem_md5": "133ac26447661674abcd84bb80a9f7d5",
+   "action": "update",
+   "stem": "Statement: Thomas Edison failed so many times before he invented the light bulb. Instead of quitting, however, Edison tried again and again until he finally achieved success. His achievement was applauded as an extraordinary determination.\nConclusion I: A problem can be a chance to do one's best.\nConclusion II: It is advisable to have perseverance in the face of challenges.\nConclusion III: One has to always indulge in a problem whatever the consequences may be.\nA more valid conclusion for the above statement is:",
+   "options": [
+    "Conclusions I and II",
+    "Conclusions II and III",
+    "Conclusion II",
+    "Conclusion I"
+   ],
+   "answer": "A",
+   "section": "Analytical and Logical Reasoning Questions. Instruction: Questions 12-17, deal with logical and analytical reasoning. Read the given set of conditions and assumptions for each question. Choose the answer that you think is most appropriate among the given alternatives. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "Edison treated repeated failures as chances to keep trying, which supports Conclusion I, and his success after persistence supports Conclusion II. Conclusion III says one must always indulge in a problem whatever the consequences, which is an extreme claim that the passage does not support. So only Conclusions I and II follow.",
+   "note": "The stem lacked the three printed conclusions and the closing question line; added them from the photo."
+  },
+  {
+   "id": 1417,
+   "old_stem_md5": "d2cc38355fb34d4f3bb3c09e0572b699",
+   "action": "update",
+   "stem": "INVINCIBLE",
+   "options": [
+    "Conquerable",
+    "Debatable",
+    "Visible",
+    "Breakable"
+   ],
+   "answer": "A",
+   "section": "Antonyms. Instruction: Questions 8 - 10 consist of words written in capital letters followed by four alternatives. Choose the word that is most nearly opposite in meaning to the word in capital. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "INVINCIBLE means impossible to defeat, so the opposite is conquerable, meaning able to be defeated. Breakable is close in sense but refers to physical things, and debatable and visible are unrelated.",
+   "note": "Stored word and options match the photo; only the instruction line above Antonyms was missing, now given in section."
+  },
+  {
+   "id": 1418,
+   "old_stem_md5": "cb97e2991b971576f9665faa682ebcbf",
+   "action": "update",
+   "stem": "FONDLY",
+   "options": [
+    "Agreeable",
+    "Sociable",
+    "Hatred",
+    "Affectionate"
+   ],
+   "answer": "C",
+   "section": "Antonyms. Instruction: Questions 8 - 10 consist of words written in capital letters followed by four alternatives. Choose the word that is most nearly opposite in meaning to the word in capital. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "FONDLY means with affection and love, so its opposite is hatred. Affectionate is a synonym, and agreeable and sociable are only loosely related to it.",
+   "note": "Stored word and options match the photo; only the instruction line above Antonyms was missing, now given in section."
+  },
+  {
+   "id": 1419,
+   "old_stem_md5": "687d5ed5eb4464b987e5a76f042d7a27",
+   "action": "update",
+   "stem": "SUBORDINATE",
+   "options": [
+    "Inferior",
+    "Retainer",
+    "Soldier",
+    "Superior"
+   ],
+   "answer": "D",
+   "section": "Antonyms. Instruction: Questions 8 - 10 consist of words written in capital letters followed by four alternatives. Choose the word that is most nearly opposite in meaning to the word in capital. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "A subordinate is someone of lower rank, so the opposite is a superior, someone of higher rank. Inferior, retainer and soldier all describe lower or serving positions, so they are similar rather than opposite.",
+   "note": "Stored word and options match the photo; only the instruction line above Antonyms was missing, now given in section."
+  },
+  {
+   "id": 1421,
+   "old_stem_md5": "736a24294173e28b0d75ff33983309e6",
+   "action": "update",
+   "stem": "The main intent of the writer in the text is to imply that ______",
+   "options": [
+    "there are steps that one needs to undergo in the transition from employee to employer.",
+    "smooth transition from being an employer to employee is more of a matter of destiny than hard work.",
+    "most successful employers are those who have achieved their dreams through trade-off.",
+    "the transition from employee to employer does not require much effort except having the interest."
+   ],
+   "answer": "A",
+   "section": "Reading Comprehension. Instruction: Read the following passage carefully and answer questions 15 - 18 based on the information stated or implied in the passages. Then, blacken the letter of your choice on the separate answer sheet provided. Passage II",
+   "explanation": "The passage tells the reader to start by serving the current employer well, notes that successful employers rose through the ranks by managing others, and then describes connecting people for a commission. These are steps on the way from employee to employer. Options B and D say the move depends on destiny or needs little effort, which the passage does not say, and C mentions trade-off, which is not its main point.",
+   "note": "Stored text matches photo; reading_passage was missing, used Passage II on pages p05-p06 (lines quoted: 'the first step is to serve your current employer as you would wish to be served' and 'Most successful employers today have risen through the ranks')."
+  },
+  {
+   "id": 1423,
+   "old_stem_md5": "544c24cd2defc57226e62558f7ceeb0f",
+   "action": "update",
+   "stem": "In Paragraph 2, the phrase these two individuals refers to ______",
+   "options": [
+    "people and the community as a whole.",
+    "the grocery store and the movie theatre.",
+    "the employer and the employee.",
+    "John Smith & the person in movie industry."
+   ],
+   "answer": "D",
+   "section": "Reading Comprehension. Instruction: Read the following passage carefully and answer questions 15 - 18 based on the information stated or implied in the passages. Then, blacken the letter of your choice on the separate answer sheet provided. Passage II",
+   "explanation": "Paragraph 2 says Mr. John Smith wants to sell his grocery store and start a movie theater, while someone else with a movie theater might want to trade for a grocery store. 'These two individuals' are the two people with these wishes, John Smith and the person in the movie business. The stores are things, not individuals, and the employer and employee belong to paragraph 1.",
+   "note": "Stored text matches photo; reading_passage was missing, quoted lines used: 'Mr. John Smith wants to sell his grocery store and start a movie theater, while someone else with a movie theater might want to trade for a grocery store. If you can connect these two individuals, you will serve both and earn a commission'."
+  },
+  {
+   "id": 1425,
+   "old_stem_md5": "6acb22cb797bec178217bf0a0e4a144d",
+   "action": "update",
+   "stem": "PHONEY",
+   "options": [
+    "Authentic",
+    "Funny",
+    "Genuine",
+    "Fake"
+   ],
+   "answer": "D",
+   "section": "Synonyms. Instruction: Questions 19 - 21 consist of words written in capital letters followed by four alternatives. Choose the word that is most nearly similar in meaning to the word in capital. Then, blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "PHONEY means not real, so the closest meaning is fake. Authentic and genuine are the opposite, and funny only looks similar in spelling.",
+   "note": "Stored text matches photo; instruction line is printed above item 19."
+  },
+  {
+   "id": 1438,
+   "old_stem_md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "action": "update",
+   "stem": "Choose the word that does NOT fit to the group.",
+   "options": [
+    "Striding",
+    "Flying",
+    "Strolling",
+    "Tiptoeing"
+   ],
+   "answer": "B",
+   "section": "Classification Items. Instruction: Questions 32 - 35 contain category of words of which one does not belong to the group. Choose a word that does NOT fit to the group and blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "Striding, strolling and tiptoeing are all ways of walking on foot. Flying is movement through the air, so it does not fit the group.",
+   "note": "Stem was empty; the printed instruction for items 32 - 35 is the stem for each item (options unchanged)."
+  },
+  {
+   "id": 1439,
+   "old_stem_md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "action": "update",
+   "stem": "Choose the word that does NOT fit to the group.",
+   "options": [
+    "Voting",
+    "Ballot-box",
+    "Signal-box",
+    "Election"
+   ],
+   "answer": "C",
+   "section": "Classification Items. Instruction: Questions 32 - 35 contain category of words of which one does not belong to the group. Choose a word that does NOT fit to the group and blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "Voting, ballot-box and election all belong to the process of choosing leaders. A signal-box is a railway control building, so it does not fit.",
+   "note": "Stem was empty; the printed instruction for items 32 - 35 is the stem for each item (options unchanged)."
+  },
+  {
+   "id": 1440,
+   "old_stem_md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "action": "update",
+   "stem": "Choose the word that does NOT fit to the group.",
+   "options": [
+    "Boat",
+    "Ship",
+    "Vehicle",
+    "Yacht"
+   ],
+   "answer": "C",
+   "section": "Classification Items. Instruction: Questions 32 - 35 contain category of words of which one does not belong to the group. Choose a word that does NOT fit to the group and blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "Boat, ship and yacht are all vessels that travel on water. Vehicle is a general word that mostly refers to land transport, so it is the odd one out.",
+   "note": "Stem was empty; the printed instruction for items 32 - 35 is the stem for each item (options unchanged)."
+  },
+  {
+   "id": 1441,
+   "old_stem_md5": "d41d8cd98f00b204e9800998ecf8427e",
+   "action": "update",
+   "stem": "Choose the word that does NOT fit to the group.",
+   "options": [
+    "Polyandry",
+    "Polygamy",
+    "Polyglot",
+    "Monogamy"
+   ],
+   "answer": "C",
+   "section": "Classification Items. Instruction: Questions 32 - 35 contain category of words of which one does not belong to the group. Choose a word that does NOT fit to the group and blacken the letter of your choice on the separate answer sheet provided.",
+   "explanation": "Polyandry, polygamy and monogamy are all forms of marriage. Polyglot means a person who speaks many languages, so it does not fit.",
+   "note": "Stem was empty; the printed instruction for items 32 - 35 is the stem for each item (options unchanged)."
+  },
+  {
+   "id": 1458,
+   "old_stem_md5": "00f47972e6363fc706a2ba471cb47b94",
+   "action": "update",
+   "stem": "What is the value of z in the sequence 1, 2, 4, 8, 10, 20, 22, z, ...?",
+   "options": [
+    "40",
+    "24",
+    "32",
+    "44"
+   ],
+   "answer": "D",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)",
+   "explanation": "The terms alternately multiply by 2 and add 2: 1 x 2 = 2, 2 + 2 = 4, 4 x 2 = 8, 8 + 2 = 10, 10 x 2 = 20, 20 + 2 = 22. The next step is multiplication, so z = 22 x 2 = 44. Adding 2 again would give 24, but that breaks the alternating pattern.",
+   "note": "Stored text matches item 52; the stored section (Questions 49-50 comparison instruction) does not apply to this item."
+  },
+  {
+   "id": 1466,
+   "old_stem_md5": "b2c58283ef88dcafe4a453253deea333",
+   "action": "update",
+   "stem": "Which one of the following is true about the function \\(f(x) = x^{2/3}\\)?",
+   "options": [
+    "The domain of f is \\(\\{x \\in R \\mid x \\leq 0\\}\\)",
+    "The range of f is \\(\\{y \\in R \\mid y \\geq 0\\}\\)",
+    "The range of f is \\(\\{y \\mid y \\in R\\}\\)",
+    "The domain of f is \\(\\{x \\in R \\mid x \\geq 0\\}\\)"
+   ],
+   "answer": "B",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)",
+   "explanation": "The function x^(2/3) equals the cube root of x, squared, and the cube root is defined for every real x, so the domain is all real numbers. A square is never negative, so the outputs are all y >= 0. This makes option B true and options A, C and D false.",
+   "note": "Stored text matches item 60 (last item, page is slightly blurred, exponent read as 2/3); it is not part of the bar graph group so stored section is not applicable."
+  },
+  {
+   "id": 1592,
+   "old_stem_md5": "e54b4615fa9e0b52a6d20c2c1c602414",
+   "action": "update",
+   "stem": "GAMBLE: BETTING",
+   "options": [
+    "Earth: Rotating",
+    "Love: Marriage",
+    "Win: Loosing",
+    "Worship: Hoping"
+   ],
+   "answer": "A",
+   "section": "Analogy (8-12)",
+   "explanation": "Betting is the activity that defines gambling, just as rotating is the activity that defines the Earth. The other pairs do not have this link: win and losing are opposites, and love, marriage, worship and hoping do not define each other.",
+   "note": "Stored text matches the photo; the printed item is ambiguous, answer is a judgment."
+  },
+  {
+   "id": 1593,
+   "old_stem_md5": "a3035d15a641e7106ff8ddeb3d326368",
+   "action": "update",
+   "stem": "MONARCH: KING",
+   "options": [
+    "Lion: Charismatic",
+    "Donkey: Load",
+    "Cobra: Venom",
+    "Butterfly: Insect"
+   ],
+   "answer": "D",
+   "section": "Analogy (8-12)",
+   "explanation": "A king is a particular kind of monarch, and in the same way a butterfly is a particular kind of insect (a monarch is also a butterfly). The other pairs link an animal to a quality, a task or a product rather than to a class.",
+   "note": "Stored text matches the photo; the printed item is ambiguous, answer is a judgment."
+  },
+  {
+   "id": 1829,
+   "old_stem_md5": "5a5d7d4ce2321ebd4d97c1fd1bb96402",
+   "action": "update",
+   "stem": "Grade 11 students were reading chapters of a biology text book on plant adaptation in water, decomposition in bacteria, the causes of breast cancer and biotechnology. These chapters respectively represent the relevance and promises of biology in",
+   "options": [
+    "agricultural production, health, cures for genetic diseases and environmental protection.",
+    "agricultural production, health, environmental protection and cures for genetic diseases.",
+    "agricultural production, health, cures for genetic diseases and environmental protection.",
+    "agricultural production, environmental protection, health, and cures for genetic diseases."
+   ],
+   "answer": "D",
+   "explanation": "Matching in order: plant adaptation belongs to agricultural production, decomposition by bacteria to environmental protection, breast cancer to health, and biotechnology to cures for genetic diseases. Only option D lists them in that order.",
+   "note": "Options A and C are printed identically, as stored; neither is the correct one, so the item can still be answered."
+  },
+  {
+   "id": 2195,
+   "old_stem_md5": "65fc4025a2fe512131cfa55925b8e77b",
+   "action": "update",
+   "stem": "Which one of the following describes the level of urbanization in the world?",
+   "options": [
+    "Africa has higher urban population than other developing regions.",
+    "Developing regions have higher urban population than the world's average.",
+    "Japan has the highest percentage of urban population.",
+    "Europe has the second highest percentage of urban population."
+   ],
+   "answer": "C",
+   "explanation": "Japan has one of the highest shares of urban population in the world, above 90 percent. Africa and the developing regions as a group have urban shares below the world average. Europe has a high share, but other regions such as Latin America and North America are comparable or higher.",
+   "note": "Stored text matches the photo; wording is loose so confidence is medium."
+  },
+  {
+   "id": 2246,
+   "old_stem_md5": "3863c81a12be82b04b339a72b8f2d1df",
+   "action": "update",
+   "stem": "Trade imbalance occurs in developing countries when",
+   "options": [
+    "the amount of import item is less than that of export item.",
+    "the value of goods of a country's export is higher than its import.",
+    "a country borrows money to import goods for its population.",
+    "a country has industries owned by foreigners."
+   ],
+   "answer": "C",
+   "explanation": "A trade imbalance in a developing country usually means it imports more than it exports, a deficit paid for by borrowing. Option C describes that pattern. Options A and B describe a surplus, and foreign-owned industry is a different issue.",
+   "note": "Stored text matches the photo; A and B also describe an imbalance (a surplus) but C fits developing countries."
+  },
+  {
+   "id": 2260,
+   "old_stem_md5": "2c0ea48d642ff4dcece351471240177d",
+   "action": "update",
+   "stem": "Questions 91-94 are based on the demographic data of a hypothetical region given below.\nVariable | Country R | Country Z | Country P\nArea | 111,369 | 450,295 | 357,114\nTotal population | 5,193,416 | 10,415,811 | 83,196,078\nMale population | 2,585,173 | 5,246,680 | 41,049,155\nFemale population | 2,608,243 | 5,169,131 | 42,146,923\nBirth rate (per 1000) | 31 | 11 | 10\nNumber of deaths | 45,899 | 93,742 | 1,023,311\nNet migration | 113,779 | 1,639,771 | 2,005,690\nNumber of immigrants | 155,802 | 3,749,692 | 3,327,843\n\nWhat is the rate of emigration in country 'Z'?",
+   "options": [
+    "24%",
+    "20%",
+    "18%",
+    "22%"
+   ],
+   "answer": "B",
+   "section": "Questions 91-94 are based on the demographic data of a hypothetical region given below. These questions should be done only by non-blind candidates.",
+   "explanation": "Emigrants are the immigrants minus the net migration: 3,749,692 - 1,639,771 = 2,109,921. As a share of the total population of 10,415,811 this is about 20.3 percent, which rounds to 20 percent. The other options do not match the table.",
+   "note": "Stored stem lacked the demographic data table printed on the page; added it to the stem."
+  },
+  {
+   "id": 2261,
+   "old_stem_md5": "ade484d1b83c2fcfa4e1c8154638ab37",
+   "action": "update",
+   "stem": "Questions 91-94 are based on the demographic data of a hypothetical region given below.\nVariable | Country R | Country Z | Country P\nArea | 111,369 | 450,295 | 357,114\nTotal population | 5,193,416 | 10,415,811 | 83,196,078\nMale population | 2,585,173 | 5,246,680 | 41,049,155\nFemale population | 2,608,243 | 5,169,131 | 42,146,923\nBirth rate (per 1000) | 31 | 11 | 10\nNumber of deaths | 45,899 | 93,742 | 1,023,311\nNet migration | 113,779 | 1,639,771 | 2,005,690\nNumber of immigrants | 155,802 | 3,749,692 | 3,327,843\n\nWhat is the sex ratio in country 'R'?",
+   "options": [
+    "99/100 females",
+    "95/100 females",
+    "101/100 females",
+    "100/100 females"
+   ],
+   "answer": "A",
+   "section": "Questions 91-94 are based on the demographic data of a hypothetical region given below. These questions should be done only by non-blind candidates.",
+   "explanation": "The sex ratio is the number of males per 100 females. For country R it is 2,585,173 / 2,608,243 x 100 = about 99.1, so 99 males per 100 females. The other options do not match the table.",
+   "note": "Stored stem lacked the demographic data table printed on the page; added it to the stem."
+  },
+  {
+   "id": 2264,
+   "old_stem_md5": "ee616d9172d17fcaa8da8c27028ffc3b",
+   "action": "update",
+   "stem": "What is the direction of point 'Z' from point 'X' in degrees?",
+   "options": [
+    "270°",
+    "225°",
+    "135°",
+    "315°"
+   ],
+   "answer": "B",
+   "section": "Questions 95-100 are based on the attached map. These questions should be done only by non-blind candidates.",
+   "explanation": "On the map north is at the top. Point Z lies to the south-west of point X, a little more west than south. Bearing 225 degrees is exactly south-west and is the closest option to the measured direction of about 236 degrees. 270 degrees would be due west.",
+   "note": "Stored text matches the photo; the question needs the contour map (questions 95-100), a figure that cannot be written as text."
+  },
+  {
+   "id": 2282,
+   "old_stem_md5": "522e29836d8bd26808845e07a7a061ba",
+   "action": "update",
+   "stem": "What was the cause for the emphasis of geography on the study of relationship between humans and the environment during the 18\\(^{th}\\) century?",
+   "options": [
+    "The growing need for qualitative description of the earth's surface",
+    "Consideration of the association between geography and philosophy",
+    "The establishment of global geographical societies",
+    "The development of advanced quantitative techniques"
+   ],
+   "answer": "B",
+   "explanation": "In the 18th century geography was closely tied to philosophy, and thinkers such as Kant and later Humboldt and Ritter studied how people and nature relate. Advanced quantitative techniques belong to the 20th century.",
+   "note": "Stored text matches the photo (stem also printed with 18th as a superscript)."
+  },
+  {
+   "id": 2316,
+   "old_stem_md5": "d9cbac7e9fad7d6910626f304041ad7f",
+   "action": "update",
+   "stem": "How does corruption affect economic development?",
+   "options": [
+    "By reducing public spending",
+    "By increasing volume of private investments",
+    "By delaying completion of projects",
+    "By increasing tax revenues"
+   ],
+   "answer": "C",
+   "explanation": "Corruption diverts money and effort from projects, which delays their completion and raises their costs. It reduces private investment and tax revenue rather than increasing them, and it does not simply reduce public spending.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2336,
+   "old_stem_md5": "15a1b4e372dc459e1d26a49a3c9518e0",
+   "action": "update",
+   "stem": "What is the central argument of radical theories on population growth and economic development?",
+   "options": [
+    "Population growth is a key to attaining balanced economy development.",
+    "Population growth should be discouraged for better economic development.",
+    "Population growth has a neutral role in economic development.",
+    "Population growth retards economic development."
+   ],
+   "answer": "C",
+   "explanation": "Radical (Marxist) theorists argue that population growth is not the true cause of underdevelopment. They point to unequal distribution of wealth and resources, so growth itself plays a neutral role.",
+   "note": "Stored text matches the photo; C versus B or D is a judgment."
+  },
+  {
+   "id": 2366,
+   "old_stem_md5": "850ca67f30ee8060456b14e29005e035",
+   "action": "update",
+   "stem": "What is the type of contour line represented by letter 'G' on the map?",
+   "options": [
+    "Intermediate contour",
+    "Supplementary contour",
+    "Regular contour",
+    "Index contour"
+   ],
+   "answer": "D",
+   "section": "QUESTIONS 98-100 ARE BASED ON THE ATTACHED MAP. THESE QUESTIONS SHOULD BE DONE ONLY BY NON-BLIND CANDIDATES.",
+   "explanation": "On a contour map the thicker, labelled lines are the index contours. Letter G sits on the thick line labelled 2400, so it is an index contour. Intermediate contours are the thin unlabelled lines between index lines, and supplementary contours are dashed lines added in very flat areas.",
+   "note": "Text matches the photo; the item belongs to the map block of questions 98-100 and the map is a figure (G lies on the thick line labelled 2400), so the section heading was added."
+  },
+  {
+   "id": 2377,
+   "old_stem_md5": "a30193676cd1bcbcc57b97d66c3b29bd",
+   "action": "update",
+   "stem": "What was the Ethiopian state that had emerged immediately before Aksum?",
+   "options": [
+    "Damot",
+    "Adulis",
+    "Haulti",
+    "Damat"
+   ],
+   "answer": "D",
+   "explanation": "Damat (D'mt) was the early Ethiopian state, centred in Tigray and Eritrea, that arose before Aksum and whose institutions Aksum later drew on. Damot is a different, later kingdom in the south-west, Adulis was a port of Aksum, and Haulti was an Aksumite-era site.",
+   "note": "Text matches the printed item (options A Damot, B Adulis, C Haulti, D Damat)."
+  },
+  {
+   "id": 2403,
+   "old_stem_md5": "34ddc8701a39921ce53f5d836109af85",
+   "action": "update",
+   "stem": "In what way did the Constitution of 1931 contribute to the consolidation of Haile Selassie I's autocratic power?",
+   "options": [
+    "It gave the emperor the right to pardon crimes against the state.",
+    "It created a parliament that would debate and approve legislation.",
+    "It reduced the power of nobilities not to challenge his power.",
+    "It enhanced the image of the emperor as a progressive leader."
+   ],
+   "answer": "C",
+   "explanation": "The 1931 constitution made the emperor the source of all power and gave the nobility only an advisory role in an appointed parliament, so the nobles could no longer rival him. It did not create a parliament that approved laws freely, so B is wrong, and A and D describe minor features rather than the consolidation of power.",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 2428,
+   "old_stem_md5": "0d6d2fd8bc78517d5f88760261666cc1",
+   "action": "update",
+   "stem": "Which one of the following accounts for the downfall of the Zagwe?",
+   "options": [
+    "Succession struggle",
+    "Economic decline",
+    "Outbreak of plague",
+    "Religious controversy"
+   ],
+   "answer": "A",
+   "explanation": "The Zagwe dynasty weakened through rivalry over succession among its ruling family, which divided the state before Yekuno Amlak took power in 1270. There is no record of a plague or an economic collapse ending the dynasty, and religion was a point of unity rather than division.",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 2472,
+   "old_stem_md5": "ca6f56f17eac7973378ca015a3b757d6",
+   "action": "update",
+   "stem": "In which of the following countries did Ethiopia take part in a UN led Peace keeping mission?",
+   "options": [
+    "Zimbabwe",
+    "Sierra Leone",
+    "Liberia",
+    "Chad"
+   ],
+   "answer": "C",
+   "explanation": "Ethiopia sent troops to the UN mission in Liberia (UNMIL), among other missions in Africa. Zimbabwe and Chad did not host an Ethiopian-contributing UN peacekeeping mission of that kind in the period studied.",
+   "note": "Text matches the photo (item 98 on the page)."
+  },
+  {
+   "id": 2539,
+   "old_stem_md5": "0e70009ef7fc8cd718a49e20f5a7471f",
+   "action": "update",
+   "stem": "Education is fundamental to development and growth. The human mind makes possible all development achievements. Advances in health, agricultural and public administration are a few examples of development achievements. There is no better tool than education for countries to achieve these development goals.",
+   "options": [
+    "The human mind is a better tool for advanced education.",
+    "Advance in agriculture is fundamental to a country's development.",
+    "Education is the basis of all aspects of development and growth",
+    "Advances in health is possible due to fair public administration."
+   ],
+   "answer": "C",
+   "explanation": "The paragraph says education is fundamental to development and growth and that no tool is better for achieving development goals. Option C states this as the main idea. The other options pick out single details such as the human mind, agriculture or health.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2548,
+   "old_stem_md5": "134ec78bdcc5a00d0d58cdd46f1c76c9",
+   "action": "update",
+   "stem": "with here you return I or until either go wait can me",
+   "options": [
+    "Wait until I can either go or you return with me here.",
+    "You can either go with me or wait here until I return.",
+    "Until I return you can either go or wait here with me.",
+    "With me here you can either wait or go until I return."
+   ],
+   "answer": "B",
+   "explanation": "The words make the sentence 'You can either go with me or wait here until I return.' It uses 'either ... or' correctly and keeps 'until I return' as the time clause. The other options change the meaning or put words in unnatural order.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2578,
+   "old_stem_md5": "711b37caf0debf812bf12b0922448197",
+   "action": "update",
+   "stem": "Kedir: Do you like jogging?\nYou: ______",
+   "options": [
+    "Yes, I go jogging three days a week",
+    "I quite like playing chess",
+    "I like watching football",
+    "Yes, I'm a member of a gym"
+   ],
+   "answer": "A",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other.",
+   "explanation": "Kedir asks whether you like jogging. Only options A and D answer 'Yes', and A adds how often you jog, which directly shows you like it. The other options talk about chess and football, which do not answer the question.",
+   "note": "Stem lacked the blank line for the second speaker (You)."
+  },
+  {
+   "id": 2596,
+   "old_stem_md5": "e81a3e4db38ac11e35053c6c4919e3ab",
+   "action": "update",
+   "stem": "Choose from those given below an example of the evolutionary argument referred to in paragraph 2.",
+   "options": [
+    "foragers' teeth",
+    "hunters' digestive system",
+    "going without eating for days",
+    "carnivores' teeth"
+   ],
+   "answer": "A",
+   "explanation": "Paragraph 1 gives the evolutionary argument that our teeth evolved for tubers and seeds, so our teeth are those of foragers. Of the choices, foragers' teeth is the example of that argument. Hunters' digestive system is the opposite of what the passage says, and going without eating for days is something carnivores do, which humans cannot.",
+   "note": "Stored text matches the photo. Paragraph 1 of the passage mentions the argument; the item says paragraph 2, where it is referred to."
+  },
+  {
+   "id": 2609,
+   "old_stem_md5": "e2a6eff12a4cbd082e8849e5140d5b1a",
+   "action": "update",
+   "stem": "There was a cheerful receptionist at the hotel; she always enjoyed amusing her guests.",
+   "options": [
+    "friendly",
+    "thoughtful",
+    "hopeful",
+    "mournful"
+   ],
+   "answer": "A",
+   "explanation": "'Cheerful' describes a happy, pleasant person, and 'friendly' keeps that sense for someone who enjoys amusing guests. 'Hopeful' means expecting good things, 'thoughtful' means considerate, and 'mournful' means sad.",
+   "note": "Stored text matches; the photo underlines the word 'cheerful', which the stored text does not show."
+  },
+  {
+   "id": 2615,
+   "old_stem_md5": "473e3c1d1e7ff0d09f5ad6774c691788",
+   "action": "update",
+   "stem": "Regular exercises and balanced diet have many beneficial health effects.",
+   "options": [
+    "benign",
+    "operational",
+    "useful",
+    "benevolent"
+   ],
+   "answer": "C",
+   "explanation": "'Beneficial' means giving a good effect, which is what 'useful' means here. 'Benign' means harmless, 'benevolent' means kind-hearted towards people, and 'operational' means working.",
+   "note": "Stored text matches the photo; the word 'beneficial' is underlined there."
+  },
+  {
+   "id": 2624,
+   "old_stem_md5": "9af021f700341a928518592c05deacbf",
+   "action": "update",
+   "stem": "I \\_\\_\\_\\_\\_\\_ hear a knock on the door. Are you expecting a guest at this moment?",
+   "options": [
+    "shall",
+    "will",
+    "can",
+    "could"
+   ],
+   "answer": "C",
+   "explanation": "With verbs of hearing and seeing we use 'can' for what we perceive at the moment of speaking: 'I can hear a knock.' 'Shall' and 'will' refer to the future, and 'could' refers to the past.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2636,
+   "old_stem_md5": "1278b8a945f7b3ace08d5fb0af93f908",
+   "action": "update",
+   "stem": "The witness was \\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_\\_ biased that whatever he said was unbelievable.",
+   "options": [
+    "as much",
+    "as such",
+    "such",
+    "so"
+   ],
+   "answer": "D",
+   "explanation": "The pattern 'so + adjective + that' shows result: so biased that nothing he said could be believed. 'Such' needs a noun phrase after it, and 'as much' and 'as such' do not fit the structure.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2641,
+   "old_stem_md5": "1d73b2ed456176800095ee80339daf9a",
+   "action": "update",
+   "stem": "She has just had a haircut; she \\_\\_\\_\\_\\_\\_ 20 in this new hair style, doesn't she?",
+   "options": [
+    "looks at",
+    "looks as if she were",
+    "as if she becomes",
+    "looks like"
+   ],
+   "answer": "B",
+   "explanation": "The tag 'doesn't she?' needs a main verb in the present simple, and 'looks as if she were 20' is the standard form for describing an appearance. 'Looks at' means directs her eyes at something, and 'as if she becomes' is not grammatical.",
+   "note": "Stored text matches the photo. 'Looks like 20' is informal and less standard, so B is chosen."
+  },
+  {
+   "id": 2645,
+   "old_stem_md5": "57b8ae0040d17f2cb8d78189948d0207",
+   "action": "update",
+   "stem": "I have no time to spare! I will \\_\\_\\_\\_\\_\\_ myself a sandwich and get back to work quickly.",
+   "options": [
+    "prepare",
+    "cook",
+    "make",
+    "do"
+   ],
+   "answer": "C",
+   "explanation": "We say 'make a sandwich' for preparing food quickly in this way. 'Cook' is used for heating food, 'prepare' does not go with 'myself' naturally here, and 'do' is not used with sandwich.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2646,
+   "old_stem_md5": "377e866d184a20a91e3650657c6b7248",
+   "action": "update",
+   "stem": "You can borrow my new book, but you \\_\\_\\_\\_\\_\\_ show it to anybody in your class.",
+   "options": [
+    "won't",
+    "mustn't",
+    "don't",
+    "needn't"
+   ],
+   "answer": "B",
+   "explanation": "'Mustn't' expresses a prohibition: you are not allowed to show the book to anyone. 'Needn't' says it is not necessary, which would not fit the 'but'. 'Won't' and 'don't' do not give a prohibition here.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2721,
+   "old_stem_md5": "cfde98300d937ef69b9f080c1f1df872",
+   "action": "update",
+   "stem": "Which type of chromosome mutation causes leukemia?",
+   "options": [
+    "Duplication",
+    "Insertion",
+    "Inversion",
+    "Deletion"
+   ],
+   "answer": "D",
+   "explanation": "Some leukemias are linked to loss of a piece of a chromosome. In the usual school textbook example, a deletion on chromosome 22 gives the Philadelphia chromosome in chronic myeloid leukemia. Duplication, insertion and inversion are not the types of change named for leukemia.",
+   "note": "Stored text matches the photo. Strictly the Philadelphia change is a translocation, so the answer follows the textbook deletion example."
+  },
+  {
+   "id": 2724,
+   "old_stem_md5": "6a8276eeb5389a5991e8999520c7ae9d",
+   "action": "update",
+   "stem": "This item is based on the diagram of a chloroplast given below. In the above diagram of the chloroplast, what are the sites of the light-dependent and light-independent reactions of photosynthesis respectively?",
+   "options": [
+    "3 and 4",
+    "1 and 2",
+    "2 and 1",
+    "4 and 3"
+   ],
+   "answer": "A",
+   "explanation": "The light-dependent reactions happen on the thylakoid membranes, which are stacked in grana inside the chloroplast. The light-independent reactions (Calvin cycle) happen in the stroma, the fluid around the thylakoids. In the diagram the stacks are numbered 3 and the surrounding fluid 4.",
+   "note": "Figure (labelled cut-away chloroplast with pointers 1 to 4) cannot be written as text and is too small to read the pointer targets with certainty. Stem and options match the photo."
+  },
+  {
+   "id": 2875,
+   "old_stem_md5": "305bdf71e4ac44adb8bccf7f4dff2b75",
+   "action": "update",
+   "stem": "Which one of the following is the derivative of \\(f(x) = \\tan x + 3^x\\)?",
+   "options": [
+    "\\(\\sec^2 x + 3^x \\ln 3\\)",
+    "\\(-\\csc^2 x + 3^x \\ln 3\\)",
+    "\\(-\\tan x + 3^x \\ln 3\\)",
+    "\\(\\sec^2 x + 3^x\\)"
+   ],
+   "answer": "A",
+   "explanation": "The derivative of tan x is sec^2 x, and the derivative of 3^x is 3^x times ln 3. So the derivative of f is sec^2 x + 3^x ln 3. Options B and C have the wrong derivative for tan x, and option D leaves out the factor ln 3.",
+   "note": "Photo is low resolution; the printed last factor in A to C looks like 'ln x' but is almost certainly ln 3 (the derivative of 3^x), so I wrote ln 3; if it is truly ln x, no option is correct."
+  },
+  {
+   "id": 2998,
+   "old_stem_md5": "b5d3ded2fc5316b82c58e87b17805b3c",
+   "action": "update",
+   "stem": "Which of the population theories below considers the loss of human life through drought as a positive check to control fast population growth?",
+   "options": [
+    "Boserupian",
+    "Neo-Malthusian",
+    "Marxian",
+    "Anti-Malthusian"
+   ],
+   "answer": "B",
+   "explanation": "Malthus called famine, disease and war positive checks that reduce population when it outgrows food. Of the listed theories, the Neo-Malthusian view is the one built on Malthus's argument, while Boserup and the Marxian and anti-Malthusian views reject it.",
+   "note": "Text matches the photo; no option names the Malthusian theory itself, so B is the closest."
+  },
+  {
+   "id": 3004,
+   "old_stem_md5": "a9c4017e635a33fe6f01dac0a43cb510",
+   "action": "update",
+   "stem": "Which of the following river is known for having the largest waterfall in Africa?",
+   "options": [
+    "The Zambezi River",
+    "The Congo River",
+    "The Nile River",
+    "The Volta River"
+   ],
+   "answer": "A",
+   "explanation": "The Victoria Falls on the Zambezi River is the best-known and widest sheet of falling water in Africa. The Congo, Nile and Volta rivers have rapids and smaller falls but not the largest waterfall.",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 3007,
+   "old_stem_md5": "11f1fef1f9862f5a5a8c812634bb1a5d",
+   "action": "update",
+   "stem": "What is the foundation of the hydro politics of the Nile River?",
+   "options": [
+    "The degree to which the Nile River is utilized for different purposes in the upper and lower stream countries.",
+    "The drought frequency, duration and intensity expected to occur in the Nile basin countries.",
+    "The amount of budget that the basin countries are contributing to manage the physical environment of the Nile basin.",
+    "The amount of water that the upper and lower stream countries are contributing to the Nile River."
+   ],
+   "answer": "A",
+   "explanation": "The conflict over Nile water arises from how much of the water each upstream and downstream country uses, compared with its claims. Ethiopia contributes most of the flow but has used little, while Egypt and Sudan use most of it.",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 3016,
+   "old_stem_md5": "8364150bbb5506d5efc2504726678b18",
+   "action": "update",
+   "stem": "Why has the effectiveness of Ethiopia's Plan for Accelerated and Sustained Development to End Poverty (PASDEP) remained below the anticipated level? This is due to",
+   "options": [
+    "high dependency on foreign aid.",
+    "shortage of human resource.",
+    "the diverse agro-climatic nature.",
+    "limited road network and infrastructure."
+   ],
+   "answer": "A",
+   "explanation": "PASDEP depended heavily on money from foreign donors, so changes in aid limited its results. The other options are real difficulties but are less often given as the main reason.",
+   "note": "Text matches the photo; the answer is a judgment between A, B and D."
+  },
+  {
+   "id": 3022,
+   "old_stem_md5": "e84c5635f61dda295d33420c6fb3df0f",
+   "action": "update",
+   "stem": "What kind of geological event occurred during the Precambrian Era in the Horn of Africa?",
+   "options": [
+    "Intensive volcanic activities",
+    "Formation of the Rift Valley",
+    "Transgression and regression of sea",
+    "Denudation and peneplanation"
+   ],
+   "answer": "D",
+   "explanation": "During the Precambrian era the old basement rocks of the Horn were eroded for a very long time until the land was worn down to a nearly flat surface, a peneplain. The sea advances of the Mesozoic and the volcanic activity and rift formation of the Cenozoic came much later.",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 3061,
+   "old_stem_md5": "88468c7186999f2ac7540d4120b1aab9",
+   "action": "update",
+   "stem": "What is the main reason that makes intra-continental trade to be low in Africa?",
+   "options": [
+    "Lack of political willingness",
+    "The diverse nature of the economy",
+    "Limited access to sea transport",
+    "Absence of common currency"
+   ],
+   "answer": "A",
+   "explanation": "Most African countries make similar raw products and have weak common rules, so governments do little to remove trade barriers between themselves. Lack of political willingness is the reason usually given first for low trade within Africa.",
+   "note": "Text matches the photo; the answer is a judgment call."
+  },
+  {
+   "id": 3072,
+   "old_stem_md5": "862c91171c323bbf48cc0b2cbd3a8cec",
+   "action": "update",
+   "stem": "What is the main factor that substantially influences the soil of tropical grasslands?",
+   "options": [
+    "Prolonged drought",
+    "Water logging",
+    "Soil leaching",
+    "Soil acidity"
+   ],
+   "answer": "C",
+   "explanation": "Heavy seasonal rain washes minerals out of the upper soil of tropical grasslands. This leaching leaves the soil low in nutrients, which is the main influence on it.",
+   "note": "Text matches the photo; the answer is a judgment call."
+  },
+  {
+   "id": 3087,
+   "old_stem_md5": "0bbcb78a82d82be34c178e1a6698069d",
+   "action": "update",
+   "stem": "What is the direction of 'D' from 'Q'?",
+   "options": [
+    "Southwest",
+    "Northwest",
+    "Northeast",
+    "Southeast"
+   ],
+   "answer": "D",
+   "section": "QUESTIONS 95-100 ARE BASED ON THE ATTACHED MAP. THESE QUESTIONS SHOULD BE DONE ONLY BY NON-BLIND CANDIDATES.",
+   "explanation": "North is at the top of the map, shown by the arrow. Point D lies to the right of and below Q, so D is to the south-east of Q.",
+   "note": "The section heading is wrong: it should be the map block heading for questions 95-100. Stem and options match the photo."
+  },
+  {
+   "id": 3231,
+   "old_stem_md5": "ee25a82515da02411651eac1d39ca230",
+   "action": "update",
+   "stem": "A car started moving 9 km to the East then moved 4 km to the North and then 12 km towards West to reach its destination. How far the car it travelled from its starting point?",
+   "options": [
+    "5km",
+    "4km",
+    "12km",
+    "25km"
+   ],
+   "answer": "A",
+   "explanation": "Taking east as positive x and north as positive y, the car ends at x = 9 - 12 = -3 and y = 4 from its starting point. Its straight-line distance from the start is the square root of 3^2 + 4^2 = 5 km. The total path length is 25 km, but the question asks how far the car is from its starting point.",
+   "note": "Stored text matches the print."
+  },
+  {
+   "id": 3339,
+   "old_stem_md5": "cf116056179bcd0451dbdf7b1089e818",
+   "action": "update",
+   "stem": "Which of the following classes of enzymes digests carbohydrates?",
+   "options": [
+    "Amylases",
+    "Lipases",
+    "Proteases",
+    "Nucleases"
+   ],
+   "answer": "A",
+   "explanation": "Amylases break starch and other carbohydrates into sugars. Lipases act on fats, proteases on proteins and nucleases on nucleic acids.",
+   "note": "Option B (Lipases) was missing; stored options had shifted."
+  },
+  {
+   "id": 3359,
+   "old_stem_md5": "b1da40d75ffb5899a2274d93116bb6dc",
+   "action": "update",
+   "stem": "If a suspension of a mixture of cellular organelle is spun in a centrifuge, which organelle settles to the bottom first?",
+   "options": [
+    "Mitochondria",
+    "Nuclei",
+    "Chloroplasts",
+    "Ribosomes"
+   ],
+   "answer": "B",
+   "explanation": "In centrifugation the largest and densest parts settle first. Nuclei are the largest of these organelles, so they settle first, then chloroplasts and mitochondria, and ribosomes last.",
+   "note": "Option D 'Ribosomes' was missing."
+  },
+  {
+   "id": 3364,
+   "old_stem_md5": "6828609f0b409e78feb72f9229e617e1",
+   "action": "update",
+   "stem": "What is the important role played by microorganism such as bacteria and fungi in the ecosystem?",
+   "options": [
+    "Antibiotic production",
+    "Recycling of nutrients",
+    "Forming organic substance",
+    "Supplying energy to the ecosystem"
+   ],
+   "answer": "B",
+   "explanation": "Bacteria and fungi decompose dead organisms and waste, which returns minerals and carbon to the soil and air for producers to use again. Antibiotic production is a human use, and they are not producers or an energy source for the ecosystem.",
+   "note": "Option A printed '?Antibiotic production' (a stray question mark, not text to read); removed it."
+  },
+  {
+   "id": 3366,
+   "old_stem_md5": "d2e33d7147d428230aaeec8813b11187",
+   "action": "update",
+   "stem": "Which of the following is an important function of the Golgi apparatus?",
+   "options": [
+    "Protein synthesis",
+    "packaging of proteins",
+    "Removing of debris from cell",
+    "Storage of waste materials not needed by the cell"
+   ],
+   "answer": "B",
+   "explanation": "The Golgi apparatus receives proteins from the endoplasmic reticulum, modifies them and packages them in vesicles. Protein synthesis happens on ribosomes, and removing debris is done by lysosomes.",
+   "note": "Option C has an unreadable character after 'Removing of' in the print; wording 'Removing of debris from cell' used."
+  },
+  {
+   "id": 3383,
+   "old_stem_md5": "008fc16710fb51baee4ee9e497aa6bd2",
+   "action": "update",
+   "stem": "What is the name of the suger found in milk?",
+   "options": [
+    "Glucose",
+    "Lactose",
+    "Maltose",
+    "Sucrose"
+   ],
+   "answer": "B",
+   "explanation": "Milk sugar is lactose, a disaccharide of glucose and galactose. Maltose comes from starch digestion and sucrose is table sugar.",
+   "note": "Stored text matches the photo, including the misspelling 'suger'."
+  },
+  {
+   "id": 3419,
+   "old_stem_md5": "6e200912317edc87c85281cde62d83b7",
+   "action": "update",
+   "stem": "Suppose the amino acid coding region in a mRNAis 1200 nucleotides long, how long is the protein in terms of amino acid number?",
+   "options": [
+    "1200 amino acids",
+    "600 amino acids",
+    "400 amino acids",
+    "300 amino acids"
+   ],
+   "answer": "C",
+   "explanation": "Each amino acid is coded by a codon of three nucleotides. 1200 divided by 3 is 400, so the protein has 400 amino acids.",
+   "note": "Option D '300 amino acids' was missing."
+  },
+  {
+   "id": 3440,
+   "old_stem_md5": "e9a4a2c6f3eb9fed190775806e212251",
+   "action": "update",
+   "stem": "Which of the following structures is NOT present in animal cells?",
+   "options": [
+    "Cell wall",
+    "Nucleus",
+    "Protoplasm",
+    "Nucleic acid"
+   ],
+   "answer": "A",
+   "explanation": "Animal cells have no cell wall. The nucleus, protoplasm (cell contents) and nucleic acids are all present.",
+   "note": "Option D 'Nucleic acid' (printed with the label B) was missing."
+  },
+  {
+   "id": 3452,
+   "old_stem_md5": "a373fb91b77e4b28b76a0565b88220e5",
+   "action": "update",
+   "stem": "Which of the following is a distinguishing feature of amino acids that is NOT found in carbohydrates?",
+   "options": [
+    "Carbon",
+    "Oxygen",
+    "Hydrogen",
+    "Nitrogen"
+   ],
+   "answer": "D",
+   "explanation": "Amino acids contain an amino group with nitrogen. Carbohydrates contain only carbon, hydrogen and oxygen.",
+   "note": "Option D 'Nitrogen' was missing."
+  },
+  {
+   "id": 3470,
+   "old_stem_md5": "91f262a0b9620927f1ea13ba0f227d6f",
+   "action": "update",
+   "stem": "If present in the fermentation system which one of the following would negatively affect alcohol production by yeasts?",
+   "options": [
+    "Water",
+    "Oxygen",
+    "Glucose",
+    "Fermentation enzyme"
+   ],
+   "answer": "B",
+   "explanation": "Yeast makes alcohol by fermentation, which happens without oxygen. When oxygen is present yeast respires aerobically and makes little alcohol. Water, glucose and the fermentation enzymes are all needed.",
+   "note": "Option B 'Oxygen' was missing."
+  },
+  {
+   "id": 3504,
+   "old_stem_md5": "82a0b186d5f9eed293bfc74e32407770",
+   "action": "update",
+   "stem": "Which stage in the life cycle of HIV is inhibited by the antiretroviral drug known as integrase inhibitor?",
+   "options": [
+    "conversion of viral RNA to DNA",
+    "Replication of the viral genome",
+    "Insertion of the viral genome in to host genome",
+    "Release of the viral progeny from the cell"
+   ],
+   "answer": "C",
+   "explanation": "The enzyme integrase inserts the viral DNA into the host cell's DNA. An integrase inhibitor blocks this step. Reverse transcriptase inhibitors block the RNA to DNA step instead.",
+   "note": "The [?] was an unreadable character in the print; removed."
+  },
+  {
+   "id": 3524,
+   "old_stem_md5": "b2908b281767d612ae1e72271ed98fa3",
+   "action": "update",
+   "stem": "What does the absence of chloroplast in a unicellular organism indicate?",
+   "options": [
+    "Reproduction by sexual means",
+    "Autotrophic nutrition",
+    "Heterotrophic nutrition",
+    "Completed lack of metabolic processes"
+   ],
+   "answer": "C",
+   "explanation": "Chloroplasts carry out photosynthesis. An organism without them cannot make its own food, so it must take in food, which is heterotrophic nutrition.",
+   "note": "Option B printed with an unreadable character before 'nutrition'; read as 'Autotrophic nutrition'."
+  },
+  {
+   "id": 3525,
+   "old_stem_md5": "7e70d7a8c920d17da54db960e2cc96e2",
+   "action": "update",
+   "stem": "Which of the following did the early heterotrophs do that probably assisted the origin of autotrophs?",
+   "options": [
+    "They added oxygen and chlorophyll to the environment",
+    "They added carbon dioxide to the environment",
+    "They stored energy in the bonds of inorganic compound",
+    "They manufactured food from carbon dioxide and oxygen"
+   ],
+   "answer": "B",
+   "explanation": "Early heterotrophs respired or fermented food and released carbon dioxide. This carbon dioxide was the raw material that later autotrophs needed for photosynthesis. Heterotrophs cannot make chlorophyll or make food from carbon dioxide.",
+   "note": "Option D was '[?]'; printed 'They manufactured food from carbon dioxide and oxygen'."
+  },
+  {
+   "id": 3585,
+   "old_stem_md5": "32aacb6640539d5ad10443e084c53586",
+   "action": "update",
+   "stem": "The most complex structure of proteins is called",
+   "options": [
+    "Primary structure",
+    "Secondary structure",
+    "Tertiary structure",
+    "Quaternary structure"
+   ],
+   "answer": "D",
+   "explanation": "Quaternary structure is the arrangement of several folded polypeptide chains into one protein. It is the highest level of organisation, above primary, secondary and tertiary structure.",
+   "note": "Option D 'Quaternary structure' was missing."
+  },
+  {
+   "id": 3611,
+   "old_stem_md5": "97b42c10c30fa42042f0ff0f89c35bd1",
+   "action": "update",
+   "stem": "Which stage in the life cycle of HIV is disrupted if AIDS patients are treated with a drug that has protease inhibiting activity?",
+   "options": [
+    "Entry of the virus into the host",
+    "Conversion of viral RNA to DNA.",
+    "Integration of viral DNA into host DNA.",
+    "Assembly of viral parts into whole virus"
+   ],
+   "answer": "D",
+   "explanation": "HIV protease cuts long viral polyproteins into the working proteins needed to build a mature virus particle. A protease inhibitor stops this cutting, so new virus parts cannot be assembled into infectious viruses. Entry, reverse transcription and integration happen earlier and use other enzymes (reverse transcriptase and integrase).",
+   "note": "Option C had a damaged character; printed text is 'into host DNA'. Stem printed 'AIDs' and 'in habiting' (typos), written as AIDS and inhibiting."
+  },
+  {
+   "id": 3625,
+   "old_stem_md5": "de80584ece5baf31351afd2ee09a30ea",
+   "action": "update",
+   "stem": "Which hormone promotes human sleepfulness in darkness and controls the sleep-wake cycle?",
+   "options": [
+    "Insulin",
+    "Adrenaline",
+    "Melatonin",
+    "Thyroxin"
+   ],
+   "answer": "C",
+   "explanation": "Melatonin is released by the pineal gland mainly in darkness and signals the body that it is time to sleep. Insulin controls blood glucose, adrenaline prepares the body for action, and thyroxin sets the metabolic rate.",
+   "note": "Option D 'Thyroxin' was missing; it is printed at the top of the next page."
+  },
+  {
+   "id": 3682,
+   "old_stem_md5": "50285709831208682d203435f8f78b29",
+   "action": "update",
+   "stem": "Which of the following is true about sex determination in birds?",
+   "options": [
+    "They have heterozygotic X and Y chromosomes",
+    "Males have heterozygotic W and Z chromosomes",
+    "Females have the homozygotic WW chromosomes",
+    "They have the heterozygotic W and Z chromosomes"
+   ],
+   "answer": "D",
+   "explanation": "In birds the sex chromosomes are W and Z, not X and Y. Females are ZW (heterozygous) and males are ZZ (homozygous). Option D is the only one that names W and Z chromosomes in a heterozygous pair without a false claim about males or WW females.",
+   "note": "Damaged characters in options A, B and D were removed; the print shows a damaged character before 'X', 'heterozygotic' and 'W'. Wording of D is ambiguous (only females are ZW) but it is the best option."
+  },
+  {
+   "id": 3685,
+   "old_stem_md5": "6b56af0af0a281a164564d4e28ea91f9",
+   "action": "update",
+   "stem": "What percentage of the F\\(_2\\) progeny of a monohybrid cross is expected to have the recessive phenotype?",
+   "options": [
+    "100 %",
+    "75 %",
+    "25 %",
+    "50 %"
+   ],
+   "answer": "C",
+   "explanation": "Crossing two heterozygous F1 plants (Aa x Aa) gives 1 AA : 2 Aa : 1 aa. Only the aa offspring, one quarter, show the recessive phenotype. 75 % is the share showing the dominant phenotype.",
+   "note": "Option D '50 %' was missing; it is printed at the top of the next page."
+  },
+  {
+   "id": 3698,
+   "old_stem_md5": "26b4d09f6eed8a01f8142f8c7ad8e11f",
+   "action": "update",
+   "stem": "Why mutations are important in evolution",
+   "options": [
+    "They are related to the environment.",
+    "They contribute to new variation in organisms.",
+    "They are always beneficial to the organism",
+    "They become causes for species migrations"
+   ],
+   "answer": "B",
+   "explanation": "Mutations change genes and so create new alleles, which gives natural selection new variation to act on. Mutations are random, not always beneficial, and not caused by or related to the environment's needs, and they do not cause migration.",
+   "note": "Option D was missing; it is printed at the top of the next page."
+  },
+  {
+   "id": 3708,
+   "old_stem_md5": "a020d7f68d28efa17109e1b370fafeec",
+   "action": "update",
+   "stem": "If a clone is produced by transferring a nucleus of animal A to an enucleated egg of animal B and the egg is then implanted in the uterus of animal C, which animal would the clone resemble most?",
+   "options": [
+    "Animal C",
+    "Animal B",
+    "Animal A",
+    "Other animal"
+   ],
+   "answer": "C",
+   "explanation": "Nearly all genes are in the nucleus, and the nucleus came from animal A, so the clone is genetically almost identical to A. Animal B gives only the egg cytoplasm (with a few mitochondrial genes) and animal C only provides the uterus for development.",
+   "note": "Option D 'Other animal' was missing from the stored options."
+  },
+  {
+   "id": 3745,
+   "old_stem_md5": "5b551e57b4e95b5b1f561b4abc35d090",
+   "action": "update",
+   "stem": "Which of the following bases is NOT found in RNA?",
+   "options": [
+    "Adenine",
+    "Guanine",
+    "Cytosine",
+    "Thymine"
+   ],
+   "answer": "D",
+   "explanation": "RNA contains adenine, guanine, cytosine and uracil. Thymine is found only in DNA, where it is replaced by uracil in RNA.",
+   "note": "Option A 'Adenine' was missing from the stored options."
+  },
+  {
+   "id": 3813,
+   "old_stem_md5": "9af80642102622ed5771b5e3fd2f9093",
+   "action": "update",
+   "stem": "Among the following four processes, identify the one that probably evolved before all the other three.",
+   "options": [
+    "Aerobic respiration",
+    "Anaerobic respiration",
+    "Oxidizing atmosphere",
+    "Photosynthesis"
+   ],
+   "answer": "B",
+   "explanation": "Early Earth had no free oxygen, so the first cells got energy by anaerobic respiration (fermentation). Photosynthesis evolved later and released oxygen, which created the oxidizing atmosphere, and only then could aerobic respiration evolve.",
+   "note": "Option D 'Photosynthesis' was missing; it is printed at the top of the next page. Option C printed as 'Oxidizing atmosphere' (typo 'atmospher' corrected)."
+  },
+  {
+   "id": 3856,
+   "old_stem_md5": "548b6265c8572d64adeb7e30cedd0c39",
+   "action": "update",
+   "stem": "Which of the following properties of water makes sweat a good body coolant?",
+   "options": [
+    "Its strong surface tension",
+    "Its low density in the solid state",
+    "Its strong adhesion to a surface",
+    "Its high heat of vaporization"
+   ],
+   "answer": "D",
+   "explanation": "Water needs a lot of heat to change from liquid to vapour. When sweat evaporates it takes this heat from the skin, which cools the body. Surface tension, adhesion and the density of ice do not remove heat from the body.",
+   "note": "Option C had a damaged character before 'a surface'; removed."
+  },
+  {
+   "id": 3858,
+   "old_stem_md5": "ac1baa0e35926f639de694151102afc1",
+   "action": "update",
+   "stem": "In a metabolic pathway (A \\(\\to\\) B \\(\\to\\) C \\(\\to\\) D) where each step is catalyzed by a separate enzyme, which substance in the pathway serves as an allosteric regulator?",
+   "options": [
+    "Substance A",
+    "Substance B",
+    "Substance C",
+    "Substance D"
+   ],
+   "answer": "D",
+   "explanation": "In feedback inhibition the final product of a pathway binds to an allosteric site on the first enzyme and slows the pathway when enough product has been made. Substance D is the end product, so it is the regulator. The earlier substances are intermediates or the starting material.",
+   "note": "Option B 'Substance B' was missing from the stored options."
+  },
+  {
+   "id": 3882,
+   "old_stem_md5": "8f165fd10a34f95ddf0ec8b06d78b1a5",
+   "action": "update",
+   "stem": "What is the other name for the primary consumers of the ecosystem?",
+   "options": [
+    "Herbivores",
+    "Carnivores",
+    "Green plants",
+    "Predators"
+   ],
+   "answer": "A",
+   "explanation": "Primary consumers feed directly on producers (plants), so they are herbivores. Carnivores and predators eat other animals, and green plants are the producers.",
+   "note": "Option B 'Carnivores' (printed with the label C) was missing from the stored options, and 'Green plants' (also printed as C) was dropped. Printed labels are A, C, C, D; they are placed in order A to D."
+  },
+  {
+   "id": 3892,
+   "old_stem_md5": "1f0c692d3e0eb458871491649892a539",
+   "action": "update",
+   "stem": "Which part of the cell makes necessary changes, packages and secretes proteins?",
+   "options": [
+    "Golgi apparatus",
+    "Endoplasmic reticulum",
+    "Mitochondria",
+    "Cell wall"
+   ],
+   "answer": "A",
+   "explanation": "The Golgi apparatus receives proteins from the rough endoplasmic reticulum, modifies them, packs them into vesicles and sends them out of the cell. The endoplasmic reticulum makes and folds them, mitochondria produce ATP, and the cell wall gives support.",
+   "note": "Damaged character in 'Endoplasmic reticulum' removed. The stem is printed 'makes necessary changes packages and secretes proteins'; commas added."
+  },
+  {
+   "id": 3901,
+   "old_stem_md5": "4fc3bbb2cc31b2becece6aa799c67d4c",
+   "action": "update",
+   "stem": "The type of enzyme used in recombinant DNA technology to split a specific sugar phosphate bond in each strand of a DNA double helix is called:",
+   "options": [
+    "Esterase",
+    "Restriction enzyme",
+    "Lipase",
+    "Ligase"
+   ],
+   "answer": "B",
+   "explanation": "Restriction enzymes cut DNA at specific sequences by breaking the sugar-phosphate bond in each strand. Ligase does the opposite job, joining DNA pieces together. Esterase and lipase break ester bonds in other molecules such as fats.",
+   "note": "Option B 'Restriction enzyme' was missing from the stored options. Stem 'spilt' corrected to 'split'."
+  },
+  {
+   "id": 3921,
+   "old_stem_md5": "62b5ff8e1a03dedde06b273c7fea678f",
+   "action": "update",
+   "stem": "Retroviruses are able to reverse transcribe RNA to DNA in order to:",
+   "options": [
+    "Command the host cell in the production of genomes similar to that of the hosts.",
+    "Control the formation of viral protein and RNA that can be assembled into new virus particles.",
+    "Replicate without any interruption",
+    "Control the formation of viral protein and DNA that can be assembled into new viral particles."
+   ],
+   "answer": "B",
+   "explanation": "A retrovirus copies its RNA into DNA, which is inserted into the host genome. The host cell then transcribes this DNA to make viral proteins and new viral RNA genomes, which are assembled into new virus particles. The particles contain RNA, not DNA, so option D is wrong, and the virus cannot replicate without the host.",
+   "note": "Third option was missing in the stored text; the print reads 'Replicate without any interruption' (labelled B a second time). The leading '|' characters were removed."
+  },
+  {
+   "id": 3925,
+   "old_stem_md5": "96386929f50c8da62d35e75974ff6d64",
+   "action": "update",
+   "stem": "If two molecules of a six carbon sugar are condensed to form a disaccharide, which of the following is the correct molecular formula of the disaccharide?",
+   "options": [
+    "C\\(_{12}\\)H\\(_{24}\\)O\\(_{12}\\)",
+    "C\\(_6\\)H\\(_{12}\\)O\\(_6\\)",
+    "C\\(_{12}\\)H\\(_{24}\\)O\\(_{12}\\)",
+    "C\\(_{12}\\)H\\(_{22}\\)O\\(_{11}\\)"
+   ],
+   "answer": "D",
+   "explanation": "Two C6H12O6 sugars add up to C12H24O12. Joining them by condensation removes one water molecule (H2O), leaving C12H22O11. The formula C12H24O12 is just the sum without the water lost, and C6H12O6 is a single sugar.",
+   "note": "Subscripts restored; options A and C are printed identically (wrong in both cases), so D remains the only correct option."
+  },
+  {
+   "id": 3934,
+   "old_stem_md5": "079b77635bc3dde3f7637f4845781cc1",
+   "action": "update",
+   "stem": "A small girl who had observed her mother making a telephone call one day made a call on her own. Which learning behavior does this exemplify?",
+   "options": [
+    "Insight learning",
+    "Trial and error",
+    "Latent learning",
+    "Sensitization"
+   ],
+   "answer": "C",
+   "explanation": "The girl watched her mother with no reward at that time and showed what she had learned later, when she made the call herself. Learning that is stored without immediate reinforcement and shown later is latent learning. Trial and error needs repeated attempts with rewards, insight learning is solving a new problem by reasoning, and sensitization is a stronger response to a repeated stimulus.",
+   "note": "Damaged character in 'Insight learning' removed. The best match is observation without reinforcement; none of the four options is a perfect label for imitation, so confidence is low."
+  },
+  {
+   "id": 3935,
+   "old_stem_md5": "d89a4c0f7e12d1b1f5fe74c0023c6794",
+   "action": "update",
+   "stem": "Which of the following is NOT a basic SI unit?",
+   "options": [
+    "Candela",
+    "Gram",
+    "Mole",
+    "Second"
+   ],
+   "answer": "B",
+   "explanation": "The base SI unit of mass is the kilogram, not the gram. The candela (luminous intensity), the mole (amount of substance) and the second (time) are all base SI units.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 3997,
+   "old_stem_md5": "ccc6d8418da849cb8febaf86cd72712b",
+   "action": "update",
+   "stem": "Increase in temperature of rate of a given reaction is due to the increase in the:",
+   "options": [
+    "Extent of molecular dissociation.",
+    "Activation energy of the reaction.",
+    "Frequency of collision of the reaction species.",
+    "Numerical value of the rate constant of the reaction."
+   ],
+   "answer": "C",
+   "explanation": "Raising the temperature makes molecules move faster, so they collide more often and with more energy, and a larger share of collisions are energetic enough to react. Activation energy stays the same for a given reaction, so B is wrong. The rate constant also increases with temperature (option D), but that is the mathematical result of the more frequent and more energetic collisions.",
+   "note": "Stored text matches the photo; options C and D are both defensible, I chose C (collision theory), low confidence."
+  },
+  {
+   "id": 4027,
+   "old_stem_md5": "ebd498f6a25659528569edf8fe8c2e66",
+   "action": "update",
+   "stem": "During the titration of a known volume of a strong acid with a strong base, there is",
+   "options": [
+    "A steady increase in PH",
+    "A sharp increase in PH around the end point",
+    "A steady decrease in PH",
+    "A sharp decrease in PH around the end point"
+   ],
+   "answer": "B",
+   "explanation": "Near the end point a tiny amount of base changes the pH from strongly acidic to strongly basic, giving a steep jump in the titration curve. Away from the end point the pH changes only slowly. With a base added to an acid, the pH rises, so it never decreases.",
+   "note": "Option D was missing in the stored text; it is 'A sharp decrease in PH around the end point' on the next page."
+  },
+  {
+   "id": 4041,
+   "old_stem_md5": "7ee02ae5a84b1af07cf4159cd9f74c1d",
+   "action": "update",
+   "stem": "Why are metals soft and malleable?",
+   "options": [
+    "Because they are very shiny.",
+    "Because they experience electrostatic repulsion",
+    "Because of the presence of mobile electrons.",
+    "Because the metal cations can slip over each other fairly easily."
+   ],
+   "answer": "D",
+   "explanation": "Metal cations sit in a sea of mobile electrons. When a force is applied, layers of cations slide over one another and the electron sea keeps holding them together, so the metal changes shape instead of breaking. Shininess does not affect softness, and electrostatic repulsion would break a lattice apart.",
+   "note": "Stored options were right but option C ends with a full stop and D begins 'Because the metal cations'; text matches the photo."
+  },
+  {
+   "id": 4043,
+   "old_stem_md5": "28e0ef5cd2ca9bfa3dd1c44ae0529d26",
+   "action": "update",
+   "stem": "Which factors will influence the rate of the reaction shown below?\nNO\\(_2\\)(g) + CO(g) \\(\\rightleftharpoons\\) NO(g) + CO\\(_2\\)(g)\nI. The number of collisions per second\nII. The energy of the collisions\nIII. The geometry with which the molecules collide",
+   "options": [
+    "I only",
+    "II only",
+    "I and II only",
+    "I, II and III"
+   ],
+   "answer": "D",
+   "explanation": "Collision theory says a reaction needs collisions, enough energy to pass the activation barrier, and a suitable orientation of the molecules. All three listed factors therefore affect the rate. Choosing only I or II ignores that orientation also decides whether a collision reacts.",
+   "note": "Text matches the photo; only the statements were put on separate lines."
+  },
+  {
+   "id": 4082,
+   "old_stem_md5": "63db22270b1cced583cd5835f4e2286f",
+   "action": "update",
+   "stem": "Which of the following mathematical relationships between K, K\\(_1\\) and K\\(_2\\) is correct?\nCO\\(_2\\)(g) + H\\(_2\\)(g) \\(\\rightleftharpoons\\) CO(g) + H\\(_2\\)O(g)   K\nFe(s) + CO\\(_2\\)(g) \\(\\rightleftharpoons\\) FeO(s) + CO(g)   K\\(_1\\)\nFe(s) + H\\(_2\\)O(g) \\(\\rightleftharpoons\\) FeO(s) + H\\(_2\\)(g)   K\\(_2\\)",
+   "options": [
+    "K = K\\(_1\\) + K\\(_2\\)",
+    "K = K\\(_1\\) x K\\(_2\\)",
+    "K = K\\(_1\\) / K\\(_2\\)",
+    "K = K\\(_2\\) / K\\(_1\\)"
+   ],
+   "answer": "C",
+   "explanation": "Subtracting the third reaction from the second gives CO2 + H2 -> CO + H2O. Subtracting reactions divides their equilibrium constants, so K = K1 / K2. Directly, K1 = [CO]/[CO2] and K2 = [H2]/[H2O], and K1/K2 = [CO][H2O]/([CO2][H2]) = K. Solids are left out of the expressions.",
+   "note": "Stem lacked the three reactions and option D 'K = K2 / K1' was missing; restored from the photo."
+  },
+  {
+   "id": 4104,
+   "old_stem_md5": "73fd5342cfc76da1b8d930b61c07b94f",
+   "action": "update",
+   "stem": "A system which can exchange both matter and energy with its surroundings is said to be a/an",
+   "options": [
+    "Isolated system",
+    "Open system",
+    "Ideal system",
+    "Closed system"
+   ],
+   "answer": "B",
+   "explanation": "An open system can exchange both matter and energy with its surroundings. An isolated system exchanges neither, and a closed system exchanges only energy. An ideal system is not a thermodynamic type of system.",
+   "note": "Option D 'Closed system' was missing in the stored text; it is at the top of the next page."
+  },
+  {
+   "id": 4135,
+   "old_stem_md5": "a8efa85aca12594d7ac10b98118e3e40",
+   "action": "update",
+   "stem": "What is the IUPAC name for the compound\n(CH\\(_3\\))\\(_2\\)CHCH\\(_2\\)CH(CH\\(_3\\))COOH",
+   "options": [
+    "2, 4-dimethylylpentanoic acid",
+    "1, 1, 3-trimethylbutanoic acid",
+    "1-hydroxy-2, 4-dimethyl pentanone",
+    "2-carboxyisohexane"
+   ],
+   "answer": "A",
+   "explanation": "The longest chain containing the COOH carbon has five carbons: C1 is COOH, C2 is the CH carrying a CH3, C3 is CH2, C4 is the CH carrying a CH3, and C5 is the last CH3. That is pentanoic acid with methyl groups on C2 and C4, so 2,4-dimethylpentanoic acid. The other names are not valid IUPAC names for a carboxylic acid.",
+   "note": "Stem was missing the structure (printed as a condensed formula on the next page); option A is printed as '2, 4-dimethylylpentanoic acid' (typo for dimethylpentanoic)."
+  },
+  {
+   "id": 4165,
+   "old_stem_md5": "2b2126ebb210ed13ff042e1402bb54c6",
+   "action": "update",
+   "stem": "What is the major product of the reaction?\nReactant: a benzene ring carrying a –C(=O)CH\\(_3\\) group and, next to it (ortho), a –Br; reagent: NaOH.",
+   "options": [
+    "Benzene ring with –C(=O)ON and –Br in ortho positions",
+    "Benzene ring with –C(=O)OH and –OH in ortho positions",
+    "Benzene ring with –C(=O)ON and –OH in ortho positions",
+    "Benzene ring with –Br and –C(OH)\\(_3\\) (three OH on one carbon) in ortho positions"
+   ],
+   "answer": "A",
+   "explanation": "Hot sodium hydroxide can convert the methyl ketone group into a carboxylate salt, while the bromine on the benzene ring is not replaced because aryl halides resist substitution by hydroxide. The product that keeps Br and has the carboxylate group is option A. Options B and C wrongly replace Br by OH, and option D (a carbon with three OH groups) is unstable.",
+   "note": "Stored text had the reactant and options reduced to diagram labels; the reactant is 2-bromoacetophenone with NaOH, and the printed 'ON' in options A and C is probably a misprint of ONa. Question is chemically doubtful, answer is a best guess."
+  },
+  {
+   "id": 4240,
+   "old_stem_md5": "9aa1fd069f50897efd52505696e03d28",
+   "action": "update",
+   "stem": "Equal masses of He and Ne are placed in a sealed container. What is the partial pressure of Ne, if the total pressure is 6 atm?",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "5"
+   ],
+   "answer": "C",
+   "explanation": "For equal masses m, moles of He = m/4.0 and moles of Ne = m/20.2, so the mole ratio He:Ne is about 5:1. The mole fraction of Ne is about 1/6, and its partial pressure is 1/6 x 6 atm = 1 atm. Ne is heavier, so it has fewer moles and a smaller share of the pressure than He.",
+   "note": "Stored question and four options match the photo; the flag came from a neighbouring question's text."
+  },
+  {
+   "id": 4242,
+   "old_stem_md5": "674158cba0a974eae0d6c7a29c1730c6",
+   "action": "update",
+   "stem": "In which direction will the following equilibrium shift, if a solution of CH\\(_3\\)CO\\(_2\\)Na is added?\nCH\\(_3\\)COOH (aq) \\(\\rightleftharpoons\\) CH\\(_3\\)CO\\(_2^-\\) (aq) + H\\(^+\\) (aq)",
+   "options": [
+    "The equilibrium shift to the right (more products).",
+    "No change",
+    "The equilibrium shifts to the left (more resultant)",
+    "Cannot be predicted."
+   ],
+   "answer": "C",
+   "explanation": "Sodium acetate dissolves completely and adds acetate ions, which are a product of the equilibrium. By Le Chatelier's principle the system uses up some of the extra acetate by reacting it with H+, so the equilibrium shifts to the left. This is the common ion effect and it lowers the acid's ionisation.",
+   "note": "Stored text matches the photo; option C is correct as stored."
+  },
+  {
+   "id": 4256,
+   "old_stem_md5": "841bf8aa3e9044fe630a72e835797034",
+   "action": "update",
+   "stem": "The force that hold different atoms or ions together are called?",
+   "options": [
+    "Electric forces",
+    "Physical bonds",
+    "Chemical bond",
+    "Atomic forces"
+   ],
+   "answer": "C",
+   "explanation": "The attraction that holds atoms or ions together in compounds is called a chemical bond (ionic, covalent or metallic). Electric forces and atomic forces are not the standard names for this, and physical bonds is not a chemistry term for it.",
+   "note": "Option B was misread as a duplicate 'Chemical bond'; the photo prints 'Physical bonds'."
+  },
+  {
+   "id": 4260,
+   "old_stem_md5": "aba02a8d9931b85de3965f41366c6601",
+   "action": "update",
+   "stem": "Which of the following is the most reasonable valence-bond structure of the nitrosyl chloride (NOCl)? (printed 'nirocyl chloride')",
+   "options": [
+    "O–N–Cl with all single bonds; O has three lone pairs, N one, Cl three",
+    "O=N–Cl with a double bond between O and N and a single bond between N and Cl; O has two lone pairs, N one lone pair, Cl three lone pairs",
+    "O–N=Cl with a single bond O–N and a double bond N=Cl; O has three lone pairs, N one, Cl two",
+    "O=N Cl with a double bond between O and N and no bond between N and Cl; N has two lone pairs and Cl three"
+   ],
+   "answer": "B",
+   "explanation": "N is the central atom with 5 valence electrons, O has 6 and Cl has 7, giving 18 electrons in total. O=N–Cl uses a double bond to O and a single bond to Cl, gives every atom a full octet and puts one lone pair on N. Option A leaves N and O short of an octet, option C puts a double bond on Cl which cannot exceed one bond, and option D has no N–Cl bond.",
+   "note": "Options were stored as '(see figure)'; the four Lewis structures are written out as text from the photo (figure kept on the page)."
+  },
+  {
+   "id": 4270,
+   "old_stem_md5": "565bcd468d5478e3da33a26403c6b4e3",
+   "action": "update",
+   "stem": "Which of the following is NOT a laboratory safety rule?",
+   "options": [
+    "You should tie back loose hair.",
+    "You should never add acid to water.",
+    "Do not suck solution in the pipette by mouth.",
+    "When lighting a Bunsen Burner, you should light the match stick before turning on the gas."
+   ],
+   "answer": "B",
+   "explanation": "The safe practice is to add acid slowly to water, because adding water to concentrated acid can make it splash out violently. So the statement 'never add acid to water' is not a safety rule. Tying back hair, not pipetting by mouth and lighting the match before turning on the gas are all correct lab practices.",
+   "note": "Option D was stored as 'wear safety goggles'; the photo prints 'When lighting a Bunsen Burner, you should light the match stick before turning on the gas.'"
+  },
+  {
+   "id": 4301,
+   "old_stem_md5": "a4b2f79e493269e177563e80fb5a7a29",
+   "action": "update",
+   "stem": "Which of the following is the conjugate acid of the HS\\(^-\\) ion?",
+   "options": [
+    "H\\(_2\\)S\\(^-\\)",
+    "S\\(^{2-}\\)",
+    "S\\(^-\\)",
+    "H\\(_2\\)S (printed as H\\(^2\\)S)"
+   ],
+   "answer": "D",
+   "explanation": "A conjugate acid is formed when a base gains a proton. Adding H+ to HS- gives H2S. The other options either remove a proton (S2-) or are not real species with the right charge.",
+   "note": "Option D was missing; the photo prints 'H²S' (a typo for H2S), and option B may print S₂⁻ (read as S2-)."
+  },
+  {
+   "id": 4311,
+   "old_stem_md5": "6f00b5c14a7bab2981adbadb5499976a",
+   "action": "update",
+   "stem": "Which of the following types of solution are possible?\n1. Solid dissolved in a liquid\n2. Gas dissolved in a gas\n3. Gas dissolved in a liquid\n4. Solid dissolved in a solid",
+   "options": [
+    "1 and 2",
+    "1, 2, 3 and 4",
+    "1, 2 and 4",
+    "1"
+   ],
+   "answer": "B",
+   "explanation": "A solution is any homogeneous mixture. Salt in water (solid in liquid), air (gases in a gas), carbon dioxide in soda water (gas in liquid) and alloys such as brass (solid in solid) are all solutions, so all four types are possible.",
+   "note": "Numbered statements and all four options were missing from the stored text; restored from the photo."
+  },
+  {
+   "id": 4356,
+   "old_stem_md5": "e2affc179ef0c3b94a5921c6bd392b7c",
+   "action": "update",
+   "stem": "Which of the following questions expresses de Broglie's hypothesis?",
+   "options": [
+    "\\(\\lambda = h/(mv)\\)",
+    "\\(\\Delta E = hc/\\lambda\\)",
+    "\\(v = c/\\lambda\\)",
+    "\\(\\Delta E = c/\\lambda\\)"
+   ],
+   "answer": "A",
+   "explanation": "de Broglie proposed that a particle of mass m moving at speed v has wavelength lambda = h/(mv), where h is Planck's constant. The other options relate energy or frequency of light to wavelength and say nothing about the wavelength of a moving particle.",
+   "note": "The '[?]' marks were a garbled symbol before each delta E; they are just ΔE. The printed stem says 'questions' (a typo for equations)."
+  },
+  {
+   "id": 4391,
+   "old_stem_md5": "8dfed39ddcec20edbf116275f026b9f6",
+   "action": "update",
+   "stem": "What would be the wavelength of a radio wave having a frequency of 3 MHz?",
+   "options": [
+    "100nm",
+    "300m",
+    "100m",
+    "300nm"
+   ],
+   "answer": "C",
+   "explanation": "Wavelength = speed of light / frequency = 3.0 x 10^8 m/s / 3 x 10^6 Hz = 100 m. The options in nanometres are far too small for a radio wave, and 300 m would come from forgetting that 3 MHz is 3 x 10^6 Hz when dividing.",
+   "note": "Option D (300nm) was missing from the stored text."
+  },
+  {
+   "id": 4429,
+   "old_stem_md5": "44536b44dc3ed08bebbf06f8ef6da603",
+   "action": "update",
+   "stem": "A 220-V power line is protected by a 15-A fuse. What is the maximum number of \"220V, 500W\" light bulbs that can be operated at full brightness from this line?",
+   "options": [
+    "2",
+    "4",
+    "6",
+    "8"
+   ],
+   "answer": "C",
+   "explanation": "Each bulb at full brightness draws I = P/V = 500/220, about 2.27 A. The fuse allows 15 A in total, and 15 / 2.27 is about 6.6. Only whole bulbs can be used and a seventh bulb would push the current above 15 A, so the maximum is 6.",
+   "note": "The unreadable marks [?] in the stored stem are quotation marks around \"220V, 500W\"."
+  },
+  {
+   "id": 4433,
+   "old_stem_md5": "3af31157e45fa8ee0e7ebf5ac77dc19f",
+   "action": "update",
+   "stem": "The radius of the wheel shown below is 0.75m. What is its moment of inertia?",
+   "options": [
+    "2.25 kg m\\(^2\\)",
+    "3.38 kg m\\(^2\\)",
+    "6.75 kg m\\(^2\\)",
+    "9.00 kg m\\(^2\\)"
+   ],
+   "answer": "C",
+   "explanation": "The figure shows four 3 kg masses on the rim of the wheel, each 0.75 m from the axis. Each mass contributes mr^2 = 3 x 0.75^2 = 1.6875 kg m^2. Four masses give 4 x 1.6875 = 6.75 kg m^2. The wheel's own rim and spokes are treated as massless.",
+   "note": "Option D (9.00 kg m^2) was missing from the stored options; it is printed at the top of the next page. The figure (four 3 kg masses on a wheel) cannot be written as text."
+  },
+  {
+   "id": 4465,
+   "old_stem_md5": "0d865457f3b2ba998bdff41cd7e0cad2",
+   "action": "update",
+   "stem": "The distance between two point charges is doubled. What will happen to the force of interaction between the charges?",
+   "options": [
+    "The force will be doubled.",
+    "The force will be reduced by half.",
+    "The force will be reduced by a factor of 4.",
+    "The force will not be affected."
+   ],
+   "answer": "C",
+   "explanation": "Coulomb's law gives a force that is proportional to 1/r^2, where r is the distance between the charges. Doubling r makes the force 1/2^2 = 1/4 of its old value, so it is reduced by a factor of 4. It is not halved, because the distance enters squared.",
+   "note": "The photo shows an unreadable symbol at the end of option C; I read it as 4 (the only reading consistent with an inverse-square law), so the option text is inferred."
+  },
+  {
+   "id": 4482,
+   "old_stem_md5": "98bd596598582199815e9e1040586478",
+   "action": "update",
+   "stem": "Determine the total impedance for the circuit shown below",
+   "options": [
+    "0 \\(\\Omega\\)",
+    "4 \\(\\Omega\\)",
+    "27 \\(\\Omega\\)",
+    "31 \\(\\Omega\\)"
+   ],
+   "answer": "B",
+   "explanation": "The circuit is a series R-L-C circuit with R = 4 ohm, L = 27 mH and C = 380 microfarad. At the source frequency (about 50 Hz) the inductive reactance XL = wL is about 8.5 ohm and the capacitive reactance XC = 1/(wC) is about 8.4 ohm, so they cancel. The impedance Z = sqrt(R^2 + (XL - XC)^2) is then just R, which is 4 ohm.",
+   "note": "Option D (31 ohm) was missing from the stored options. The figure shows a 110 V AC source with 4 ohm, 27 mH and 380 microfarad in series; no frequency is printed, so the answer assumes the circuit is at resonance (about 50 Hz)."
+  },
+  {
+   "id": 4483,
+   "old_stem_md5": "7d63f6d3e8c72ef792442df199ef17c6",
+   "action": "update",
+   "stem": "A hoop of mass M and radius R is at rest at the top of an incline plane of height h. the hoop rolls down the plane without slipping. When the hoop reaches bottom, its angular momentum about its center of mass is:",
+   "options": [
+    "Mgh",
+    "MR\\(\\sqrt{2gh}\\)",
+    "MR\\(\\sqrt{\\frac{gh}{2}}\\)",
+    "MR\\(\\sqrt{gh}\\)"
+   ],
+   "answer": "D",
+   "explanation": "For a hoop rolling without slipping, the energy released Mgh is shared equally between motion of the centre and spin, giving Mgh = (1/2)Mv^2 + (1/2)(MR^2)(v/R)^2 = Mv^2. So v = sqrt(gh). The angular momentum about the centre of mass is I x w = MR^2 x (v/R) = MRv = MR sqrt(gh).",
+   "note": "Stored text and all four options match the photo (the figure-style options are printed as images)."
+  },
+  {
+   "id": 4487,
+   "old_stem_md5": "96057dbb3b49a8ad892b32311337ea17",
+   "action": "update",
+   "stem": "A table tennis ball which is spherical in shape has a diameter of 6 cm and average density of 0.400 g/cm\\(^{3}\\). What force is required to hold it completely submerged under water?",
+   "options": [
+    "0.68N downward",
+    "0.68N upward",
+    "1.13N downward",
+    "1.13N upward"
+   ],
+   "answer": "A",
+   "explanation": "The ball's volume is (4/3) x 3.14 x (0.03 m)^3 = 1.13 x 10^-4 m^3. The upward buoyant force is the weight of the displaced water, 1000 x 10 x 1.13 x 10^-4 = 1.13 N, and the ball's own weight is 400 x 10 x 1.13 x 10^-4 = 0.45 N. The buoyant force is larger, so a push of 1.13 - 0.45 = 0.68 N downward is needed to keep it under water. The 1.13 N options ignore the ball's own weight.",
+   "note": "Stored text matches the photo; the printed third option is labelled D by mistake (two D labels) but the content is the same."
+  },
+  {
+   "id": 4545,
+   "old_stem_md5": "8fba1580696b18851de1ebd8916bda93",
+   "action": "update",
+   "stem": "The position of a particle moving with simple harmonic motion is given by an expression x = A cos (\\(\\omega\\)t + \\(\\Phi\\)), where A is the amplitude of the oscillation, t is time, \\(\\omega\\) is angular frequency, and \\(\\Phi\\) is the phase constant. If \\(\\Phi\\) = \\(\\pi\\)/2, what will be the sign of the particle's position and velocity at t = 7T/8, where T is the period of oscillation?",
+   "options": [
+    "The position is positive, and the velocity is negative.",
+    "The position and velocity are both positive.",
+    "The position and velocity are both negative.",
+    "The position is negative and the velocity is positive."
+   ],
+   "answer": "A",
+   "explanation": "With Phi = pi/2, x = A cos(wt + pi/2) = -A sin(wt). At t = 7T/8 the angle wt is 2 pi x 7/8 = 7 pi/4, where sin is negative, so x = -A x (negative) is positive. The velocity is v = -A w cos(wt), and cos(7 pi/4) is positive, so v is negative.",
+   "note": "The [?] in the stored stem is an apostrophe in \"particle's\"."
+  },
+  {
+   "id": 4565,
+   "old_stem_md5": "fd488e7cc864f16225a91c60fec2fc55",
+   "action": "update",
+   "stem": "A man is standing on a spring scale in an elevator. When the elevator is at rest, the scale reads 560N. When the elevator starts to move, the scale reads 600N. The elevator has",
+   "options": [
+    "An upward acceleration",
+    "A constant downward speed",
+    "A constant upward speed",
+    "A constant upward speed"
+   ],
+   "answer": "A",
+   "explanation": "The scale reads the normal force on the man. At rest it equals his weight, 560 N. A reading of 600 N is larger than his weight, so the net force on him is upward, 40 N, and the elevator is accelerating upward. At a constant speed, up or down, the scale would still read 560 N.",
+   "note": "Text matches the photo; options C and D are printed identically ('A constant upward speed'), but both are wrong, so the answer A is unaffected. The print has 'stars' for 'starts' and 'down ward'."
+  },
+  {
+   "id": 4570,
+   "old_stem_md5": "872d7e56ff94be43bfc0341b8fe365c0",
+   "action": "update",
+   "stem": "Determine the torque in Nm due to a force \\( \\vec F = (2\\hat i - 3\\hat j + 4\\hat k) \\) N acting at point \\( \\vec r = (3\\hat i + 2\\hat j + 3\\hat k) \\) m about the origin?",
+   "options": [
+    "\\( 6\\hat i - 6\\hat j + 12\\hat k \\)",
+    "\\( -6\\hat i + 6\\hat j + 12\\hat k \\)",
+    "\\( 17\\hat i - 6\\hat j - 13\\hat k \\)",
+    "\\( -17\\hat i + 6\\hat j + 13\\hat k \\)"
+   ],
+   "answer": "C",
+   "explanation": "Torque is the cross product \\( \\vec\\tau = \\vec r \\times \\vec F \\). Its i component is 2*4 - 3*(-3) = 17, its j component is 3*2 - 3*4 = -6, and its k component is 3*(-3) - 2*2 = -13. So the torque is 17i - 6j - 13k. Option D has all signs reversed, which is the result of F x r.",
+   "note": "Printed minus signs were unreadable in the photo (shown as a replacement mark); restored as minus because only F = 2i - 3j + 4k gives option C; the sign of the first term of option A is also unreadable and was taken as minus."
+  },
+  {
+   "id": 4574,
+   "old_stem_md5": "c4d0b9463cc2ed549398720f8be255d0",
+   "action": "update",
+   "stem": "The graph below illustrates the position and time for a cat that runs to catch a rat and then returns with it. The cat caught the rat after 2 seconds. What was the cat's average speed as it returned with rate?",
+   "options": [
+    "its average return speed was 2m/s.",
+    "its average return speed was 4m/s.",
+    "its average return speed was 0.7m/s.",
+    "it average return speed was 0.9m/s."
+   ],
+   "answer": "D",
+   "explanation": "The cat reaches the rat at t = 2 s at a position of 7 m, then walks back to position 0 at t = 10 s. The return takes 8 s over 7 m, so the average speed is 7/8 = 0.875 m/s, about 0.9 m/s. Speeds of 2 or 4 m/s are the speed on the way out or a misreading of the axes.",
+   "note": "Only the unreadable apostrophe in cat's was wrong; the position-time graph cannot be written as text and must be shown (peak 7 m at 2 s, back to 0 m at 10 s); option D is printed 'it average'."
+  },
+  {
+   "id": 4595,
+   "old_stem_md5": "aa158f1b314260618beb8ae9725a5393",
+   "action": "update",
+   "stem": "Three resistors connected in series have individual voltages labelled, \\( \\Delta v_1 \\), \\( \\Delta v_2 \\) and \\( \\Delta v_3 \\) respectively. Which of the following expresses the value of the voltage \\( \\Delta v_T \\) taken over the three resistors together?",
+   "options": [
+    "\\( \\Delta v_T = \\Delta v_1 + \\Delta v_2 + \\Delta v_3 \\)",
+    "\\( \\Delta v_T = \\Delta v_1 = \\Delta v_2 = \\Delta v_3 \\)",
+    "\\( \\Delta v_T = \\left(\\frac{1}{\\Delta v_1} + \\frac{1}{\\Delta v_2} + \\frac{1}{\\Delta v_3}\\right) \\)",
+    "\\( \\Delta v_T = \\left(\\frac{1}{\\Delta v_1} + \\frac{1}{\\Delta v_2} + \\frac{1}{\\Delta v_3}\\right)^{-1} \\)"
+   ],
+   "answer": "A",
+   "explanation": "In a series circuit the same current flows through every resistor, and the voltage drops across the resistors add up to the total voltage. So the total is the sum of the three voltages. Equal voltages (B) and reciprocal sums (C, D) describe parallel resistors or resistances, not series voltages.",
+   "note": "The stored stem and all four options match the photo; the stored text is complete."
+  },
+  {
+   "id": 4602,
+   "old_stem_md5": "de98ec188f90776ca8b6b13493d7d944",
+   "action": "update",
+   "stem": "What is the potential (V) at a distance of 10m from a charge of +5.0C?",
+   "options": [
+    "-4.45 x 10\\(^{9}\\) V",
+    "-0.5 V",
+    "+4.45 x 10\\(^{9}\\) V",
+    "+0.5 V"
+   ],
+   "answer": "C",
+   "explanation": "The potential of a point charge is \\( V = kq/r = (9\\times10^9)(5.0)/10 = 4.5\\times10^9 \\) V, which is positive for a positive charge. This matches option C (4.45 x 10^9 V) within rounding. The negative values are the wrong sign, and 0.5 V comes from dividing by the wrong quantity.",
+   "note": "Options were reformatted; the sign of option A is unreadable in the photo (shown as a question mark) and was taken as a minus; the A. 2.0J line in the flag belongs to question 39."
+  },
+  {
+   "id": 4607,
+   "old_stem_md5": "7a76f9d330609d955af9b0c234e63031",
+   "action": "update",
+   "stem": "The torque experienced by a current carrying loop, in an external, magnetic field is:",
+   "options": [
+    "Independent of the number of turns of the loop.",
+    "Independent of the current in the loop.",
+    "Dependent on the orientation of the loop.",
+    "Dependent on magnetic field generated according to Lenz's law."
+   ],
+   "answer": "C",
+   "explanation": "The torque on a loop is \\( \\tau = NIAB\\sin\\theta \\), so it depends on the orientation angle of the loop as well as on the turns and the current. That rules out A and B. Lenz's law gives the direction of induced currents and does not set this torque.",
+   "note": "Only the unreadable apostrophe in Lenz's was wrong."
+  },
+  {
+   "id": 4611,
+   "old_stem_md5": "15ecd5e1ce2d5e4ec292b021c8b8431d",
+   "action": "update",
+   "stem": "What is the change in magnetic flux in a coil of area \\( 5\\text{ m}^2 \\) as its orientation relative to the perpendicular of uniform \\( 3.0\\text{ T} \\) magnetic field changes from \\( 45^\\circ \\) to \\( 90^\\circ \\)?",
+   "options": [
+    "\\( 0\\text{ Wb} \\)",
+    "\\( -11\\text{ Wb} \\)",
+    "\\( 7.5\\text{ Wb} \\)",
+    "\\( 11\\text{ Wb} \\)"
+   ],
+   "answer": "B",
+   "explanation": "Flux is \\( \\Phi = BA\\cos\\theta \\), where theta is the angle to the perpendicular (normal) of the coil. At 45 degrees, \\( \\Phi = 15\\cos45^\\circ \\approx 10.6 \\) Wb; at 90 degrees it is 0. The change is final minus initial, which is about -11 Wb, so the flux falls.",
+   "note": "Stored text matches the photo; the question is answered as final minus initial (-10.6 Wb, about -11 Wb)."
+  },
+  {
+   "id": 4626,
+   "old_stem_md5": "01c5f0aefd073a119854f45ba031f39e",
+   "action": "update",
+   "stem": "Which of the following statements is correct about the first condition of equilibrium?",
+   "options": [
+    "The net force on an object must be zero.",
+    "The sum of all torques must be zero.",
+    "Clockwise moments should balance counter clockwise moments.",
+    "The torque produced by a force should be perpendicular to the force."
+   ],
+   "answer": "A",
+   "explanation": "The first condition of equilibrium is about translation: the vector sum of all forces on the object is zero, so it has no acceleration. Options B and C describe the second condition, which concerns torques. Option D is not a condition of equilibrium.",
+   "note": "Stored text matches the photo; the A. 10N line in the flag belongs to question 11 above."
+  },
+  {
+   "id": 4645,
+   "old_stem_md5": "8cf68755f0e266b7adebc52452ad504e",
+   "action": "update",
+   "stem": "On an unknown scale x, the ice point temperature is 50°x and the steam-point temperature is 200°x. If the temperature is 60°C, then what is the reading in °x?",
+   "options": [
+    "90°x",
+    "140°x",
+    "15°x",
+    "333°x"
+   ],
+   "answer": "B",
+   "explanation": "The scale spans 200 - 50 = 150 units of x between 0 °C and 100 °C, so each °C equals 1.5 °x. At 60 °C the reading is \\( 50 + 60\\times1.5 = 140 \\) °x. Option A ignores the 1.5 scale factor and adds only 40 to 50.",
+   "note": "Stored text matches the photo; the C) 15°x line in the flag is part of this question's options."
+  },
+  {
+   "id": 4670,
+   "old_stem_md5": "cf229a133ebf707f88d8bd9f0fc7ac8a",
+   "action": "update",
+   "stem": "Two students A and B, with masses m\\(_{A}\\) and m\\(_{B}\\) respectively, stand on a wheeled trolleys as shown in the figure below. If student A has larger mass and pushes student B, then what can be said about their accelerations?",
+   "options": [
+    "The acceleration of student B is less than that of student A.",
+    "Both boys will be accelerated by the same magnitude but in opposite directions.",
+    "The acceleration of student A is less than that of student B.",
+    "There would be no acceleration because the forcec are equal and opposite."
+   ],
+   "answer": "C",
+   "explanation": "By Newton's third law the two students push on each other with equal and opposite forces. Acceleration is force divided by mass, so the student with the larger mass (A) accelerates less. The forces act on different bodies, so they do not cancel, and D is wrong.",
+   "note": "Stored text matches the photo (including the printed typo 'forcec'); the figure shows two students on trolleys facing each other."
+  },
+  {
+   "id": 4696,
+   "old_stem_md5": "f6178ceabaa87600085e54c624a84313",
+   "action": "update",
+   "stem": "Suppose that three point charges are placed along a straight line and electrostatic force exerted on the middle charge is zero. What can we conclude about the charges?",
+   "options": [
+    "The signs of the three charges should be the same",
+    "The charges at the ends must have the same sign",
+    "The middle charge should be placed at the center between the two charges",
+    "The charge at the middle and at the left end should have the same sign"
+   ],
+   "answer": "B",
+   "explanation": "The middle charge lies between the end charges, so it is pulled or pushed in opposite directions only if the two end charges act on it in opposite senses. That happens only when the end charges have the same sign. If they had opposite signs, both forces would point the same way and could not cancel. The middle charge need not be at the centre, because the end charges can differ in size.",
+   "note": "Stored text matches the photo; the options were missing in the flag but are complete in the stored text."
+  },
+  {
+   "id": 4708,
+   "old_stem_md5": "8704c6de4b553371fc47c15f133c14c6",
+   "action": "update",
+   "stem": "An RLC circuit is designed to have a resistance of 400 Ω, capacitive reactance of 350 Ω and inductive reactance of 50 Ω. The circuit is connected to an alternative voltage source of effective (rms) valve 50 v and frequency of 50 Hz. What is the average output power?",
+   "options": [
+    "62.5 W",
+    "4.0 W",
+    "400 W",
+    "40 W"
+   ],
+   "answer": "B",
+   "explanation": "The impedance is \\( Z=\\sqrt{R^2+(X_C-X_L)^2}=\\sqrt{400^2+300^2}=500\\ \\Omega \\). The rms current is \\( I = 50/500 = 0.1 \\) A. The average power is \\( P = I^2R = 0.01 \\times 400 = 4.0 \\) W.",
+   "note": "The ohm symbol was unreadable (question marks) and was restored as Ω; the D. 40 W line in the flag is option D of this question."
+  },
+  {
+   "id": 4710,
+   "old_stem_md5": "d18fd65ef6b430dbd0121cc6df11c792",
+   "action": "update",
+   "stem": "In Rutherford experiment, a beam of positively charged alpha particles was projected in to a thin piece of a gold foil. One of the observation of this experiment is that some charged particles deflected through a large angel (10° to 90°) are those concentrated in one place. What conclusion can be drawn from this observation?",
+   "options": [
+    "Most of the mass and all positive charge is in tiny central nucleus.",
+    "Most of the atom is empty space",
+    "All the atom is positive charge",
+    "All the atom is negative charge"
+   ],
+   "answer": "A",
+   "explanation": "Positively charged alpha particles are turned through large angles only when they come close to a small, heavy, positively charged region. This shows that the positive charge and most of the mass are concentrated in a tiny nucleus. Most of the atom being empty space explains why most particles pass straight through, not the large deflections.",
+   "note": "Stored text matches the photo (option A is printed with a full stop in the stored text and without one on the paper; no change in meaning)."
+  },
+  {
+   "id": 4714,
+   "old_stem_md5": "ead06ea491f9638c705fc13511416f2b",
+   "action": "update",
+   "stem": "Two parallel wires each carrying 5 A current in the same direction are separated by 2.5cm. what is the magnitude of the force per unit length acting on the wires? Is the force attractive or repulsive?",
+   "options": [
+    "2 x 10\\(^{-4}\\) N/m, attractive",
+    "4 x 10\\(^{-6}\\) N/m, repulsive",
+    "8 x 10\\(^{-5}\\) N/m, repulsive",
+    "5 x 10\\(^{-6}\\) N/m, attractive"
+   ],
+   "answer": "A",
+   "explanation": "The force per unit length between two long parallel wires is \\( F/L = \\mu_0 I_1 I_2/(2\\pi d) = (2\\times10^{-7})(5)(5)/0.025 = 2\\times10^{-4} \\) N/m. Parallel currents in the same direction attract each other, so the force is attractive. Options with repulsion assume opposite currents.",
+   "note": "Superscripts in the options were mangled in the stored text (for example 10-5N/m); corrected to the printed values."
+  },
+  {
+   "id": 4719,
+   "old_stem_md5": "93b2c31213d9b6ac23bc4e9a61ddb312",
+   "action": "update",
+   "stem": "Which one of the following is the simplest form of \\(|3 + 4i| - \\frac{25i}{3 + 4i}\\)?",
+   "options": [
+    "\\(5 - 5i\\)",
+    "\\(5 + 5i\\)",
+    "\\(1 + 3i\\)",
+    "\\(1 - 3i\\)"
+   ],
+   "answer": "D",
+   "explanation": "The modulus |3 + 4i| equals the square root of 9 + 16 = 5. Also 25i / (3 + 4i) = 25i(3 - 4i) / 25 = i(3 - 4i) = 4 + 3i. So the expression is 5 - (4 + 3i) = 1 - 3i, which is option D.",
+   "note": "The printed page has lost the minus signs in options A and D ('5 ? 5i', '1 � 3i'); I restored them as minus signs because they are the only reading that gives sensible options."
+  },
+  {
+   "id": 4721,
+   "old_stem_md5": "834b7bb47df4e2853a705903756c4716",
+   "action": "update",
+   "stem": "What is the value of \\(|x| + 2x\\) if \\(x \\le 0\\)?",
+   "options": [
+    "\\(-3x\\)",
+    "\\(3x\\)",
+    "\\(-x\\)",
+    "\\(x\\)"
+   ],
+   "answer": "D",
+   "explanation": "When x is zero or negative, |x| = -x. So |x| + 2x = -x + 2x = x, which is option D. Options B and A would come from using |x| = x or from a sign slip.",
+   "note": "Option C is printed with a lost character ('�x'); I read it as -x, the only sensible option."
+  },
+  {
+   "id": 4724,
+   "old_stem_md5": "52afc9c7ff5ed149cc67b5969a80b415",
+   "action": "update",
+   "stem": "What is the \\(50^{th}\\) term of the sequence 3, 10, 17, 24, 31, ...?",
+   "options": [
+    "310",
+    "346",
+    "510",
+    "531"
+   ],
+   "answer": "B",
+   "explanation": "The sequence increases by 7 each time, so it is arithmetic with first term 3 and common difference 7. The 50th term is 3 + 49 x 7 = 346. Option A (310) comes from forgetting to use 49 steps.",
+   "note": "Stem ended with a lost character ('31,�?') that is an ellipsis; replaced '[?]' with '...'."
+  },
+  {
+   "id": 4753,
+   "old_stem_md5": "6cf873da7e834d2cfe8695df0610926a",
+   "action": "update",
+   "stem": "Consider the following argument:\nIf he does not love her, she will not marry him.\nHe loves her. Therefore, she will marry him.\nIf p: he loves her and q: she will marry him, which one of the following is the correct representation of the argument and its validity?",
+   "options": [
+    "\\(\\neg p \\Rightarrow \\neg q,\\ p \\vdash q\\): valid argument",
+    "\\(\\neg p \\Rightarrow \\neg q,\\ p \\vdash q\\): invalid argument",
+    "\\(p \\Rightarrow q,\\ p \\vdash q\\): valid argument",
+    "\\(p \\Rightarrow q,\\ p \\vdash q\\): valid argument"
+   ],
+   "answer": "B",
+   "explanation": "The first sentence is \"if not p then not q\", so the premises are \\(\\neg p \\Rightarrow \\neg q\\) and p, with conclusion q. This is the fallacy of reasoning from the inverse: p being true does not make q true, because the first premise says nothing about what happens when p is true. So the argument is invalid, which is option B; C and D mis-translate the first premise.",
+   "note": "Stored stem was only 'Consider the following argument:' and options A and B were garbled; I added the printed argument sentences. Options C and D are identical in the print, but only B is correct."
+  },
+  {
+   "id": 4758,
+   "old_stem_md5": "f3141971f2c634d09e322190c358885a",
+   "action": "update",
+   "stem": "Which one of the following is equal to \\(\\lim_{x \\to 1} \\frac{1-x}{1 - \\frac{1}{x^2}}\\)?",
+   "options": [
+    "1",
+    "0",
+    "-1/2",
+    "Doesn't exist"
+   ],
+   "answer": "C",
+   "explanation": "Write 1 - 1/x^2 = (x^2 - 1)/x^2 = (x - 1)(x + 1)/x^2. The fraction becomes (1 - x) x^2 / ((x - 1)(x + 1)) = -x^2 / (x + 1) for x not equal to 1. At x = 1 this is -1/2.",
+   "note": "Option D had a lost apostrophe ('Doesn�t'); replaced '[?]' with an apostrophe."
+  },
+  {
+   "id": 4776,
+   "old_stem_md5": "a8f36ec9580b29db29f7c98bc4b3690b",
+   "action": "update",
+   "stem": "What is the image of the ellipse whose equation is \\( 2(x + 2)^2 + (y - 1)^2 = 2 \\) under a translation that takes (2, 1) to (4, 0) followed by a rotation of \\( 90^\\circ \\)?",
+   "options": [
+    "\\( x^2 + 2y^2 = 2 \\)",
+    "\\( 2x^2 + y^2 = 2 \\)",
+    "\\( 2(x - 4)^2 + y^2 = 2 \\)",
+    "\\( (x - 4)^2 + 2y^2 = 2 \\)"
+   ],
+   "answer": "A",
+   "explanation": "The translation moves every point by (2, -1), so the centre (-2, 1) goes to the origin and the ellipse becomes \\( 2x^2 + y^2 = 2 \\). A rotation of \\( 90^\\circ \\) about the origin swaps the roles of x and y, so the coefficient 2 moves to \\( y^2 \\) and the image is \\( x^2 + 2y^2 = 2 \\). Options C and D still have a centre away from the origin, so they cannot be right.",
+   "note": "Stored text had [?] in options C and D; on the photo that symbol is unreadable (printed as a replacement character) and is most likely a minus sign, written here as '-'."
+  },
+  {
+   "id": 4794,
+   "old_stem_md5": "1f66b852303ca92f8ddf8b4031d8ad05",
+   "action": "update",
+   "stem": "If \\( f(x) = \\sqrt[3]{1 + e^{-x}} \\), which of the following is equal to \\( f^{-1}(x) \\)?",
+   "options": [
+    "\\( \\ln\\left(\\frac{1}{x^3 - 1}\\right) \\)",
+    "\\( \\frac{1}{\\ln(x^3 - 1)} \\)",
+    "\\( \\ln(1 - x^3) \\)",
+    "\\( (1 + e^{-x})^3 \\)"
+   ],
+   "answer": "A",
+   "explanation": "Put \\( y = \\sqrt[3]{1 + e^{-x}} \\). Cubing gives \\( y^3 = 1 + e^{-x} \\), so \\( e^{-x} = y^3 - 1 \\) and \\( x = -\\ln(y^3 - 1) = \\ln\\left(\\frac{1}{y^3 - 1}\\right) \\). Swapping x and y gives \\( f^{-1}(x) = \\ln\\left(\\frac{1}{x^3 - 1}\\right) \\). The other options are not equal to this expression.",
+   "note": "Stored options were wrong (they came from another question); the printed options on the next page are the ones written here."
+  },
+  {
+   "id": 4909,
+   "old_stem_md5": "6958822af831870b98430793b437b68a",
+   "action": "update",
+   "stem": "Consider the formula for a natural number n \\( \\in \\mathbb{N} \\):\n\\( 2 + 4 + 8 + \\dots + 2^n = 2^{n+1} + 1 \\)\nTo proof this formula a person has used the following argument.\n\"Assume the formula is true for n=k, for some k \\( \\in \\mathbb{N} \\). Then the person has shown that the formula is also true for n=k + 1. And then, the person has concluded that, by the Principle of Mathematical induction, the formula is true for all natural numbers n \\( \\in \\mathbb{N} \\).\"\nWhich one of the following statements is true about the above argument?",
+   "options": [
+    "the formula holds true though it does not work for n=1",
+    "since the left-had-side is an even number and the right had side an odd number, the Principle of Mathematical Induction is False.",
+    "this is one example where the Principle of Mathematical Induction fails to work.",
+    "the above formula does not work for all natural numbers n \\( \\in \\mathbb{N} \\)"
+   ],
+   "answer": "D",
+   "explanation": "The left side is a sum of even numbers, so it is even, while \\( 2^{n+1} + 1 \\) is odd, so the formula is false for every n; for n = 1 it says 2 = 5. The inductive step does work (if the formula holds for k, adding \\( 2^{k+1} \\) gives \\( 2^{k+2} + 1 \\)), but without a true first case the principle gives no conclusion. This does not make the principle itself fail, so only D is correct.",
+   "note": "Restored the quotation marks and the ellipsis that were stored as [?]; no change in meaning."
+  },
+  {
+   "id": 5072,
+   "old_stem_md5": "83be6769cf141fa9af6ea606a64f088d",
+   "action": "update",
+   "stem": "Let A be a \\( 3 \\times 3 \\) matrix and \\( |A| = -2 \\). Then what is the value of \\( |\\operatorname{adj}(A)| \\)?",
+   "options": [
+    "4",
+    "-2",
+    "-1/2",
+    "-8"
+   ],
+   "answer": "A",
+   "explanation": "For an \\( n \\times n \\) matrix, \\( |\\operatorname{adj}(A)| = |A|^{n-1} \\). With n = 3 and \\( |A| = -2 \\), this is \\( (-2)^2 = 4 \\). The other options come from using the wrong power of the determinant.",
+   "note": "The [?] is the multiplication sign in '3 x 3'."
+  },
+  {
+   "id": 5093,
+   "old_stem_md5": "6fe9d47716848834c61a8b796fadc1a8",
+   "action": "update",
+   "stem": "What is the standard equation of the line passing through the point (2, 3) and parallel to the line given by \\( \\begin{cases} x = 1 + 2\\lambda \\\\ y = -2 - \\lambda \\end{cases},\\ \\lambda \\in \\mathbb{R} \\)?",
+   "options": [
+    "\\( \\frac{x - 2}{-1} = \\frac{y - 3}{2} \\)",
+    "\\( \\frac{x - 1}{1} = \\frac{y - 3}{-2} \\)",
+    "\\( \\frac{x - 1}{2} = \\frac{y - 3}{-2} \\)",
+    "\\( \\frac{x - 2}{2} = \\frac{y - 3}{-1} \\)"
+   ],
+   "answer": "D",
+   "explanation": "The given line has direction vector (2, -1), so a parallel line through (2, 3) is \\( \\frac{x - 2}{2} = \\frac{y - 3}{-1} \\). Option A has direction (-1, 2), which is perpendicular to the given line. Options B and C do not pass through (2, 3).",
+   "note": "Stored option D came from the next question (AC length and cosine); the printed D is (x-2)/2 = (y-3)/(-1), on the following page."
+  },
+  {
+   "id": 5455,
+   "old_stem_md5": "db16421f1c116de901437070bc3c9f82",
+   "action": "update",
+   "stem": "which one of the following sentences is correctly punctuated?",
+   "options": [
+    "I can choose to study medicine or. I may join engineering science.",
+    "I can choose to study medicine: or I may join engineering science.",
+    "I can choose to study medicine, or I may join engineering science.",
+    "I can choose to study medicine: or I may join engineering science."
+   ],
+   "answer": "C",
+   "explanation": "In a compound sentence, a comma goes before the joining word 'or'. A full stop in the middle of a phrase, or a colon before 'or', is wrong. Options B and D are identical and both wrongly use a colon.",
+   "note": "Stored text matches the photo; options B and D are identical but both wrong, so C is the only correct option."
+  },
+  {
+   "id": 5466,
+   "old_stem_md5": "381648f14013b69c00990123b5896f86",
+   "action": "update",
+   "stem": "Breakfast to bread are have going for we.",
+   "options": [
+    "We are going to have bread for breakfast.",
+    "We are going to have for breakfast bread.",
+    "We are for breakfast going to have bread.",
+    "We are going for bread to have breakfast."
+   ],
+   "answer": "A",
+   "explanation": "The words make 'We are going to have bread for breakfast.' The other options put 'for breakfast' or 'bread' in positions that change the meaning or break the grammar.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 5556,
+   "old_stem_md5": "0ffe81f8010bba9e5e755de11f1ef4f5",
+   "action": "update",
+   "stem": "Muse: have you heard that Belete was released?\nShoa: ______",
+   "options": [
+    "I know. He severely criticizes the system.",
+    "Is Belete a businessman by profession?",
+    "What good news! When was that?",
+    "Everybody likes Belete, I suppose."
+   ],
+   "answer": "C",
+   "explanation": "Muse announces that Belete was released, so Shoa should react to that news. 'What good news! When was that?' does so. The other replies do not respond to the news.",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 5699,
+   "old_stem_md5": "2daca9fd95f4c73e8728e91a339bfdaf",
+   "action": "update",
+   "stem": "Which sentence is appropriately punctuated to avoid any ambiguity in meaning?",
+   "options": [
+    "the doctor's wife said her friend is not well.",
+    "the doctors' wife said, her friend is not well.",
+    "the doctor's wife, said her friend is not well.",
+    "the doctors' wife said, her friend is not well."
+   ],
+   "answer": "A",
+   "explanation": "Option A needs no comma and the possessive 'doctor's' matches a single doctor's wife. The comma after 'said' in B and D, and after 'wife' in C, splits the sentence incorrectly. B and D are identical.",
+   "note": "Stored text matches the photo; B and D are identical but both wrong."
+  },
+  {
+   "id": 5801,
+   "old_stem_md5": "db3ceb44cd8268f076a33b05c2aedb83",
+   "action": "update",
+   "stem": "Deboch: national exams should not continue.\nTeklu: probably, you may be right.\nDeboch: since we cannot do away with exams, regions may need to set their own.\nTeklu: this may be good idea, but there is the issue of standard.\nDeboch: the federal ministry may set the basic standards.\nTeklu: ______",
+   "options": [
+    "I hate exams.",
+    "exams. Set standards.",
+    "there are ways and methods.",
+    "well, I may agree with you."
+   ],
+   "answer": "D",
+   "explanation": "Teklu has agreed that regions may set exams but raised the issue of standard, and Deboch has just said the federal ministry may set the basic standards. Teklu now gives a concession: 'well, I may agree with you'. The other options are unrelated to the standards point.",
+   "note": "Stored options belonged to another item; the printed options are the four listed. The stem lines are as printed."
+  },
+  {
+   "id": 6005,
+   "old_stem_md5": "c7e186038a26865a7cdcaa8ce3837c4b",
+   "action": "update",
+   "stem": "What is the effect of chewing Khat? It",
+   "options": [
+    "induces J-shaped legs and colon cancer.",
+    "leads to infertility in both sexes.",
+    "causes sleepiness and confusion.",
+    "leads to loss of sexual interest."
+   ],
+   "answer": "D",
+   "explanation": "Khat is a stimulant. Regular chewing reduces appetite and sexual interest and can cause impotence. It more often causes sleeplessness than sleepiness, and J-shaped legs, colon cancer and infertility in both sexes are not established effects.",
+   "note": "Stored text matches the print. Option D is the best fit with the commonly taught effects of khat."
+  },
+  {
+   "id": 6028,
+   "old_stem_md5": "0ed7e83870fbaf6ac3d4fe9f8ae6de32",
+   "action": "update",
+   "stem": "Which of the following is CORRECT order of the given physical property of the first four members of the homologous series of unbranched alkanes?",
+   "options": [
+    "Density: Methane > Ethane > Propane > Butane",
+    "Density: Methane < Ethane < Propane < Butane",
+    "Boiling point: Ethane < Methane > Butane > Propane",
+    "Boiling point: Ethane < Methane < Butane < Propane"
+   ],
+   "answer": "B",
+   "explanation": "Density and boiling point both rise as the carbon chain gets longer, because larger molecules have stronger London dispersion forces. So density goes methane < ethane < propane < butane. The boiling-point options all put the compounds in a wrong order (the true order is methane < ethane < propane < butane).",
+   "note": "Options C and D are not identical on the photo: C reads 'Ethane < Methane > Butane > Propane' and D reads 'Ethane < Methane < Butane < Propane' (blurry photo)."
+  },
+  {
+   "id": 6044,
+   "old_stem_md5": "54fed4cbb529ea5ec2dbdb7e41275c8e",
+   "action": "update",
+   "stem": "What is the molecular formula of pentyl butyrate?",
+   "options": [
+    "CH\\(_3\\)CH\\(_2\\)CH\\(_2\\)COOCH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_3\\)",
+    "CH\\(_3\\)COOCH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_3\\)",
+    "CH\\(_3\\)COOCH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_3\\)",
+    "CH\\(_3\\)COOCH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_2\\)CH\\(_3\\)"
+   ],
+   "answer": "A",
+   "explanation": "An ester name has the alcohol part first and the acid part second. Pentyl butyrate comes from pentanol (a 5-carbon group on the oxygen) and butanoic acid (CH3CH2CH2COOH, 4 carbons). Joined, this is CH3CH2CH2COO–CH2CH2CH2CH2CH3, option A. The other options all have an acetate (CH3COO–) part, which is the wrong acid.",
+   "note": "Option A was stored one carbon short (CH3CH2COO...); the photo prints CH3CH2CH2COOCH2CH2CH2CH2CH3. Options B to D kept as stored (small print, chain lengths not verified)."
+  },
+  {
+   "id": 6057,
+   "old_stem_md5": "fb62c2a07abedc5c483b0aeff9946125",
+   "action": "update",
+   "stem": "What is the IUPAC nomenclature for the following monohydric alcohol?\nCH\\(_3\\)–CH(CH\\(_3\\))–CH(OH)–CH\\(_2\\)–CH(CH\\(_2\\)–CH\\(_3\\))–CH\\(_3\\)",
+   "options": [
+    "2-methyl-5-ethyl-3-hexanol",
+    "2-methyl-5-ethyl-4-hexanol",
+    "3, 6-dimethyl-5-heptanol",
+    "2, 5-dimethyl-3-heptanol"
+   ],
+   "answer": "D",
+   "explanation": "The longest carbon chain containing the OH-bearing carbon runs through the ethyl group and has 7 carbons, so the parent is heptanol, not hexanol. Numbering from the end that gives the OH the lowest number puts OH on carbon 3, with methyl groups on carbons 2 and 5, so the name is 2,5-dimethylheptan-3-ol. Options A and B choose a 6-carbon chain, and option C numbers from the wrong end.",
+   "note": "Diagram was missing; the condensed structure is written out in the stem from the photo."
+  },
+  {
+   "id": 6117,
+   "old_stem_md5": "e26b339ce60491e6685ae293a0ef1256",
+   "action": "update",
+   "stem": "Which one of the following statements is correct about renewable energy resource?",
+   "options": [
+    "Renewable energy sources generate energy without consuming another form of energy.",
+    "Compared to non-renewable energy resources renewable energy resources are not environment friendly.",
+    "Wind, solar and fossil fuel are some examples of renewable energy resources.",
+    "A renewable energy resource is one that does not involve a fuel."
+   ],
+   "answer": "D",
+   "explanation": "Renewable sources such as wind, solar and hydro do not burn a fuel that can be used up. Option A is wrong because they convert energy from the sun, wind or water into electricity and do not create energy from nothing. Option B is wrong because renewable sources are generally cleaner, and option C is wrong because fossil fuel is not renewable.",
+   "note": "Stored text matches the photo; D is the best of four imperfect options (some renewables such as biomass do use a fuel)."
+  },
+  {
+   "id": 6132,
+   "old_stem_md5": "bf56dfa43384b34944c5a13474ca87af",
+   "action": "update",
+   "stem": "A \\( 50\\text{ kg} \\) box placed on a smooth horizontal x-y plane is acted up on by two forces, which have magnitudes \\( F_1 = 25\\text{ N} \\) and \\( F_2 = 120\\text{ N} \\). \\( F_1 \\) acts on the box in the direction of negative x-axis and \\( F_2 \\) acts on the box in the direction of \\( 53^\\circ \\) above the positive x-axis. What are the magnitudes of x and y components of the resultant force acting on the box, respectively?",
+   "options": [
+    "[unreadable in photo]",
+    "47 N, 96 N",
+    "[unreadable in photo]",
+    "96 N, 47 N"
+   ],
+   "answer": "B",
+   "explanation": "The x component of F2 is \\( 120\\cos53^\\circ = 72 \\) N, and F1 takes away 25 N, so the resultant x component is 47 N. The y component is \\( 120\\sin53^\\circ = 96 \\) N. The resultant components are therefore 47 N and 96 N, in that order. Option D gives the same numbers in the wrong order.",
+   "note": "Options A and C are smudged and unreadable in the photo; option B reads '4_ N, 96 N' with the second digit hidden and was read as 47 N because the computed x component is 47 N; the answer is computed (47 N, 96 N), but the match to option B depends on that reading."
+  },
+  {
+   "id": 6198,
+   "old_stem_md5": "b6687a6860c4fb2af277b8f585c5c502",
+   "action": "update",
+   "stem": "A worker of a company borrowed Birr 100,000 from the company's credit and saving association. She agreed to pay 10% of the loan during the agreement and on the remaining amount to pay Birr 3000 (monthly plus interest) in 36 monthly installments. What is the total amount of money she paid to the credit and saving association?",
+   "options": [
+    "Birr 106,000",
+    "Birr 118,000",
+    "Birr 108,000",
+    "Birr 116,000"
+   ],
+   "answer": "B",
+   "explanation": "The 10% payment at the agreement is 10,000 Birr. The 36 monthly installments of 3,000 Birr (which already include interest) total 108,000 Birr. Adding both gives 118,000 Birr; option C leaves out the 10,000 Birr paid at the start.",
+   "note": "Stored text matches the photo; the wording is loose but the reading above (10,000 + 36 x 3,000 = 118,000) matches an option."
+  },
+  {
+   "id": 6217,
+   "old_stem_md5": "8bcb1354991b1472451151e66c0bf26b",
+   "action": "update",
+   "stem": "A boy and girl are both standing on a sun light. The boy's height is 1.6 m and casts a shadow of 2 m. If the girl's height casts a shadow of 1.8 m, then what is the height (in meter) of the girl?",
+   "options": [
+    "1.5",
+    "1.54",
+    "1.68",
+    "1.44"
+   ],
+   "answer": "D",
+   "explanation": "The sun's rays make the same angle with the ground for both, so height divided by shadow length is equal: \\( \\frac{1.6}{2} = \\frac{h}{1.8} \\). So \\( h = 0.8 \\times 1.8 = 1.44 \\) m. Options 1.5 and 1.54 come from adding instead of using the ratio.",
+   "note": "Stored text matches the photo (item 60, last page)."
+  },
+  {
+   "id": 6236,
+   "old_stem_md5": "5d4bde737ca7d91c5d7bfee8c21a8cd9",
+   "action": "update",
+   "stem": "Which of the following is the possible standard form of equation of an ellipse whose center is at (-1, 0), length of the major axis is 3 and that of the minor axis is 2?",
+   "options": [
+    "\\( \\frac{(x - 2)^2}{9} + \\frac{y^2}{4} = 1 \\)",
+    "\\( \\frac{x^2}{9} + \\frac{y^2}{4} = 1 \\)",
+    "\\( \\frac{(x + 1)^2}{9} + \\frac{y^2}{4} = 1 \\)",
+    "\\( \\frac{(x + 1)^2}{9} + \\frac{(y + 2)^2}{4} = 1 \\)"
+   ],
+   "answer": "C",
+   "explanation": "An ellipse centred at (-1, 0) has the form \\( \\frac{(x + 1)^2}{a^2} + \\frac{y^2}{b^2} = 1 \\), which is only option C. The larger denominator 9 is under x, so the major axis lies along the x direction. Options A and B have the wrong centre, and D has the centre (-1, -2).",
+   "note": "Stored text matches the photo; C is the only option with the centre (-1, 0), though taking 3 and 2 as the lengths of the axes literally would give denominators 9/4 and 1, so the printed numbers 9 and 4 are treated as the intended semi-axes squared."
+  },
+  {
+   "id": 6248,
+   "old_stem_md5": "30fc5edac908631323529d0e300c25b2",
+   "action": "update",
+   "stem": "If we toss a coin three times, what is the number of possible events of getting at least two heads?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "6"
+   ],
+   "answer": "B",
+   "explanation": "List the outcomes of three tosses with at least two heads: HHT, HTH, THH and HHH. That gives 4 outcomes. Three of them have exactly two heads and one has three heads, so the count is 3 + 1 = 4.",
+   "note": "Stored text matches the photo (only a stray '.?' removed); 'events' is read as outcomes in the event."
+  },
+  {
+   "id": 6299,
+   "old_stem_md5": "214faa835278695a5573cb2114ed669f",
+   "action": "update",
+   "stem": "Which of the ideas is used as evidence for your answer to question number 11?",
+   "options": [
+    "Line 11 [Hence, it follows...remains to be...]",
+    "Line 7-9 [For we ... greater than our own.]",
+    "Line 2 [We do not ... disposal of the book.]",
+    "Line 3 - 4 [If we are not ... is not in us.]"
+   ],
+   "answer": "B",
+   "section": "Reading Comprehension. Instruction: Read the following passage carefully and answer questions 11 - 14 based on the information stated or implied in the passages. Passage I",
+   "explanation": "Question 11 asks what is called an absurd assumption, and the answer is that ideas can be instantly absorbed and organised. The sentence that states this assumption is 'For we are assuming that, without further trouble, we can possess, co-ordinate, and assimilate all the ideas and sensations rapidly offered to us by a mind greater than our own', which is the passage section given as lines 7-9. The other lines talk about casual reading or about reflection, not the assumption.",
+   "note": "Stored text matches photo; passage I is printed on the same page (p04) and the question refers to answer C of item 11."
+  },
+  {
+   "id": 488,
+   "old_stem_md5": "c6a982bdab72c16c7a59c29a7d1d2254",
+   "action": "update",
+   "stem": "At a certain temperature, the following reaction has an equilibrium constant Kc = 12.4.\n\\( N_2(g) + 3H_2(g) \\rightleftharpoons 2NH_3(g) \\)\nIf [N\\(_2\\)] = 2.0 M, [H\\(_2\\)] = 2.0 M and [NH\\(_3\\)] = 10.0 M, to which direction will the reaction proceed to reach equilibrium?",
+   "options": [
+    "The equilibrium is independent of the concentration.",
+    "The reaction will proceed to the forward direction.",
+    "The reaction will proceed to the reverse direction.",
+    "The reaction is at chemical equilibrium."
+   ],
+   "answer": "B",
+   "explanation": "The reaction quotient is Q = [NH3]^2 / ([N2][H2]^3) = 100 / (2.0 x 8.0) = 6.25. Because Q (6.25) is smaller than Kc (12.4), there is too little product, so the reaction shifts forward to form more NH3. It is not at equilibrium, and equilibrium is always affected by concentrations through Q.",
+   "old_key": "D",
+   "note": "Stem was cut off (missing the reaction and the concentrations) and options B and C were swapped in order; restored from the photo."
+  },
+  {
+   "id": 714,
+   "old_stem_md5": "d6141ab46968dda80bafae227774f050",
+   "action": "update",
+   "stem": "Four resistors are connected to a voltage source as shown in the figure below. Which one of the following is correct about the circuit?",
+   "options": [
+    "\\(R_1\\) is connected in series with the effective combination of \\(R_3\\) and \\(R_4\\).",
+    "\\(R_2\\) is connected in parallel with the effective combination of \\(R_3\\) and \\(R_4\\).",
+    "\\(R_2\\) is connected in parallel with \\(R_3\\).",
+    "\\(R_1\\) is connected in parallel with \\(R_2\\)."
+   ],
+   "answer": "A",
+   "explanation": "In the figure, R1 and R2 sit one after the other in the top wire, so the same current passes through both. That current then reaches R3 and R4, which are side by side between the same two junctions, so they form a parallel pair. R1 is therefore in series with the R3-R4 combination. R2 is also in series with that combination, not parallel to it, and R1 and R2 share one path, so they are not parallel.",
+   "old_key": "B",
+   "note": "Stored text matches the printed question; the circuit figure (R1 and R2 in the top wire, R3 and R4 as two parallel vertical branches) is needed and cannot be written as text."
+  },
+  {
+   "id": 746,
+   "old_stem_md5": "89fb99554c49348ce4d6a724844051a9",
+   "action": "update",
+   "stem": "Consider a circuit containing diode and load resistor (\\(R_L\\)) are connected to an AC voltage source as shown in the figure below. If initially, polarity of 'a' is positive while 'b' is negative,",
+   "options": [
+    "During the first half-cycle, the diode is forward biased and voltage is developed across the load resistor.",
+    "During the second half-cycle, the diode is reverse biased and no current flow in the load resistor.",
+    "During the second half-cycle, the diode is forward biased and current flows in the load resistor.",
+    "During the first half-cycle, the diode is reverse biased and voltage is developed across the load resistor."
+   ],
+   "answer": "C",
+   "explanation": "With a positive, current would have to leave a, pass down through the load resistor and then enter the diode from its cathode (bar) side, so the diode blocks it. In the first half-cycle the diode is therefore reverse biased and no voltage appears across the load. When the polarity flips in the second half-cycle, b is positive and current enters the diode at its anode side, so the diode is forward biased and current flows through the load resistor.",
+   "old_key": "A",
+   "note": "Stored text matches the print apart from small wording differences (stored text had 'voltage source' wording in the stem and 'is developed' omitted in options A and D); figure shows a, source, diode with arrow pointing right on the bottom wire, and RL on the right."
+  },
+  {
+   "id": 931,
+   "old_stem_md5": "61b8f22b9c092a98cdda5d9aca572e26",
+   "action": "update",
+   "stem": "Which one of the following graphs represents the function \\(f(x) = (x-1)^2 - 1\\)?  (Each option is a graph of an upward-opening parabola.)",
+   "options": [
+    "Graph: parabola opening upward with vertex near (-1, 1), crossing the y-axis above 1 and not touching the x-axis",
+    "Graph: parabola opening upward with vertex (1, -1), crossing the x-axis at 0 and 2 and passing through the origin",
+    "Graph: parabola opening upward with vertex (1, 1), crossing the y-axis at 2 and not touching the x-axis",
+    "Graph: parabola opening upward with vertex (-1, -1), crossing the x-axis at -2 and 0"
+   ],
+   "answer": "B",
+   "explanation": "Writing f(x) = (x - 1)^2 - 1 shows a parabola opening upward with vertex (1, -1). Setting f(x) = 0 gives x = 0 or x = 2, so it crosses the x-axis at 0 and 2 and passes through the origin. Only graph B has this vertex and these intercepts; the others have vertices at (-1, 1), (1, 1) or (-1, -1).",
+   "old_key": "A",
+   "note": "Stored options A and B were described identically; the printed graphs differ: A has vertex near (-1, 1), B vertex (1, -1), C vertex (1, 1), D vertex (-1, -1). Figures cannot be written as text."
+  },
+  {
+   "id": 1380,
+   "old_stem_md5": "94d28cef5e594b87c5f4fef2512ba839",
+   "action": "update",
+   "stem": "For what value(s) of k, does the system of linear equations \\(\\begin{cases} 2x + 3y = 1 \\\\ kx + 6y = -3 \\end{cases}\\) have a unique solution?",
+   "options": [
+    "\\(k = -4\\)",
+    "\\(k \\neq 4\\)",
+    "\\(k = 4\\)",
+    "\\(k \\neq -4\\)"
+   ],
+   "answer": "B",
+   "section": "Section Two: Quantitative Reasoning (Questions 36 - 60)",
+   "explanation": "The system has a unique solution when the coefficient ratios differ: 2/k is not equal to 3/6, that is 12 is not equal to 3k. This gives k is not equal to 4. When k = 4 the second equation is twice the first on the left but its right side is -3 rather than 2, so there is no solution at all, and k = -4 does not matter.",
+   "old_key": "C",
+   "note": "Option B was stored as 'k = 4' (duplicate of C); the photo prints B as k not equal to 4."
+  },
+  {
+   "id": 1945,
+   "old_stem_md5": "42d67c3333305bd74767bd496bf987b7",
+   "action": "update",
+   "stem": "Which one of the following is the diagrammatic representation of \\(^{35}_{17}\\)Cl?",
+   "options": [
+    "Bohr diagram with nucleus 17p 18n and electrons 2, 8, 8",
+    "Bohr diagram with nucleus 17p 18n and electrons 2, 8, 7",
+    "Bohr diagram with nucleus 17p 18n and electrons 3, 7, 8",
+    "Bohr diagram with nucleus 17p 18n and electrons 2, 7, 8"
+   ],
+   "answer": "B",
+   "explanation": "A neutral chlorine atom has 17 protons, 18 neutrons (35 - 17) and 17 electrons. The electrons fill the shells as 2, 8, 7. The diagram with 2, 8, 7 is the only one that matches, since the others have 18 electrons or put electrons in the wrong shells.",
+   "old_key": "C",
+   "note": "Options are diagrams stored as blank text; I counted the electrons per shell in each diagram (A 2-8-8, B 2-8-7, C 3-7-8, D 2-7-8); the drawings cannot be written as text."
+  },
+  {
+   "id": 2205,
+   "old_stem_md5": "a01f06cd2f3b1df96f2f02abd252733e",
+   "action": "update",
+   "stem": "What makes the regions of Africa similar from the socio-economic and geopolitical points of view?",
+   "options": [
+    "They depend mainly on mechanized agriculture.",
+    "Each region has direct access to the sea.",
+    "In each region, about two-thirds of the population lives in urban areas.",
+    "There is a strong political integration among the regions."
+   ],
+   "answer": "D",
+   "explanation": "The regions of Africa are alike in having regional economic and political groupings under the African Union that aim at integration. They do not rely mainly on mechanized farming, many are landlocked, and most have well under two-thirds of people in urban areas.",
+   "old_key": "B",
+   "note": "Stored text matches the photo; D is the least inaccurate option."
+  },
+  {
+   "id": 2245,
+   "old_stem_md5": "1b18af66d4b1a3dd569072a0be5c49ba",
+   "action": "update",
+   "stem": "Globalization contributes to the economic development of developing countries mainly through",
+   "options": [
+    "providing loan.",
+    "creating high tax rates.",
+    "extracting raw materials.",
+    "investing on poverty reduction."
+   ],
+   "answer": "A",
+   "explanation": "Globalization links developing countries to world finance, so loans and credit from foreign lenders and international institutions help them pay for development. High tax rates and extracting raw materials do not promote development, and 'investing on poverty reduction' is not a main channel of globalization itself.",
+   "old_key": "D",
+   "note": "Stored text matches the photo; answer is a judgment between A and D."
+  },
+  {
+   "id": 2433,
+   "old_stem_md5": "effdd0ea707c8d4ac0928d6ef97d91ab",
+   "action": "update",
+   "stem": "Which of the following was a consequence of the wars between the Christian State and Adal under Imam Ahmed al-Ghazi?",
+   "options": [
+    "The decline of the importance of trade routes leading to Zeila.",
+    "The partition of the Red Sea between the Portuguese and Ottomans.",
+    "The end of ruling the Christian state from permanent seat in Shewa.",
+    "The adoption of agriculture by many pastoralists in eastern Ethiopia."
+   ],
+   "answer": "C",
+   "explanation": "The wars with Imam Ahmed al-Ghazi ruined the Shewan heartland of the Christian state, so its rulers could no longer govern from a fixed seat there and moved northwards. The wars did not partition the Red Sea, and pastoralists did not take up farming as a result.",
+   "old_key": "A",
+   "note": "Text matches the photo; A (decline of Zeila routes) is the main competing option."
+  },
+  {
+   "id": 2454,
+   "old_stem_md5": "e75ad93875380006d0d5407e6fca9eeb",
+   "action": "update",
+   "stem": "What was the significance of the battle of Sagele of 1916 in Ethiopian politics?",
+   "options": [
+    "It ended the political influence of Wallo in national politics.",
+    "It led to the victory of the progressive groups in court politics.",
+    "It marked the end of the influence of the tripartite powers in Ethiopia.",
+    "It marked a shift of power from Shewa to Wallo."
+   ],
+   "answer": "A",
+   "explanation": "At Sagale in 1916 the Shewan nobles defeated Negus Mikael of Wallo, the father of Lij Iyasu. This ended Wallo's influence in national politics and brought Ras Teferi and Empress Zewditu to power. Power shifted towards Shewa, not Wallo, so D is wrong.",
+   "old_key": "B",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 2554,
+   "old_stem_md5": "555db0a6b11c64434cfd2c171128f7d0",
+   "action": "update",
+   "stem": "You: There is a job vacancy announced in our office. Do you want to apply?\nA jobless friend: ______?",
+   "options": [
+    "Is that going to be a good job",
+    "For the position of what",
+    "How much is the salary",
+    "When is the deadline"
+   ],
+   "answer": "D",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other. Choose the alternative most appropriate to complete the dialogue.",
+   "explanation": "The jobless friend has just been told about a vacancy and is asked whether he wants to apply. A practical question about when applications close fits best. The other options are either unnatural or ask about the job rather than about applying.",
+   "old_key": "B",
+   "note": "Stem lacked the second speaker's line with the blank; added it. Several replies are plausible (salary, deadline), so the answer is uncertain."
+  },
+  {
+   "id": 2572,
+   "old_stem_md5": "47fb3f960832069c4b87dd5fcc0308fa",
+   "action": "update",
+   "stem": "Supervisor: ______? There are errors of all kind in your essay.\nStudent: Sorry, I'll proofread it before I hand it in.",
+   "options": [
+    "Could you tell me about your writing",
+    "Are there errors of any kind in your essay",
+    "Do you care about your writing",
+    "Am I going to hate your writing"
+   ],
+   "answer": "C",
+   "section": "Directions: Items 19 - 44 are presented in the form of dialogue. The part said by one of the speakers is given and a blank space is left for the other.",
+   "explanation": "The supervisor says the essay has errors of all kinds, so the missing question must be about whether the student takes care over his writing. 'Do you care about your writing?' fits. Option B repeats the next sentence, and the others do not follow.",
+   "old_key": "B",
+   "note": "Stem lacked the Student's reply line printed after the supervisor's words."
+  },
+  {
+   "id": 2579,
+   "old_stem_md5": "1b75b64a70b93bf2ea28a7345d8dd8ef",
+   "action": "update",
+   "stem": "Which of the statements below is true about cleaner-burning fuels?",
+   "options": [
+    "They make many paper packaging unrecyclable",
+    "They affect the growth of trees and plants",
+    "They reduce the amount of sulfur dioxide produced.",
+    "They pollute the landfills."
+   ],
+   "answer": "C",
+   "explanation": "Paragraph 1 says paper companies reduced sulfur dioxide by switching to cleaner-burning fuels. Option C restates this. The other options are about packaging, acid rain effects and landfills, which are not stated as effects of the fuels.",
+   "old_key": "B",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 2652,
+   "old_stem_md5": "c286435c74289bc3658ab5c2de71d735",
+   "action": "update",
+   "stem": "I don't have a car, \\_\\_\\_\\_\\_\\_, I don't even have a driving license.",
+   "options": [
+    "Furthermore",
+    "Incidentally",
+    "By the way",
+    "Therefore"
+   ],
+   "answer": "A",
+   "explanation": "'Furthermore' adds a further point of the same kind: no car, and in addition no driving licence. 'Therefore' gives a result, and 'incidentally' and 'by the way' introduce an unrelated remark.",
+   "old_key": "C",
+   "note": "Stored text matches the photo."
+  },
+  {
+   "id": 3001,
+   "old_stem_md5": "411a2b0de321a6d733c193942b3ff684",
+   "action": "update",
+   "stem": "If you travel from Ethiopia to Botswana in January, what type of climatic condition would you experience?",
+   "options": [
+    "Spring rainfall",
+    "Summer rainfall",
+    "Autumn rainfall",
+    "Dry winter season"
+   ],
+   "answer": "B",
+   "explanation": "Botswana lies in the southern hemisphere, where January is mid-summer. Its rain falls in the summer months, so a traveller there in January meets summer rainfall.",
+   "old_key": "D",
+   "note": "Text matches the photo."
+  },
+  {
+   "id": 5836,
+   "old_stem_md5": "07e7e14b6ed191d71630dcb74f29d46b",
+   "action": "update",
+   "stem": "A biology teacher provided common names of three organisms; human being, dog and housefly to his students to write the correct scientific names of each organism. In which of the following ways should the students write the correct scientific names, respectively?",
+   "options": [
+    "*Homo Sapiens, Canis Familiaris and Musca Domestica*",
+    "*Homo sapiens, Canis familiaris* and *Musca domestica*",
+    "homo sapiens, canis familiaris and musca domestica",
+    "Homo Sapiens, Canis Familiaris and Musca Domestica"
+   ],
+   "answer": "B",
+   "explanation": "In binomial nomenclature the genus name starts with a capital letter, the species name is entirely lower case, and the whole name is written in italics (or underlined when handwritten). Only option B has this form. The other options capitalise the species names, use lower case for genus names, or are not italic.",
+   "old_key": "D",
+   "note": "The options differ only in italics and capital letters, which plain text loses; italics are shown with asterisks. Option A is printed in italics with capitals, B in italics with correct case, C upright lower case, D upright with capitals (option C is printed upright in lower case)."
+  },
+  {
+   "id": 6179,
+   "old_stem_md5": "b02d9050f8f044c01242e39787b719f3",
+   "action": "update",
+   "stem": "Which of the following is the simplified form of the expression \\( \\frac{81^{1/5}}{27^{3/5}} \\)?",
+   "options": [
+    "3",
+    "\\( \\sqrt[5]{9} \\)",
+    "\\( \\sqrt[5]{3} \\)",
+    "\\( \\frac{1}{3} \\)"
+   ],
+   "answer": "D",
+   "explanation": "Write both numbers as powers of 3: \\( 81^{1/5} = 3^{4/5} \\) and \\( 27^{3/5} = 3^{9/5} \\). Dividing gives \\( 3^{4/5 - 9/5} = 3^{-1} = \\frac{1}{3} \\). The fifth roots in B and C come from not subtracting the exponents correctly.",
+   "old_key": "C",
+   "note": "Photo (blurry) shows exponents 1/5 and 3/5 and fifth roots in options B and C; stored text had 1/3, 2/3 and cube roots. Exponent digits are small, so confidence is medium."
+  },
+  {
+   "id": 6209,
+   "old_stem_md5": "9d9bf3dccbfd6dbd3fdc27b51436c48b",
+   "action": "update",
+   "stem": "Consider the following data: 13, 16, 19, 19, 19, 19, 24, 27\nWhat is the mean deviation about the mode?",
+   "options": [
+    "4",
+    "2.75",
+    "3.75",
+    "3"
+   ],
+   "answer": "B",
+   "explanation": "The mode is 19 (it appears four times). The absolute deviations from 19 are 6, 3, 0, 0, 0, 0, 5 and 8, which add up to 22. Dividing by the 8 data values gives 22/8 = 2.75.",
+   "old_key": "D",
+   "note": "Stored data had only three 19s; the photo shows four 19s (13, 16, 19, 19, 19, 19, 24, 27)."
+  },
+  {
+   "id": 6247,
+   "old_stem_md5": "b29ba10607784b2ed8549aa29611c094",
+   "action": "update",
+   "stem": "Let \\( M = \\begin{pmatrix} \\frac{1}{2} & -\\frac{1}{2} \\\\ -\\frac{1}{2} & \\frac{1}{2} \\end{pmatrix} \\) and \\( Q = \\begin{pmatrix} 1 & -1 \\\\ -1 & 1 \\end{pmatrix} \\) be given matrices. Which one of the following is true?",
+   "options": [
+    "\\( 2Q = M \\)",
+    "\\( 3M = \\frac{3}{2}Q \\)",
+    "\\( 2M = -Q \\)",
+    "\\( \\frac{1}{2}Q = 2M \\)"
+   ],
+   "answer": "B",
+   "explanation": "Every entry of M is half the matching entry of Q, so \\( M = \\frac{1}{2}Q \\). Then \\( 3M = \\frac{3}{2}Q \\), which is option B. Option A would need M = 2Q, C would need the opposite signs, and D would need Q = 4M.",
+   "old_key": "C",
+   "note": "Stored M had the wrong signs (-1/2, -1/2, -1/2, 1/2); the photo shows M = [[1/2, -1/2], [-1/2, 1/2]]."
+  },
+  {
+   "id": 1600,
+   "old_stem_md5": "e540afd3b45feab27f46fc756abefa22",
+   "action": "printed_issue",
+   "stem": "Assume that:\nAll JUNS are TIFS\nSome UMIS are HUNS\nAll DAES are HUNS\nAll TIFS are DAES\nWhich of the following is correct?",
+   "options": [
+    "All HUNS are HYNS",
+    "All JUNS are HYNS",
+    "All DAES are HUNS",
+    "All JUNS are DAES"
+   ],
+   "section": "Analytical and Logical Reasoning Questions (13-20)",
+   "explanation": "Option C repeats the given statement that all DAES are HUNS, so it is correct. Option D also follows: all JUNS are TIFS and all TIFS are DAES, so all JUNS are DAES. Nothing is said about HYNS, so options A and B cannot be concluded.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "C",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Stored text had bold markup and no line breaks; two options (C and D) are both correct."
+  },
+  {
+   "id": 1634,
+   "old_stem_md5": "4d76a764ce377280457e43667ffb0088",
+   "action": "printed_issue",
+   "stem": "On Chala's long trip, the amount of fuel remaining in the fuel tank of his car (in liters) is modeled by \\(A(t) = 60 - 14t\\), where t is the number of hours since Chala started driving. Which one of the following is NOT true?",
+   "options": [
+    "Chala can drive 14 kilometers per one liter on the average.",
+    "The fuel tank will be empty after 3 hours of drive.",
+    "The amount of fuel is decreasing by 14 liters per hour.",
+    "There was 60 liters of fuel in the fuel tank of the car when Chala started the trip."
+   ],
+   "section": "SECTION TWO: Quantitative Reasoning (Questions 36-60)",
+   "explanation": "The tank is empty when 60 - 14t = 0, which gives t = 60/14, about 4.29 hours, so option B is false. The 14 in the model is liters used per hour, not kilometers per liter, and no distance or speed is given, so option A cannot be concluded either. Options C and D are true.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "B"
+    ]
+   },
+   "old_key": null,
+   "note": "Stored text matches the photo; both A and B are not true so the item has two answers."
+  },
+  {
+   "id": 1857,
+   "old_stem_md5": "077b34c09ea055590f95bbf2a64239d8",
+   "action": "printed_issue",
+   "stem": "Given the following Zn-Cu voltaic cell (figure: anode Zn(s) dipping in a Zn\\(^{2+}\\) solution on the left, cathode Cu(s) dipping in a Cu\\(^{2+}\\) solution on the right, a salt bridge between the beakers and an external wire with electron flow from Zn to Cu), the correct cell notation for the above galvanic cell is",
+   "options": [
+    "Zn(s) / Zn\\(^{2+}\\) (aq) // Cu\\(^{2+}\\) (aq) / Cu(s)",
+    "Cu\\(^{2+}\\) (aq) / Cu(s) // Zn(s) / Zn\\(^{2+}\\) (aq)",
+    "Cu\\(^{2+}\\) (aq) / Cu(s) // Zn(s) / Zn\\(^{2+}\\) (aq)",
+    "Zn(s) / Zn\\(^{2+}\\) (aq) // Cu\\(^{2+}\\) (aq) / Cu(s)"
+   ],
+   "explanation": "Cell notation lists the anode on the left and the cathode on the right, with the salt bridge shown as //. Zn is the anode and Cu is the cathode, so the notation is Zn(s) / Zn2+(aq) // Cu2+(aq) / Cu(s). Options B and C reverse the order and put the cathode first.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Photo shows options A and D are identical (both the correct notation), and B and C are identical to each other; stored text matches; the figure cannot be written as text."
+  },
+  {
+   "id": 1920,
+   "old_stem_md5": "4644ba797f2ff1514de6f20c651c9e98",
+   "action": "printed_issue",
+   "stem": "Consider the following esterification reaction of ethanol with ethanoic acid:\nCH\\(_3\\)CH\\(_2\\)OH (aq) + CH\\(_3\\)COOH (aq) \\(\\rightleftharpoons\\) CH\\(_3\\)COOCH\\(_2\\)CH\\(_3\\) (aq) + H\\(_2\\)O (l)\nA reaction mixture at a certain temperature initially contains only [CH\\(_3\\)CH\\(_2\\)OH] = 0.50 M and [CH\\(_3\\)COOH] = 0.50 M. After the reaction comes to equilibrium, the concentration of [CH\\(_3\\)COOCH\\(_2\\)CH\\(_3\\)] is 0.30 M. What is the value of the equilibrium constant (Kc) of this reaction?",
+   "options": [
+    "0.22",
+    "6.4",
+    "0.11",
+    "3.2"
+   ],
+   "explanation": "At equilibrium 0.30 M of ester has formed, so 0.30 M of each reactant has been used and 0.20 M of each remains. Liquid water is left out of the expression, so Kc = [ester] / ([ethanol][ethanoic acid]) = 0.30 / (0.20 x 0.20) = 7.5. None of the printed options equals this value.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "7.5"
+   },
+   "old_key": null,
+   "note": "Stem was missing the reaction and data; with water (l) excluded Kc = 0.30/(0.20x0.20) = 7.5, which is not among the options (if water were included as 0.30 M, Kc would be 2.25, also not listed)."
+  },
+  {
+   "id": 2242,
+   "old_stem_md5": "5923d19454b104e7c116770f80371eff",
+   "action": "printed_issue",
+   "stem": "Which one of the following is an indicator of social development?",
+   "options": [
+    "Gross Domestic Product",
+    "Per-capita income",
+    "Literacy rate",
+    "Infant mortality rate"
+   ],
+   "explanation": "Literacy rate and infant mortality rate are both measures of social development, because they describe education and health. Gross domestic product and per-capita income measure economic development.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "C",
+     "D"
+    ]
+   },
+   "old_key": "C",
+   "note": "Both C (Literacy rate) and D (Infant mortality rate) are social indicators, so two options are correct."
+  },
+  {
+   "id": 2586,
+   "old_stem_md5": "096a6e61b18c43af1a8f5a9fe91d6b84",
+   "action": "printed_issue",
+   "stem": "Why is paper considered as an environmental problem by paper manufacturers themselves?",
+   "options": [
+    "Much of the paper produced, if not recycled, is dumped into landfill.",
+    "Many paper companies release untreated wastes.",
+    "Much of the paper produced cannot be recycled.",
+    "Much of the paper produced is dumped into landfills."
+   ],
+   "explanation": "Paragraph 2 says the paper industry's product is a growing environmental problem because most of it ends up in landfills. Options A and D both state this, A adding that it applies when the paper is not recycled. Options B and C are wrong, since B is about water pollution and C contradicts the passage that much paper is recyclable.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Options A and D say essentially the same thing, so two options are acceptable; stored text matches the photo."
+  },
+  {
+   "id": 2662,
+   "old_stem_md5": "21d1da8fa6e190c0ae51a04d179207ab",
+   "action": "printed_issue",
+   "stem": "Which one of the following diseases increases the likelihood of contracting HIV?",
+   "options": [
+    "Syphilis",
+    "Chancroid",
+    "Tuberculosis",
+    "Gonorrhoea"
+   ],
+   "explanation": "Sexually transmitted infections that cause sores or inflammation of the genital lining make it easier for HIV to enter the body. Syphilis, chancroid and gonorrhoea all do this. Tuberculosis does not raise the chance of catching HIV, although HIV raises the risk of tuberculosis.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "B",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Stored text matches the photo, but three options (syphilis, chancroid, gonorrhoea) are all sexually transmitted infections that raise HIV risk, so the question has several correct options."
+  },
+  {
+   "id": 2766,
+   "old_stem_md5": "9530af74ecd15ce323af296a8128e989",
+   "action": "printed_issue",
+   "stem": "Which of the following is a correct Lewis structure for diazomethane (CH\\(_2\\)N\\(_2\\))?",
+   "options": [
+    "H2C(+) - N ≡ N(-): with the carbon carrying a positive charge (carbon single-bonded to N, N triple-bonded to terminal N with a negative charge and lone pair)",
+    "H2C = N(+) = N(-): with a lone pair on the terminal N (two double bonds)",
+    "H2C = N: - N: with lone pairs on both nitrogens and no formal charges",
+    "H2C(-) - N(+) ≡ N: with a lone pair on the terminal N"
+   ],
+   "explanation": "Diazomethane is a resonance hybrid of two valid structures: H2C(-)-N(+)#N and H2C=N(+)=N(-). Both have all atoms satisfying the octet rule and formal charges adding to zero. Structure A puts a positive charge on carbon with a mismatched charge on the terminal nitrogen, and structure C leaves nitrogen atoms short of an octet.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "B",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Options are drawings stored as blank text; I described each. B (C=N+=N-) and D (C-,N+#N) are both standard resonance forms of diazomethane, so two options are correct; figure cannot be written as text."
+  },
+  {
+   "id": 2926,
+   "old_stem_md5": "29fe6a0a8cea9273b3784db1d3d1c11e",
+   "action": "printed_issue",
+   "stem": "Let \\(A = \\{0, 2, 4, 6, 8, 9, 10\\}\\) and \\(B = \\{1, 3, 5, 7, 9\\}\\). Which one of the following is true?",
+   "options": [
+    "\\(B - A = B\\)",
+    "\\(A - B = A\\)",
+    "\\(B - A = \\{1, 3, 5, 7\\}\\)",
+    "\\(A - B = \\{0, 2, 4, 6, 8, 10\\}\\)"
+   ],
+   "explanation": "The number 9 is in both sets, so removing A's elements from B leaves {1, 3, 5, 7}, and removing B's elements from A leaves {0, 2, 4, 6, 8, 10}. Options C and D both state these results correctly. Options A and B are false because the shared element 9 is removed.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "C",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Stored text matches the print; both C and D are true."
+  },
+  {
+   "id": 2966,
+   "old_stem_md5": "9fcc10cc39a2a7d243cef720efd25105",
+   "action": "printed_issue",
+   "stem": "A couple own a house that values Birr 2,000,000. The house added Birr 10,000 in the first year, Birr 10,400 in the second year, Birr 10,800 in the third year and so on. What is the value of the house at the end of 6 years?",
+   "options": [
+    "Birr 2,012,000",
+    "Birr 2,054,000",
+    "Birr 2,060,000",
+    "Birr 2,064,000"
+   ],
+   "explanation": "The yearly additions 10,000, 10,400, 10,800, ... form an arithmetic sequence with common difference 400. Over 6 years they add 6/2 x (2 x 10,000 + 5 x 400) = 66,000. The value is 2,000,000 + 66,000 = 2,066,000, which is not among the options.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Birr 2,066,000"
+   },
+   "old_key": null,
+   "note": "Stored text matches the print; the correct value 2,066,000 is not offered."
+  },
+  {
+   "id": 3083,
+   "old_stem_md5": "e4aec2ab4676b47279769d2530a5ddcd",
+   "action": "printed_issue",
+   "stem": "What does the age dependency ratio of 43% imply?",
+   "options": [
+    "It refers to 100 persons who are dependent on every 43 economically active persons.",
+    "It shows 57% of the total population is dependent on 43% of the labor force.",
+    "It implies that 43% of the total population is economically active.",
+    "It means 43% of the total population depends on economically active labor force."
+   ],
+   "section": "QUESTIONS 91-94 ARE BASED ON THE DEMOGRAPHIC DATA OF A HYPOTHETICAL REGION GIVEN IN THE TABLE BELOW. THESE QUESTIONS SHOULD BE DONE ONLY BY NON-BLIND CANDIDATES.",
+   "explanation": "An age dependency ratio of 43% means there are 43 dependents (children and old people) for every 100 people of working age. Option A reverses this, B and C use wrong percentages, and D says 43% of the whole population is dependent, which is not what the ratio measures.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "There are 43 dependents for every 100 economically active people"
+   },
+   "old_key": null,
+   "note": "Text matches the photo; no option states the ratio correctly (D is the nearest but treats 43% as a share of the total population)."
+  },
+  {
+   "id": 3222,
+   "old_stem_md5": "ec8484aeff535236207c35a986bff51b",
+   "action": "printed_issue",
+   "stem": "What is the equation of the hyperbola with foci \\(F_1 = (-2, 1)\\), \\(F_2 = (8, 1)\\) and the length of the conjugate axis is 8 units?",
+   "options": [
+    "\\(\\frac{(x-3)^2}{25} - \\frac{(y-1)^2}{15} = 1\\)",
+    "\\(\\frac{(x-5)^2}{9} - \\frac{(y-1)^2}{16} = 1\\)",
+    "\\(\\frac{(x-3)^2}{16} - \\frac{(y-1)^2}{25} = 1\\)",
+    "\\(\\frac{(y+1)^2}{16} - \\frac{(x-3)^2}{9} = 1\\)"
+   ],
+   "explanation": "The centre is the midpoint of the foci, (3, 1), and c = 5 is half the distance between the foci. The conjugate axis has length 2b = 8, so b = 4 and a^2 = c^2 - b^2 = 25 - 16 = 9. The equation is (x-3)^2/9 - (y-1)^2/16 = 1, which is not among the options.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "\\(\\frac{(x-3)^2}{9} - \\frac{(y-1)^2}{16} = 1\\)"
+   },
+   "old_key": "B",
+   "note": "Stored text matches the print; none of the four options equals the correct equation."
+  },
+  {
+   "id": 3243,
+   "old_stem_md5": "a1e8cc69227d890d4ef52a0202928ac3",
+   "action": "printed_issue",
+   "stem": "If the \\(6^{\\text{th}}\\) and the \\(11^{\\text{th}}\\) term of an arithmetic sequence are 35 and 75 respectively, then what is the sum of the first 31 terms of the sequence?",
+   "options": [
+    "846",
+    "2635",
+    "724",
+    "2145"
+   ],
+   "explanation": "The 11th term minus the 6th term equals 5d = 40, so the common difference is d = 8 and the first term is 35 - 5 x 8 = -5. The 31st term is -5 + 30 x 8 = 235. The sum is 31 x (-5 + 235) / 2 = 3565, which is not among the options.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "3565"
+   },
+   "old_key": null,
+   "note": "Stored text matches the print; the correct sum 3565 is not offered."
+  },
+  {
+   "id": 3262,
+   "old_stem_md5": "80f78ee61dfdbd5b572fafb6c3c3aeb5",
+   "action": "printed_issue",
+   "stem": "Which of the following argument is valid?",
+   "options": [
+    "\\(p \\Rightarrow q,\\ \\neg r \\land q \\vdash p \\lor r\\)",
+    "\\(p \\Rightarrow q,\\ q,\\ r \\Rightarrow p \\vdash r\\)",
+    "\\(p,\\ p \\Rightarrow q,\\ r \\lor \\neg q \\vdash p \\land \\neg r\\)",
+    "\\(p \\lor q,\\ p \\Rightarrow q \\vdash \\neg q\\)"
+   ],
+   "explanation": "An argument is valid only if the conclusion is true whenever all premises are true. In A, take q true, r false, p false. In B, take q true, p false, r false. In C, the premises force q true and so r true, which makes the conclusion false. In D, take p false, q true. Each case makes all premises true and the conclusion false, so no argument is valid.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "None of the arguments is valid"
+   },
+   "old_key": "C",
+   "note": "Stored text matches the print; a truth-table check shows all four arguments are invalid."
+  },
+  {
+   "id": 3277,
+   "old_stem_md5": "d3580927c0c73cc49acb47ecc673db14",
+   "action": "printed_issue",
+   "stem": "If p: \"the rainy season is very good this year\" and q: \"rivers are rising\", then the statement \"It is not true that neither the rainy season is very good this year nor rivers are rising\" denoted by",
+   "options": [
+    "\\((\\neg p \\Rightarrow \\neg q) \\lor \\neg q\\)",
+    "\\((p \\Rightarrow q) \\lor (\\neg p \\Rightarrow \\neg q)\\)",
+    "\\(\\neg p \\land \\neg q\\)",
+    "\\(\\neg(\\neg p \\lor \\neg q)\\)"
+   ],
+   "explanation": "\"Neither p nor q\" is \\(\\neg p \\land \\neg q\\), so \"it is not true that neither p nor q\" is \\(\\neg(\\neg p \\land \\neg q)\\), which equals \\(p \\lor q\\). Option C is the statement without the outer negation, and option D is equivalent to \\(p \\land q\\). Options A and B reduce to \\(p \\lor \\neg q\\) and a statement that is always true, so none matches.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "\\(p \\lor q\\), that is \\(\\neg(\\neg p \\land \\neg q)\\)"
+   },
+   "old_key": null,
+   "note": "Option A was stored as '(~p => q) v ~q' but the print reads '(not p => not q) or not q'; the printed option D uses 'or' inside the negation, so it equals p and q and no option equals p or q (D is likely a misprint of 'and')."
+  },
+  {
+   "id": 4225,
+   "old_stem_md5": "405008d84e3a0c171f06d4059852206e",
+   "action": "printed_issue",
+   "stem": "Consider the following reaction: What will be the main product of the reaction above?\nC\\(_6\\)H\\(_5\\)–CH(CH\\(_3\\))–CH\\(_2\\)CH\\(_3\\) (printed as a benzene ring on a carbon bearing CH\\(_3\\) and CH\\(_2\\)CH, the last group cut off) + KMnO\\(_4\\), H\\(_2\\)O, heat",
+   "options": [
+    "Benzene ring on a carbon bonded to OH, CH\\(_3\\) and CH\\(_2\\)CH\\(_3\\) (tertiary alcohol)",
+    "Benzene ring on a carbon bonded to OH, CH\\(_3\\) and CH\\(_2\\)CH\\(_3\\) (tertiary alcohol, identical to A)",
+    "Benzene ring on a C=O group bonded to CH\\(_2\\)CH\\(_3\\) (propiophenone)",
+    "Benzene ring on a carbon double-bonded to CHCH\\(_3\\) and single-bonded to CH\\(_3\\) (alkene)"
+   ],
+   "explanation": "Hot potassium permanganate oxidises any alkyl side chain that has a hydrogen on the carbon next to the benzene ring, cutting the chain and leaving a carboxylic acid group on the ring. The side chain here is sec-butyl, so the product is benzoic acid. None of the printed options shows it; options A and B are identical tertiary alcohols, C is a ketone, and D is an alkene.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Benzoic acid, C6H5COOH"
+   },
+   "old_key": null,
+   "note": "Options A and B really are identical on the page and no option is benzoic acid; the printed reactant side chain reads 'CH2CH' (probably CH2CH3), so the reactant was written as sec-butylbenzene."
+  },
+  {
+   "id": 4548,
+   "old_stem_md5": "68abd571332b76b0182e095e42a6ce2d",
+   "action": "printed_issue",
+   "stem": "A wave traveling from a medium of index of refraction n\\(_1\\) toward a medium of index of refraction n\\(_2\\) undergoes partly transmission and partly reflection. If n\\(_2\\) is greater than n\\(_1\\) which one of the following statements is not correct?",
+   "options": [
+    "The speed of the wave in the medium with reflective index n\\(_1\\) is smaller than with n\\(_2\\)",
+    "The incident and the reflected waves are in phase.",
+    "The angle of reflection is the same as the angle of incidence.",
+    "The reflection angle is less than the incidence angle."
+   ],
+   "explanation": "Only the statement that the angle of reflection equals the angle of incidence is true (law of reflection). The speed of light in a medium is c/n, so the speed is larger in n1, which is the lower index, so option A is false. When n2 is greater than n1 the reflected wave is flipped (shifted by 180 degrees), so option B is false. The two angles are equal, not less, so D is false.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "B",
+     "D"
+    ]
+   },
+   "old_key": null,
+   "note": "Text matches the photo; three options (A, B and D) are incorrect statements, so the question has several correct answers to 'not correct'."
+  },
+  {
+   "id": 5848,
+   "old_stem_md5": "5bbbba0e4f98a1efecb6bd9d93265662",
+   "action": "printed_issue",
+   "stem": "A grade 11 student observed and identified some animals group having closed circulatory system, centralized nervous system with brain and sensory organs. Based on their identification select one of the following animals that can belong to this group?",
+   "options": [
+    "Snails",
+    "Earthworm",
+    "Squid",
+    "Snake"
+   ],
+   "explanation": "Snails have an open circulatory system, so A is excluded. Squid (a cephalopod mollusc) have a closed circulatory system and a well developed brain with large eyes. Earthworms also have a closed circulation and a simple brain, and a snake, as a vertebrate, has a closed circulation and a brain with sense organs. So B, C and D all fit the description.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "B",
+     "C",
+     "D"
+    ]
+   },
+   "old_key": "C",
+   "note": "Stored text matches the print. The description fits three of the four animals; the most likely intended answer is squid (C)."
+  },
+  {
+   "id": 5947,
+   "old_stem_md5": "3be7e33dca0d9ce214a1c6f2f29d4357",
+   "action": "printed_issue",
+   "stem": "This item is based on the following diagrams of different cells.\nDiagram 1: a sheet of tightly packed cells\nDiagram 2: a cell with a head and long tail\nDiagram 3: a branched cell with a long fibre\nDiagram 4: parallel striped fibres\nFrom the above diagrams, which numbers show epithelial, nerve, muscle and sperm cells, respectively?",
+   "options": [
+    "1, 3, 4, 2",
+    "4, 1, 3, 2",
+    "1, 3, 4, 2",
+    "3, 1, 4, 2"
+   ],
+   "explanation": "Diagram 1 is a sheet of tightly packed epithelial cells, diagram 3 is a nerve cell with branches and a long axon, diagram 4 is striped muscle fibre, and diagram 2 is a sperm cell with a tail. The order epithelial, nerve, muscle, sperm is therefore 1, 3, 4, 2.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "C"
+    ]
+   },
+   "old_key": "A",
+   "note": "Options A and C are both printed '1, 3, 4, 2'. The figure (four cell diagrams) cannot be written as text; short descriptions were added in the stem."
+  },
+  {
+   "id": 6041,
+   "old_stem_md5": "ad49e94b8b71188de3a629402ec837e7",
+   "action": "printed_issue",
+   "stem": "Which of the following is NOT a structural isomer of n-hexane?",
+   "options": [
+    "CH\\(_3\\)–CH(CH\\(_3\\))–CH(CH\\(_3\\))–CH\\(_3\\)",
+    "CH\\(_3\\)–CH\\(_2\\)–CH\\(_2\\)–CH(CH\\(_3\\))–CH\\(_3\\)",
+    "CH\\(_3\\)–CH\\(_2\\)–CH\\(_2\\)–CH\\(_2\\)–CH\\(_3\\)",
+    "CH\\(_3\\)–CH\\(_2\\)–CH\\(_2\\)–CH\\(_2\\)–CH\\(_2\\)–CH\\(_3\\)"
+   ],
+   "explanation": "Structural isomers of hexane must have the formula C6H14 with a different carbon skeleton. Option A is 2,3-dimethylbutane and option B is 2-methylpentane, both C6H14 isomers. Option C is pentane (C5H12), which has a different formula, and option D is n-hexane itself, not a different structure, so neither C nor D is an isomer.",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "C",
+     "D"
+    ]
+   },
+   "old_key": "C",
+   "note": "Stored options B and C were wrong; the photo shows C as pentane and D as n-hexane itself, so two options are correct (the paper probably intended C)."
+  },
+  {
+   "id": 3840,
+   "old_stem_md5": "1ec113bdfadd2c125414b9a7cc3de229",
+   "action": "update",
+   "stem": "Which one of the following is the best scientific approach to come to conclusive evidence showing that a given event is caused by a certain factor?",
+   "options": [
+    "Having a strong belief",
+    "Making a good guess",
+    "Making a good guess",
+    "Conducting an experiment"
+   ],
+   "answer": "D",
+   "explanation": "A controlled experiment tests one factor at a time and shows whether it causes the event. A belief or a guess is not evidence. The two identical options are both wrong, so the answer is not affected.",
+   "old_key": "C",
+   "note": "Stored text matches the print; options B and C are printed identically but both are wrong, so D remains the single correct answer.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4455,
+   "old_stem_md5": "9c3f27a1adfe96e5d5fbff83df42ea0d",
+   "action": "update",
+   "stem": "A thin film of oil (n=1.25) is located on a smooth wet floor. When viewed perpendicular to the floor, the film reflects most strongly red light at 640nm and reflects no blue light at 512nm. How thick is the oil film?",
+   "options": [
+    "640nm",
+    "612nm",
+    "548nm",
+    "512nm"
+   ],
+   "answer": "D",
+   "explanation": "Light reflects from the top and the bottom of the film, and both reflections flip the wave (the oil's index 1.25 is above air and below water), so the extra path 2nt decides the result. Strong red reflection needs 2nt to be a whole number of red wavelengths and no blue reflection needs 2nt to be a half-odd number of blue wavelengths. For t = 512 nm, 2nt = 2 x 1.25 x 512 = 1280 nm, which is exactly 2 x 640 nm (red, constructive) and 2.5 x 512 nm (blue, destructive).",
+   "old_key": "A",
+   "note": "Stored stem was cut short and options A to C were missing; the photo gives the full question with red 640 nm and blue 512 nm and options 640, 612, 548, 512 nm.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4501,
+   "old_stem_md5": "18f941f005ba27ab64e4cc19c48ab9ee",
+   "action": "update",
+   "stem": "The half-life of radium 224 is 3.5 days. What fraction of the sample remains undecayed after fourteen days? (if needed use ln2 = -ln(1/2) \\(\\approx\\) 0.693)",
+   "options": [
+    "1/2",
+    "1/4",
+    "1/8",
+    "1/16"
+   ],
+   "answer": "D",
+   "explanation": "Fourteen days is 14 / 3.5 = 4 half-lives. Each half-life halves what is left, so the fraction remaining is (1/2)^4 = 1/16. The options 1/2, 1/4 and 1/8 correspond to only 1, 2 and 3 half-lives.",
+   "old_key": "B",
+   "note": "Options A and B are unreadable symbols on the photo; I wrote 1/2 and 1/4 as the evident values. The print says 'undecided', which I corrected to 'undecayed'.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4705,
+   "old_stem_md5": "d2f488f470ca8a0bcdcd392119d7884d",
+   "action": "update",
+   "stem": "A magnetic field of strength 5 x 10\\(^{-5}\\) T passes through an area of 20 cm\\(^{3}\\) that is an angel of 60° to the magnetic field. What is the magnetic flux?",
+   "options": [
+    "0 Wb",
+    "5 x 10\\(^{-8}\\) Wb",
+    "2.5 x 10\\(^{-8}\\) Wb",
+    "8.7 x 10\\(^{-8}\\) Wb"
+   ],
+   "answer": "D",
+   "explanation": "The area is 20 cm² = 2 x 10⁻³ m² (the paper prints cm³ by mistake). The area makes 60 degrees with the field, so the angle to its normal is 30 degrees, and \\( \\Phi = BA\\sin60^\\circ = (5\\times10^{-5})(2\\times10^{-3})(0.866) = 8.7\\times10^{-8} \\) Wb. Using cos 60 would give 5 x 10⁻⁸ Wb, which is the wrong angle.",
+   "old_key": "B",
+   "note": "Removed the stray replacement marks before options B, C and D; the paper prints the area unit as cm^3 (kept as printed, should be cm^2) and the wording 'angel'.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 5361,
+   "old_stem_md5": "f3dd64c5d802c2c8366d63880c22fb82",
+   "action": "update",
+   "stem": "The first speaker in paragraph 3 says he knows the fish are happy because",
+   "options": [
+    "they are leaping in the water.",
+    "All beings share the same feeling",
+    "he feels happy as he watches them leaping.",
+    "Animals and humans are the same in many ways."
+   ],
+   "answer": "C",
+   "explanation": "In paragraph 3 the first man answers: 'I know the joy of fishes in the river through my own joy, as I walk along the same river.' So he knows they are happy because he feels happy as he watches them. Option A is what he observed, not his reason.",
+   "old_key": "B",
+   "note": "Stored text matches the photo; the passage lines used are in paragraph 3.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 5559,
+   "old_stem_md5": "f0782c6be2a550a496548985d3ec77e7",
+   "action": "update",
+   "stem": "Berhan: how come that you look older than your dad?\nMicky: ______",
+   "options": [
+    "I think my mum is also very young.",
+    "No, I don't look as old as you think.",
+    "Because he died when he was only 35.",
+    "you know he died only two years ago."
+   ],
+   "answer": "C",
+   "explanation": "Micky looks older than her father because he died young. 'Because he died when he was only 35' explains why she now looks older than he did in memory. Option D states when he died but does not explain the age difference.",
+   "old_key": "B",
+   "note": "Stored text matches the photo.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4232,
+   "old_stem_md5": "cd27bc5c14b2f43771bf2fec17b26c5e",
+   "action": "printed_issue",
+   "stem": "The following equilibrium constants were determined at 300\\(^\\circ\\)C.\n2N\\(_2\\)O (g) \\(\\rightleftharpoons\\) N\\(_2\\) (g) + O\\(_2\\) (g), K\\(_c\\) = 4.0 x 10\\(^{18}\\)\nN\\(_2\\) (g) + O\\(_2\\) (g) \\(\\rightleftharpoons\\) 2NO (g), K\\(_c\\) = 4.0 x 10\\(^{-31}\\)\nWhat will be the equilibrium constant at 300\\(^\\circ\\)C for the gaseous reaction of 2N\\(_2\\)O (g) + O\\(_2\\) (g) \\(\\rightleftharpoons\\) 4NO (g)?",
+   "options": [
+    "3.2 x 10\\(^{-12}\\)",
+    "6.4 x 10\\(^{45}\\)",
+    "5.0 x 10\\(^{50}\\)",
+    "1.6 x 10\\(^{-49}\\)"
+   ],
+   "explanation": "Adding the first reaction to twice the second reaction gives the target reaction, so the constants multiply: K = (4.0 x 10^18) x (4.0 x 10^-31)^2. This equals 4.0 x 10^18 x 1.6 x 10^-61 = 6.4 x 10^-43. Doubling a reaction squares its constant, which is the step students most often miss. No printed option equals 6.4 x 10^-43.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "6.4 x 10^-43"
+   },
+   "old_key": "B",
+   "note": "Stored text matches the photo; no option equals the computed 6.4 x 10^-43 (the printed target equation also omits the extra N2 on the left, but the intended route is K1 x K2^2).",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4760,
+   "old_stem_md5": "641c9c6b308ec58998450a46583cbe53",
+   "action": "printed_issue",
+   "stem": "Consider the system\n\\(\\alpha x + y + z = 1\\)\n\\(x + 2y + 4z = 0\\)\n\\(5x + y + z = 0\\)\nIf the determinant of the coefficient matrix is 2, then what is the solution of the system of the equations?",
+   "options": [
+    "\\(\\left(3\\alpha, \\frac{19\\alpha}{2}, \\frac{-11\\alpha}{2}\\right)\\)",
+    "\\(\\left(3, \\frac{19}{2}, \\frac{-11\\alpha}{2}\\right)\\)",
+    "\\(\\left(\\frac{3}{\\alpha}, \\frac{19}{2\\alpha}, \\frac{-11}{2\\alpha}\\right)\\)",
+    "\\(\\left(\\frac{3}{2}, \\frac{19}{2}, \\frac{9}{2}\\right)\\)"
+   ],
+   "explanation": "The determinant of the coefficient matrix is alpha(2 - 4) - 1(1 - 20) + 1(1 - 10) = 10 - 2 alpha, and setting it equal to 2 gives alpha = 4. Subtracting the third equation from the first gives (alpha - 5)x = 1, so x = -1. Then y + z = 5 and 2y + 4z = 1 give z = -9/2 and y = 19/2. The solution is (-1, 19/2, -9/2), which is not among the options.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "\\((-1, \\frac{19}{2}, -\\frac{9}{2})\\)"
+   },
+   "old_key": "C",
+   "note": "Stored text matches the print; computed solution (-1, 19/2, -9/2) is not offered (option D is close but has x = 3/2 and z = 9/2).",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 5004,
+   "old_stem_md5": "a8dc8cfc21224ef9d7ad9a761d94065e",
+   "action": "printed_issue",
+   "stem": "If \\( a \\neq 0 \\), then what is the value of \\( \\lim_{x \\to 0} \\frac{\\sin x \\cos 2x}{x^2 + 3x} \\)?",
+   "options": [
+    "\\( \\frac{1}{a^2} \\)",
+    "\\( \\frac{1}{2a^2} \\)",
+    "\\( \\frac{1}{6a^2} \\)",
+    "0"
+   ],
+   "explanation": "Write the expression as \\( \\frac{\\sin x}{x} \\cdot \\frac{\\cos 2x}{x + 3} \\). As x tends to 0, \\( \\frac{\\sin x}{x} \\to 1 \\) and \\( \\frac{\\cos 2x}{x + 3} \\to \\frac{1}{3} \\), so the limit is \\( \\frac{1}{3} \\). The letter a does not appear in the expression, and no option equals 1/3.",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "1/3"
+   },
+   "old_key": "B",
+   "note": "Stored text matches the photo (needs no figure); the question has a stray 'a' and its options do not contain the correct value 1/3.",
+   "approved_by": "user 2026-12-11"
+  }
+ ],
+ "passages": [
+  {
+   "paper_id": 20,
+   "passage_key": "P2",
+   "title": "Passage II",
+   "text": "If you want transition from being an employee to an employer, the first step is to serve your current employer as you would wish to be served. Most successful employers today have risen through the ranks, relying on their ability to manage and direct others effectively by suppressing the vices of employers. They started with no more opportunities than you have now.\n\nThere are people in your community who could benefit from your skills and vice versa. For example, Mr. John Smith wants to sell his grocery store and start a movie theater, while someone else with a movie theater might want to trade for a grocery store. If you can connect these two individuals, you will serve both and earn a commission in the process.\n\nSource: Hill, N. (2005). The law of success: The 21st century edition (pp. 633-634)",
+   "question_ids": [
+    1421,
+    1422,
+    1423,
+    1424
+   ],
+   "note": "items 15-18 were linked to Passage I; Passage II was never extracted and is transcribed from p05-p06"
+  }
+ ]
+}

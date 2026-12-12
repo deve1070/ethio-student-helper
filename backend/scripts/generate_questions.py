@@ -1,17 +1,29 @@
 """
-Fill the question bank from an ingested textbook. Slow on purpose (model
-calls, rate limits): run it once per book, ideally overnight, then review.
+Fill the question bank from the ingested textbooks. Slow on purpose (model
+calls, rate limits): run it overnight, then look at the results.
 
-    python scripts/generate_questions.py --grade 9 --subject chemistry --limit 10
-    python scripts/generate_questions.py --grade 9 --subject chemistry --unit "Unit 4"
-    python scripts/generate_questions.py --grade 9 --subject biology --status needs_review
+    python scripts/generate_questions.py --dry-run sample.jsonl --grade 9 --subject chemistry --limit 3
+    python scripts/generate_questions.py                              # every unit of every book
+    python scripts/generate_questions.py --grade 12 --subject biology  # one book
+    python scripts/generate_questions.py --subject physics --unit "Unit 4"
 
---limit N        stop after N passages (try 10 first and read the output)
---per-passage K  questions requested per passage (default 3)
+--grade, --subject  only these books (both optional; leave both out for every book)
 --unit TEXT      only units whose name contains TEXT
+--per-unit N     textbook passages used per unit, spread from the unit's start to its end (default 4);
+                 a passage gives up to --per-passage questions, so a unit gets about N x K at most
+--per-passage K  questions requested per passage (default 3)
+--limit N        stop after N passages in total (try 3 with --dry-run first and read the output)
 --status         'active' (served to students) or 'needs_review' (hidden until you approve)
+--dry-run FILE   write the kept questions, with the checker's reasoning, to FILE (one JSON per
+                 line) instead of the database; nothing is saved and nothing is marked done
 --pause SECONDS  wait between passages; the free Groq tier needs about 15 or more
-It remembers finished passages in practice_progress.json, so you can stop and resume.
+
+A question is kept only if a second, different model answers it from the passage alone, without
+seeing the answer key, and picks the same option (practice/generator.py). Each kept question has
+a worked explanation of 3 to 5 sentences and a quote from the book that proves the answer.
+
+It remembers finished passages in practice_progress.json, so you can stop and resume, and a
+second run with a higher --per-unit adds passages to every unit without repeating done ones.
 """
 import argparse
 import hashlib
@@ -72,14 +84,45 @@ def build_passages(rows):
     return passages
 
 
+def spread(items: list, n: int) -> list:
+    """n items evenly spaced from the first to the last (all of them when there are n or fewer)."""
+    if n <= 0:
+        return []
+    if len(items) <= n:
+        return list(items)
+    if n == 1:
+        return [items[len(items) // 2]]
+    return [items[round(i * (len(items) - 1) / (n - 1))] for i in range(n)]
+
+
+def passage_key(p: dict) -> str:
+    return hashlib.sha1("|".join(sorted(p["vector_ids"])).encode()).hexdigest()
+
+
+def plan_passages(passages: list, progress: dict, per_unit: int) -> list:
+    """The passages to run, unit by unit: enough not-yet-done ones, spread across the unit, to bring
+    each unit up to per_unit done passages."""
+    by_unit: dict = defaultdict(list)
+    for p in passages:
+        by_unit[p["unit"]].append(p)
+    out = []
+    for unit_passages in by_unit.values():
+        done = sum(passage_key(p) in progress for p in unit_passages)
+        todo = [p for p in unit_passages if passage_key(p) not in progress]
+        out.extend(spread(todo, per_unit - done))
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--grade", type=int, required=True)
-    ap.add_argument("--subject", required=True)
+    ap.add_argument("--grade", type=int, default=None)
+    ap.add_argument("--subject", default=None)
     ap.add_argument("--unit", default=None)
-    ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--per-unit", type=int, default=4)
     ap.add_argument("--per-passage", type=int, default=3)
+    ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--status", choices=["active", "needs_review"], default="active")
+    ap.add_argument("--dry-run", default=None, metavar="FILE")
     ap.add_argument("--pause", type=float, default=15.0)
     args = ap.parse_args()
 
@@ -96,27 +139,39 @@ def main():
     from retriever.builder import RetrieverBuilder
     from retriever import vectorstore
 
-    subject = args.subject.strip().lower()
     db = SessionLocal()
-    books = db.query(Textbook).filter(Textbook.grade == args.grade, Textbook.subject == subject).all()
+    books = db.query(Textbook)
+    if args.grade is not None:
+        books = books.filter(Textbook.grade == args.grade)
+    if args.subject:
+        books = books.filter(Textbook.subject == args.subject.strip().lower())
+    books = books.order_by(Textbook.subject, Textbook.grade).all()
     if not books:
-        sys.exit(f"No textbook for grade {args.grade}, subject '{subject}'.")
+        sys.exit("No textbook matches --grade/--subject.")
 
     vs = vectorstore.get_vector_store(
         collection_name=constants.TEXTBOOK_COLLECTION_NAME,
         embedding_function=RetrieverBuilder().embeddings,
     )
-    gen_llm = LLMClient(temperature=0.4, max_tokens=2500)
+    gen_llm = LLMClient(temperature=0.4, max_tokens=4000)
     # A genuinely different model than gen_llm for the blind second opinion
     # (practice/generator.py's blind_solve) - the same reasoning this project
     # now applies everywhere an AI checks another AI's answer with no human
     # backstop (see exams/store.py's solve_question_crosschecked).
-    solve_llm = GeminiLLMClient(temperature=0, max_tokens=800)
+    solve_llm = GeminiLLMClient(temperature=0, max_tokens=2000)
 
+    dry = args.dry_run is not None
     progress = json.load(open(PROGRESS_FILE)) if os.path.exists(PROGRESS_FILE) else {}
-    totals, rejected_total, made = Counter(), Counter(), 0
+    rejected_total, made, ran = Counter(), 0, 0
+    kept_by_book = []
+
+    def save_progress():
+        if not dry:
+            json.dump(progress, open(PROGRESS_FILE, "w"))
 
     for book in books:
+        if args.limit is not None and ran >= args.limit:
+            break
         chunks = db.query(Chunk).filter(Chunk.textbook_id == book.id).all()
         by_vid = {c.vector_id: c for c in chunks}
         docs = vs.get_by_ids(list(by_vid))
@@ -125,19 +180,18 @@ def main():
         passages = build_passages(rows)
         if args.unit:
             passages = [p for p in passages if args.unit.lower() in (p["unit"] or "").lower()]
-        print(f"{book.title}: {len(chunks)} chunks -> {len(passages)} usable passages")
+        todo = plan_passages(passages, progress, args.per_unit)
+        units = len({p["unit"] for p in passages})
+        print(f"\n{book.title} (grade {book.grade} {book.subject}): {units} units, "
+              f"{len(passages)} usable passages, {len(todo)} to run")
 
         existing = [dup_key(q.question, q.options, q.answer_index)
                     for q in db.query(QuizQuestion).filter(QuizQuestion.textbook_id == book.id)]
-
-        done_here = 0
-        for p in passages:
-            key = hashlib.sha1("|".join(sorted(p["vector_ids"])).encode()).hexdigest()
-            if key in progress:
-                continue
-            if args.limit is not None and done_here >= args.limit:
+        book_made = 0
+        for p in todo:
+            if args.limit is not None and ran >= args.limit:
                 break
-            done_here += 1
+            ran += 1
             try:
                 rejected_log = []
                 accepted, rejected = generate_for_passage(gen_llm, solve_llm, p["text"], args.per_passage, existing, rejected_log)
@@ -146,16 +200,22 @@ def main():
                         fh.write(json.dumps({**r, "unit": p["unit"], "page": p["page_start"]}, ensure_ascii=False) + "\n")
             except Exception as e:  # model unreachable etc.: stop cleanly, progress is saved
                 print(f"  stopped: {e}")
-                json.dump(progress, open(PROGRESS_FILE, "w"))
+                save_progress()
                 db.close()
                 return
             rejected_total.update(rejected)
             saved = 0
             for q in accepted:
+                where = {"grade": book.grade, "subject": book.subject, "unit_or_chapter": p["unit"],
+                         "section": p["section"], "page_start": p["page_start"], "page_end": p["page_end"]}
+                if dry:
+                    with open(args.dry_run, "a", encoding="utf-8") as fh:
+                        fh.write(json.dumps({**where, **q}, ensure_ascii=False) + "\n")
+                    existing.append(dup_key(q["question"], q["options"], q["answer_index"]))
+                    saved += 1
+                    continue
                 db.add(QuizQuestion(
-                    textbook_id=book.id, grade=book.grade, subject=book.subject,
-                    unit_or_chapter=p["unit"], section=p["section"],
-                    page_start=p["page_start"], page_end=p["page_end"],
+                    textbook_id=book.id, **where,
                     question=q["question"], options=q["options"], answer_index=q["answer_index"],
                     explanation=q["explanation"], supporting_quote=q["supporting_quote"],
                     difficulty=q["difficulty"], status=args.status,
@@ -168,12 +228,17 @@ def main():
                 except IntegrityError:
                     db.rollback()  # same question already in the bank
             made += saved
-            progress[key] = {"unit": p["unit"], "page": p["page_start"], "kept": saved}
-            json.dump(progress, open(PROGRESS_FILE, "w"))
-            print(f"  {done_here:>3}. {str(p['unit'])[:38]:<38} p{p['page_start']}: kept {saved}/{args.per_passage}")
+            book_made += saved
+            progress[passage_key(p)] = {"unit": p["unit"], "page": p["page_start"], "kept": saved}
+            save_progress()
+            print(f"  {ran:>4}. {str(p['unit'])[:38]:<38} p{p['page_start']}: kept {saved}/{args.per_passage}")
             time.sleep(args.pause)
+        kept_by_book.append((book.subject, book.grade, book_made))
 
-    print(f"\nSaved {made} new questions (status={args.status}).")
+    where_to = f"written to {args.dry_run} (nothing saved)" if dry else f"saved (status={args.status})"
+    print(f"\n{made} new questions {where_to}, from {ran} passages.")
+    for subject, grade, n in kept_by_book:
+        print(f"  {subject} grade {grade}: {n}")
     if rejected_total:
         print("Rejected, by reason:")
         for reason, n in rejected_total.most_common():

@@ -1,0 +1,403 @@
+{
+ "date": "2026-12-12",
+ "what": "The national audit findings left after the 2026-12-11 repairs, each checked against its page photo: faults printed that way are marked photo_checked; misreads are repaired; questions whose source website lost images are hidden; three printed keys that do not fit the printed question are held for a decision; English 2007 Q16-22 linked to their passage; six passages renumbered.",
+ "questions": [
+  {
+   "id": 3405,
+   "old_stem_md5": "52e95520b6c3f557e25838f9f26e4bd0",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 3840,
+   "old_stem_md5": "1ec113bdfadd2c125414b9a7cc3de229",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 3925,
+   "old_stem_md5": "7bad2b2ffc79608ef853e7cd1087cda8",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 1829,
+   "old_stem_md5": "5a5d7d4ce2321ebd4d97c1fd1bb96402",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5947,
+   "old_stem_md5": "092ecf067228c52954977568ea56d7c4",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 4076,
+   "old_stem_md5": "c4ede2fcf20aa3b596431e8f41d92d83",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 1857,
+   "old_stem_md5": "350593cd8f66c379c231565606b042d0",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5455,
+   "old_stem_md5": "db16421f1c116de901437070bc3c9f82",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5459,
+   "old_stem_md5": "101775589d8cf3ac0f62aa4dc06e80d4",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5653,
+   "old_stem_md5": "e17231e3a21fa33ec55176be491b71ee",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5699,
+   "old_stem_md5": "2daca9fd95f4c73e8728e91a339bfdaf",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 5817,
+   "old_stem_md5": "b0a8d5788d61b5a07b6f4783fb948f6f",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 4753,
+   "old_stem_md5": "bc37a89f5b2046eb8e5cdd80bc3db095",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 4565,
+   "old_stem_md5": "1036a3e248d26d23a83c14b772a7cf31",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 4618,
+   "old_stem_md5": "74fa23327e506f36241cd34726f2326b",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "printed that way (checked against the page photo)"
+  },
+  {
+   "id": 6132,
+   "old_stem_md5": "ebbd4512b889c343c1220bc06096dfe1",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ],
+   "note": "options A and C are blurred in the photo; key B (47 N, 96 N) is readable and checked: x = 120 cos53 - 25 = 47, y = 120 sin53 = 96"
+  },
+  {
+   "id": 5575,
+   "old_stem_md5": "a0ff52aa45dbea7217fc0535e4fca0a3",
+   "action": "photo_checked",
+   "codes": [
+    "option_holds_stem"
+   ],
+   "note": "the source website prints the end of the stem as option A; key D is still a single answer"
+  },
+  {
+   "id": 4075,
+   "old_stem_md5": "84c7799fafb51c82698baeb8444ed147",
+   "action": "hide",
+   "note": "all four options were broken images on the source website; the question cannot be shown"
+  },
+  {
+   "id": 4811,
+   "old_stem_md5": "cf7cfb61b5db82d53fb697937a3c2b22",
+   "action": "hide",
+   "note": "the function was a broken image on the source website; the question cannot be answered"
+  },
+  {
+   "id": 4119,
+   "old_stem_md5": "346e5d5b11bf71e308d9d31f9a2b76e4",
+   "action": "hide",
+   "note": "the four options are 3-D orbital drawings split across pages 5 and 6; they cannot be shown as text"
+  },
+  {
+   "id": 2809,
+   "old_stem_md5": "c2dfd541e9dbf895af3812d535103ed2",
+   "action": "update",
+   "stem": "Which statement describes the formation of a covalent bond? In covalent bond electrons are",
+   "options": [
+    "shared between non-metallic atoms.",
+    "transferred from non-metallic atoms to metallic atoms.",
+    "shared between metallic atoms.",
+    "transferred from metallic atoms to non-metallic atoms."
+   ],
+   "answer": "A",
+   "note": "the screen cursor hid part of 'bond'"
+  },
+  {
+   "id": 2989,
+   "old_stem_md5": "020b9dec453955d07a5f8c532a73714b",
+   "action": "update",
+   "stem": "What is the area of the region bounded by the line y = x and the parabola y = x\\(^{2}\\) - 2x on the interval [0, 3]?",
+   "options": [
+    "9 square units",
+    "\\(\\frac{9}{2}\\) square units",
+    "3 square units",
+    "2 square units"
+   ],
+   "answer": "B",
+   "note": "9/2 read from the photo; area = integral of 3x - x^2 on [0,3] = 9/2"
+  },
+  {
+   "id": 4895,
+   "old_stem_md5": "0f8450665e5ba0faaca2fabbee8189ee",
+   "action": "update",
+   "stem": "A company manufactures x computer sets per month. The monthly marginal profit (in Birr) is given by: p(x) = 165 - 0.1x, for 0 <= x <= 400 The company is currently manufacturing 10 sets of computer per month, but is planning to increase production. What is the total change in the monthly profit if the monthly production increased to 60 sets?",
+   "options": [
+    "Birr 50",
+    "Birr 1,865",
+    "Birr 8,075",
+    "Birr 18,635"
+   ],
+   "answer": "C",
+   "note": "option B misread; options re-read from page 11; key C = 8,075 = integral of 165 - 0.1x from 10 to 60"
+  },
+  {
+   "id": 33,
+   "old_stem_md5": "fdac62dc239aadd4d3c2c1766bffe1c6",
+   "action": "update",
+   "stem": "Let p(x) and q(x) be polynomials with q(x) ≠ 0. Which one of the following defines a rational expression?",
+   "options": [
+    "√(p(x)/q(x))",
+    "[unreadable in photo]",
+    "p(x)/q(x)",
+    "√(p(x))/q(x)"
+   ],
+   "answer": "C",
+   "note": "option B is too faded to read; the stored B was a copy of C. p(x)/q(x) (C) is the rational expression"
+  },
+  {
+   "id": 4431,
+   "old_stem_md5": "b5cab09dd0dfa67a4c413c4c1ba492dc",
+   "action": "update",
+   "stem": "The coordinate of a particle in meters is given by X(t) = \\(25t - 3t^2\\), where the time t is in seconds. At what value of t will the particle become momentarily at rest?",
+   "options": [
+    "2.78s",
+    "1.67s",
+    "0.6s",
+    "0.36s"
+   ],
+   "answer": "B",
+   "note": "minus sign lost on the source website",
+   "hold": "official key B (1.67 s) does not fit the printed X(t) = 25t - 3t^2 (rest at t = 25/6 = 4.17 s, not an option); it fits 25t - 3t^3"
+  },
+  {
+   "id": 4489,
+   "old_stem_md5": "38b5e66969494c33434c619bf5fbbf81",
+   "action": "update",
+   "stem": "A horizontal pipe of 10cm in diameter has a smooth reduction to a pipe of 5cm in diameter. If the pressure of the water in the larger pipe is 80kPa and the pressure in the smaller pipe is 6kPa, at what rate does the water flow through the smaller pipe?",
+   "options": [
+    "1.63m/s",
+    "6.53m/s",
+    "13.6m/s",
+    "42.67m/s"
+   ],
+   "answer": "C",
+   "note": "pressures were images on the source website; re-read from the photo",
+   "hold": "official key C (13.6 m/s) is not what Bernoulli gives for the printed numbers (v = 12.6 m/s)"
+  },
+  {
+   "id": 4519,
+   "old_stem_md5": "c4baf740405003e9c7d22589a6a6e4ad",
+   "action": "update",
+   "stem": "What is the vector product A x B of two vectors A = 7i + 4j - 8k and B = 3i - 2j + 5k?",
+   "options": [
+    "36i + 11j - 2k",
+    "4i + 59j - 26k",
+    "-4i + 59j + 26k",
+    "-36i - 11j + 2k"
+   ],
+   "answer": "B",
+   "note": "minus signs lost on the source website",
+   "hold": "A x B = 4i - 59j - 26k; the official key B (4i + 59j - 26k) has the j sign wrong, so no option is exactly right"
+  },
+  {
+   "id": 4651,
+   "old_stem_md5": "e59576168a78db2c9396df05dc81c13b",
+   "action": "update",
+   "stem": "A positively charged particle of charge q=3.2 x10\\(^{-19}\\) C is moving parallel to x-axis with speed 1000m/s in a magnetic field of 0.5T parallel to y-axis as shown in the diagram below. What is the magnetic force on the charge?",
+   "options": [
+    "8.0 x 10\\(^{-16}\\) N in -ve z",
+    "3.2 x 10\\(^{-16}\\) N in -ve x",
+    "8.0 x 10\\(^{-17}\\) N in + ve x",
+    "1.6 x 10\\(^{-16}\\) N in + ve Z"
+   ],
+   "answer": "D",
+   "note": "minus signs lost on the source website; key D (+z) is F = qv x B with v along x and B along y"
+  },
+  {
+   "id": 4711,
+   "old_stem_md5": "ca1d0d7eca8db155ecf91763fafc22e8",
+   "action": "update",
+   "stem": "In the circuit shown below, each resistor has a value of 3 \\(\\Omega\\). What is the value of the current through R4?",
+   "options": [
+    "0.75 A",
+    "1.0 A",
+    "0.625 A",
+    "0.125 A"
+   ],
+   "answer": "C",
+   "note": "ohm sign lost on the source website",
+   "hold": "already held: the official key has not been confirmed"
+  },
+  {
+   "id": 3996,
+   "old_stem_md5": "d6951a49e12a4d8c1758a680c753ff0f",
+   "action": "update",
+   "stem": "For the reaction: 2A + B -> C the following experimental results were obtained:\n| Experiment | [A] | [B] | Rate (mol L\\(^{-1}\\) S\\(^{-1}\\)) |\n| 1 | 0.50 | 0.50 | 0.300 |\n| 2 | 0.50 | 0.25 | 0.075 |\n| 3 | 0.25 | 0.25 | 0.075 |\nWhat is the value of the rate constant?",
+   "options": [
+    "0.6 mol L\\(^{-1}\\) S\\(^{-1}\\)",
+    "0.6 L\\(^{-1}\\) S\\(^{-1}\\)",
+    "1.2 L\\(^{-1}\\) S\\(^{-1}\\)",
+    "2.4 mol\\(^{-1}\\) S\\(^{-1}\\)"
+   ],
+   "answer": "C",
+   "note": "table rows were run together"
+  },
+  {
+   "id": 4871,
+   "old_stem_md5": "b750797e5c3da7701a1f1ca4b0c45acd",
+   "action": "printed_issue",
+   "stem": "Which one of the following is necessarily true?",
+   "options": [
+    "if f'(x) = 0 for all x in the interval I, then f(x)= 0 for all x in I.",
+    "if f(x) = x\\(^{2}\\) sin x + 5, then there is c ∈ (0, π) such that f'(c) = 0",
+    "f(x) = e\\(^{x}\\) is increasing on (-∞, ∞)",
+    "f(c) = 0, then f attains its maximum or minimum value at x = c"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "explanation": "Option C is true because the derivative of eˣ is eˣ, which is positive for all x. Option B is also true: f(0) = 5 and f(π) = 5, so by Rolle's theorem some c in (0, π) has f'(c) = 0. Option A is false (a constant need not be 0) and option D is false.",
+   "note": "prime mark lost on the source website; B and C both true, as stored"
+  }
+ ],
+ "passages": [
+  {
+   "paper_id": 72,
+   "passage_key": "P1",
+   "title": "",
+   "text": "(1) In this era of the global community, more and more of us enjoy discussing different philosophies. Presently, there are as many different philosophies as there are cultures. One philosophic-type topic of unending interest is the question of whether or not animals have souls. Of course, most organized religions and philosophies have opinions on this question. One way to maintain your balance when discussing it is to keep an open mind and heart. You never know when a new viewpoint will change your thoughts around. Or at least, listening allows you to understand someone else's perspective.\n\n(2) A different approach to the question of whether or not animals have souls is found in the philosophy of Taoism: a Chinese belief system which includes the concepts of the yin and the yang energies. Taoism holds that embracing the natural flow of these energies, balanced and open to the path of life, creates harmony. Instead of making a definite statement, about the existence of animal souls, the way of Tao would look to the natural world for instruction.\n\n(3) There is story in the writing of Chuang Tzu, a spiritual leader in china, called \"The Joy of Fishes\" which begins with two men walking along a river, where they see fish leaping in the water. One of the men remarks on the happiness of the fish. The other man asks how, since the speaker is not a fish, he can know the fish are happy. The first man answers this way: \" I know the joy of fishes in the river through my own joy, as I walk along the same river\". The concept is that all beings truly share the walk along life's river experiencing the same kinds of joys and sorrows even though they are different beings.\n\n(4) A tale from the city of Edinburgh in Scotland, for example, illuminates this idea. Long ago in the 1850s, a little dog, Bobby by name, devoted himself to guarding the final resting place of his master- this was a grave in Grey friairs Kirk graveyard. This he did for 14 years. The people of the city, likewise, noticed the dog's devotion and felt a connection with the loss and sorrow the dog experienced. They recognized the sorrow that comes to us all.\n\n(5) In the happier days of Bobby's life, he belonged to John Grey a policeman in the city of Edinburgh. Bobby, a Skye terrier, was Jock's steady companion in the city walking up and down the cobbled streets or standing at the policeman's post. Together, they braved the infamous Scottish weather, which was often damp and freezing.",
+   "question_ids": [
+    5360,
+    5361,
+    5362,
+    5363,
+    5364,
+    5365,
+    5366
+   ]
+  }
+ ],
+ "passage_repairs": [
+  {
+   "paper_id": 71,
+   "passage_key": "P1",
+   "old_text_md5": "34b3fc20f2e454868b846dc258068e6c",
+   "text": "(1) If you suffer from shyness, you are not alone, for shyness is a universal phenomenon. According to recent research,\"close to 50 percent of the general population report that they currently experience some degree of shyness in their lives. In addition, close to 80 percent to people report having felt shy, at some point in their lives\". As shyness is so prevalent in the world, it is not surprising that social scientists are learning more about the cause. They have found that shyness in an individual can result from both biological and environmental factors.\n\n(2) Recent research reveals that some individuals are genetically pre disposed to shyness. In other words, some people are born shy. Researchers show signs of shyness: they are quieter and more vigilant. Researchers have identified psychological differences between sociable and shy babies that show up as early as two months. In one study, two-month-olds who were later identified as shy children reacted with signs of stress to stimuli such as moving mobiles and tape recordings of human voices: increased heart rates, jerky movements of arms and legs, and excessive crying. Further evidence of the genetic basis of shyness is the fact that parents and grandparents of non-shy children more often say they were shy as children than parents and grandparents of shy children.\n\n(3) However, environment can, at least in some cases, triumph over biology. A shy child may lose much of his or her shyness. On the other hand, many people who were not shy as children become shy as adults, a fact that points to environmental or experiential causes.\n\n(4) The environmental cause of shyness may be a child's home and family life. Children who grew up with a difficult relationship with parents or a dominating older sibling are likely to be inhibited in social interactions. Another factor is the fact that today's children are growing up in smaller and fewer relatives living nearby. Growing up in single-parents homes or homes in which both parents work full time , children may not have the socializing experience of frequent visits by neighbours and friends. Because of their lack of social skills, they begin to feel socially inhibited, or shy, when they start school.\n\n(5) A second environmental cause of shyness in an individual may be one's culture . In a large study conducted in several nations, 40 percent of participants in the United states rated themselves as shy, compared to 57 percent in Japan and 55 percent in Taiwan. Of the countries participating in the study, the lowest percentage of shyness was found in Israel, where the rate was 31 percent.\n\n(6) Researchers Henderson and Zimbardo say, \"One explanation of the cultural difference between Japanese and Israelis lies in the way each culture deals with attributing credit for success and blame for failure. In Japan, an individual's performance success is credited externally to parents, grandparents, teachers, and others, while failure is entirely blamed on the person. 'Therefore, Japanese learn not to take risks in public and rely instead on group-shared decisions. \"In Israel, the situation is entirely reversed,\" according to Henderson and Zimbardo. \"Failure is extremely attributed parents, teachers, coachs, freinds, and Anti semitism, and other sources while all performance success is credited to the individual's enterprise.\" The consequence is that is realis are free to take since there is nothing to lose by trying.\n\n(7) In addition to family and culture, technology may play a role as well. In the United states, the number of young people who report being shy has risen from 40 percent to 50 percent in recent years. The rising numbers of shy young people may be,\" due in part to the growing dependence on non-human forms of communication, coming about as a result of our huge advance in technology. Watching television, playing video games, and surfing the Web have displaced recreational activities that involve social interaction for many young people. Adults, too, are becoming more isolated as a result of technology. Face-to-face interactions with bank tellers, gas station attendants, and store clerks are no longer necessary because people can use machines to do their banking , fill their gas tanks, and order merchandise. College students take online telecourses. Telecommuters work at home, giving up daily contact with coworkers. Everyone texts, e-mails, and converses anonymously in online chat rooms. As a result, people have less opportunity to socialize in person. Eventually , they increasingly become awkward at it and start avoiding it altogether. Source: writing A Lademic English, 2006] in short, they become shy.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  },
+  {
+   "paper_id": 75,
+   "passage_key": "P1",
+   "old_text_md5": "ae67995890d39e408254e21ec5497b3b",
+   "text": "(1) In 1977, the Food and Agriculture Organization (FAO) and UNESCO jointly published an alarming map of the spread of deserts across the world. Shaded in orange, pink and red were all the areas in danger of desertification. The coloured patches a major part of the developing world outside the rainy equatorial belt. In Latin America they covered north east Brazil, central and northern Mexico and stretched right down the Andes as far as Chili. They ate in to the Horn of Africa and much of the south west of the continent. And without interruption they reached half way round the globe in a broad swath from the Atlantic coast of the Sahara, right across North Africa and the Sahel, through the Middle East and Persia to Pakistan and north Sahara, right across North Africa and the Sahel, through the Middle East and Persia to Pakistan and north west India.\n\n(2) There could be no more graphic expression of the ecological dangers that threaten so much food production, so many livelihoods in the developing countries. The world is losing precious agriculture land at twice the rate that new land is being broken for farming. An area greater than great Britain is disappearing every year. Soil is being exhausted, eroded, and blown away at the rate of two and a half billion tons per year. By the end of the century, the world may have to support one and a half times its present population on only three quarters of its present cultivated area.\n\n(3) In this report on the state of the environment in 1977, United Nations Environment Programme Director, Mostafa Tolba, warned that, if present trends continue, there would by only 0.15 hectares of farm land per person by the year 2000, half the 1975 level. Productivity would have to double merely to allow people to get the same amount of food as today, these are the figures on which he based that cultivation: in 1975 there were 1240 million hectares under cultivation. Over the next 25 years, perhaps another 300 million new hectares may be opened up but over the same period 600 million hectares, half the entire 1975 cultivated area, may be lost of be opened up but over the same period 600 million hectares half the entire 1975 cultivated area may be lost of these, half will probably disappear under the ink - blot spread of cities, which are expanding horizontally twice as fast as the populations are growing and over some of the best agriculture land. The other 300 million will be the toll of soil degradation.\n\n(4) At least half of the total erosion will be in the world's 45 million square kilometres of potentially productive but ecologically precarious dry lands, which stretch through a hundred nations. About 700 million people live in this zone, almost all of them in developing countries, and 18 million live in areas that are currently undergoing rapid desertification.\n\n(5) Everywhere the deserts are advancing. In Sudan, the southern edge of the Sahara moved south by 100 kms between 1958 and 1957. The deserts do not march forward on a solid font, like an army. Patches appear, like those at Aorema in Burkina Faso, around centers of population or watering holes, then spread, link up with others, and finally merge into the desert itself.\n\n(6) The chief agent of what has been called leprosy of the soil is man, the impart of his activates on highly sensitive and delicately balanced ecosystems. The prime factor in the process is population increase. The number of people in the Sahel, for example, is doubling every 25 to 30 years. We can see everywhere the consequences of this among settled farmers: the cutting down of fallow periods, progressive decline in the vegetation cover, increasing erosion. As population goes on growing cultivation is pushed into areas that are entirely unsuitable for agriculture, and there the process progresses even more rapidly.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  },
+  {
+   "paper_id": 17,
+   "passage_key": "P1",
+   "old_text_md5": "73996ea98087a68cb5e41b69f40d3b71",
+   "text": "(1) Imagine yourself working more than 15 hours a day without a break, not a moment's respite, and where you are not entitled to a day off or any leisure time; or just imagine yourself working in an environment where your employer confiscates your identity and privacy; randomly subjects you to sexual harassment; and constantly beats you up. Surely you don't want to end up in such poor and inhumane work conditions, but unfortunately millions of Domestic Workers coming from different parts of the world - Ethiopia, Philippines, Bangladesh, Sri-Lanka, Tanzania, Kenya, etc. - hoping for better future end up in such horrific undignified working conditions. Migrant Domestic Workers (MDWs) and particularly women are being exploited everywhere in the world, in many countries of the Middle East, and especially Lebanon.\n\n(2) Lebanon is a country that steals the spotlight when it comes to mistreating women Migrant Domestic Workers (WMDWs) coming from different African and Asian countries. Human Rights Watch and other Watchdog organizations documented thousands of human rights violations against WMDWs by their employers - they often work for long hours with no breaks; they are not entitled to the average wages; they are often exposed to sexual and verbal abuse, often stripped from their traditions (food, clothes and hair care) and most importantly they are not protected under the Lebanese labor code.\n\n(3) Lebanon's 250,000 migrant domestic workers fall under the abusive \"Kafala\" or Sponsorship system that is the leading cause of the violence against MDWs; this may be true for many other Arab receiving countries. Many reports have argued that Lebanese \"Madams\" reflect their own abusive experiences and frustrations on the vulnerable WMDWs. Yet, it is quite problematic to assert that the violations of these workers' basic rights are inherently embedded in this employee-employer relationship. Indeed, this might lead to the violations being privatized and delegated to the household, ignoring the responsibility of the state in incentivizing violence against WMDWs' and increasing their vulnerabilities. By focusing on this abusive type of relationships, we are ignoring the root cause of the problem - the Kafala System - and how it is incentivizing violence against WMDWs' and further creating a new category of \"exploitable, cheap, flexible and vulnerable workers\".\n\n(4) The Lebanese Labor code written in 1946 remains outdated. It does not acknowledge domestic work whether the worker is Lebanese or non-Lebanese. Thus, the code does not cover the MDWs nor recognize their work to be \"Labor\". As a consequence, they are banned from: forming unions; being covered by social security and health insurance; and having legal protection. Instead, the only legal framework to cover MDWs and supposedly protect them is the \"Kafala\" or the sponsorship system enforced by the Lebanese General Security.\n\n(5) The \"Kafala\" system is an employment system that requires sponsorship from a local citizen for a foreign worker to be residing and working in the country. The sponsor has control over the worker as he/she cannot leave the job, exit the country or change jobs without their sponsor's permission. Unfortunately, this employment system is common across the Middle East countries. In Lebanon, three parties are engaged in this system; the General Security, the recruitment agency and the employer. The contract is usually written by the recruitment agency in Arabic with the employer's approval and accommodating to the General Security standards. Upon arrival, the contract is confiscated by her employer and she is forced to sign a contract in a language that she does not understand.\n\n(6) Many NGOs are working to protect WMDWs' rights in Lebanon in the absence of any governmental efforts to do so, yet, they are being challenged. For instance, \"This is Lebanon\" is a local NGO that is run by WMDWs to document the violence, abuse and inhumane work conditions that they are experiencing on a daily basis. Two months ago, the Lebanese government blocked their Facebook page and closed their website banning them from talking about the inhuman abuses they are facing under national laws. In the absence of legal protection and governmental acknowledgment in Lebanon, these women are struggling to document their experiences, mobilize and raise their voice against the ignorant system.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  },
+  {
+   "paper_id": 16,
+   "passage_key": "P1",
+   "old_text_md5": "90b560c7b633a9dc31379854319cc97c",
+   "text": "(1) The road to success in college is full of obstacles that might interfere with students reaching their goals. Despite these obstacles, students can achieve their dream of earning their degree. They need support from family and friends, strong motivation, and the ability to focus.\n\n(2) To begin with, college students need the support of their families to succeed. If they are lucky, they have families that protect and nurture them. Their family members act as helping hands, and friends who they can depend on emotionally. Students need this support system to help them realize their own capacity even when they doubt themselves. For example, because the work load is too great or the exams are too hard, students may get discouraged. Families can encourage them to persevere. In addition, tuition and books are very expensive; consequently, some students are forced to work. If they receive financial assistance from their families, they can dedicate all their time to their studies.\n\n(3) Students need to keep up the motivation they need to study. Students have many obligations to fulfill, such as completing homework assignments and research projects, studying for exams, and writing term papers. Many students work after school and arrive home late at night. Only dedicated and responsible students will push themselves to finish their work before going to bed. When the options are to go to a party with friends or stay home and work, only determined students will choose to study.\n\n(4) Students also need to focus on realistic academic goals. Many students are not aware of the importance of selecting the right college and major. In fact, a wrong decision may result in a waste of time and money. For example, students may have very high expectations and select a major that presents demands they cannot meet. In some cases, they find themselves on a career path they don't even enjoy. As a result, they may have to change their major or drop out of college when they realize that they cannot keep up their grades. If they are more focused on what they want, the better their chances will be to achieve their goals.\n\n(5) If students are enthusiastic about what they are studying, realistic about their academic goals, and receive support from their families, their college journey will be easier.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  },
+  {
+   "paper_id": 16,
+   "passage_key": "P2",
+   "old_text_md5": "0f98359f4d42c905b4ffbb491fea6b41",
+   "text": "(1) College and high school students often look for shortcuts to make their work easier. To achieve a good grade, students are sometimes tempted to cheat. One of the most frequent ways of cheating is to buy essays from the Internet. This may result in a good grade. However, plagiarism (copying someone else's work and pretending it is yours) is irresponsible from a social and an academic standpoint.\n\n(2) First, plagiarism is socially unacceptable. Students are expected by teachers and their classmates to do their own work. If a student plagiarizes, he or she violates that trust. This may damage the relationship between the student and the teacher, as well as the relationship with classmates.\n\n(3) Plagiarism is also wrong because it is against academic policy. Even though buying essays and presenting them as your own may save time initially, this is against university rules. In fact, universities have ways to prove if students have plagiarized. Instructors can use software that compares a student essay and material on the Internet. This way, instructors can detect if a particular essay was copied. The consequences are very serious.\n\n(4) It is true that many students at colleges have busy schedules and may have trouble completing their assignments on time. Some students may argue that because of their situation, they sometimes have no choice but to buy essays from the Internet. However, this should never be the solution. Instead, students might try to negotiate with their instructor on the deadline. Furthermore, while writing may be a struggle for some students who feel that their writing is not good enough to receive an A, it is crucial that they do their own work. They may go to a writing center for help. Otherwise, if they plagiarize, they will not develop their own writing and critical thinking skills. As a result, they may not be prepared to pass their final exams. In the end, plagiarizing is harmful to a student's own academic success.\n\n(5) I believe that university authorities should discourage plagiarism by making students more aware of the problems it causes. It damages classroom relationships, violates school policies, and prevents students from realizing their own potential. If we don't stop it, many students will lose out on their education.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  },
+  {
+   "paper_id": 15,
+   "passage_key": "P2",
+   "old_text_md5": "ac2c298b1e4b856367b11bf7a426513e",
+   "text": "(1) Social cooperation can provide a number of benefits.\n\n(2) Groups of male frogs sing to attract females, and large groups generally attract more females per male than smaller groups, making it easier for the males to find a mate.\n\n(3) The young can be reared more safely in social groups. Birds in a colony tend to lay their eggs at around the same time, so all the chickens emerge from the egg almost simultaneously. As an individual predator can only consume a finite number of eggs or chicks, each individual is less likely to be eaten.\n\n(4) Groups of adult elephants surround all their young, giving each one much greater protection than its parents alone could provide.\n\n(5) Groups are also more effective in bringing up the young. In some species of apes and monkeys, female 'aunties' help to look after the young which are not their own while learning how to raise their own young in the future. Lion cubs drink the milk not only of their mother but also of other lionesses in the group, and the range of antibodies that different females provide increases their resistance to disease.",
+   "reason": "paragraph numbers (and English 2006 paragraph 6) re-read from the page photo"
+  }
+ ]
+}

@@ -6,10 +6,13 @@ only the ones that survive every check. The language model is passed in
 Flow for one passage:
   1. GENERATE   ask for n questions as JSON, each with a supporting quote
   2. VALIDATE   schema + quote-in-passage + banned patterns + duplicates
-  3. BLIND SOLVE a second call answers each question from the passage ALONE,
-                 without seeing the key or the quote; if it picks a different
-                 option (or says the passage can't answer), the question is
-                 wrong or ambiguous and is dropped
+  3. BLIND SOLVE a second call (a different model) answers each question from the
+                 passage ALONE, without seeing the key, the quote or the
+                 explanation, writing its reasoning before its answer; if it
+                 picks a different option (or says the passage can't answer),
+                 the question is wrong or ambiguous and is dropped. A kept
+                 question carries that reasoning as "check_reasoning", so a
+                 person reviewing a run can read why the checker agreed
   4. SHUFFLE    options are shuffled deterministically
 """
 
@@ -24,6 +27,7 @@ from practice.validate import (
     dup_key,
     is_duplicate,
     normalize,
+    repair_explanation,
     repair_stem,
     shuffle_options,
     snap_quote,
@@ -45,7 +49,11 @@ Write {n} questions. Rules:
 - Ask about definitions, relationships, causes, comparisons and reasoning that the passage states or directly supports. Do NOT ask for calculations.
 - Mix difficulty: "easy" = recall a stated fact, "medium" = understand or compare, "hard" = apply or infer (must still follow from the passage).
 - "supporting_quote" must be copied character for character from the passage (6 to 40 words): do not shorten, reword or correct it. It must prove the correct option.
-- "explanation" is 1 to 2 sentences saying why the correct option is right.
+- "explanation" is a worked reasoning of 3 to 5 sentences that a student can learn from:
+  first state the fact or rule from the textbook, then show step by step how it leads to the correct option,
+  then say why the most tempting wrong option is not right. Plain sentences, no bullet points.
+  The options will be shuffled, so NEVER refer to an option by letter, number or position ("option A", "the first option"):
+  name it by what it says. Call the source "the textbook", never "the passage" or "the text".
 
 Reply with a JSON array only, no other text. Each item:
 {{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "...", "supporting_quote": "...", "difficulty": "easy"}}
@@ -55,9 +63,11 @@ PASSAGE:
 """
 
 SOLVE_PROMPT = """Answer each multiple-choice question using ONLY the passage below.
-For each question reply with the number (0-3) of the correct option. If the passage does not contain
-enough information to answer a question with certainty, reply -1 for it.
-Reply with a JSON array of integers only, one per question, in order.
+For each question, first reason in 1 to 3 sentences from what the passage says, then give the number
+(0-3) of the correct option. If the passage does not contain enough information to answer a question
+with certainty, give -1 for it.
+Reply with a JSON array only, one object per question, in order:
+[{{"reasoning": "...", "answer": 2}}]
 
 PASSAGE:
 {passage}
@@ -83,8 +93,9 @@ def parse_json_array(raw: str):
     return data if isinstance(data, list) else None
 
 
-def blind_solve(llm, passage: str, questions: list[dict]) -> list[int | None]:
-    """Answers chosen by a second call that sees no keys. None = unusable reply."""
+def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str] | None]:
+    """(answer, reasoning) chosen by a second call that sees no keys, per question.
+    None = unusable reply for that question."""
     listing = "\n\n".join(
         f"{i + 1}. {q['question']}\n"
         + "\n".join(f"   {j}) {o}" for j, o in enumerate(q["options"]))
@@ -95,10 +106,13 @@ def blind_solve(llm, passage: str, questions: list[dict]) -> list[int | None]:
     )
     if data is None or len(data) != len(questions):
         return [None] * len(questions)
-    return [
-        a if isinstance(a, int) and not isinstance(a, bool) and -1 <= a <= 3 else None
-        for a in data
-    ]
+    out = []
+    for item in data:
+        answer = item.get("answer") if isinstance(item, dict) else None
+        reasoning = item.get("reasoning") if isinstance(item, dict) else None
+        valid = isinstance(answer, int) and not isinstance(answer, bool) and -1 <= answer <= 3
+        out.append((answer, reasoning.strip() if isinstance(reasoning, str) else "") if valid else None)
+    return out
 
 
 def generate_for_passage(
@@ -139,6 +153,7 @@ def generate_for_passage(
             q["question"] = repair_stem(
                 q.get("question")
             )  # drop a leading/trailing "according to the passage"
+            q["explanation"] = repair_explanation(q.get("explanation"))
             quote = q.get("supporting_quote")
             if (
                 isinstance(quote, str)
@@ -164,7 +179,8 @@ def generate_for_passage(
 
     answers = blind_solve(solve_llm, passage, candidates)
     accepted = []
-    for q, solver_answer in zip(candidates, answers):
+    for q, solved in zip(candidates, answers):
+        solver_answer, check_reasoning = solved if solved is not None else (None, "")
         if solver_answer is None:
             reject("blind solver reply unusable", q)
         elif solver_answer == -1:
@@ -188,6 +204,7 @@ def generate_for_passage(
                     "supporting_quote": q["supporting_quote"].strip(),
                     "difficulty": difficulty,
                     "content_hash": h,
+                    "check_reasoning": check_reasoning,
                 }
             )
     return accepted, rejected

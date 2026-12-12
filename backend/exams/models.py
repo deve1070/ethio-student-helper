@@ -1,4 +1,9 @@
-"""Tables for the national exam (ESSLCE) bank.
+"""Tables for the exam bank: the national exam (ESSLCE) and, in the same tables, EAES pilot exams and model exams.
+
+A paper's exam_kind says which: "national" (the EAES ESSLCE sitting), "pilot" (the EAES trial exam before the national
+sitting) or "model" (a mock exam set by an education bureau or a school, named by provider). The tables keep the esslce_
+prefix because of the name clash described below; every feature reads exam_kind where national-only facts matter
+(how often a unit appears in the national exam, "this question is from the national exam").
 
 NAMES: everything here is prefixed esslce_ / Esslce on purpose. The project already has an `exam_questions` table and an
 `ExamQuestion` class (the exam SOLVER's answer cache, in db/models.py); defining the same names again makes SQLAlchemy
@@ -21,6 +26,7 @@ from sqlalchemy import (
     Float,
     ForeignKey,
     Integer,
+    SmallInteger,
     String,
     Text,
     UniqueConstraint,
@@ -39,10 +45,29 @@ except ImportError:  # pragma: no cover
 REVIEW_STATES = ("needs_key", "needs_review", "approved", "rejected")
 
 
+def _title_from_insert(ctx) -> str:
+    from .identity import paper_title
+
+    return paper_title(ctx.get_current_parameters())
+
+
 class EsslcePaper(Base):
     __tablename__ = "esslce_papers"
     id = Column(Integer, primary_key=True)
     subject = Column(String(64), nullable=False, index=True)
+    exam_kind = Column(String(16), nullable=False, default="national", server_default="national")
+    # "national" | "pilot" | "model" (see the module docstring)
+    provider = Column(String(32), nullable=False, default="", server_default="")
+    # who set the paper: "" for the national exam, "eaes" for pilots, e.g. "aaeb", "dessie", "oromia_eb" for model exams
+    form = Column(String(16), nullable=False, default="", server_default="")
+    # a pilot's booklet code: pilot booklets with different codes trial different items, so each form is its own
+    # paper; "" for national and model papers, whose booklets are shuffled copies (see booklet_code)
+    title = Column(String(200), nullable=False, default=lambda ctx: _title_from_insert(ctx))
+    # the descriptive name shown to students, e.g. "Biology Model Exam 2015 E.C. (Addis Ababa Education Bureau)";
+    # computed from the paper's identity (exams.identity.paper_title) whenever an insert leaves it empty, so no
+    # caller builds its own "ESSLCE {year}" label
+    sibling_booklets = Column(JSON)
+    # booklet codes of other copies of the same exam (same questions, shuffled) that were not loaded
     stream = Column(
         String(32), nullable=False, default=""
     )  # "natural_science" | "social_science" | "" (common paper)
@@ -58,7 +83,8 @@ class EsslcePaper(Base):
         String(16), nullable=False, default=""
     )  # "" (paper) | "online" - introduced alongside paper delivery starting 2018, not every year
     booklet_code = Column(String(16))  # which printed/shuffled copy was photographed; same
-    # questions reordered for anti-cheating, NOT a distinct paper - never part of identity
+    # questions reordered for anti-cheating, NOT a distinct paper - never part of identity (a pilot's distinct
+    # booklets are told apart by `form` instead)
     source_file = Column(String(255))
     source_sha256 = Column(String(64))
     source_dir = Column(String(500))  # the extract output folder (p01.jpg, p02.jpg, ...), so a question
@@ -75,7 +101,7 @@ class EsslcePaper(Base):
     created_at = Column(DateTime, server_default=func.now())
     __table_args__ = (
         UniqueConstraint(
-            "subject", "stream", "year_ec", "round", "region", "delivery_mode",
+            "subject", "stream", "year_ec", "exam_kind", "provider", "form", "round", "region", "delivery_mode",
             name="uq_exam_paper",
         ),
     )
@@ -130,9 +156,14 @@ class EsslceQuestion(Base):
     passage_id = Column(Integer, ForeignKey("esslce_passages.id", ondelete="SET NULL"))
     printed_page = Column(Integer)  # page of the booklet, to find the photo
     has_diagram = Column(Boolean, nullable=False, default=False)
+    # the printed page holding the figure when it is not printed_page (a map printed once, with questions about it
+    # continuing on the next page); NULL means the figure is on the question's own page
+    figure_page = Column(SmallInteger)
     diagram_note = Column(Text)
     answer_index = Column(Integer)  # 0-3 in printed order; NULL until resolved
-    answer_source = Column(String(32))  # "official_key" | "manual" | "ai_derived" ; never guessed
+    answer_source = Column(String(32))
+    # "official_key" (EAES national key) | "publisher_key" (the answer sheet a pilot/model exam came with; always
+    # cross-checked, never called official) | "manual" | "ai_derived" ; never guessed
     printed_issue = Column(JSON(none_as_null=True))  # set only when the PRINTED question is faulty
     # (no correct option, or several); answer_index is then NULL - see exams/answer_key.py
     explanation = Column(Text)
@@ -155,7 +186,8 @@ class EsslceQuestion(Base):
     # NULL means never cross-checked (official_key/manual answers, or an older ai_derived
     # answer from before this existed).
     cross_check_status = Column(String(16))  # "agreed" | "disagreed" | NULL
-    cross_check_secondary_answer = Column(Integer)  # set only when cross_check_status == "disagreed"
+    cross_check_secondary_answer = Column(Integer)  # set only when cross_check_status == "disagreed"; for a
+    # publisher_key question it holds the solvers' answer that disputes the key (store._check_publisher_key)
     paper = relationship("EsslcePaper", back_populates="questions")
     passage = relationship("EsslcePassage")
     links = relationship(

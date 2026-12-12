@@ -29,7 +29,7 @@ def good(**kw):
         "question": "Which element is the most electronegative element in the periodic table?",
         "options": ["Cesium", "Fluorine", "Oxygen", "Sodium"],
         "answer_index": 1,
-        "explanation": "Fluorine has the highest electronegativity value, 4.0.",
+        "explanation": "Fluorine has the highest electronegativity value in the table, 4.0. The most electronegative element is the one with the highest value, so the answer is fluorine. Cesium is tempting because it is also a group 1 extreme, but it is the least electronegative.",
         "supporting_quote": "Fluorine is the most electronegative element with a value of 4.0",
         "difficulty": "easy",
     }
@@ -189,13 +189,13 @@ q_trend = good(
     question="How does electronegativity change down a group?",
     options=["It increases", "It decreases", "It is constant", "It doubles"],
     answer_index=1,
-    explanation="Electronegativity decreases down a group.",
+    explanation="Electronegativity decreases down a group. Moving down a group, atoms get larger, so the answer is that it decreases. It is tempting to say it increases because it does increase across a period, but that is a different direction.",
     supporting_quote="decreases down a group Fluorine is the most electronegative element",
     difficulty="hard",
 )
 gen = LLM(json.dumps([q_good, q_wrongkey, q_badquote]))
 solve = LLM(
-    "[1, 0]"
+    json.dumps([{"reasoning": "Fluorine is the most electronegative.", "answer": 1}, {"reasoning": "Cesium is the least.", "answer": 0}])
 )  # solver answers fluorine for Q1 (agrees) and 'sodium?'... index 0 for Q2 (cesium = correct, disagrees with the wrong key 1)
 acc, rej = generate_for_passage(gen, solve, PASSAGE, n=3)
 assert (
@@ -217,7 +217,7 @@ assert (
     and PASSAGE in sp
 )
 # solver says "cannot answer" -> dropped; garbage reply -> dropped; generator garbage -> nothing
-acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM("[-1]"), PASSAGE)
+acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM('[{"reasoning": "Not stated.", "answer": -1}]'), PASSAGE)
 assert acc == [] and rej["blind solver: passage cannot answer it"] == 1
 acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM("sorry"), PASSAGE)
 assert acc == [] and rej["blind solver reply unusable"] == 1
@@ -238,7 +238,7 @@ assert (
 )
 # difficulty defaults when invalid
 acc, _ = generate_for_passage(
-    LLM(json.dumps([good(difficulty="extreme")])), LLM("[1]"), PASSAGE
+    LLM(json.dumps([good(difficulty="extreme")])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE
 )
 assert acc and acc[0]["difficulty"] == "medium"
 
@@ -294,11 +294,11 @@ q_lead = good(
 )
 q_mid = good(
     question="Which of the following does the passage say is the most electronegative element?",
-    explanation="Fluorine has the highest electronegativity value, 4.0.",
+    explanation="Fluorine has the highest electronegativity value in the table, 4.0. The most electronegative element is the one with the highest value, so the answer is fluorine. Cesium is tempting because it is also a group 1 extreme, but it is the least electronegative.",
 )
 log = []
 acc, rej = generate_for_passage(
-    LLM(json.dumps([q_lead, q_mid])), LLM("[1]"), PASSAGE, rejected_log=log
+    LLM(json.dumps([q_lead, q_mid])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE, rejected_log=log
 )
 assert (
     len(acc) == 1
@@ -339,7 +339,7 @@ assert snap_quote("too short", PASSAGE) is None
 q_reword = good(
     supporting_quote="Fluorine is the most electronegative element, with a value of about 4.0"
 )
-acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM("[1]"), PASSAGE)
+acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE)
 assert (
     len(acc) == 1
     and quote_in_passage(acc[0]["supporting_quote"], PASSAGE)
@@ -355,7 +355,7 @@ acc, rej = generate_for_passage(
             ]
         )
     ),
-    LLM("[1]"),
+    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'),
     PASSAGE,
 )
 assert acc == [] and rej["supporting_quote is not in the passage"] == 1
@@ -440,3 +440,35 @@ assert resolve_subject("chemisty", av) == (None, "chemistry") and resolve_subjec
     " Maths ", av
 ) == ("mathematics", None)
 print("ALL PRACTICE CORE TESTS PASSED")
+
+# ---- worked reasoning: a one-line explanation is rejected; the checker's own reasoning is kept
+assert any("too short" in p for p in check_question(good(explanation="Fluorine is 4.0."), PASSAGE))
+acc, _ = generate_for_passage(
+    LLM(json.dumps([good()])),
+    LLM('[{"reasoning": "The passage gives fluorine the top value, 4.0.", "answer": 1}]'),
+    PASSAGE,
+)
+assert acc and acc[0]["check_reasoning"] == "The passage gives fluorine the top value, 4.0."
+# a reply of bare numbers (no reasoning) is unusable now
+acc, rej = generate_for_passage(LLM(json.dumps([good()])), LLM("[1]"), PASSAGE)
+assert acc == [] and rej["blind solver reply unusable"] == 1
+assert "worked reasoning of 3 to 5 sentences" in __import__("practice.generator", fromlist=["x"]).GENERATE_PROMPT
+
+# ---- explanations: no option letters or positions (options get shuffled); "the passage" becomes "the textbook"
+from practice.validate import repair_explanation
+LONG = " The most electronegative element is the one with the highest value, so fluorine is the answer to this question."
+for bad in ["Fluorine has 4.0, making option A correct.", "Hence the first option is correct.",
+            "So the answer is (C) for this one.", "Choice 2 is right here."]:
+    assert any("letter or position" in p for p in check_question(good(explanation=bad + LONG), PASSAGE)), bad
+for ok in ["Electronegativity is a measure of attraction, and the answer is a measure of it.",
+           "The first element in the group has the highest value.", "Vitamin A is not involved."]:
+    assert not any("letter or position" in p for p in check_question(good(explanation=ok + LONG), PASSAGE)), ok
+assert repair_explanation("The passage states that fluorine is 4.0, as the text explains.") == \
+    "The textbook states that fluorine is 4.0, as the textbook explains."
+assert repair_explanation("The textbook says so.") == "The textbook says so."
+acc, _ = generate_for_passage(
+    LLM(json.dumps([good(explanation="The passage gives fluorine the value 4.0." + LONG)])),
+    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'),
+    PASSAGE,
+)
+assert acc and acc[0]["explanation"].startswith("The textbook gives fluorine")

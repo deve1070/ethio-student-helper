@@ -169,7 +169,7 @@ paper = ST.load_paper(db, out["dir"], log=quiet)
 assert len(paper.questions) == 7 and ST.paper_complete(paper) and all(q.review_status == "needs_key" for q in paper.questions)
 try: ST.load_paper(db, out["dir"], log=quiet); raise SystemExit("second load must be refused")
 except FileExistsError: pass
-for text, want in [("1. B  2. B  3. C  4. B  5. B  6. A  7. C", {1: "B", 3: "C", 7: "C"}), ("1-B 2)B 3:C", {1: "B", 3: "C"}), ("Answer key\n1 B\n2 D", {1: "B", 2: "D"})]:
+for text, want in [("1. B  2. B  3. C  4. B  5. B  6. A  7. C", {1: "B", 3: "C", 7: "C"}), ("1-B 2)B 3:C", {1: "B", 3: "C"}), ("Answer key\n1 B\n2 D", {1: "B", 2: "D"}), ("1- D   16. B\n3_ D", {1: "D", 3: "D", 16: "B"})]:
     p = TMP / "k.txt"; p.write_text(text); got = ST.read_key_file(p); assert all(got[k] == v for k, v in want.items()), (text, got)
 (TMP / "k.json").write_text(json.dumps({"1": "b", "2": "d"})); assert ST.read_key_file(TMP / "k.json") == {1: "B", 2: "D"}
 (TMP / "k2.json").write_text(json.dumps([{"item": 1, "answer": "C"}])); assert ST.read_key_file(TMP / "k2.json") == {1: "C"}
@@ -296,7 +296,7 @@ always_two = FakeLLM(json.dumps({"answer_index": 2, "source_index": 0,
 always_zero = FakeLLM(json.dumps({"answer_index": 0, "source_index": 0,
     "explanation": "different conclusion", "supporting_quote": "Neon is a noble gas"}))
 res = ST.solve_paper(db, sp, always_two, always_zero, tb1, grades=(9,), log=quiet)
-assert res == {"solved": 6, "unresolved": 0, "withdrawn": 1, "auto_approved": 0, "errored": 0}       # 7 - 1 manual (never touched); item 3's approval withdrawn
+assert res == {"solved": 6, "unresolved": 0, "withdrawn": 1, "auto_approved": 0, "errored": 0, "key_agreed": 0, "key_disputed": []}       # 7 - 1 manual (never touched); item 3's approval withdrawn
 assert sp.questions[1].answer_index == 3 and sp.questions[1].answer_source == "manual"  # untouched - never overwritten
 
 # ---- 6c. one question's primary-call exception (malformed output, exhausted quota, ...) is skipped,
@@ -350,9 +350,26 @@ gap.answer_index, gap.answer_source, gap.review_status, gap.reviewed_by, gap.cro
 db.commit()
 before = {q.id: (q.answer_index, q.review_status, q.reviewed_by) for q in sp.questions if q.id != gap.id}
 res3 = ST.solve_paper(db, sp, always_zero, always_zero, tb1, grades=(9,), log=quiet, only_unanswered=True)
-assert res3 == {"solved": 1, "unresolved": 0, "withdrawn": 0, "auto_approved": 1, "errored": 0}, res3
+assert res3 == {"solved": 1, "unresolved": 0, "withdrawn": 0, "auto_approved": 1, "errored": 0, "key_agreed": 0, "key_disputed": []}, res3
 assert gap.answer_index == 0 and gap.answer_source == "ai_derived" and gap.review_status == "approved"
 assert {q.id: (q.answer_index, q.review_status, q.reviewed_by) for q in sp.questions if q.id != gap.id} == before
+
+# a question whose text is known to be wrong (here a lost option) is answered but never approved by agreement alone
+gap.answer_index, gap.answer_source, gap.review_status, gap.reviewed_by, gap.cross_check_status = None, None, "needs_key", None, None
+gap.flags = ["options present ['A', 'B', 'C']"]
+db.commit()
+res4 = ST.solve_paper(db, sp, always_zero, always_zero, tb1, grades=(9,), log=quiet, only_unanswered=True)
+assert res4["solved"] == 1 and res4["auto_approved"] == 0
+assert gap.answer_index == 0 and gap.cross_check_status == "agreed" and gap.review_status == "needs_review"
+gap.flags = []
+gap.review_status, gap.reviewed_by = "approved", "ai_crosscheck"
+db.commit()
+
+# an AI answer solved while the second model was down (cross_check_status NULL) is checked on the next gap-filling run
+gap.cross_check_status, gap.review_status, gap.reviewed_by = None, "needs_review", None
+db.commit()
+res5 = ST.solve_paper(db, sp, always_zero, always_zero, tb1, grades=(9,), log=quiet, only_unanswered=True)
+assert res5["solved"] == 1 and gap.cross_check_status == "agreed" and gap.review_status == "approved"
 
 # index_questions omits grade/unit metadata when a question has no resolved unit yet (sp was never `link`ed)
 ST.approve(db, sp, all_clean=True)
@@ -560,7 +577,7 @@ cli_paper = ST.find_paper(real_session(), "chemistry", 2016, "natural_science", 
 assert any(ST.best_unit(q) is not None for q in cli_paper.questions), "solve must link, not just solve"
 code, o = run("stats", "--subject", "chemistry"); assert code == 0
 code, o = run("status"); assert code == 0 and "'complete': True" in o and "'ready_for_students': 7" in o and "'minutes': 90" in o, o
-code, o = run("approve", "chemistry", "1999"); assert code == 1 and "no exam paper" in o
+code, o = run("approve", "chemistry", "1999"); assert code == 1 and "no national exam paper" in o
 # ---- find_paper: an unnamed qualifier means the plain paper when a re-sit or regional sitting shares the year
 fp_db = real_session()
 for kw in (dict(), dict(round="tikmt"), dict(region="tigray")):

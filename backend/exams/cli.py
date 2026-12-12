@@ -26,6 +26,8 @@ from pathlib import Path
 
 import re as _re
 
+from .identity import EXAM_KINDS, PROVIDERS, paper_title
+
 
 def _subject(raw: str) -> str:
     """"Information Technology" -> information_technology; "maths" -> mathematics (the names the textbooks use)."""
@@ -40,6 +42,10 @@ def _subject(raw: str) -> str:
 def _paper_args(p):
     p.add_argument("subject")
     p.add_argument("year_ec", type=int)
+    p.add_argument("--kind", choices=EXAM_KINDS, default="national",
+                   help="national (EAES ESSLCE), pilot (EAES trial exam) or model (a bureau's or school's mock exam)")
+    p.add_argument("--provider", default="", help="who set a pilot/model paper: " + ", ".join(sorted(PROVIDERS)))
+    p.add_argument("--form", default="", help="a pilot paper's booklet code (each pilot form is its own paper)")
     p.add_argument("--stream", default="")
     p.add_argument("--round", default="")
     p.add_argument("--region", default="", help="e.g. tigray - only when EAES gave this region its own sitting")
@@ -60,13 +66,18 @@ def main(argv=None):
     e.add_argument("--round", default="")
     e.add_argument("--region", default="", help="e.g. tigray - only when EAES gave this region its own sitting")
     e.add_argument("--delivery-mode", default="", help="'online' - only for years with an online-delivery variant")
+    e.add_argument("--kind", choices=EXAM_KINDS, default="national",
+                   help="national (EAES ESSLCE), pilot (EAES trial exam) or model (a bureau's or school's mock exam)")
+    e.add_argument("--provider", default="", help="who set a pilot/model paper: " + ", ".join(sorted(PROVIDERS)))
+    e.add_argument("--form", default="", help="a pilot paper's booklet code (each pilot form is its own paper)")
     e.add_argument("--booklet-code")
+    e.add_argument("--sibling-booklets", default="", help="comma-separated codes of other copies of this exam not loaded")
     e.add_argument("--first-printed-page", type=int, default=1)
     e.add_argument("--expected", default="1-100", help="question numbers the paper should have, e.g. 4-100")
-    e.add_argument("--provider", choices=("groq", "gemini"), default="groq")
+    e.add_argument("--vision-provider", choices=("groq", "gemini"), default="groq")
     e.add_argument("--vision-model", required=True,
-                   help="a model id that accepts images - a Groq id (console.groq.com) for --provider groq, "
-                        "a Gemini id (ai.google.dev/gemini-api/docs/models) for --provider gemini")
+                   help="a model id that accepts images - a Groq id (console.groq.com) for --vision-provider groq, "
+                        "a Gemini id (ai.google.dev/gemini-api/docs/models) for --vision-provider gemini")
     e.add_argument("--no-ocr", action="store_true")
     e.add_argument("--pause", type=float, default=10.0, help="seconds between page calls, to stay under the vision model's rate limit")
     e.add_argument("--out", default="exams_out")
@@ -74,7 +85,7 @@ def main(argv=None):
     l = sub.add_parser("load"); l.add_argument("folder"); l.add_argument("--replace", action="store_true"); l.add_argument("--allow-incomplete", action="store_true")
     kv = sub.add_parser("keyvision", help="build a key.txt from a checkmarked 'completed exam' answer document (no hand-typed key)")
     kv.add_argument("source")
-    kv.add_argument("--provider", choices=("groq", "gemini"), default="gemini")
+    kv.add_argument("--vision-provider", choices=("groq", "gemini"), default="gemini")
     kv.add_argument("--vision-model", required=True)
     kv.add_argument("--pause", type=float, default=10.0)
     kv.add_argument("--out", required=True)
@@ -91,22 +102,46 @@ def main(argv=None):
     sv = sub.add_parser("solve"); _paper_args(sv)
     sv.add_argument("--grades", default="9,10,11,12", help="grounding search scope, comma separated")
     sv.add_argument("--only-unanswered", action="store_true",
-                    help="solve only questions with no answer yet; existing AI answers are not re-checked")
+                    help="solve only questions with no answer yet, or whose cross-check never ran; "
+                         "cross-checked AI answers are not re-checked")
     st = sub.add_parser("stats"); st.add_argument("--subject", default=None)
+    rr = sub.add_parser("reread", help="re-read the items the checks flag in an extract folder, from the page photos")
+    rr.add_argument("folder")
+    rr.add_argument("--vision-model", required=True, help="a Gemini model id that accepts images")
+    rr.add_argument("--pause", type=float, default=5.0, help="seconds between vision calls")
+    rp = sub.add_parser("reparse", help="rebuild an extract folder from its saved page transcriptions (no vision calls)")
+    rp.add_argument("folder")
+    au = sub.add_parser("audit", help="run the extraction checks (exams/audit.py) on loaded papers")
+    au.add_argument("--kind", choices=EXAM_KINDS, default=None, help="only papers of this kind (default: all)")
     args = ap.parse_args(argv)
 
     if args.cmd == "extract":
         from .extract import SUBJECTS_WITH_SECTIONS, make_gemini_call, make_groq_call, run_extract
         lo, hi = (int(x) for x in args.expected.split("-"))
         subject = _subject(args.subject)
-        meta = {"subject": subject, "exam": "ESSLCE", "year_ec": args.year_ec,
+        meta = {"subject": subject, "exam_kind": args.kind, "provider": args.provider, "form": args.form, "year_ec": args.year_ec,
                 "year_gc": args.year_gc or args.year_ec + 8,       # ESSLCE sits in Hamle (July): E.C. + 8
                 "stream": args.stream, "round": args.round, "region": args.region,
-                "delivery_mode": args.delivery_mode, "booklet_code": args.booklet_code}
-        make_call = make_gemini_call if args.provider == "gemini" else make_groq_call
+                "delivery_mode": args.delivery_mode, "booklet_code": args.booklet_code,
+                "sibling_booklets": [c.strip() for c in args.sibling_booklets.split(",") if c.strip()] or None}
+        meta["title"] = paper_title(meta)  # also validates kind/provider before any page is sent to the vision model
+        make_call = make_gemini_call if args.vision_provider == "gemini" else make_groq_call
         call = make_call(args.vision_model, has_sections=subject in SUBJECTS_WITH_SECTIONS)
         run_extract(Path(args.source), Path(args.out), meta, call,
                     args.first_printed_page, (lo, hi), use_ocr=not args.no_ocr, pause_seconds=args.pause)
+        return 0
+
+    if args.cmd == "reparse":
+        from .extract import reparse
+        reparse(Path(args.folder))
+        return 0
+
+    if args.cmd == "reread":
+        from llm.client import parse_json_object
+        from llm.vision import make_gemini_vision_call
+        from .reread import ITEM_PROMPT, PASSAGE_PROMPT, run_reread
+        run_reread(Path(args.folder), make_gemini_vision_call(args.vision_model, ITEM_PROMPT),
+                   make_gemini_vision_call(args.vision_model, PASSAGE_PROMPT), parse_json_object, pause_seconds=args.pause)
         return 0
 
     if args.cmd == "keyvision":
@@ -135,11 +170,18 @@ def main(argv=None):
         elif args.cmd == "stats":
             for r in store.unit_stats(db, _subject(args.subject) if args.subject else None):
                 print(r)
+        elif args.cmd == "audit":
+            from .audit import audit_paper
+            from .models import EsslcePaper
+            papers = db.query(EsslcePaper).filter(*([EsslcePaper.exam_kind == args.kind] if args.kind else []))
+            for paper in papers.order_by(EsslcePaper.subject, EsslcePaper.year_ec).all():
+                for n, level, code, msg in audit_paper(paper):
+                    print(f"{paper.title} | {'item ' + str(n) if n else 'paper'} | {level} {code}: {msg}")
         elif args.cmd == "load":
             store.load_paper(db, Path(args.folder), replace=args.replace, allow_incomplete=args.allow_incomplete)
         else:
             paper = store.find_paper(db, _subject(args.subject), args.year_ec, args.stream, args.round,
-                                      args.region, args.delivery_mode)
+                                      args.region, args.delivery_mode, exam_kind=args.kind, provider=args.provider, form=args.form)
             if args.cmd == "key":
                 res = store.attach_key(db, paper, store.read_key_file(Path(args.keyfile)))
                 for pmsg in res["problems"]:
@@ -154,7 +196,7 @@ def main(argv=None):
                 print("unit set on", store.set_unit(db, paper, items, args.grade, args.unit, args.section), "questions")
             elif args.cmd == "minutes":
                 store.set_duration(db, paper, args.minutes)
-                print(f"mock exam time for {paper.subject} {paper.year_ec}: {args.minutes} minutes")
+                print(f"mock exam time for {paper.title}: {args.minutes} minutes")
             elif args.cmd in ("link", "index", "solve"):
                 from config import constants
                 from retriever.builder import RetrieverBuilder

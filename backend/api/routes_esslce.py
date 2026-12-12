@@ -19,6 +19,7 @@ from db.models import User
 from db.session import get_db
 from exams.answer_key import answer_note, correct_indices
 from exams.answer_key import is_correct as key_is_correct
+from exams.identity import EXAM_KINDS
 from exams.latex_render import contains_latex_math, render_latex_png
 from exams.models import EsslceAttempt, EsslcePaper, EsslcePassage, EsslceQuestion, EsslceTopicLink
 from explanations.wrong_choice import WrongChoiceNote, as_response, esslce_context, get_or_create_note, note_for, note_llm
@@ -70,6 +71,8 @@ def _fresh_textbook_store():
 class EsslceQuestionOut(BaseModel):
     id: int
     item_no: int
+    paper_title: str  # the paper's descriptive name (exams/identity.py), shown instead of a client-built label
+    exam_kind: str  # "national" | "pilot" | "model"
     year_ec: int  # which exam this question is from, alongside item_no - needed once
     # questions from several years are pooled together (e.g. "practice by unit")
     booklet_code: str | None = None  # which printed/shuffled copy, when the source paper has one
@@ -192,6 +195,8 @@ class ProgressResponse(BaseModel):
 class MistakeItem(BaseModel):
     question_id: int
     item_no: int
+    paper_title: str
+    exam_kind: str
     year_ec: int
     booklet_code: str | None = None
     section: str | None = None
@@ -269,6 +274,8 @@ def mistakes(
             MistakeItem(
                 question_id=q.id,
                 item_no=q.item_no,
+                paper_title=q.paper.title,
+                exam_kind=q.paper.exam_kind,
                 year_ec=q.paper.year_ec,
                 booklet_code=q.paper.booklet_code,
                 section=q.section,
@@ -359,6 +366,8 @@ def _build_outputs(db: Session, questions: list[EsslceQuestion]) -> list[EsslceQ
             EsslceQuestionOut(
                 id=q.id,
                 item_no=q.item_no,
+                paper_title=q.paper.title,
+                exam_kind=q.paper.exam_kind,
                 year_ec=q.paper.year_ec,
                 booklet_code=q.paper.booklet_code,
                 section=q.section,
@@ -405,14 +414,23 @@ def subjects(db: Session = Depends(get_db), user: User = Depends(get_current_use
 
 @router.get("/papers")
 def papers(
-    subject: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    subject: str,
+    kind: str | None = None,
+    db: Session = Depends(get_db),
+    user: User = Depends(get_current_user),
 ) -> dict:
     """Papers of this subject ready for a 'whole exam' attempt (>=1 eligible question) - same SQL-
     aggregate approach as /subjects above, for the same reason (avoids materializing every
-    question of every paper in this subject just to count them)."""
+    question of every paper in this subject just to count them). `kind` limits the list to national, pilot or model
+    papers (the app shows them as separate lists); without it every kind is returned, each row saying which."""
+    if kind is not None and kind not in EXAM_KINDS:
+        raise HTTPException(status_code=422, detail=f"kind must be one of {', '.join(EXAM_KINDS)}.")
     rows_q = (
         db.query(
             EsslcePaper.id,
+            EsslcePaper.title,
+            EsslcePaper.exam_kind,
+            EsslcePaper.provider,
             EsslcePaper.subject,
             EsslcePaper.stream,
             EsslcePaper.year_ec,
@@ -424,13 +442,17 @@ def papers(
         )
         .join(EsslceQuestion, EsslceQuestion.paper_id == EsslcePaper.id)
         .filter(EsslcePaper.subject == subject, eligible_filter())
+        .filter(*([EsslcePaper.exam_kind == kind] if kind else []))
         .group_by(EsslcePaper.id)
-        .order_by(EsslcePaper.year_ec)
+        .order_by(EsslcePaper.exam_kind, EsslcePaper.year_ec, EsslcePaper.provider)
         .all()
     )
     rows = [
         {
             "id": r.id,
+            "title": r.title,
+            "exam_kind": r.exam_kind,
+            "provider": r.provider,
             "subject": r.subject,
             "stream": r.stream,
             "year_ec": r.year_ec,
@@ -444,13 +466,16 @@ def papers(
     ]
     if not rows:
         raise HTTPException(
-            status_code=404, detail=f"No ESSLCE papers ready for students in '{subject}' yet."
+            status_code=404, detail=f"No exam papers ready for students in '{subject}' yet."
         )
     return {"subject": subject, "papers": rows}
 
 
 class ExamCoverResponse(BaseModel):
     paper_id: int
+    title: str
+    exam_kind: str
+    provider: str
     subject: str
     year_ec: int
     stream: str | None = None
@@ -488,6 +513,9 @@ def paper_cover(
             sections.append(q.section)
     return ExamCoverResponse(
         paper_id=paper.id,
+        title=paper.title,
+        exam_kind=paper.exam_kind,
+        provider=paper.provider,
         subject=paper.subject,
         year_ec=paper.year_ec,
         stream=paper.stream or None,

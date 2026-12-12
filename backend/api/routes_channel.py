@@ -30,6 +30,7 @@ MAX_CHECKED = 200  # candidates loaded one by one until one fits; a cap so a bad
 class QuizQuestion(BaseModel):
     question_id: int
     subject: str
+    paper_title: str
     year_ec: int
     stem: str
     options: list[str]
@@ -61,6 +62,7 @@ def question_of_the_day(db: Session = Depends(get_db)) -> QuizQuestion:
         .filter(
             eligible_filter(),
             single_key_filter(),
+            EsslcePaper.exam_kind == "national",  # the channel post promises a real past national exam question
             EsslceQuestion.has_diagram.is_(False),
             EsslceQuestion.passage_id.is_(None),
             func.length(EsslceQuestion.stem) <= POLL_QUESTION_CHARS,
@@ -82,6 +84,7 @@ def question_of_the_day(db: Session = Depends(get_db)) -> QuizQuestion:
         return QuizQuestion(
             question_id=q.id,
             subject=q.paper.subject,
+            paper_title=q.paper.title,
             year_ec=q.paper.year_ec,
             stem=q.stem.strip(),
             options=[o.strip() for o in q.options],
@@ -100,6 +103,7 @@ INLINE_POOL = 60  # rows loaded per search at most: Telegram sends a search as t
 class InlineQuestion(BaseModel):
     question_id: int
     subject: str
+    paper_title: str
     year_ec: int
     stem: str
     options: list[str]
@@ -142,7 +146,8 @@ def inline_questions(q: str = "", db: Session = Depends(get_db)) -> list[InlineQ
     for qid in ids[:INLINE_POOL]:
         row = db.get(EsslceQuestion, qid)
         if fits_message(row):
-            out.append(InlineQuestion(question_id=row.id, subject=row.paper.subject, year_ec=row.paper.year_ec,
+            out.append(InlineQuestion(question_id=row.id, subject=row.paper.subject, paper_title=row.paper.title,
+                                      year_ec=row.paper.year_ec,
                                       stem=row.stem.strip(), options=[o.strip() for o in row.options]))
             if len(out) == INLINE_RESULTS:
                 break

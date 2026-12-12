@@ -3,15 +3,17 @@
 Input: a JSON record like evaluation/reextracted_questions_2026-12-11.json with two lists.
 
 "questions": one entry per question
-    {"id", "old_stem_md5", "action": "update" | "printed_issue" | "hide", "stem", "options", "answer",
-     "printed_issue", "old_key", "explanation", "note"}
+    {"id", "old_stem_md5", "action": "update" | "printed_issue" | "hide" | "photo_checked", "stem", "options",
+     "answer", "printed_issue", "old_key", "explanation", "hold", "codes", "note"}
   update - replace stem/options with the text re-read from the page photo, set the answer and explanation
            (without "explanation" the stored one is kept),
            and approve. The stored answer source is kept when the answer is unchanged (an official key stays
            official); a changed answer is stored as 'ai_derived' with reviewed_by='key_correction'; a question
            that had no answer gets it as 'ai_derived', cross_check_status='agreed', reviewed_by='double_solve'
-           (only answers two independent solvers agreed on are put in a record). "section", when present,
-           replaces the stored heading (null or "" removes a wrongly attached heading).
+           (only answers two independent solvers agreed on are put in a record). Flags about the old text are dropped (flags_after_reread). "section", when present,
+           replaces the stored heading (null or "" removes a wrongly attached heading). With "hold": "<reason>"
+           the text is repaired but the question is set to needs_review with the flag "hold: <reason>" instead of
+           being approved (a printed key that does not fit the printed question waits for a person's decision).
   printed_issue - the printed question itself is faulty but still teaches something: no option is correct
            ({"kind": "no_correct_option", "correct_answer": ...}) or several are ({"kind":
            "multiple_correct", "accepted": [...]}). Replace stem/options with the text re-read from the photo,
@@ -19,6 +21,9 @@ Input: a JSON record like evaluation/reextracted_questions_2026-12-11.json with 
            explanation and approve; grading and the note shown to students come from exams/answer_key.py.
   hide   - the printed question cannot be used (unreadable, undefined, answer not confirmable): set
            review_status='needs_review' with a flag so it is no longer served. Nothing else changes.
+  photo_checked - an audit fault (the codes in "codes", e.g. identical_options) was compared with the page photo
+           and the question is printed that way; adds "photo_checked: <code>" to the flags so the audit and
+           automatic approval stop counting it (exams/audit.py text_faults). Nothing else changes.
 "passages": {"paper_id", "passage_key", "title", "text", "question_ids"}; created once (matched on
   paper_id + passage_key) and linked to the listed questions.
 "passage_repairs": {"paper_id", "passage_key", "old_text_md5", "text", "reason"}; replaces the text of an existing
@@ -39,10 +44,20 @@ from datetime import datetime
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 from db.session import SessionLocal  # noqa: E402
+from exams.audit import PHOTO_CHECKED  # noqa: E402
 from exams.models import EsslcePassage, EsslceQuestion  # noqa: E402
 
 LETTERS = "ABCD"
 HIDE_FLAG = "printed question is faulty (no single correct option)"
+HOLD_PREFIX = "hold: "
+
+
+def flags_after_reread(flags) -> list | None:
+    """The flags left once a question's text has been replaced by text re-read from its photo: the ones about the
+    old text (extraction faults, hide and hold flags) no longer apply; whether the item needs its figure and what
+    was checked against the photo still do."""
+    kept = [f for f in (flags or []) if f == "needs_figure" or f.startswith(PHOTO_CHECKED + ":")]
+    return kept or None
 
 
 def md5(text: str) -> str:
@@ -52,17 +67,20 @@ def md5(text: str) -> str:
 def _already_applied(q: EsslceQuestion, e: dict) -> bool:
     if e["action"] == "hide":
         return q.review_status == "needs_review" and HIDE_FLAG in (q.flags or [])
+    if e["action"] == "photo_checked":
+        return all(f"{PHOTO_CHECKED}: {c}" in (q.flags or []) for c in e["codes"])
     if e["action"] == "printed_issue":
         return (q.stem, q.options, q.printed_issue, q.review_status, q.explanation) == (
             e["stem"], e["options"], e["printed_issue"], "approved", e["explanation"].strip())
     same_explanation = "explanation" not in e or q.explanation == e["explanation"].strip()
     same_section = "section" not in e or q.section == (e["section"] or None)
-    return same_explanation and same_section and (q.stem, q.options, q.answer_index) == (
-        e["stem"], e["options"], LETTERS.index(e["answer"]))
+    status = "needs_review" if "hold" in e else "approved"
+    return same_explanation and same_section and (q.stem, q.options, q.answer_index, q.review_status) == (
+        e["stem"], e["options"], LETTERS.index(e["answer"]), status)
 
 
 def apply(db, record: dict) -> dict:
-    updated, issues, hidden, done, conflict, missing = 0, 0, 0, 0, [], []
+    updated, issues, hidden, checked, done, conflict, missing = 0, 0, 0, 0, 0, [], []
     for e in record["questions"]:
         q = db.get(EsslceQuestion, int(e["id"]))
         if q is None:
@@ -79,16 +97,22 @@ def apply(db, record: dict) -> dict:
             q.flags = list(q.flags or []) + [HIDE_FLAG]
             hidden += 1
             continue
+        if e["action"] == "photo_checked":
+            have = list(q.flags or [])
+            q.flags = have + [f"{PHOTO_CHECKED}: {c}" for c in e["codes"] if f"{PHOTO_CHECKED}: {c}" not in have]
+            checked += 1
+            continue
         if e["action"] == "printed_issue":
             q.stem, q.options = e["stem"], e["options"]
             q.answer_index, q.printed_issue, q.answer_source = None, e["printed_issue"], "ai_derived"
             q.cross_check_status, q.cross_check_secondary_answer = None, None
             q.explanation = e["explanation"].strip()
-            q.flags = [f for f in (q.flags or []) if f != HIDE_FLAG] or None
+            q.flags = flags_after_reread(q.flags)
             q.review_status, q.reviewed_by, q.reviewed_at = "approved", "reextract", datetime.utcnow()
             issues += 1
             continue
         q.stem, q.options = e["stem"], e["options"]
+        q.flags = flags_after_reread(q.flags)
         if "section" in e:
             q.section = e["section"] or None
         new = LETTERS.index(e["answer"])
@@ -103,8 +127,13 @@ def apply(db, record: dict) -> dict:
             q.answer_source = "ai_derived"
         if "explanation" in e:  # a text-only repair leaves the stored explanation as it is
             q.explanation = e["explanation"].strip()
-        q.review_status, q.reviewed_at = "approved", datetime.utcnow()
+        q.reviewed_at = datetime.utcnow()
         q.reviewed_by = q.reviewed_by or "reextract"
+        if "hold" in e:
+            q.review_status = "needs_review"
+            q.flags = (q.flags or []) + [HOLD_PREFIX + e["hold"]]
+        else:
+            q.review_status = "approved"
         updated += 1
     passages = 0
     for p in record.get("passages", []):
@@ -140,7 +169,7 @@ def apply(db, record: dict) -> dict:
         else:
             row.text = p["text"]
             repaired += 1
-    return {"updated": updated, "printed_issue": issues, "hidden": hidden, "already_applied": done, "passages_created": passages,
+    return {"updated": updated, "printed_issue": issues, "hidden": hidden, "photo_checked": checked, "already_applied": done, "passages_created": passages,
             "passages_repaired": repaired, "conflict": conflict, "missing": missing}
 
 

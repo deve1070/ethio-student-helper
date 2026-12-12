@@ -120,12 +120,14 @@ class TelegramLink(Base):
 
 
 class PasswordResetCode(Base):
-    """A short-lived code pushed to a student's linked Telegram chat (auth/telegram_notify.py) so they
-    can set a new password without an email/SMS provider - see auth/routes_auth.py's
+    """A short-lived code sent to a student's email and/or linked Telegram chat (auth/email_notify.py,
+    auth/telegram_notify.py) so they can set a new password - see api/routes_auth.py's
     /password-reset/request and /confirm. code_hash, never the plain code, is stored at rest - the
     same bcrypt helpers (auth/security.py) used for real passwords, since a reset code is a short-lived
-    credential too. Append-only in practice (a new request invalidates the previous row for that user
-    rather than reusing it), same style as Payment/EsslceAttempt."""
+    credential too. sent_via lists the channels the code actually reached ("email", "telegram");
+    attempts counts wrong guesses, and the code is spent once it reaches PASSWORD_RESET_MAX_ATTEMPTS.
+    Append-only in practice (a new request invalidates the previous row for that user rather than
+    reusing it), same style as Payment/EsslceAttempt."""
 
     __tablename__ = "password_reset_codes"
 
@@ -138,6 +140,8 @@ class PasswordResetCode(Base):
     code_hash: Mapped[str] = mapped_column(String, nullable=False)
     expires_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     used_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    sent_via: Mapped[list[str] | None] = mapped_column(ARRAY(String))
+    attempts: Mapped[int] = mapped_column(Integer, nullable=False, default=0, server_default="0")
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -202,26 +206,6 @@ class Chunk(Base):
     )
 
     textbook: Mapped["Textbook"] = relationship(back_populates="chunks")
-
-
-class ExamQuestionSubmission(Base):
-    __tablename__ = "exam_question_submissions"
-
-    id: Mapped[uuid.UUID] = mapped_column(
-        UUID(as_uuid=True), primary_key=True, default=uuid.uuid4
-    )
-    submitted_by: Mapped[uuid.UUID | None] = mapped_column(
-        UUID(as_uuid=True), ForeignKey("users.id", ondelete="SET NULL")
-    )
-    grade: Mapped[int | None] = mapped_column(SmallInteger)
-    subject: Mapped[str | None] = mapped_column(String)
-    exam_year: Mapped[int | None] = mapped_column(SmallInteger)
-    raw_text: Mapped[str | None] = mapped_column(Text)
-    image_path: Mapped[str | None] = mapped_column(String)
-    matched_question_id: Mapped[uuid.UUID | None] = mapped_column(UUID(as_uuid=True))
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
-    )
 
 
 class ExamQuestion(Base):
@@ -454,3 +438,28 @@ class NudgeSent(Base):
     )
     key: Mapped[str] = mapped_column(String(64), nullable=False)
     sent_on: Mapped[date] = mapped_column(Date, nullable=False)  # local date
+
+
+class AnswerMetric(Base):
+    """One row per AI answer from /v1/explain or /v1/exam/solve, for watching answer quality over time.
+    Deliberately holds no question text, answer text or user id: students' questions are not stored.
+    `outcome` is what the student received: "answered" (verifier passed), "unverified" (verifier failed
+    after the retries, or could not run), "no_match" (the textbooks had nothing relevant), "cache" (a
+    stored answer was served), "exam_bank" (the question was found in the past-paper bank and its approved
+    answer served), "no_answer" (the model returned nothing usable), or "llm_unavailable" (the
+    model could not be reached)."""
+
+    __tablename__ = "answer_metrics"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), server_default=func.now(), index=True)
+    endpoint: Mapped[str] = mapped_column(String(32), nullable=False)
+    grade: Mapped[int | None] = mapped_column(SmallInteger)
+    subject: Mapped[str | None] = mapped_column(String(64))
+    outcome: Mapped[str] = mapped_column(String(32), nullable=False)
+    verification_status: Mapped[str | None] = mapped_column(String(16))  # PASS | FAIL | ERROR | None (not run)
+    research_attempts: Mapped[int | None] = mapped_column(SmallInteger)  # drafts written (1 or 2)
+    documents_retrieved: Mapped[int | None] = mapped_column(SmallInteger)
+    citations: Mapped[int | None] = mapped_column(SmallInteger)
+    latency_ms: Mapped[int | None] = mapped_column(Integer)
+    answer_model: Mapped[str | None] = mapped_column(String(64))
+    verifier_model: Mapped[str | None] = mapped_column(String(64))

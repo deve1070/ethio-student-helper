@@ -1,0 +1,65 @@
+{
+ "date": "2026-12-12",
+ "what": "Three printed physics keys that do not fit the printed question, served as printed questions with no correct option (user decision 2026-12-12).",
+ "questions": [
+  {
+   "id": 4431,
+   "old_stem_md5": "841e7406adb1ad13ef33aade2c56b1cd",
+   "action": "printed_issue",
+   "stem": "The coordinate of a particle in meters is given by X(t) = \\(25t - 3t^2\\), where the time t is in seconds. At what value of t will the particle become momentarily at rest?",
+   "options": [
+    "2.78s",
+    "1.67s",
+    "0.6s",
+    "0.36s"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "4.17 s (t = 25/6 s)"
+   },
+   "old_key": "B",
+   "explanation": "The particle is momentarily at rest when its velocity is zero. Differentiating X(t) = 25t - 3t^2 gives v(t) = 25 - 6t. Setting v = 0 gives t = 25/6 s, about 4.17 s, which is not among the options.",
+   "note": "As printed, rest at t = 25/6 = 4.17 s; the printed key B (1.67 s) fits X(t) = 25t - 3t^3 instead."
+  },
+  {
+   "id": 4489,
+   "old_stem_md5": "4beb961abe4ddab5f4395597885fd0b6",
+   "action": "printed_issue",
+   "stem": "A horizontal pipe of 10cm in diameter has a smooth reduction to a pipe of 5cm in diameter. If the pressure of the water in the larger pipe is 80kPa and the pressure in the smaller pipe is 6kPa, at what rate does the water flow through the smaller pipe?",
+   "options": [
+    "1.63m/s",
+    "6.53m/s",
+    "13.6m/s",
+    "42.67m/s"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "about 12.6 m/s"
+   },
+   "old_key": "C",
+   "explanation": "The cross-section area depends on the diameter squared, so halving the diameter from 10 cm to 5 cm makes the area 4 times smaller and, by continuity (A1 v1 = A2 v2), the speed in the small pipe 4 times larger: v1 = v2/4. Bernoulli's equation for a horizontal pipe gives P1 - P2 = (1/2) x 1000 x (v2^2 - v1^2). With P1 - P2 = 80 kPa - 6 kPa = 74,000 Pa: 74,000 = 500 x v2^2 x (1 - 1/16) = 468.75 x v2^2, so v2^2 = 157.9 and v2 = 12.6 m/s, which is not among the options (13.6 m/s is the nearest).",
+   "note": "Bernoulli with continuity gives 12.6 m/s; the printed key C is 13.6 m/s."
+  },
+  {
+   "id": 4519,
+   "old_stem_md5": "51adbc06674fe19183da62f8272b3ef1",
+   "action": "printed_issue",
+   "stem": "What is the vector product A x B of two vectors A = 7i + 4j - 8k and B = 3i - 2j + 5k?",
+   "options": [
+    "36i + 11j - 2k",
+    "4i + 59j - 26k",
+    "-4i + 59j + 26k",
+    "-36i - 11j + 2k"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "4i - 59j - 26k"
+   },
+   "old_key": "B",
+   "explanation": "For A = 7i + 4j - 8k and B = 3i - 2j + 5k, A x B = (AyBz - AzBy)i + (AzBx - AxBz)j + (AxBy - AyBx)k. i: (4)(5) - (-8)(-2) = 20 - 16 = 4. j: (-8)(3) - (7)(5) = -24 - 35 = -59. k: (7)(-2) - (4)(3) = -14 - 12 = -26. So A x B = 4i - 59j - 26k. Option B, 4i + 59j - 26k, has the wrong sign on j, so no option is exactly right.",
+   "note": "A x B = 4i - 59j - 26k; the printed key B has +59j."
+  }
+ ],
+ "passages": [],
+ "passage_repairs": []
+}

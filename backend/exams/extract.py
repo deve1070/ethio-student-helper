@@ -15,9 +15,10 @@ import re
 import time
 from pathlib import Path
 
+from .identity import paper_dirname
 from .tools import ocr_crosscheck, parse_transcript, question_flags, to_records, validate
 
-PROMPT = """You are transcribing ONE page of an Ethiopian national exam booklet (ESSLCE) from a phone photo.
+PROMPT = """You are transcribing ONE page of an Ethiopian Grade 12 exam booklet (a national, pilot or model exam) from a phone photo.
 Write the page in EXACTLY this markup and nothing else (no commentary, no code fences):
 
 @part <text>              only when a new part heading starts on this page (e.g. II. LANGUAGE FOCUS)
@@ -41,10 +42,23 @@ Rules:
   speaker adds context, and only THEN does the blank appear for a third line). Include EVERY given speaker's
   line that appears before the blank, not just the first one - the options frequently only make sense with
   that full context, and dropping the middle line loses it entirely with no way to recover it later.
+- A section heading often names the items it covers ("Questions 91-94 are based on ...", "Items 19-44 ...").
+  Copy that range exactly as printed: a heading applies only to the items in its range, and the next group's
+  heading (for example a map's) must be written as its own @section line where it is printed.
+- A reading passage: write EVERY paragraph, in order, with its printed paragraph number when it has one, including
+  paragraphs that begin at the bottom of the previous page. Never move a sentence from one passage into another.
+- A table printed with a question: write each row on its own line, directly under the Q line and before the
+  options, starting and ending with | ("| Experiment | [A] (mol/L) | Rate |", then "| 1 | 0.5 | 10 |", ...), the
+  header row first. If the question's own sentence is printed after the table, put it on the Q line anyway.
+  Write DIAGRAM: only for a figure, graph or map that cannot be written as text.
 - Underlined words: [[word]]. Bold words: **word**.
 - Chemical/maths notation in plain text (H2SO4, Mg+2, x^2, 1/2).
 - IGNORE page headers/footers (booklet code, subject code, page numbers, 'EAES/ESSLCE'), and IGNORE every pen mark:
   ticks, circles, crossed-out letters, notes in the margin. Never use them to decide anything.
+- A cover page's general directions or rules for candidates (often lettered A., B., C., D.) are NOT a question:
+  write nothing for them. Only a printed question number starts a Q line.
+- If the page has nothing to write under these rules (a cover page, a blank page, an answer sheet), write exactly
+  one line: @no_questions
 - If a question has no printed stem (the section instructions are the question), write the stem as (instructions).
 - If something is unreadable write [?] in its place."""
 
@@ -79,7 +93,7 @@ _THINK = re.compile(r"<think>.*?</think>", re.S)
 # tagged as @part/@section; this lets an UNTAGGED bare numbered line reach that same recovery instead
 # of being dropped as commentary before tools.py ever sees it (confirmed for real: items 75-77 lost
 # outright on one page, no @part/@section wrapper at all).
-_KEEP = re.compile(r"^(@(page|part|section|passage)\b|P\d+\+?:|SOURCE:|Q\d+\.?\+?\s*\|?|[A-D][.)]\s?|DIAGRAM:|#|\d+\.\s)")
+_KEEP = re.compile(r"^(@(page|part|section|passage|no_questions)\b|\||P\d+\+?:|SOURCE:|Q\d+\.?\+?\s*\|?|[A-D][.)]\s?|DIAGRAM:|#|\d+\.\s)")
 
 
 def split_markup(markup: str) -> tuple[list, list]:
@@ -359,18 +373,29 @@ def assemble(page_texts: dict) -> str:
 
 
 # ---------------------------------------------------------------------------- run
-def paper_dirname(subject, year_ec, stream="", round_="", region="", delivery_mode=""):
-    return "_".join(x for x in (subject, str(year_ec), stream, round_, region, delivery_mode) if x)
-
-
 def run_extract(source: Path, out_root: Path, meta: dict, call, first_printed_page: int = 1,
-                expected: tuple = (1, 100), use_ocr: bool = True, log=print, pause_seconds: float = 10.0) -> dict:
-    out = out_root / paper_dirname(meta["subject"], meta["year_ec"], meta.get("stream", ""),
-                                   meta.get("round", ""), meta.get("region", ""), meta.get("delivery_mode", ""))
+                expected: tuple = (1, 100), use_ocr: bool = True, log=print, pause_seconds: float = 10.0,
+                retry_waits: tuple = (30, 90)) -> dict:
+    out = out_root / paper_dirname(meta)
     out.mkdir(parents=True, exist_ok=True)
+    # Resume: a page already transcribed from this same source file (same hash) is kept, so an interrupted or
+    # partly failed run only pays for the pages it is missing. A different file in the folder starts over.
+    sha = hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file() else None
+    marker = out / "source.sha256"
+    resume = sha is not None and marker.exists() and marker.read_text().strip() == sha
+    if sha:
+        marker.write_text(sha)
     pages, ocr, problems, n_pages = {}, {}, [], 0
+    calls = 0
     for i, (idx, img) in enumerate(page_images(source)):
-        if i > 0 and pause_seconds:
+        pg = idx + first_printed_page - 1
+        done_md = out / f"p{pg:02d}.md"
+        if resume and done_md.exists() and done_md.read_text(encoding="utf-8").strip() and (out / f"p{pg:02d}.jpg").exists():
+            n_pages += 1
+            pages[pg] = done_md.read_text(encoding="utf-8")
+            log(f"page {pg}: kept from the earlier run")
+            continue
+        if calls and pause_seconds:
             # A vision call on a full page photo is token-heavy; Groq's free tier is 8,000 tokens/minute
             # (see llm/retry.py). Firing pages back-to-back burns that budget faster than a single call's
             # own retry/backoff can recover from, and starves LATER pages entirely rather than just one.
@@ -378,7 +403,7 @@ def run_extract(source: Path, out_root: Path, meta: dict, call, first_printed_pa
             # reacting after a 429.
             time.sleep(pause_seconds)
         n_pages += 1
-        pg = idx + first_printed_page - 1
+        calls += 1
         prep = prepare(img)
         jpg = jpeg_bytes(prep)
         (out / f"p{pg:02d}.jpg").write_bytes(jpg)
@@ -395,6 +420,40 @@ def run_extract(source: Path, out_root: Path, meta: dict, call, first_printed_pa
                 problems.append(f"OCR cross-check skipped: {type(e).__name__}")
         log(f"page {pg}: {len(text.splitlines())} lines" + (f"  [{problem}]" if problem else ""))
 
+    # A page that failed only because the vision model's per-minute limit was used up (several papers extracted at
+    # once) is retried from its saved photo once the rest of the paper is done, after a longer wait than the
+    # per-call retries allow, so a temporary limit never leaves a page empty.
+    for wait in retry_waits:
+        failed = [pg for pg, t in pages.items() if not t.strip()]
+        if not failed:
+            break
+        log(f"retrying page(s) {failed} after {wait}s")
+        time.sleep(wait)
+        for pg in failed:
+            text, problem = transcribe_page(call, (out / f"p{pg:02d}.jpg").read_bytes(), pg)
+            if text.strip():
+                pages[pg] = text
+                (out / f"p{pg:02d}.md").write_text(text, encoding="utf-8")
+                problems = [p for p in problems if not p.startswith(f"page {pg}:")]
+                if problem:
+                    problems.append(f"page {pg}: {problem}")
+
+    paper = {**meta, "source_file": source.name, "source_sha256": sha, "page_count": n_pages,
+             "expected_first": expected[0], "expected_last": expected[1], "first_printed_page": first_printed_page}
+    return _write_outputs(out, paper, pages, problems, ocr, log)
+
+
+def reparse(out: Path, log=print) -> dict:
+    """Rebuild an extract folder's questions, passages and review from its saved page transcriptions (pNN.md), with
+    no vision call: for a parser or check that changed after the pages were transcribed."""
+    paper = json.loads((out / "paper.json").read_text(encoding="utf-8"))
+    pages = {int(f.stem[1:]): f.read_text(encoding="utf-8") for f in sorted(out.glob("p[0-9][0-9].md"))}
+    problems = [m for lvl, m in paper.get("page_problems", [])]
+    return _write_outputs(out, paper, pages, problems, {}, log)
+
+
+def _write_outputs(out: Path, paper: dict, pages: dict, problems: list, ocr: dict, log) -> dict:
+    expected = (paper["expected_first"], paper["expected_last"])
     failed_pages = sorted(pg for pg, t in pages.items() if not t.strip())
     transcript = assemble(pages)
     (out / "transcript.txt").write_text(transcript, encoding="utf-8")
@@ -407,10 +466,7 @@ def run_extract(source: Path, out_root: Path, meta: dict, call, first_printed_pa
     low = ocr_crosscheck(parsed, ocr) if ocr else []
     recs = to_records(parsed, question_flags(parsed, issues, low))
 
-    sha = hashlib.sha256(source.read_bytes()).hexdigest() if source.is_file() else None
-    paper = {**meta, "source_file": source.name, "source_sha256": sha, "page_count": n_pages,
-             "expected_first": expected[0], "expected_last": expected[1], "first_printed_page": first_printed_page,
-             "failed_pages": failed_pages,
+    paper = {**paper, "failed_pages": failed_pages, "page_problems": [["WARN", p] for p in problems],
              # paper-level problems (missing / duplicate / out-of-order item numbers); load refuses them unless told otherwise
              "issues": [[lvl, msg] for lvl, msg in issues]}
     (out / "paper.json").write_text(json.dumps(paper, indent=2), encoding="utf-8")

@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-12",
+ "what": "SAT 2018 quantitative-comparison items whose table (the two quantities) was never transcribed; re-read from the page photos. Answers unchanged, checked by hand: 0<x,y<1 gives xy < x < x+y; 4*pi > 12.",
+ "questions": [
+  {
+   "id": 571,
+   "old_stem_md5": "45eb7462ef37607cb89ff21f00784de7",
+   "action": "update",
+   "stem": "Let x and y be real numbers such that 0 < x < 1 and 0 < y < 1. Consider the two quantities A and B given in the following table.\n| Quantity A | Quantity B |\n| xy | x + y |\nWhich one of the following is true?",
+   "options": [
+    "The two quantities are equal.",
+    "The relationship cannot be determined.",
+    "Quantity A is greater than quantity B.",
+    "Quantity B is greater than quantity A."
+   ],
+   "answer": "D",
+   "note": "table of the two quantities was missing"
+  },
+  {
+   "id": 574,
+   "old_stem_md5": "abae03900dec290724fccd85129aa26e",
+   "action": "update",
+   "stem": "Consider the two quantities A and B given in the following table.\n| Quantity A | Quantity B |\n| Circumference of a circle with radius 2 units | Perimeter of an equilateral triangle with side length 4 units |\nWhich one of the following is true?",
+   "options": [
+    "Quantity A is greater than quantity B.",
+    "The relationship cannot be determined.",
+    "Quantity B is greater than quantity A.",
+    "The two quantities are equal."
+   ],
+   "answer": "A",
+   "note": "table of the two quantities was missing"
+  }
+ ],
+ "passages": [],
+ "passage_repairs": []
+}

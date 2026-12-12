@@ -17,6 +17,8 @@ import re
 import unicodedata
 
 VALID_DIFFICULTY = ("easy", "medium", "hard")
+# the explanation is a worked reasoning of 3 to 5 sentences (practice/generator.py's prompt)
+EXPLANATION_MIN_CHARS, EXPLANATION_MAX_CHARS = 120, 1200
 
 _BANNED_OPTION = re.compile(
     r"\b(all|none) of the (above|these|options)\b|\bboth [a-d] and [a-d]\b|\ball options\b",
@@ -42,6 +44,24 @@ _TRAILING_REF = re.compile(
     r"(?:passage|text|excerpt|extract|paragraph|reading|selection|context)\s*(?=[?.!]?\s*$)",
     re.IGNORECASE,
 )
+
+
+# "option A", "choice (2)", "the first option": the options are shuffled after the explanation is
+# written (shuffle_options), so a letter or position in it would point at the wrong option.
+# Letters are matched in capitals only, so "the answer is a measure" is not caught.
+_OPTION_POSITION = re.compile(
+    r"\b(?i:option|choice|answer)s?(?:\s+(?i:is))?\s*\(?(?:[A-D]|[1-4])\)?(?![\w'])"
+    r"|\b(?i:first|second|third|fourth|last)\s+(?i:option|choice|answer)\b"
+    r"|^\s*\(?[A-D]\)\s"
+)
+_SOURCE_REF = re.compile(r"\b(?:the|this)\s+(?:passage|text|excerpt|extract|reading)\b(?!book)", re.IGNORECASE)
+
+
+def repair_explanation(explanation):
+    """ "The passage states ..." -> "The textbook states ...": students never see the passage."""
+    if not isinstance(explanation, str):
+        return explanation
+    return _SOURCE_REF.sub(lambda m: "The textbook" if m.group(0)[0].isupper() else "the textbook", explanation)
 
 
 def repair_stem(question):
@@ -140,8 +160,10 @@ def check_question(q: dict, passage: str) -> list[str]:
         problems.append("options are not distinct")
     if isinstance(idx, bool) or not isinstance(idx, int) or not (0 <= idx <= 3):
         problems.append("answer_index must be an integer 0-3")
-    if not isinstance(explanation, str) or not (10 <= len(explanation.strip()) <= 600):
-        problems.append("explanation missing or wrong length")
+    if not isinstance(explanation, str) or not (
+        EXPLANATION_MIN_CHARS <= len(explanation.strip()) <= EXPLANATION_MAX_CHARS
+    ):
+        problems.append("explanation missing, too short or too long")
     if not isinstance(quote, str) or len(quote.split()) < 4:
         problems.append("supporting_quote missing or too short")
     elif not quote_in_passage(quote, passage):
@@ -153,6 +175,10 @@ def check_question(q: dict, passage: str) -> list[str]:
         _PASSAGE_REF.search(question) or any(_PASSAGE_REF.search(o) for o in options)
     ):
         problems.append("refers to 'the passage/text' (students do not see it)")
+    if isinstance(explanation, str) and _OPTION_POSITION.search(explanation):
+        problems.append("explanation names an option by letter or position (options are shuffled)")
+    if isinstance(explanation, str) and _PASSAGE_REF.search(explanation):
+        problems.append("explanation refers to 'the passage' (students do not see it)")
 
     if (
         isinstance(question, str)

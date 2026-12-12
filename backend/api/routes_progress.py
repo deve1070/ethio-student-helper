@@ -130,7 +130,9 @@ def exam_readiness(db: Session = Depends(get_db), user: User = Depends(get_curre
     out = []
     for subject in subjects:
         skills = subject in ESSLCE_SKILL_STRAND_SUBJECTS
-        weights = eligible_skill_strands(db, subject) if skills else eligible_units(db, subject)
+        # weights stand for the make-up of the national exam, so only national papers count
+        national = ("national",)
+        weights = eligible_skill_strands(db, subject, national) if skills else eligible_units(db, subject, national)
         if not weights:
             continue
         r = readiness(student_progress(db, user.id, subject), weights, "skills" if skills else "units")

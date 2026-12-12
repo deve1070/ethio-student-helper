@@ -20,6 +20,8 @@ from sqlalchemy.orm import joinedload, selectinload
 from utils.logging import logger
 
 from .answer_key import has_key, key_text, single_key
+from .audit import text_faults
+from .identity import EXAM_KINDS, paper_key, paper_title
 from .models import (
     EsslceAttempt,
     EsslceElaboration,
@@ -31,10 +33,17 @@ from .models import (
 
 
 # ---------------------------------------------------------------------------- load
-def find_paper(db, subject, year_ec, stream="", round_="", region="", delivery_mode=""):
+def find_paper(db, subject, year_ec, stream="", round_="", region="", delivery_mode="", exam_kind="national", provider="",
+               form=""):
+    """The one paper matching these qualifiers. exam_kind always filters (national unless a pilot/model is asked for);
+    the other qualifiers filter only when given."""
     q = db.query(EsslcePaper).filter(
-        EsslcePaper.subject == subject, EsslcePaper.year_ec == year_ec
+        EsslcePaper.subject == subject, EsslcePaper.year_ec == year_ec, EsslcePaper.exam_kind == exam_kind
     )
+    if provider:
+        q = q.filter(EsslcePaper.provider == provider)
+    if form:
+        q = q.filter(EsslcePaper.form == form)
     if stream:
         q = q.filter(EsslcePaper.stream == stream)
     if round_:
@@ -46,13 +55,13 @@ def find_paper(db, subject, year_ec, stream="", round_="", region="", delivery_m
     found = q.all()
     if not found:
         raise LookupError(
-            f"no exam paper for {subject} {year_ec} {stream} {round_} {region} {delivery_mode}".strip()
+            f"no {exam_kind} exam paper for {subject} {year_ec} {provider} {form} {stream} {round_} {region} {delivery_mode}".strip()
         )
     if len(found) > 1:
         # A qualifier left out means the plain paper: when the national sitting and a re-sit (round
         # "tikmt") or regional sitting share subject and year, the one with every unnamed qualifier
         # empty is the national paper. Without this, the national paper could never be selected.
-        given = {"stream": stream, "round": round_, "region": region, "delivery_mode": delivery_mode}
+        given = {"provider": provider, "form": form, "stream": stream, "round": round_, "region": region, "delivery_mode": delivery_mode}
         plain = [
             p for p in found
             if all(not getattr(p, col) for col, val in given.items() if not val)
@@ -60,12 +69,12 @@ def find_paper(db, subject, year_ec, stream="", round_="", region="", delivery_m
         if len(plain) == 1:
             return plain[0]
         names = ", ".join(
-            f"[stream={p.stream or '-'} round={p.round or '-'} region={p.region or '-'} "
+            f"[provider={p.provider or '-'} form={p.form or '-'} stream={p.stream or '-'} round={p.round or '-'} region={p.region or '-'} "
             f"mode={p.delivery_mode or '-'}]"
             for p in found
         )
         raise LookupError(
-            f"{len(found)} papers match ({names}); add --stream / --round / --region / --delivery-mode"
+            f"{len(found)} papers match ({names}); add --provider / --form / --stream / --round / --region / --delivery-mode"
         )
     return found[0]
 
@@ -101,18 +110,8 @@ def load_paper(
             "(an incomplete paper cannot be used as a mock exam)."
         )
 
-    existing = (
-        db.query(EsslcePaper)
-        .filter(
-            EsslcePaper.subject == meta["subject"],
-            EsslcePaper.year_ec == meta["year_ec"],
-            EsslcePaper.stream == meta.get("stream", ""),
-            EsslcePaper.round == meta.get("round", ""),
-            EsslcePaper.region == meta.get("region", ""),
-            EsslcePaper.delivery_mode == meta.get("delivery_mode", ""),
-        )
-        .first()
-    )
+    key = paper_key(meta)
+    existing = db.query(EsslcePaper).filter_by(**key).first()
     if existing:
         keyed = sum(1 for q in existing.questions if has_key(q))
         approved = sum(1 for q in existing.questions if q.review_status == "approved")
@@ -128,13 +127,10 @@ def load_paper(
         db.flush()
 
     paper = EsslcePaper(
-        subject=meta["subject"],
-        stream=meta.get("stream", ""),
-        year_ec=meta["year_ec"],
+        **key,
+        title=paper_title(meta),
+        sibling_booklets=meta.get("sibling_booklets"),
         year_gc=meta.get("year_gc"),
-        round=meta.get("round", ""),
-        region=meta.get("region", ""),
-        delivery_mode=meta.get("delivery_mode", ""),
         booklet_code=meta.get("booklet_code"),
         source_file=meta.get("source_file"),
         source_sha256=meta.get("source_sha256"),
@@ -183,7 +179,7 @@ def load_paper(
         )
     db.commit()
     log(
-        f"loaded {meta['subject']} {meta['year_ec']}: {len(recs)} questions, {len(passages)} passages "
+        f"loaded {paper.title}: {len(recs)} questions, {len(passages)} passages "
         f"({sum(1 for r in recs if r.get('flags'))} flagged)"
     )
     return paper
@@ -203,7 +199,7 @@ def read_key_file(path: Path) -> dict:
             .upper()
             for d in data
         }
-    pairs = re.findall(r"(?<!\d)(\d{1,3})\s*[.):,;\-\s]\s*([A-Za-z])(?![A-Za-z])", raw)
+    pairs = re.findall(r"(?<!\d)(\d{1,3})\s*[.):,;_\-\s]\s*([A-Za-z])(?![A-Za-z])", raw)  # "3_ D" is a typed "3- D"
     key, conflicts = {}, set()
     for n, letter in pairs:
         n, letter = int(n), letter.upper()
@@ -217,11 +213,13 @@ def read_key_file(path: Path) -> dict:
     return key
 
 
-def attach_key(
-    db, paper: EsslcePaper, key: dict, source: str = "official_key", log=print
-) -> dict:
+def attach_key(db, paper: EsslcePaper, key: dict, log=print) -> dict:
     """Attach answers from a REAL key. A letter that is not among the options, or a number the paper does not have,
-    is reported and skipped. Keyed questions go to 'needs_review' (a person approves them)."""
+    is reported and skipped. Keyed questions go to 'needs_review' (a person approves them).
+
+    The source follows the paper: a national paper's key is EAES's ('official_key'); a pilot or model paper's key
+    is its publisher's ('publisher_key'), which solve_paper checks with both solvers and never calls official."""
+    source = "official_key" if paper.exam_kind == "national" else "publisher_key"
     by_no = {q.item_no: q for q in paper.questions}
     problems, set_n = [], 0
     for n, letter in sorted(key.items()):
@@ -264,11 +262,13 @@ def attach_key(
 
 # ---------------------------------------------------------------------------- review
 def approve(db, paper: EsslcePaper, items=None, all_clean=False, who: str = "") -> int:
-    """items: item numbers to approve. all_clean: every keyed question with NO flags.
+    """items: item numbers to approve. all_clean: every keyed question with NO flags, except publisher keys, which
+    only solve_paper's two solvers approve in bulk (a person still approves one by naming its item).
     A question without a key can never be approved."""
     n = 0
     for q in paper.questions:
-        wanted = (items and q.item_no in items) or (all_clean and not (q.flags or []))
+        wanted = (items and q.item_no in items) or (
+            all_clean and not (q.flags or []) and q.answer_source != "publisher_key")
         if not wanted:
             continue
         if not has_key(q):
@@ -692,13 +692,30 @@ def solve_paper(
     stale one (see the "Mirrors attach_key" note above), so a resume after a dropped connection costs real
     LLM calls on top of the questions actually left, not just free to retry.
 
-    only_unanswered: solve only questions with no answer yet (answer_index NULL), leaving every existing
-    AI-derived answer exactly as it is - for filling gaps without re-checking what is already answered."""
+    only_unanswered: solve only questions with no answer yet (answer_index NULL), and AI answers whose cross-check
+    never ran (cross_check_status NULL: the second model was down when they were solved), leaving every
+    cross-checked AI answer exactly as it is - for filling gaps without re-checking what is already checked."""
     solved, unresolved_n, withdrawn, auto_approved, errored = 0, 0, 0, 0, 0
+    key_agreed, key_disputed = 0, []
     for q in paper.questions:
         if q.answer_source in ("official_key", "manual"):
             continue
-        if only_unanswered and has_key(q):
+        if q.answer_source == "publisher_key":
+            if only_unanswered and q.review_status == "approved":
+                continue
+            try:
+                result = solve_question_crosschecked(llm, llm_secondary, tb_store, paper, q, grades)
+            except Exception as e:  # noqa: BLE001 - as below: one question's provider failure never stops the paper
+                errored += 1
+                log(f"question {q.id} errored, skipped: {e}")
+                continue
+            if _check_publisher_key(q, result):
+                key_agreed += 1
+            else:
+                key_disputed.append(q.item_no)
+            db.commit()
+            continue
+        if only_unanswered and has_key(q) and not (q.answer_source == "ai_derived" and q.cross_check_status is None):
             continue
         # solve_question_crosschecked already isolates a SECONDARY-call exception (treats it as
         # "couldn't cross-check", never raises) - this isolates the PRIMARY call's own exception the
@@ -735,21 +752,49 @@ def solve_paper(
             "disagreed" if result["cross_checked"] else None
         )
         q.cross_check_secondary_answer = result.get("secondary_answer_index")
-        if result["agreement"]:
+        if result["agreement"] and not text_faults(q.flags):
             q.review_status, q.reviewed_by, q.reviewed_at = "approved", "ai_crosscheck", datetime.utcnow()
             auto_approved += 1
         elif q.review_status in ("needs_key", "needs_review"):
+            # also where two solvers agree on a question whose text is known to be wrong (a lost option, a figure
+            # nobody transcribed): their agreement says nothing about the printed question, so a person checks first
             q.review_status = "needs_review"
         solved += 1
         db.commit()
     log(
         f"solved {solved} question(s) ({auto_approved} auto-approved by cross-check agreement), "
         f"{unresolved_n} left unresolved, {withdrawn} approval(s) withdrawn, {errored} errored"
+        + (f"; publisher key confirmed by both solvers on {key_agreed}, disputed on {len(key_disputed)}: {key_disputed}"
+           if key_agreed or key_disputed else "")
     )
     return {
         "solved": solved, "unresolved": unresolved_n, "withdrawn": withdrawn,
         "auto_approved": auto_approved, "errored": errored,
+        "key_agreed": key_agreed, "key_disputed": key_disputed,
     }
+
+
+def _check_publisher_key(q: EsslceQuestion, result: dict) -> bool:
+    """A publisher key is served only when both solvers independently reach it, on a question with no known fault in
+    its text (audit.text_faults). The key letter is never replaced here: a dispute holds the question back
+    (needs_review) for a person to decide, with the solvers' answer kept in cross_check_secondary_answer, and so does
+    a confirmed key on a question whose text has a known fault. Returns True when the key was confirmed."""
+    confirmed = bool(result.get("resolved") and result.get("agreement") and result["answer_index"] == q.answer_index)
+    if confirmed:
+        q.explanation = result["explanation"]
+        q.supporting_quote = result.get("supporting_quote")
+        q.verification_code = result.get("verification_code")
+        q.verification_output = result.get("verification_output")
+        q.cross_check_status, q.cross_check_secondary_answer = "agreed", None
+        if text_faults(q.flags):
+            q.review_status, q.reviewed_by, q.reviewed_at = "needs_review", None, None
+        else:
+            q.review_status, q.reviewed_by, q.reviewed_at = "approved", "key_crosscheck", datetime.utcnow()
+        return True
+    q.cross_check_status = "disagreed"
+    q.cross_check_secondary_answer = result.get("answer_index") if result.get("resolved") else None
+    q.review_status, q.reviewed_by, q.reviewed_at = "needs_review", None, None
+    return False
 
 
 # ---------------------------------------------------------------------------- on-demand elaboration
@@ -1027,6 +1072,7 @@ def index_questions(
             "question_id": q.id,
             "subject": paper.subject,
             "stream": paper.stream,
+            "exam_kind": paper.exam_kind,
             "year_ec": paper.year_ec,
             "item_no": q.item_no,
             "review_status": q.review_status,
@@ -1090,9 +1136,10 @@ def paper_complete(paper: EsslcePaper) -> bool:
 
 def _diagram_photo_path(q: EsslceQuestion) -> str | None:
     paper = q.paper
-    if not paper or not paper.source_dir or not q.printed_page:
+    page = q.figure_page or q.printed_page
+    if not paper or not paper.source_dir or not page:
         return None
-    return f"{paper.source_dir}/p{q.printed_page:02d}.jpg"
+    return f"{paper.source_dir}/p{page:02d}.jpg"
 
 
 def question_page_image(q: EsslceQuestion) -> bytes | None:
@@ -1184,7 +1231,8 @@ def best_unit(q: EsslceQuestion):
 def unit_stats(db, subject: str | None = None) -> list:
     """Deterministic (no LLM) per-(subject, grade, unit) question counts across every loaded paper, using
     best_unit(q) - the same attribution reviewers and index_questions already use - to attribute each question
-    to a unit. Surfaces which units are most heavily tested; this is a count, not a ranking decision.
+    to a unit. Surfaces which units are most heavily tested in the NATIONAL exam (pilot and model papers are not
+    counted); this is a count, not a ranking decision.
 
     Queries only the columns best_unit()/this function actually read (each question's topic links, review
     status, subject/year) via a SQL filter and an inner join to EsslceTopicLink, not full EsslceQuestion
@@ -1211,7 +1259,7 @@ def unit_stats(db, subject: str | None = None) -> list:
         # best_unit()'s own subject short-circuit, pulled into the query: English/SAT are organized by
         # skill strand, never by textbook chapter, even though the generic embedding-based chapter-linker
         # has still produced (unused) topic links for some of their questions.
-        .filter(~EsslcePaper.subject.in_(ESSLCE_SKILL_STRAND_SUBJECTS))
+        .filter(~EsslcePaper.subject.in_(ESSLCE_SKILL_STRAND_SUBJECTS), EsslcePaper.exam_kind == "national")
     )
     if subject:
         link_rows = link_rows.filter(EsslcePaper.subject == subject)
@@ -1325,9 +1373,10 @@ def skill_strand(q: EsslceQuestion) -> str | None:
     return None
 
 
-def eligible_skill_strands(db, subject: str) -> list:
+def eligible_skill_strands(db, subject: str, exam_kinds: tuple = EXAM_KINDS) -> list:
     """Skill strands with >=1 eligible question, for a student-facing picker - parallel to eligible_units(),
-    along the skill axis instead of the topic axis.
+    along the skill axis instead of the topic axis. exam_kinds: which papers count; the picker uses every kind,
+    readiness weights use ("national",) because they stand for the make-up of the national exam.
 
     Queries only the 3 columns skill_strand() actually reads (passage_id, part, section) via a
     SQL filter (eligible_filter()), not full EsslceQuestion ORM objects - confirmed live in
@@ -1339,7 +1388,7 @@ def eligible_skill_strands(db, subject: str) -> list:
     rows = (
         db.query(EsslceQuestion.passage_id, EsslceQuestion.part, EsslceQuestion.section)
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
-        .filter(EsslcePaper.subject == subject, eligible_filter())
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind.in_(exam_kinds), eligible_filter())
         .all()
     )
     counts: dict = {}
@@ -1429,10 +1478,11 @@ def diagnostic_questions(db, subject: str, count: int = 15, stream: str | None =
     return [by_id[i] for i in picked_ids if i in by_id]
 
 
-def eligible_units(db, subject: str) -> list:
+def eligible_units(db, subject: str, exam_kinds: tuple = EXAM_KINDS) -> list:
     """Units with >=1 eligible (approved, keyed, no-diagram) question, for a student-facing unit picker -
     unlike unit_stats (admin-facing, counts every loaded question regardless of review state), this only
-    ever surfaces what a student could actually be served right now.
+    ever surfaces what a student could actually be served right now. exam_kinds: which papers count; the picker
+    and practice use every kind, readiness weights use ("national",) (see eligible_skill_strands).
 
     Queries only the columns best_unit() actually reads (each question's topic links: grade,
     unit, verified, score, rank) via a SQL filter (eligible_filter()) and an inner join to
@@ -1453,7 +1503,7 @@ def eligible_units(db, subject: str) -> list:
         )
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
         .join(EsslceTopicLink, EsslceTopicLink.question_id == EsslceQuestion.id)
-        .filter(EsslcePaper.subject == subject, eligible_filter())
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind.in_(exam_kinds), eligible_filter())
         .all()
     )
     by_question: dict[int, list] = {}
@@ -1680,9 +1730,14 @@ Reply with only a JSON object:
 
 
 def unit_exam_stats(db, subject: str, grade: int | None, unit: str) -> dict:
-    """How often a unit appears in past papers, counted from the exam bank itself: question ids,
-    years (E.C.) it appeared in, questions per year, and how many distinct years the subject has."""
-    ids = unit_question_ids(db, subject, grade, unit)
+    """How often a unit appears in past NATIONAL papers, counted from the exam bank itself: question ids,
+    years (E.C.) it appeared in, questions per year, and how many distinct national years the subject has.
+    Pilot and model papers are left out: they would inflate "appeared in N of M years"."""
+    ids = [
+        qid for (qid,) in db.query(EsslceQuestion.id)
+        .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
+        .filter(EsslceQuestion.id.in_(unit_question_ids(db, subject, grade, unit)), EsslcePaper.exam_kind == "national")
+    ]
     per_year: dict = {}
     if ids:
         for year in (
@@ -1692,7 +1747,10 @@ def unit_exam_stats(db, subject: str, grade: int | None, unit: str) -> dict:
         ):
             per_year[year[0]] = per_year.get(year[0], 0) + 1
     total_years = (
-        db.query(EsslcePaper.year_ec).filter(EsslcePaper.subject == subject).distinct().count()
+        db.query(EsslcePaper.year_ec)
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind == "national")
+        .distinct()
+        .count()
     )
     return {
         "question_ids": ids,
@@ -1922,7 +1980,7 @@ def recommend_focus(progress: dict) -> dict | None:
 def status_rows(db) -> list:
     out = []
     for p in (
-        db.query(EsslcePaper).order_by(EsslcePaper.subject, EsslcePaper.year_ec).all()
+        db.query(EsslcePaper).order_by(EsslcePaper.subject, EsslcePaper.exam_kind, EsslcePaper.year_ec).all()
     ):
         qs = p.questions
         counts = {}
@@ -1930,8 +1988,7 @@ def status_rows(db) -> list:
             counts[q.review_status] = counts.get(q.review_status, 0) + 1
         out.append(
             {
-                "paper": f"{p.subject} {p.year_ec} E.C. {p.stream} {p.round} "
-                f"{p.region} {p.delivery_mode}".strip(),
+                "paper": p.title,
                 "questions": len(qs),
                 "complete": paper_complete(p),
                 "flagged": sum(1 for q in qs if q.flags),

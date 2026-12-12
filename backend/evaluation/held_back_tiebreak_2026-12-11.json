@@ -1,0 +1,376 @@
+{
+ "note": "Held-back questions where the first two solvers disagreed, settled by a third independent solver (2 of 3 agree, no problem reported); official keys untouched unless approved.",
+ "questions": [
+  {
+   "id": 197,
+   "old_stem_md5": "cb1f9531dabb104950ec6b77fa86e419",
+   "stem": "Which of the following had a long-lasting effect on the economic development of post-liberation Ethiopia?",
+   "options": [
+    "The increasing privatization of land",
+    "The foundation of the Ethiopian Airlines",
+    "The institution of the *Gabbar* system in the south",
+    "The attraction of considerable foreign investors"
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "The question asks about an event after the liberation of 1941 that had a lasting economic effect. The Ethiopian Airlines was founded in 1945 and became a lasting base for trade, transport and the economy. The Gabbar system was a land and tribute arrangement already in place since the late 19th century, so it was not a post-liberation institution. Land privatization and a large flow of foreign investors did not happen in that period."
+  },
+  {
+   "id": 2313,
+   "old_stem_md5": "0917ef156dd4bca6af8790501b6ed855",
+   "stem": "How does trade imbalance negatively affect the economy of nations?",
+   "options": [
+    "By encouraging job outsourcing to foreign countries",
+    "By attracting labor migration to these countries",
+    "By increasing consumption of domestic products",
+    "By enhancing reliance on export of goods and services"
+   ],
+   "action": "update",
+   "answer": "A",
+   "explanation": "When a country imports much more than it exports, it loses domestic jobs as work is outsourced to foreign producers and it falls into debt. Attracting labor migration and increasing consumption of domestic products are not results of an imbalance."
+  },
+  {
+   "id": 2317,
+   "old_stem_md5": "a28d16fe9e001da58c844eff8ac854f3",
+   "stem": "What issues were underlined by the 1994 Cairo International Conference on Population and Development?",
+   "options": [
+    "Understanding population from inequitable and inhuman viewpoint",
+    "The impact of consumption on the environment in developed nations",
+    "Recognition of family planning as a sole means of reducing population",
+    "The effect of rapid population growth of developed countries on the environment"
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "The 1994 Cairo conference put people and their rights at the centre of population policy, and linked environmental damage to high consumption in developed nations. Family planning was treated as one of several means, not the sole means, and the conference did not blame population growth of developed countries."
+  },
+  {
+   "id": 2383,
+   "old_stem_md5": "df5f7cc98f0ec0572ff7cf7c53384480",
+   "stem": "Which one of the following was a cultural feature of the Zagwe dynasty?",
+   "options": [
+    "The continuation of Christianity as the official state religion.",
+    "The use of the Agaw language for both court and church functions.",
+    "The shift of the pilgrimages from the Holy Land to Lalibela.",
+    "The development of rules about royal succession."
+   ],
+   "action": "update",
+   "answer": "A",
+   "explanation": "The Zagwe rulers kept the Christian faith of Aksum as the religion of the state and built rock-hewn churches in that tradition. Ge'ez, not Agaw, remained the church language, and no formal succession rules were developed, so B and D are wrong. The idea of Lalibela replacing Jerusalem is a later tradition and not the main cultural feature."
+  },
+  {
+   "id": 2535,
+   "old_stem_md5": "b2222a7e927cb50e659d338e8dac15dc",
+   "stem": "Where is the correct place to write the date in a formal letter?",
+   "options": [
+    "just before the recipient's address",
+    "immediately after the sender's address",
+    "on the same line as the sender's address",
+    "immediately before the sender's address"
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "In the common block format of a formal letter, the sender's address comes first and the date is written immediately after it. It is not placed before the recipient's address, on the same line, or above the sender's address."
+  },
+  {
+   "id": 3006,
+   "old_stem_md5": "593ab3472918041aab5fa0f19e7c8029",
+   "stem": "Which one describes the economic uses of the African rivers?",
+   "options": [
+    "They are highly navigable throughout the year.",
+    "They are sources of construction materials.",
+    "They are less suitable for hydroelectric power generation.",
+    "They have been highly utilized for irrigation purposes."
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "Sand and gravel taken from river beds and banks are used for building, so rivers are a source of construction materials. African rivers are broken by rapids and falls so they are not navigable all year, they have great hydroelectric potential, and only a small part of their irrigation potential is used."
+  },
+  {
+   "id": 4617,
+   "old_stem_md5": "3d4f874f7d319a1750d93767c64fbc60",
+   "stem": "A uranium atom initially at rest has a mass of 2 units and spontaneously disintegrated into two fragments. One of the fragments has a mass of 0.8 units and moves at a speed of 24m/s as shown in figure below. What is the speed of the second fragments?",
+   "options": [
+    "25.6m/s",
+    "21.3m/s",
+    "16m/s",
+    "14.8m/s"
+   ],
+   "action": "update",
+   "answer": "C",
+   "explanation": "The atom starts at rest, so the total momentum after the break-up is zero and the two fragments move in opposite directions. The second fragment has mass 2 - 0.8 = 1.2 units. Then \\( 1.2 v_2 = 0.8 \\times 24 \\), so \\( v_2 = 16 \\) m/s."
+  },
+  {
+   "id": 6289,
+   "old_stem_md5": "f84e34cdc0d40a64c66d0bf0fa8f0323",
+   "stem": "Husband: Shall we visit this shoe shop?\nWife: ______",
+   "options": [
+    "No, after all, we're not going to buy shoes.",
+    "We want to buy a washing machine, instead.",
+    "Sure, there is a holiday coming. We need money.",
+    "Perhaps, the shoes you bought last time were not cheap."
+   ],
+   "section": "Section Six: Communicative Activities. Questions 95 - 120 are presented in the form of conversation; choose the alternative most appropriate to complete the dialogue.",
+   "action": "update",
+   "answer": "A",
+   "explanation": "The wife answers the question about visiting the shoe shop. Option A refuses and gives a reason, that they are not going to buy shoes. Option C gives a reason that has nothing to do with shoes, and option D blames last time's shoes without answering."
+  },
+  {
+   "id": 1681,
+   "old_stem_md5": "728127f48ff5c160824fe34057f56ce0",
+   "stem": "A student has conducted an experiment using different enzymes to assess the enhancement of reaction rates under different conditions. She represents her results as indicated in the following table.\nEnzymes used | Cofactors used | Rate enhancement | Optimum temperature required (°C)\nX | Zn++ | 1.4 x 10^17 | 37\nY | Cu++ | 7.7 x 10^6 | 45\nZ | No cofactor | 4.6 x 10^5 | 28\nM | Co++ | 1.7 x 10^8 | 30\nWhich one of the following is an acceptable conclusion of the experiment?",
+   "options": [
+    "Enzyme 'X' could have enhanced the rate better at temperature slightly higher than 37°C.",
+    "Enzyme 'M' cannot enhance the rate of reaction further if the temperature exceeds 30°C.",
+    "The rate enhancement for enzymes 'Z' is less because it didn't use a cofactor.",
+    "As temperature increases the rate of chemical reaction decreases."
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "Enzyme M has an optimum temperature of 30°C, the temperature at which it works best. Above that its protein begins to lose shape (denature), so the reaction rate cannot rise further. Option A is tempting, but X's optimum is 37°C, so a slightly higher temperature would lower its rate, not raise it."
+  },
+  {
+   "id": 2267,
+   "old_stem_md5": "5cbd357f23c56d089caf5d9bf82a0a43",
+   "stem": "The type of contour line represented by the letter 'H' is",
+   "options": [
+    "index contour.",
+    "intermediate contour.",
+    "supplementary contour.",
+    "normal contour."
+   ],
+   "section": "Questions 95-100 are based on the attached map. These questions should be done only by non-blind candidates.",
+   "action": "update",
+   "answer": "C",
+   "explanation": "The contour at H is drawn as a dashed line, which is the map symbol for a supplementary contour, one added between the normal contours to show detail in gently sloping ground. Index contours are the thick, labelled lines and intermediate contours are thin solid lines, so intermediate is the most tempting wrong choice, but H is not on a solid line."
+  },
+  {
+   "id": 2274,
+   "old_stem_md5": "8c50ef865dfb6b47671cebe0f3daa98f",
+   "stem": "What is the common environment-friendly indigenous knowledge practice in wet highland landscape of Western Ethiopia?",
+   "options": [
+    "Preservation of medicinal plants and animals",
+    "Consideration of land as a sacred resource",
+    "Construction of stone terraces along the hills",
+    "Refraining from using natural resources"
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "In the wet highlands of western Ethiopia, communities traditionally treat land, forests and sacred groves as holy, which protects them from being cut or misused. Stone terraces (C) are the tempting choice, but they are the typical practice of dry, steep highlands where soil erosion is the main concern."
+  },
+  {
+   "id": 5914,
+   "old_stem_md5": "b4bf9f9488116085183782a6822e055c",
+   "stem": "This item is based on the following diagram of anatomy of human eye (the diagram labels the ciliary body, suspensory ligament and optic nerve and marks four parts I to IV). Which labeled part is responsible for controlling the diameter of the pupil according to the light source?",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "action": "update",
+   "answer": "D",
+   "explanation": "The iris is the coloured muscular ring in front of the lens that widens or narrows the pupil in response to light. In the diagram, IV marks the iris, while III marks the pupil opening itself and II the cornea. Option C is tempting because the pupil is what changes size, but the pupil is only the hole and has no muscle to control it."
+  },
+  {
+   "id": 6086,
+   "old_stem_md5": "9c217c24346f83eca3937a18da94ccbd",
+   "stem": "What is the first step in the production of sodium carbonate by the Solvay process?",
+   "options": [
+    "Reaction of calcium hydroxide with ammonium chloride",
+    "Reaction of sodium chloride with carbon dioxide and ammonia",
+    "Formation of calcium oxide from calcium carbonate",
+    "Formation of calcium hydroxide from calcium oxide"
+   ],
+   "action": "update",
+   "answer": "B",
+   "explanation": "The Solvay process starts by passing carbon dioxide into brine saturated with ammonia, so sodium chloride reacts with ammonia, carbon dioxide and water to give sodium hydrogen carbonate and ammonium chloride. Option C is tempting because heating limestone makes the carbon dioxide, but that supplies a reactant and is not the first reaction in the sequence."
+  },
+  {
+   "id": 2391,
+   "old_stem_md5": "f82dee561556d32876ca24e8d5de6ead",
+   "stem": "With which of the following medieval African states was Timbuktu associated?",
+   "options": [
+    "Mali",
+    "Ghana",
+    "Kanem Bornu",
+    "Songhai"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "D"
+    ]
+   },
+   "explanation": "Timbuktu grew rich as a trading and learning centre under the Mali empire in the 14th century and was at its greatest under the Songhai empire in the 15th and 16th centuries. Ghana and Kanem Bornu were never centred on it. Both Mali and Songhai are therefore defensible answers.",
+   "old_key": null
+  },
+  {
+   "id": 2848,
+   "old_stem_md5": "d8f881e752e6cb8468bc03352ae9bb10",
+   "stem": "The graph of nuclear binding energy per nucleon (BE/A) versus mass number (A) has its peak near an atomic weight A = 56. Which of the following statements is true about the graph?",
+   "options": [
+    "Uranium (A = 235), which has larger binding energy than iron (A= 56), is more stable than iron.",
+    "Nucleus with larger number of neutron is more stable than nucleus of the same atom with smaller number of neutron.",
+    "For heavier nuclei (A > 56), the binding energy per nucleon decreases with the increase of mass number; implying that heavier atoms can increase their stability by increasing their protons' number.",
+    "For smaller atoms (A < 56), the biding energy per nucleon generally increases with the increase of mass number; indicating that lighter atoms can increase stability through nuclear fission."
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Heavy nuclei (A > 56) gain stability by splitting (fission); light nuclei (A < 56) gain stability by joining (fusion)"
+   },
+   "explanation": "Binding energy per nucleon rises up to iron (A = 56) and falls after it. A nucleus becomes more stable by moving toward the peak. Heavy nuclei do this by splitting into smaller pieces (fission), and light nuclei do this by joining (fusion). Option C wrongly says heavy atoms gain stability by adding protons, and option D wrongly names fission for light atoms, so neither is fully true. Option A confuses total binding energy with binding energy per nucleon.",
+   "old_key": null
+  },
+  {
+   "id": 6241,
+   "old_stem_md5": "d9d0935464f108ea00d9ff3b515af6f1",
+   "stem": "Consider the functions \\( f, g, h \\) and \\( m \\) defined by \\( f(x) = \\sqrt{x - 7} \\), \\( g(x) = \\log_5 x \\), \\( h(x) = 2^{x+1} \\), and \\( m(x) = (x + 1)^2 \\). Which one of the following is true?",
+   "options": [
+    "The domain of the function \\( f \\circ g \\) is \\( \\{x \\in \\mathbb{R} \\mid x > \\sqrt{7}\\} \\).",
+    "The range of the function \\( f \\circ g \\) is \\( \\{y \\in \\mathbb{R} \\mid y = (f \\circ g)(x) > 7\\} \\).",
+    "The domain of the function \\( h \\circ m \\) is \\( \\{x \\in \\mathbb{R} \\mid x > 0\\} \\).",
+    "The range of \\( h \\circ m \\) is \\( \\{y \\in \\mathbb{R} \\mid y = (h \\circ m)(x) > 0\\} \\)."
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "None is true; the range of \\( h \\circ m \\) is \\( [2, \\infty) \\) and the domain of \\( f \\circ g \\) is \\( x \\ge 5^7 \\)"
+   },
+   "explanation": "For \\( f \\circ g = \\sqrt{\\log_5 x - 7} \\), the domain is \\( x \\ge 5^7 \\) and the range is \\( y \\ge 0 \\), so A and B are false. For \\( h \\circ m = 2^{(x+1)^2 + 1} \\), the domain is all real numbers, so C is false. Since \\( (x+1)^2 + 1 \\ge 1 \\), the range is \\( y \\ge 2 \\), so D (which says only y > 0) is also false.",
+   "old_key": null
+  },
+  {
+   "id": 6274,
+   "old_stem_md5": "dc296b758d0b98e9ecaf419825834dbd",
+   "stem": "A man purchased a house from a Real estate for Birr 3,550,000 and made a down payment of 20% of the purchase price. The Real estate from which he purchased the house charges an annual interest rate of 8% on his 15 years mortgage. Then what is the monthly mortgage payment?\nYou may use:\n\\( \\frac{0.005}{1 - (1.005)^{-180}} = 0.002963 \\)\n\\( \\frac{0.005}{1 - (1.005)^{-90}} = 0.001808 \\)\n\\( \\frac{0.006}{1 - (1.006)^{-180}} = 0.003656 \\)\n\\( \\frac{0.006}{1 - (1.006)^{-90}} = 0.002498 \\)",
+   "options": [
+    "Birr 8,414.92",
+    "Birr 5,134.72",
+    "Birr 10,383.04",
+    "Birr 7,094.32"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "about Birr 27,140.52 (8% a year, compounded monthly, 180 months)"
+   },
+   "explanation": "The amount borrowed is 80% of 3,550,000, which is 2,840,000 Birr. At 8% a year the monthly rate is \\( 0.08/12 \\approx 0.006667 \\), and over 180 months the payment is about 27,140.52 Birr. The hint factors use monthly rates of 0.5% and 0.6% (6% and 7.2% a year), so each option is just 2,840,000 times one of those factors (for example 2,840,000 x 0.002963 = 8,414.92).",
+   "old_key": null
+  },
+  {
+   "id": 4274,
+   "old_stem_md5": "9ca1dcf67e2e0c4ec16c272591b2817f",
+   "stem": "Which one of the following measurements has the greatest number of significant figures?",
+   "options": [
+    "0.00046",
+    "0.0046",
+    "460",
+    "4.6 x 10\\(^{6}\\)"
+   ],
+   "action": "update",
+   "answer": "C",
+   "explanation": "Leading zeros only place the decimal point, so 0.00046 and 0.0046 each have 2 significant figures (4 and 6), and 4.6 x 10^6 also has 2. In 460 the digits 4 and 6 count, and the trailing zero is counted as a measured digit here, giving 3 significant figures. So 460 has the most. Writing it as 4.60 x 10^2 would make the third figure explicit.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 5575,
+   "old_stem_md5": "a0ff52aa45dbea7217fc0535e4fca0a3",
+   "stem": "altogether, majority of the students surveyed reported that the time they spent helping their family affected their success in education. What is the",
+   "options": [
+    "most likely research topic for the above study?",
+    "Factors enhancing students' academic success at high school.",
+    "The contribution of helping parents to students' academic success.",
+    "The relationship between students' time spent helping their family and their academic success."
+   ],
+   "action": "update",
+   "answer": "D",
+   "explanation": "The students report that helping their family affects their success, so the research topic is the relationship between time spent helping the family and academic success. Option D says exactly this.",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 3587,
+   "old_stem_md5": "1c095734cfdeb8db3fd39cc36b486567",
+   "stem": "What is the ultimate source of all scientific knowledge?",
+   "options": [
+    "Observation",
+    "Guessing",
+    "Trial and error",
+    "Observation and experimentation"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "A",
+     "D"
+    ]
+   },
+   "explanation": "Scientific knowledge starts from careful observation, and experiments are made to test what is observed. Guessing and trial and error are not the basis of scientific knowledge.",
+   "old_key": "C",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4456,
+   "old_stem_md5": "13a58010e708ab34c20688e86c5e2a2a",
+   "stem": "Which one of the following changes to parallel plate capacitor would not increase energy stored in the capacitor at a fixed voltage across the plates?",
+   "options": [
+    "increasing the area of the plates",
+    "increasing the dielectric constant",
+    "decreasing the charges on the pates",
+    "increasing the distance between the plates"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     "C",
+     "D"
+    ]
+   },
+   "explanation": "At fixed voltage V the stored energy is U = (1/2)CV^2, so it grows with the capacitance C. A larger plate area or a larger dielectric constant raises C and so raises U. A larger plate distance lowers C. Removing charge from the plates at the same voltage also means C = Q/V is smaller, so both of these changes fail to increase the energy.",
+   "old_key": "C",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4342,
+   "old_stem_md5": "3c7565756afd034edf4e2d02f8b8c9d7",
+   "stem": "During nitrification, bacterial convert into",
+   "options": [
+    "N\\(_2\\), N\\(_2\\)O in to nitrous oxide",
+    "NO\\(_3^-\\), NH\\(_4^+\\) or nitrates into ammonium",
+    "N\\(_2\\) into nitrates",
+    "N\\(_2\\), nitrous oxide into nitrogen"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Ammonium (NH4+) into nitrites and then nitrates (NO3-)"
+   },
+   "explanation": "Nitrification is the oxidation of ammonium by soil bacteria, first to nitrite and then to nitrate. Option B describes the reverse (nitrates to ammonium), which is a reduction. Options A and D describe other steps of the nitrogen cycle (denitrification) and option C describes nitrogen fixation without producing nitrate by nitrification.",
+   "old_key": "C",
+   "approved_by": "user 2026-12-11"
+  },
+  {
+   "id": 4853,
+   "old_stem_md5": "6672f369b96a8b8abfc640e664625bdb",
+   "stem": "Which of the following functions is one to one correspondence?",
+   "options": [
+    "\\( f: \\mathbb{R} \\to \\mathbb{R},\\ f(x) = \\tan x \\), where \\( \\mathbb{R}' \\) is the domain of f",
+    "\\( g: \\mathbb{R} \\to \\mathbb{R},\\ g(x) = 2^x \\)",
+    "\\( h: [-\\infty, \\infty) \\to [0, \\infty),\\ h(x) = x^2 \\)",
+    "\\( r: [0, \\infty) \\to [0, \\infty),\\ r(x) = x + 5 \\)"
+   ],
+   "action": "printed_issue",
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "None of the four functions is a one to one correspondence"
+   },
+   "explanation": "A one to one correspondence must be both one to one and onto its stated codomain. \\( 2^x \\) is one to one but only takes positive values, so it is not onto \\( \\mathbb{R} \\). \\( x + 5 \\) is one to one but only takes values of at least 5, so it is not onto \\( [0, \\infty) \\). \\( x^2 \\) is not one to one, and \\( \\tan x \\) is not defined on all of \\( \\mathbb{R} \\) and repeats values.",
+   "old_key": "D",
+   "approved_by": "user 2026-12-11"
+  }
+ ]
+}

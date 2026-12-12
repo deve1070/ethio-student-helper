@@ -113,10 +113,21 @@ class Settings(BaseSettings):
         60 * 24 * 14
     )  # 2 weeks — students shouldn't have to re-login often
 
-    # Password reset via Telegram (api/routes_auth.py, db.models.PasswordResetCode) — short enough
-    # that a code intercepted later is useless, long enough that a student has time to switch from
-    # Telegram back to the browser and type it in.
+    # Password reset (api/routes_auth.py, db.models.PasswordResetCode): the code goes to the account's
+    # email (auth/email_notify.py) and its linked Telegram chat (auth/telegram_notify.py). The expiry is
+    # short enough that a code intercepted later is useless, long enough to switch apps and type it in.
+    # At most MAX_PER_HOUR codes are sent per account per hour, a repeat request within RESEND_SECONDS
+    # of the last code sends nothing new, and a code is spent after MAX_ATTEMPTS wrong guesses.
     PASSWORD_RESET_CODE_EXPIRE_MINUTES: int = 10
+    PASSWORD_RESET_MAX_PER_HOUR: int = 3
+    PASSWORD_RESET_RESEND_SECONDS: int = 120
+    PASSWORD_RESET_MAX_ATTEMPTS: int = 5
+
+    # Outgoing email through Resend (https://resend.com): an API key and a sender on a domain verified
+    # there, e.g. EMAIL_FROM="Ethiopian Student Helper <no-reply@fidelhub.com>". Without both, email is
+    # not offered and password-reset codes go only to Telegram.
+    RESEND_API_KEY: str = ""
+    EMAIL_FROM: str = ""
 
     # Retrieval settings
     VECTOR_SEARCH_K: int = 10
@@ -132,7 +143,8 @@ class Settings(BaseSettings):
     GEMINI_API_KEY: str = ""
     GEMINI_CHAT_MODEL: str = "gemini-3.8-flash"
     # Tried once when GEMINI_CHAT_MODEL is overloaded or down (llm/gemini_client.py); "" turns it off.
-    GEMINI_FALLBACK_MODEL: str = "gemini-2.5-flash"
+    # Not gemini-2.5-flash: since 2026-12 Google answers 404 "no longer available to new users" for it.
+    GEMINI_FALLBACK_MODEL: str = "gemini-3.5-flash-lite"
 
     # Embeddings: local, via fastembed (ONNX Runtime, no torch) - NOT an API call, so no
     # key, no rate limit, no per-request cost. Replaced Gemini's embedding API after that
