@@ -1,0 +1,95 @@
+// Routes mirror the web app's paths (frontend/src/App.tsx), so study-plan task links and shared links mean the same
+// thing on both. Five tabs, as on the web: Home, Practice, Exams, Ranks, Profile.
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import 'screens/account/account_screens.dart';
+import 'screens/auth/auth_screens.dart';
+import 'screens/esslce/esslce_screens.dart';
+import 'screens/home/home_screens.dart';
+import 'screens/onboarding/onboarding_screen.dart';
+import 'screens/practice/practice_screens.dart';
+import 'state/session.dart';
+
+const _publicPaths = {'/login', '/signup', '/forgot-password'};
+
+GoRouter buildRouter(Session session) => GoRouter(
+      refreshListenable: session,
+      initialLocation: '/',
+      redirect: (context, state) {
+        final path = state.matchedLocation;
+        if (!session.ready) return path == '/splash' ? null : '/splash';
+        if (!session.signedIn) return _publicPaths.contains(path) ? null : '/login';
+        if (session.profile?.onboardingCompleted != true) return path == '/onboarding' ? null : '/onboarding';
+        if (_publicPaths.contains(path) || path == '/onboarding' || path == '/splash') return '/';
+        return null;
+      },
+      routes: [
+        GoRoute(path: '/splash', builder: (_, _) => const Scaffold(body: Center(child: CircularProgressIndicator()))),
+        GoRoute(path: '/login', builder: (_, _) => const LoginScreen()),
+        GoRoute(path: '/signup', builder: (_, _) => const SignupScreen()),
+        GoRoute(path: '/forgot-password', builder: (_, _) => const ForgotPasswordScreen()),
+        GoRoute(path: '/onboarding', builder: (_, _) => const OnboardingScreen()),
+        StatefulShellRoute.indexedStack(
+          builder: (context, state, shell) => _Shell(shell: shell),
+          branches: [
+            StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/practice', builder: (_, _) => const PracticeSubjectsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/esslce', builder: (_, _) => const EsslceSubjectsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/leaderboard', builder: (_, _) => const LeaderboardScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
+          ],
+        ),
+        GoRoute(path: '/explain', builder: (_, _) => const ExplainScreen()),
+        GoRoute(path: '/progress', builder: (_, _) => const ProgressScreen()),
+        GoRoute(path: '/mistakes', builder: (_, _) => const MistakesScreen()),
+        GoRoute(path: '/study-plan', builder: (_, _) => const StudyPlanScreen()),
+        GoRoute(path: '/subscription', builder: (_, _) => const SubscriptionScreen()),
+        GoRoute(path: '/subscribe', builder: (_, _) => const BuyScreen()),
+        GoRoute(path: '/delete-account', builder: (_, _) => const DeleteAccountScreen()),
+        GoRoute(path: '/notes', builder: (_, _) => const NotesSubjectsScreen()),
+        GoRoute(path: '/notes/:subject', builder: (_, s) => NotesUnitsScreen(subject: s.pathParameters['subject']!)),
+        GoRoute(
+            path: '/notes/:subject/:unit',
+            builder: (_, s) => NoteDetailScreen(subject: s.pathParameters['subject']!, unit: s.pathParameters['unit']!)),
+        GoRoute(path: '/practice/:subject', builder: (_, s) => PracticeUnitsScreen(subject: s.pathParameters['subject']!)),
+        GoRoute(
+            path: '/practice/:subject/session',
+            builder: (_, s) => PracticeSessionScreen(
+                subject: s.pathParameters['subject']!, units: s.uri.queryParameters['units']?.split('|'))),
+        GoRoute(path: '/esslce/:subject', builder: (_, s) => EsslceModeScreen(subject: s.pathParameters['subject']!)),
+        GoRoute(path: '/esslce/:subject/papers', builder: (_, s) => EsslcePapersScreen(subject: s.pathParameters['subject']!)),
+        GoRoute(path: '/esslce/:subject/units', builder: (_, s) => EsslceUnitsScreen(subject: s.pathParameters['subject']!)),
+        GoRoute(
+            path: '/esslce/:subject/start',
+            builder: (_, s) => EsslceCoverScreen(
+                subject: s.pathParameters['subject']!, paperId: int.parse(s.uri.queryParameters['paperId'] ?? '0'))),
+        GoRoute(
+            path: '/esslce/:subject/session',
+            builder: (_, s) => EsslceSessionScreen(subject: s.pathParameters['subject']!, params: s.uri.queryParameters)),
+        GoRoute(
+            path: '/esslce/:subject/summary',
+            builder: (_, s) => EsslceSummaryScreen(subject: s.pathParameters['subject']!, data: s.extra as Map<String, dynamic>?)),
+      ],
+    );
+
+class _Shell extends StatelessWidget {
+  const _Shell({required this.shell});
+  final StatefulNavigationShell shell;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        body: shell,
+        bottomNavigationBar: NavigationBar(
+          selectedIndex: shell.currentIndex,
+          onDestinationSelected: (i) => shell.goBranch(i, initialLocation: i == shell.currentIndex),
+          destinations: const [
+            NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
+            NavigationDestination(icon: Icon(Icons.fact_check_outlined), selectedIcon: Icon(Icons.fact_check), label: 'Practice'),
+            NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Exams'),
+            NavigationDestination(icon: Icon(Icons.emoji_events_outlined), selectedIcon: Icon(Icons.emoji_events), label: 'Ranks'),
+            NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
+          ],
+        ),
+      );
+}
