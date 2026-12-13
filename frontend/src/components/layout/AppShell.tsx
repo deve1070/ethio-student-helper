@@ -2,11 +2,13 @@ import { Suspense, useEffect, useState } from "react"
 import { NavLink, Outlet, useLocation } from "react-router-dom"
 import clsx from "clsx"
 import { FullPageSpinner } from "../ui/Primitives"
-import { BarChart3, BookOpenCheck, BookText, CalendarDays, CreditCard, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User } from "lucide-react"
+import { BarChart3, BookOpenCheck, BookText, CalendarDays, CreditCard, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User, type LucideIcon } from "lucide-react"
 import { useOnline } from "../../lib/useOnline"
 
 // Five tabs fit a phone with readable labels. Progress is reached from Home, Subscription from Profile.
-const NAV_ITEMS = [
+type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean }
+
+const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/practice", label: "Practice", icon: BookOpenCheck },
   { to: "/esslce", label: "ESSLCE", icon: GraduationCap },
@@ -15,7 +17,7 @@ const NAV_ITEMS = [
 ]
 
 // On a desktop screen the sidebar has room for the pages a phone reaches from Home or Profile.
-const MORE_ITEMS = [
+const MORE_ITEMS: NavItem[] = [
   { to: "/explain", label: "Ask a question", icon: MessageCircle },
   { to: "/study-plan", label: "Study plan", icon: CalendarDays },
   { to: "/progress", label: "Progress", icon: BarChart3 },
@@ -79,11 +81,11 @@ export function AppShell() {
           <img src="/icon-192.png" alt="" className="size-8 rounded-lg" />
           <span className="text-[15px] font-semibold text-zinc-900">Ethiopian Student Helper</span>
         </div>
-        {[...NAV_ITEMS, ...MORE_ITEMS].map(({ to, label, icon: Icon, ...rest }, i) => (
+        {[...NAV_ITEMS, ...MORE_ITEMS].map(({ to, label, icon: Icon, end }, i) => (
           <NavLink
             key={to}
             to={to}
-            end={"end" in rest ? rest.end : false}
+            end={end}
             className={({ isActive }) =>
               clsx(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
