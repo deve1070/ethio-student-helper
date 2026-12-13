@@ -29,10 +29,16 @@ E.httpx.post = fake_post(200)
 assert E.send_email("a@example.com", "s", "t") == "unavailable" and calls == []
 
 settings.RESEND_API_KEY, settings.EMAIL_FROM = "re_test", "ESH <no-reply@example.org>"
+settings.EMAIL_REPLY_TO = "help@example.org"
 assert E.send_email("a@example.com", "Subject", "Body 123456") == "sent"
 url, headers, body = calls[-1]
 assert url == E.RESEND_URL and headers["Authorization"] == "Bearer re_test"
-assert body == {"from": "ESH <no-reply@example.org>", "to": ["a@example.com"], "subject": "Subject", "text": "Body 123456"}
+assert body == {"from": "ESH <no-reply@example.org>", "to": ["a@example.com"], "subject": "Subject", "text": "Body 123456",
+                "reply_to": "help@example.org"}
+
+# an empty reply-to sends no header at all
+settings.EMAIL_REPLY_TO = ""
+assert E.send_email("a@example.com", "Subject", "Body") == "sent" and "reply_to" not in calls[-1][2]
 
 E.httpx.post = fake_post(429)
 assert E.send_email("a@example.com", "s", "t") == "busy"

@@ -25,11 +25,14 @@ def send_email(to: str, subject: str, text: str) -> EmailResult:
     recipient's address is never written to the log."""
     if not email_configured():
         return "unavailable"
+    message = {"from": settings.EMAIL_FROM, "to": [to], "subject": subject, "text": text}
+    if settings.EMAIL_REPLY_TO:
+        message["reply_to"] = settings.EMAIL_REPLY_TO
     try:
         response = httpx.post(
             RESEND_URL,
             headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}"},
-            json={"from": settings.EMAIL_FROM, "to": [to], "subject": subject, "text": text},
+            json=message,
             timeout=15,
         )
     except httpx.HTTPError as e:

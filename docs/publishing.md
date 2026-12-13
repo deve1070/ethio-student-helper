@@ -33,12 +33,14 @@ The backend's `WEB_APP_URL` must be the deployed address: password-reset message
 Password-reset codes are emailed through Resend (free plan: 100 emails a day, 3,000 a month, no card) and also
 sent to the student's Telegram when it is linked. Without the two settings below, codes go only to Telegram.
 
-1. Create a Resend account, add the domain (for example `fidelhub.com`) under Domains, and copy the DNS
+1. Create a Resend account, add the sending subdomain `email.fidelhub.com` under Domains (a subdomain keeps
+   Resend's records apart from the forwarding records on `fidelhub.com`), and copy the DNS
    records it shows (SPF, DKIM and the MX record for bounces) into Porkbun DNS. Wait until Resend shows the
    domain as verified.
 2. Create an API key with "sending access" only.
 3. In Railway, set `RESEND_API_KEY` to that key and `EMAIL_FROM` to
-   `Ethiopian Student Helper <no-reply@fidelhub.com>`, then redeploy.
+   `Ethiopian Student Helper <support@email.fidelhub.com>`, then redeploy. Replies go to `EMAIL_REPLY_TO`
+   (default `support@fidelhub.com`), because the sending subdomain receives no mail.
 4. Add a DMARC record in Porkbun DNS: TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:support@fidelhub.com`.
 5. For a support address, open Porkbun → Domain → Email Forwarding and forward `support@fidelhub.com` to your
    own inbox. Porkbun adds its MX records itself. It only receives; replies go out from your own address.

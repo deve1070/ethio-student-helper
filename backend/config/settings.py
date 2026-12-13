@@ -124,10 +124,14 @@ class Settings(BaseSettings):
     PASSWORD_RESET_MAX_ATTEMPTS: int = 5
 
     # Outgoing email through Resend (https://resend.com): an API key and a sender on a domain verified
-    # there, e.g. EMAIL_FROM="Ethiopian Student Helper <no-reply@fidelhub.com>". Without both, email is
+    # there, e.g. EMAIL_FROM="Ethiopian Student Helper <support@email.fidelhub.com>". Without both, email is
     # not offered and password-reset codes go only to Telegram.
     RESEND_API_KEY: str = ""
     EMAIL_FROM: str = ""
+    # Where a reply to one of those emails goes. The sending subdomain (email.fidelhub.com) receives no mail,
+    # so without this a student's reply would bounce; support@fidelhub.com is forwarded by Porkbun. Empty sends
+    # no Reply-To header.
+    EMAIL_REPLY_TO: str = "support@fidelhub.com"
 
     # Retrieval settings
     VECTOR_SEARCH_K: int = 10
