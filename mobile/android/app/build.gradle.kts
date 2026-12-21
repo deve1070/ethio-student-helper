@@ -15,7 +15,7 @@ val keyProperties = Properties().apply {
 }
 
 android {
-    namespace = "et.esh.esh_student"
+    namespace = "com.fidelhub.esh"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -29,7 +29,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "et.esh.student"
+        applicationId = "com.fidelhub.esh"
         minSdk = flutter.minSdkVersion  // 24 in Flutter 3.41; flutter_secure_storage needs 23 or later
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

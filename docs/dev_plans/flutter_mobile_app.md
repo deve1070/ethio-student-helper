@@ -26,7 +26,7 @@ profile and account deletion.
 
 ## Structure
 
-`mobile/` (package `et.esh.student`):
+`mobile/` (package `com.fidelhub.esh`):
 - `lib/api/` — `client.dart` (base URL from `--dart-define=API_BASE_URL`, bearer token, `ApiError` with the
   backend's `detail`, 401 → logout), `sse.dart`, and one file per area (`auth`, `esslce`, `practice`, `progress`,
   `notes`, `study_plan`, `payments`, `leaderboard`).
@@ -53,7 +53,7 @@ profile and account deletion.
 ## Status (12 December 2026)
 
 Done: every screen; widget tests against a fake backend (`mobile/test/app_test.dart`: login, the three exam lists,
-a wrong practice answer, LaTeX); `flutter analyze` clean; debug APK builds; app id `et.esh.student`; launcher icon from
+a wrong practice answer, LaTeX); `flutter analyze` clean; debug APK builds; app id `com.fidelhub.esh`; launcher icon from
 the web app's brand icon; release signing read from `android/key.properties` when present; privacy policy at the web
 app's `/privacy`, linked from signup and Profile. Release steps and the store listing: `docs/publishing.md`.
 

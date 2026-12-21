@@ -1,4 +1,4 @@
-package et.esh.esh_student
+package com.fidelhub.esh
 
 import io.flutter.embedding.android.FlutterActivity
 

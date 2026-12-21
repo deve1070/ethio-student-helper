@@ -72,25 +72,24 @@ Check: request a reset for an account with your email and confirm the code arriv
 
 ### Building a release
 
-The API address is compiled into the app. `API_BASE_URL` is the production backend, and `WEB_BASE_URL` is the web
-app, which the app links to for the privacy policy.
+The API and web addresses are compiled into the app and default to production (`https://api.esh.fidelhub.com`
+and `https://esh.fidelhub.com`, the latter for the privacy policy link). To run against a local backend in the
+Android emulator, add `--dart-define=API_BASE_URL=http://10.0.2.2:8000`.
 
 ```
 cd mobile
-flutter build appbundle --release \
-  --dart-define=API_BASE_URL=https://api.esh.fidelhub.com \
-  --dart-define=WEB_BASE_URL=https://esh.fidelhub.com
+flutter build appbundle --release
 ```
 
 The file to upload is `build/app/outputs/bundle/release/app-release.aab`. Raise `version:` in `pubspec.yaml`
 (`1.0.1+2`: the number after `+` must grow with every upload) before each new release.
 
-To test on a phone first: `flutter build apk --release --dart-define=...` and install
+To test on a phone first: `flutter build apk --release` and install
 `build/app/outputs/flutter-apk/app-release.apk`.
 
 ### Play Console
 
-- Package name: `et.esh.student` (cannot change after the first upload).
+- Package name: `com.fidelhub.esh` (cannot change after the first upload).
 - App name: Ethiopian Student Helper
 - Category: Education. Contains ads: no. In-app purchases: no (subscriptions are paid outside the app by
   Telebirr or bank transfer and checked by receipt).
@@ -126,8 +125,14 @@ Answer from what the backend stores (see the privacy policy at `frontend/src/pag
 | Photos (payment receipt) | yes | no | Purchase verification | yes |
 | Purchase history (transaction IDs) | yes | no | Purchase verification | yes |
 | App interactions (answers, progress) | yes | no | App functionality | no |
+| Other info (grade, stream, exam date, school) | yes | no | App functionality, personalisation | school is optional |
+| Other financial info (Telebirr or CBE account number for referral payouts) | yes | no | App functionality | yes |
 
 - Data is encrypted in transit: yes (HTTPS).
 - Users can request deletion: yes, in the app (Profile → Delete my account) and on the web.
+- Account deletion URL (asked separately in App content): `https://esh.fidelhub.com/delete-account` (log in, then
+  delete). Deletion removes the profile, progress, answers and Telegram link. Payment and payout records are kept as
+  the business's money records, with the link to the person removed, and receipt photos are deleted. In the form,
+  answer that some data is kept for legal or accounting reasons and name these records.
 - Question text sent to the AI model providers to write explanations goes to a service provider acting for us, which
   the form does not count as sharing.

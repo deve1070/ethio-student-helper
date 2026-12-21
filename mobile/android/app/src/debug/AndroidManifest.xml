@@ -4,4 +4,7 @@
          to allow setting breakpoints, to provide hot reload, etc.
     -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Debug builds only: a local backend (API_BASE_URL=http://10.0.2.2:8000 from the emulator) is plain HTTP, which
+         Android refuses by default. Release builds keep the default and talk only to the HTTPS production API. -->
+    <application android:usesCleartextTraffic="true"/>
 </manifest>
