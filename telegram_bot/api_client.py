@@ -1,3 +1,5 @@
+import re
+
 import httpx
 
 from telegram_bot import store as _store
@@ -33,6 +35,24 @@ def _detail(response: httpx.Response):
         return response.text
 
 
+_ESCAPED_CHAR = re.compile(r"\\([_%&#])")
+
+
+def _body(response: httpx.Response):
+    """The reply with escaped characters shown plainly: question text carries LaTeX's "\\_\\_\\_" for a printed
+    blank, and Telegram messages, polls and buttons have no LaTeX to remove the backslashes. Formulas reach the bot
+    as images."""
+
+    def clean(value):
+        if isinstance(value, str):
+            return _ESCAPED_CHAR.sub(r"\1", value)
+        if isinstance(value, list):
+            return [clean(v) for v in value]
+        return {k: clean(v) for k, v in value.items()} if isinstance(value, dict) else value
+
+    return clean(response.json())
+
+
 def _raise_for_status(
     response: httpx.Response, telegram_user_id: int | None = None
 ) -> None:
@@ -66,7 +86,7 @@ def link_account(telegram_user_id: int, identifier: str, password: str) -> dict:
         timeout=15,
     )
     _raise_for_status(response)
-    body = response.json()
+    body = _body(response)
     _store.get_store().set_token(telegram_user_id, body["access_token"])
     return body
 
@@ -81,7 +101,7 @@ def explain(telegram_user_id: int, grade: int, subject: str, question: str) -> d
         timeout=180,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def exam_solve(
@@ -106,7 +126,7 @@ def exam_solve(
         # esslce_elaborate above
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def account_exists(telegram_user_id: int) -> bool:
@@ -129,7 +149,7 @@ def public_config() -> dict:
     except httpx.HTTPError as e:
         raise BackendError(503, str(e))
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def get_entitlement(telegram_user_id: int) -> dict:
@@ -139,7 +159,7 @@ def get_entitlement(telegram_user_id: int) -> dict:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def submit_receipt(telegram_user_id: int, transaction_id: str, photo_bytes: bytes) -> dict:
@@ -151,7 +171,7 @@ def submit_receipt(telegram_user_id: int, transaction_id: str, photo_bytes: byte
         timeout=30,  # the backend runs a vision call before replying
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def list_pending_payments(telegram_user_id: int) -> list:
@@ -161,7 +181,7 @@ def list_pending_payments(telegram_user_id: int) -> list:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def approve_payment(telegram_user_id: int, payment_id: str) -> dict:
@@ -171,7 +191,7 @@ def approve_payment(telegram_user_id: int, payment_id: str) -> dict:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def reject_payment(telegram_user_id: int, payment_id: str) -> dict:
@@ -181,7 +201,7 @@ def reject_payment(telegram_user_id: int, payment_id: str) -> dict:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def grant_subscription(telegram_user_id: int, identifier: str, days: int) -> dict:
@@ -192,7 +212,7 @@ def grant_subscription(telegram_user_id: int, identifier: str, days: int) -> dic
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def list_pending_payouts(telegram_user_id: int) -> list:
@@ -202,7 +222,7 @@ def list_pending_payouts(telegram_user_id: int) -> list:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def review_payout(telegram_user_id: int, payout_id: str, action: str) -> dict:
@@ -213,7 +233,7 @@ def review_payout(telegram_user_id: int, payout_id: str, action: str) -> dict:
         timeout=15,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 # ---- practice mode (questions served from the approved question bank; no AI call, no credits) ----------------
@@ -225,7 +245,7 @@ def _get(telegram_user_id: int, path: str, params: dict, timeout: int = 20) -> d
         timeout=timeout,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def _post(telegram_user_id: int, path: str, body: dict, timeout: int = 20) -> dict:
@@ -236,7 +256,7 @@ def _post(telegram_user_id: int, path: str, body: dict, timeout: int = 20) -> di
         timeout=timeout,
     )
     _raise_for_status(response, telegram_user_id)
-    return response.json()
+    return _body(response)
 
 
 def practice_subjects(telegram_user_id: int, grade: int) -> dict:
@@ -411,7 +431,7 @@ def channel_question_of_the_day() -> dict:
         f"{BACKEND_BASE_URL}/v1/channel/question-of-the-day", headers=_bot_headers(), timeout=30
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def profile(telegram_user_id: int) -> dict:
@@ -423,7 +443,7 @@ def profile(telegram_user_id: int) -> dict:
 def due_nudges() -> list:
     response = httpx.post(f"{BACKEND_BASE_URL}/v1/growth/nudges", headers=_bot_headers(), timeout=120)
     _raise_for_status(response)
-    return response.json()["nudges"]
+    return _body(response)["nudges"]
 
 
 def set_nudges_off(telegram_user_id: int, off: bool) -> dict:
@@ -440,19 +460,19 @@ def inline_questions(text: str) -> list:
         f"{BACKEND_BASE_URL}/v1/channel/inline-questions", params={"q": text}, headers=_bot_headers(), timeout=8
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def answer_key(question_id: int) -> dict:
     response = httpx.get(f"{BACKEND_BASE_URL}/v1/channel/answer-key/{question_id}", headers=_bot_headers(), timeout=10)
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def school_ranking() -> list:
     response = httpx.get(f"{BACKEND_BASE_URL}/v1/schools/weekly-ranking", headers=_bot_headers(), timeout=30)
     _raise_for_status(response)
-    return response.json()["schools"]
+    return _body(response)["schools"]
 
 
 def add_school(telegram_user_id: int, name: str) -> dict:
@@ -467,6 +487,16 @@ def schools_overview(telegram_user_id: int) -> dict:
     return _get(telegram_user_id, "/v1/schools/overview", {})
 
 
+def find_account(telegram_user_id: int, email: str) -> dict:
+    """Admin only: who an email belongs to, or a BackendError saying why that account can't be deleted."""
+    return _get(telegram_user_id, "/v1/auth/admin/account", {"identifier": email})
+
+
+def delete_account(telegram_user_id: int, email: str, user_id: str) -> dict:
+    """Admin only: deletes the account find_account returned."""
+    return _post(telegram_user_id, "/v1/auth/admin/delete-account", {"identifier": email, "user_id": user_id}, timeout=60)
+
+
 def signup_sources(telegram_user_id: int, days: int = 30) -> dict:
     """Admin only: signups by where they came from (403 for anyone else)."""
     return _get(telegram_user_id, "/v1/auth/signup-sources", {"days": days})
@@ -477,7 +507,7 @@ def mass_challenge_today() -> dict:
         f"{BACKEND_BASE_URL}/v1/mass-challenge/today", headers=_bot_headers(), timeout=20
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def mass_challenge_today_state() -> dict:
@@ -485,7 +515,7 @@ def mass_challenge_today_state() -> dict:
         f"{BACKEND_BASE_URL}/v1/mass-challenge/today-state", headers=_bot_headers(), timeout=20
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def mass_challenge_question_content(question_id: int) -> dict:
@@ -495,7 +525,7 @@ def mass_challenge_question_content(question_id: int) -> dict:
         timeout=15,
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def mass_challenge_record_poll(challenge_id: int, question_id: int, telegram_poll_id: str) -> None:
@@ -515,7 +545,7 @@ def mass_challenge_lookup_poll(telegram_poll_id: str) -> dict:
         timeout=15,
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def mass_challenge_answer(telegram_user_id: int, challenge_id: int, question_id: int, chosen_index: int) -> dict:
@@ -535,7 +565,7 @@ def mass_challenge_at_risk() -> list[dict]:
         f"{BACKEND_BASE_URL}/v1/mass-challenge/at-risk", headers=_bot_headers(), timeout=20
     )
     _raise_for_status(response)
-    return response.json()["students"]
+    return _body(response)["students"]
 
 
 def mass_challenge_leaderboard(challenge_id: int) -> dict:
@@ -545,7 +575,7 @@ def mass_challenge_leaderboard(challenge_id: int) -> dict:
         timeout=15,
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)
 
 
 def mass_challenge_group_eligibility(telegram_user_id: int) -> bool:
@@ -555,7 +585,7 @@ def mass_challenge_group_eligibility(telegram_user_id: int) -> bool:
         timeout=15,
     )
     _raise_for_status(response)
-    return response.json()["eligible"]
+    return _body(response)["eligible"]
 
 
 def mass_challenge_lapsed_memberships() -> list[int]:
@@ -563,7 +593,7 @@ def mass_challenge_lapsed_memberships() -> list[int]:
         f"{BACKEND_BASE_URL}/v1/mass-challenge/lapsed-memberships", headers=_bot_headers(), timeout=15
     )
     _raise_for_status(response)
-    return [row["telegram_user_id"] for row in response.json()["lapsed"]]
+    return [row["telegram_user_id"] for row in _body(response)["lapsed"]]
 
 
 def weekly_reports() -> list[dict]:
@@ -571,7 +601,7 @@ def weekly_reports() -> list[dict]:
         f"{BACKEND_BASE_URL}/v1/progress/weekly-reports", headers=_bot_headers(), timeout=120
     )
     _raise_for_status(response)
-    return response.json()["reports"]
+    return _body(response)["reports"]
 
 
 def unit_insight(subject: str, unit: str, grade: int | None) -> dict:
@@ -583,4 +613,4 @@ def unit_insight(subject: str, unit: str, grade: int | None) -> dict:
         f"{BACKEND_BASE_URL}/v1/esslce/unit-insight", params=params, headers=_bot_headers(), timeout=180
     )
     _raise_for_status(response)
-    return response.json()
+    return _body(response)

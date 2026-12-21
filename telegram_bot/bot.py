@@ -16,6 +16,7 @@ from telegram_bot import channel_posts, growth, inline_quiz, mass_challenge, men
 from telegram_bot.handlers.schools_handler import add_school_command, ambassador_command, schools_command
 from telegram_bot import store as bot_store
 from telegram_bot.config import TELEGRAM_BOT_TOKEN
+from telegram_bot.handlers.account_admin_handler import delete_account_callback, delete_account_command
 from telegram_bot.handlers.auth_handler import login_command, login_text_handler, logout_command
 from telegram_bot.handlers.esslce_handler import (
     esslce_callback,
@@ -115,6 +116,8 @@ def build_application() -> Application:
     app.add_handler(CommandHandler("pending_payments", pending_payments_command))
     app.add_handler(CommandHandler("pending_payouts", pending_payouts_command))
     app.add_handler(CommandHandler("grant", grant_command))
+    app.add_handler(CommandHandler("delete_account", delete_account_command))
+    app.add_handler(CallbackQueryHandler(delete_account_callback, pattern=r"^DA\|"))
     app.add_handler(CommandHandler("channel_stats", channel_posts.channel_stats_command))
     app.add_handler(CommandHandler("add_school", add_school_command))
     app.add_handler(CommandHandler("ambassador", ambassador_command))

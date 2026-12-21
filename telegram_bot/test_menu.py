@@ -160,6 +160,56 @@ u.callback_query = Query("m|ambassador_school|3")
 run(menu.menu_callback(u, c))
 check("ambassador: made for the tapped school", state["ambassador"] == ("0933333333", "3"))
 
+# ---- delete account: email typed, the account shown, deleted only on the Delete tap
+from telegram_bot.handlers import account_admin_handler as D  # noqa: E402
+
+deleted = []
+ACCOUNT = {"user_id": "u-1", "full_name": "Abel", "email": "abel@example.com", "phone_number": None, "grade_level": 12,
+           "created_at": "2026-12-01T10:00:00", "has_active_subscription": True}
+
+
+def fake_find(uid, email):
+    if email != "abel@example.com":
+        raise api_client.BackendError(404, "No account with that email.")
+    return ACCOUNT
+
+
+api_client.find_account = fake_find
+api_client.delete_account = lambda uid, email, user_id: deleted.append((uid, email, user_id))
+
+
+def tap(c, data):
+    u = upd(uid=7)
+    u.callback_query = Query(data)
+    run(D.delete_account_callback(u, c))
+    return u.callback_query.edited[-1]
+
+
+def typed_email(text):
+    c = ctx()
+    run(menu.delete_account_start(upd(uid=7), c))
+    u = upd(text, uid=7)
+    run(menu.awaiting_text_handler(u, c))
+    return u, c
+
+
+u, c = typed_email("nobody@example.com")
+check("delete: an unknown email is reported", u.message.sent == ["No account with that email."] and D.DELETE_KEY not in c.user_data)
+u, c = typed_email("abel@example.com")
+buttons = [b.callback_data for b in u.message.markups[0].inline_keyboard[0]]
+check("delete: the account is shown first, nothing deleted yet", "Abel" in u.message.sent[0] and "ACTIVE" in u.message.sent[0] and not deleted and buttons == ["DA|u-1", "DA|cancel"])
+check("delete: cancel deletes nothing", "Nothing was deleted" in tap(c, "DA|cancel") and not deleted)
+check("delete: a tap after cancelling does nothing", "expired" in tap(c, "DA|u-1") and not deleted)
+u, c = typed_email("abel@example.com")
+check("delete: another account's old button does nothing", "expired" in tap(c, "DA|u-9") and not deleted)
+check("delete: the Delete tap deletes that account once", "Deleted" in tap(c, "DA|u-1") and "expired" in tap(c, "DA|u-1") and deleted == [(7, "abel@example.com", "u-1")])
+
+# ---- escaped blanks in question text reach students as plain underscores
+import httpx  # noqa: E402
+
+check("escaped blanks are shown plainly", api_client._body(httpx.Response(200, json={"stem": "A \\_\\_\\_ b", "options": ["5\\%"], "n": 1}))
+      == {"stem": "A ___ b", "options": ["5%"], "n": 1})
+
 # ---- receipt flow: transaction id typed, then the photo is taken as the receipt
 c = ctx()
 run(menu.receipt_start(upd(uid=8), c))

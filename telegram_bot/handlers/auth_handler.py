@@ -26,13 +26,13 @@ async def login_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         # Wrong number of typed args (not zero) - still a usage error, not a reason to start a
         # fresh guided flow underneath a half-typed command.
         await update.effective_message.reply_text(
-            "Usage: /login <phone or email> <password>, or just tap 🔐 Login.\n"
+            "Usage: /login <email> <password>, or just tap 🔐 Login.\n"
             "(Sign up first on the web app if you don't have an account yet.)"
         )
         return
 
     context.user_data[LOGIN_FLOW_KEY] = {"step": "identifier"}
-    await update.effective_message.reply_text("What's your phone number or email?")
+    await update.effective_message.reply_text("What's your email? (If you signed up with a phone number, send that.)")
 
 
 async def login_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -68,7 +68,7 @@ async def _do_login(
         linked = await asyncio.to_thread(api_client.link_account, telegram_user_id, identifier, password)
     except BackendError:
         await update.message.reply_text(
-            "Login failed — check your phone/email and password, then tap 🔐 Login to try again."
+            "Login failed — check your email and password, then tap 🔐 Login to try again."
         )
         return
     finally:

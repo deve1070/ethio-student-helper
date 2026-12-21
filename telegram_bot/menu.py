@@ -32,6 +32,7 @@ from telegram_bot import api_client, channel_posts, mass_challenge
 from telegram_bot.api_client import BackendError
 from telegram_bot.config import TELEGRAM_CHANNEL_URL
 from telegram_bot.handlers import exam_handler, explain_handler
+from telegram_bot.handlers.account_admin_handler import show_account
 from telegram_bot.handlers.auth_handler import LOGIN_FLOW_KEY, login_command, logout_command
 from telegram_bot.handlers.esslce_handler import SESSION_KEY as ESSLCE_SESSION_KEY
 from telegram_bot.handlers.esslce_handler import esslce_command
@@ -84,6 +85,7 @@ ADMIN_ROWS = [
     [("🏫 Schools", "a_schools"), ("➕ Add school", "a_add_school")],
     [("🎖 Make ambassador", "a_ambassador")],
     [("📣 Channel stats", "a_channel")],
+    [("🗑 Delete account", "a_delete")],
 ]
 GRANT_DAYS = (30, 90, 180, 365)
 
@@ -200,7 +202,7 @@ async def receipt_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
 
 async def grant_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     await _ask(update, context, "grant_ids",
-               "Send the phone number or email of each student to give free access to. For a whole class, "
+               "Send the email of each student to give free access to. For a whole class, "
                "send them all in one message, separated by spaces or new lines.")
 
 
@@ -209,7 +211,12 @@ async def add_school_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -
 
 
 async def ambassador_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    await _ask(update, context, "ambassador_id", "Send the phone number or email of the student to make an ambassador.")
+    await _ask(update, context, "ambassador_id", "Send the email of the student to make an ambassador.")
+
+
+async def delete_account_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    await _ask(update, context, "delete_email", "Type the email of the student whose account you want to delete. "
+               "I'll show you the account before anything is deleted.")
 
 
 ACTIONS = {
@@ -238,6 +245,7 @@ ACTIONS = {
     "a_add_school": add_school_start,
     "a_ambassador": ambassador_start,
     "a_channel": channel_posts.channel_stats_command,
+    "a_delete": delete_account_start,
 }
 
 
@@ -299,7 +307,7 @@ async def awaiting_text_handler(update: Update, context: ContextTypes.DEFAULT_TY
     elif kind == "grant_ids":
         identifiers = parse_identifiers(text)
         if not identifiers:
-            await _ask(update, context, "grant_ids", "I couldn't find a phone number or email there. Send them again.")
+            await _ask(update, context, "grant_ids", "I couldn't find an email there. Send them again.")
             return
         context.user_data["grant_ids"] = identifiers
         await update.effective_message.reply_text(
@@ -308,6 +316,8 @@ async def awaiting_text_handler(update: Update, context: ContextTypes.DEFAULT_TY
                 InlineKeyboardButton(f"{d} days", callback_data=f"m|grant_days|{d}") for d in GRANT_DAYS
             ]]),
         )
+    elif kind == "delete_email":
+        await show_account(update, context, text)
     elif kind == "school_name":
         await add_school(update, text)
     elif kind == "ambassador_id":
