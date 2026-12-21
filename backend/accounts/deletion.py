@@ -1,4 +1,5 @@
-"""Deleting a student's account at their own request (api/routes_auth.py's POST /v1/auth/me/delete).
+"""Deleting a student's account: at their own request (api/routes_auth.py's POST /v1/auth/me/delete) or by an admin
+(POST /v1/auth/admin/delete-account).
 
 What happens to each kind of data:
   - Everything about the person (profile, password, progress, answers, plans, Telegram link, reset
@@ -33,6 +34,12 @@ class DeletionBlocked(Exception):
     """Deleting now would lose the student's money; the message says what to do instead."""
 
 
+def referral_money_waiting(db: Session, user: User) -> float:
+    """Referral earnings that deleting the account would lose: a payout being sent plus the available balance."""
+    balance = referral_balance(db, user)
+    return max(balance["pending"], 0) + max(balance["available"], 0)
+
+
 def check_can_delete(db: Session, user: User) -> None:
     balance = referral_balance(db, user)
     if balance["pending"] > 0:
@@ -61,8 +68,8 @@ def _remove_from_private_group(telegram_user_ids: list[int]) -> None:
                 logger.warning(f"Could not remove Telegram user from the private group: {e}")
 
 
-def delete_account(db: Session, user: User) -> None:
-    """Call check_can_delete first. Commits."""
+def delete_account(db: Session, user: User, requested_by: str = "the student") -> None:
+    """Call check_can_delete (or referral_money_waiting) first. Commits."""
     user_id: uuid.UUID = user.id
     telegram_ids = [t for (t,) in db.query(TelegramLink.telegram_user_id).filter(TelegramLink.user_id == user_id)]
 
@@ -81,7 +88,7 @@ def delete_account(db: Session, user: User) -> None:
     db.execute(delete(User).where(User.id == user_id))
     db.commit()
     db.expunge_all()
-    logger.info(f"Account {user_id} deleted at the student's request")
+    logger.info(f"Account {user_id} deleted, requested by {requested_by}")
 
     # after the commit, so a failure here never leaves a half-deleted account
     for path in receipts:

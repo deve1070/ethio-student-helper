@@ -75,8 +75,11 @@ today = today_local()
 
 
 def signup(phone, name="Student", **extra):
-    r = c.post("/v1/auth/signup", json={"phone_number": phone, "password": "longenoughpassword", "full_name": name, **extra})
+    """An account that also has a phone number, as the ones made before signup became email-only do."""
+    r = c.post("/v1/auth/signup", json={"email": f"{phone}@example.com", "password": "longenoughpassword", "full_name": name, **extra})
     assert r.status_code in (200, 201), r.text
+    db.query(M.User).filter(M.User.email == f"{phone}@example.com").update({"phone_number": phone})
+    db.commit()
     return {"Authorization": f"Bearer {r.json()['access_token']}"}
 
 

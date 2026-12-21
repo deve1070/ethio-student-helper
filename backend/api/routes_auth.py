@@ -5,13 +5,13 @@ from typing import Literal
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Request
-from pydantic import BaseModel, EmailStr, Field, model_validator
+from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy.orm import Session
 
-from accounts.deletion import DeletionBlocked, check_can_delete, delete_account
+from accounts.deletion import DeletionBlocked, check_can_delete, delete_account, referral_money_waiting
 from api.rate_limit import limiter
 from auth.dependencies import get_current_user, require_admin
-from auth.identifiers import normalize_email, normalize_identifier, normalize_phone
+from auth.identifiers import normalize_email, normalize_identifier
 from auth.referral import generate_referral_code
 from auth.security import create_access_token, hash_password, verify_password
 from auth.email_notify import send_email
@@ -22,6 +22,7 @@ from payments.entitlement import has_active_subscription
 from config.constants import (
     COMMON_SUBJECTS,
     NATURAL_ONLY_SUBJECTS,
+    PASSWORD_MIN_LENGTH,
     SOCIAL_ONLY_SUBJECTS,
     subject_visible,
 )
@@ -39,43 +40,23 @@ class TokenResponse(BaseModel):
 
 
 class SignupRequest(BaseModel):
-    phone_number: str | None = None
-    email: EmailStr | None = None
-    password: str = Field(..., min_length=8)
+    # An email is required, because password-reset codes are sent to it. Accounts made earlier with a phone number keep
+    # it and still log in with it (_find_user_by_identifier).
+    email: EmailStr
+    password: str = Field(..., min_length=PASSWORD_MIN_LENGTH)
     full_name: str | None = None
     grade_level: int | None = Field(None, ge=9, le=12)
     referral_code: str | None = Field(None, max_length=16)
     # the ?src= tag of the link the student arrived by; a malformed one is dropped, never an error
     signup_source: str | None = Field(None, max_length=64)
 
-    @model_validator(mode="after")
-    def _identifier_required(self):
-        if not self.phone_number and not self.email:
-            raise ValueError("Provide phone_number or email.")
-        return self
-
 
 @router.post("/signup", response_model=TokenResponse)
 @limiter.limit("5/hour")  # a low ceiling on account creation deters signup/spam abuse
 def signup(request: Request, body: SignupRequest, db: Session = Depends(get_db)) -> TokenResponse:
-    email = normalize_email(body.email) if body.email else None
-    phone_number = None
-    if body.phone_number:
-        try:
-            phone_number = normalize_phone(body.phone_number)
-        except ValueError as e:
-            raise HTTPException(status_code=400, detail=str(e))
-
-    existing = None
-    if email:
-        existing = db.query(User).filter(User.email == email).one_or_none()
-    if existing is None and phone_number:
-        existing = db.query(User).filter(User.phone_number == phone_number).one_or_none()
-    if existing is not None:
-        raise HTTPException(
-            status_code=409,
-            detail="An account with this phone or email already exists.",
-        )
+    email = normalize_email(body.email)
+    if db.query(User).filter(User.email == email).one_or_none() is not None:
+        raise HTTPException(status_code=409, detail="An account with this email already exists.")
 
     referred_by_user_id = None
     referrer_school = None
@@ -91,7 +72,6 @@ def signup(request: Request, body: SignupRequest, db: Session = Depends(get_db))
         referrer_school = referrer.school_id if referrer.is_ambassador else None
 
     user = User(
-        phone_number=phone_number,
         email=email,
         full_name=body.full_name,
         grade_level=body.grade_level,
@@ -103,7 +83,7 @@ def signup(request: Request, body: SignupRequest, db: Session = Depends(get_db))
     )
     db.add(user)
     db.commit()
-    db.refresh(user)  # phone number or email
+    db.refresh(user)
 
     return TokenResponse(access_token=create_access_token(user.id), user_id=user.id)
 
@@ -267,7 +247,7 @@ def request_password_reset(
 class PasswordResetConfirmBody(BaseModel):
     identifier: str
     code: str
-    new_password: str = Field(..., min_length=8)
+    new_password: str = Field(..., min_length=PASSWORD_MIN_LENGTH)
 
 
 @router.post("/password-reset/confirm", response_model=TokenResponse)
@@ -471,6 +451,8 @@ def update_me(
         user.grade_level = body.grade_level
     if body.stream is not None:
         user.stream = body.stream
+        # subjects chosen under the other stream (Biology, for a student who moves to Social Science) go with it
+        user.subjects_selected = [s for s in user.subjects_selected or [] if subject_visible(s, user.stream)] or None
     if body.subjects_selected is not None:
         bad = [s for s in body.subjects_selected if not subject_visible(s, user.stream)]
         if bad:
@@ -516,4 +498,63 @@ def delete_me(
     except DeletionBlocked as e:
         raise HTTPException(status_code=409, detail=str(e))
     delete_account(db, user)
+    return {"deleted": True}
+
+
+class AdminAccountResponse(BaseModel):
+    user_id: UUID
+    full_name: str | None
+    email: str | None
+    phone_number: str | None
+    grade_level: int | None
+    created_at: datetime
+    has_active_subscription: bool
+
+
+def _deletable_student(db: Session, identifier: str) -> User:
+    """The student an admin named, or the HTTP error that says why the account can't be deleted."""
+    user = _find_user_by_identifier(db, identifier)
+    if user is None:
+        raise HTTPException(status_code=404, detail="No account with that email.")
+    if user.is_admin:
+        raise HTTPException(status_code=403, detail="That is an admin account. Admin accounts can't be deleted here.")
+    if waiting := referral_money_waiting(db, user):
+        raise HTTPException(
+            status_code=409,
+            detail=f"This student has {waiting:.2f} ETB of referral money that has not been paid out. Pay it out first.",
+        )
+    return user
+
+
+@router.get("/admin/account", response_model=AdminAccountResponse)
+def admin_find_account(
+    identifier: str, db: Session = Depends(get_db), _admin: User = Depends(require_admin)
+) -> AdminAccountResponse:
+    """Admin: who an email belongs to, shown for confirmation before the account is deleted."""
+    user = _deletable_student(db, identifier)
+    return AdminAccountResponse(
+        user_id=user.id,
+        full_name=user.full_name,
+        email=user.email,
+        phone_number=user.phone_number,
+        grade_level=user.grade_level,
+        created_at=user.created_at,
+        has_active_subscription=has_active_subscription(db, user.id),
+    )
+
+
+class AdminDeleteAccountRequest(BaseModel):
+    identifier: str
+    user_id: UUID  # the account the admin was shown; must still be the one the email belongs to
+
+
+@router.post("/admin/delete-account")
+def admin_delete_account(
+    body: AdminDeleteAccountRequest, db: Session = Depends(get_db), admin: User = Depends(require_admin)
+) -> dict:
+    """Admin: permanently deletes a student's account (accounts/deletion.py says what is kept)."""
+    user = _deletable_student(db, body.identifier)
+    if user.id != body.user_id:
+        raise HTTPException(status_code=409, detail="That email now belongs to a different account. Look it up again.")
+    delete_account(db, user, requested_by=f"admin {admin.id}")
     return {"deleted": True}

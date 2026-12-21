@@ -65,10 +65,10 @@ app.dependency_overrides[R.get_db] = _db
 c = TestClient(app)
 
 PASSWORD = "correcthorsebattery"
-token = c.post("/v1/auth/signup", json={"phone_number": "0911223344", "password": PASSWORD, "full_name": "Sara"}).json()["access_token"]
+token = c.post("/v1/auth/signup", json={"email": "sara@example.com", "password": PASSWORD, "full_name": "Sara"}).json()["access_token"]
 auth = {"Authorization": f"Bearer {token}"}
 db = Session()
-sara = db.query(M.User).filter(M.User.phone_number == "0911223344").one()
+sara = db.query(M.User).filter(M.User.email == "sara@example.com").one()
 sara_id = sara.id  # read before deletion: the object cannot be refreshed once its row is gone
 friend = M.User(id=uuid.uuid4(), phone_number="0911000001", referred_by_user_id=sara.id, is_admin=False)
 admin = M.User(id=uuid.uuid4(), phone_number="0911000002", is_admin=True)
@@ -121,6 +121,42 @@ check("paid payout record kept, without the person", payout.user_id is None and 
 check("referred friend kept, link cleared", db.get(M.User, friend.id) is not None and db.get(M.User, friend.id).referred_by_user_id is None)
 check("removed from the private group", 555 in removed_from_group)
 check("old login token no longer works", c.get("/v1/auth/me", headers=auth).status_code == 401)
+
+# ---- an admin deletes a student's account, found by email ---------------------------------------
+r = c.post("/v1/auth/signup", json={"email": "abel@example.com", "password": PASSWORD, "full_name": "Abel"})
+abel_auth, abel_id = {"Authorization": f"Bearer {r.json()['access_token']}"}, uuid.UUID(r.json()["user_id"])
+from auth.security import create_access_token  # noqa: E402
+
+boss = M.User(id=uuid.uuid4(), email="boss@example.com", is_admin=True)
+db.add(boss)
+db.commit()
+boss_auth = {"Authorization": f"Bearer {create_access_token(str(boss.id))}"}
+FIND, DELETE = "/v1/auth/admin/account", "/v1/auth/admin/delete-account"
+
+
+def find(email, headers):
+    return c.get(FIND, params={"identifier": email}, headers=headers)
+
+
+def admin_delete(email, user_id, headers):
+    return c.post(DELETE, json={"identifier": email, "user_id": str(user_id)}, headers=headers)
+
+
+check("a student can't look up an account", find("abel@example.com", abel_auth).status_code == 403)
+check("a student can't delete an account", admin_delete("abel@example.com", abel_id, abel_auth).status_code == 403)
+r = find(" Abel@Example.com ", boss_auth)
+check("admin sees who the email belongs to", r.status_code == 200 and r.json()["full_name"] == "Abel" and r.json()["user_id"] == str(abel_id))
+check("unknown email", find("nobody@example.com", boss_auth).status_code == 404)
+check("admin accounts can't be deleted", admin_delete("boss@example.com", boss.id, boss_auth).status_code == 403)
+check("refused when the email is another account's than the one shown", admin_delete("abel@example.com", uuid.uuid4(), boss_auth).status_code == 409)
+db.query(M.User).filter(M.User.id == abel_id).update({"referral_earned_etb": 50})
+db.commit()
+check("refused while referral money is unpaid", admin_delete("abel@example.com", abel_id, boss_auth).status_code == 409)
+db.query(M.User).filter(M.User.id == abel_id).update({"referral_earned_etb": 0})
+db.commit()
+check("admin deletion accepted", admin_delete("abel@example.com", abel_id, boss_auth).json() == {"deleted": True})
+db.expire_all()
+check("the student's row is gone, the admin's stays", db.get(M.User, abel_id) is None and db.get(M.User, boss.id) is not None)
 
 # ---- the admin views cope with a payment whose account is gone ---------------------------------
 import api.routes_payments as P  # noqa: E402

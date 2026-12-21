@@ -101,25 +101,25 @@ r = c.post("/v1/channel/question-of-the-day", headers=BOT)
 check("posted long ago: can be picked again; maths explanation left out", r.status_code == 200 and r.json()["question_id"] == recent.id and r.json()["explanation"] is None)
 
 # ---- signup source: stored from the link tag, a malformed one dropped
-def signup(phone, source):
-    body = {"phone_number": phone, "password": "longenoughpassword", "full_name": "S"}
+def signup(name, source):
+    body = {"email": f"{name}@example.com", "password": "longenoughpassword", "full_name": "S"}
     if source is not None:
         body["signup_source"] = source
     return c.post("/v1/auth/signup", json=body)
 
 
-check("signup with a tag", signup("0911000011", "Channel").status_code in (200, 201))
-signup("0911000012", "channel")
-signup("0911000013", None)
-check("malformed tag does not block signup", signup("0911000014", "<script>").status_code in (200, 201))
+check("signup with a tag", signup("s1", "Channel").status_code in (200, 201))
+signup("s2", "channel")
+signup("s3", None)
+check("malformed tag does not block signup", signup("s4", "<script>").status_code in (200, 201))
 db.expire_all()
-by_phone = {u.phone_number: u.signup_source for u in db.query(M.User).all()}
-check("tag stored lowercased", by_phone["0911000011"] == "channel" and by_phone["0911000012"] == "channel")
-check("no tag and malformed tag stored as nothing", by_phone["0911000013"] is None and by_phone["0911000014"] is None)
+by_email = {u.email: u.signup_source for u in db.query(M.User).all()}
+check("tag stored lowercased", by_email["s1@example.com"] == "channel" and by_email["s2@example.com"] == "channel")
+check("no tag and malformed tag stored as nothing", by_email["s3@example.com"] is None and by_email["s4@example.com"] is None)
 
 admin = M.User(id=uuid.uuid4(), phone_number="0911000099", is_admin=True)
 db.add(admin)
-paid = db.query(M.User).filter(M.User.phone_number == "0911000011").one()
+paid = db.query(M.User).filter(M.User.email == "s1@example.com").one()
 db.add(M.Subscription(user_id=paid.id, plan="yearly", status="active", current_period_end=datetime.now(timezone.utc) + timedelta(days=30)))
 db.commit()
 app.dependency_overrides[A.require_admin] = lambda: admin

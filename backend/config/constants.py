@@ -78,3 +78,6 @@ LANGUAGE_SKILL_SUBJECTS: set[str] = {"english"}
 # returns None unconditionally for these subjects; skill_strand() (section/part-based) is their only
 # categorization axis for ESSLCE practice.
 ESSLCE_SKILL_STRAND_SUBJECTS: set[str] = {"english", "scholastic_aptitude_test"}
+
+# Shortest password signup and password reset accept. The web and mobile forms state the same number.
+PASSWORD_MIN_LENGTH: int = 4

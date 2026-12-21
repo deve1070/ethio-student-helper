@@ -10,7 +10,7 @@ Vector embeddings themselves live in Chroma/pgvector; this schema stores the rel
 -- Users, shared across all three clients
 CREATE TABLE users (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-    phone_number TEXT UNIQUE,          -- primary identifier; mobile money ties to phone
+    phone_number TEXT UNIQUE,          -- only on accounts made before signup became email-only; still a login
     email TEXT UNIQUE,
     full_name TEXT,
     grade_level SMALLINT,              -- 9-12, student's current grade
@@ -132,7 +132,7 @@ All endpoints are behind `/v1`. Auth is a bearer token issued at signup/login; t
 ### Auth
 | Method | Path | Purpose |
 |---|---|---|
-| POST | `/v1/auth/signup` | Create account (phone or email) |
+| POST | `/v1/auth/signup` | Create account (email required) |
 | POST | `/v1/auth/login` | Returns bearer token |
 | POST | `/v1/auth/telegram-link` | Links a `telegram_user_id` to a `user_id`, returns a token the bot caches |
 

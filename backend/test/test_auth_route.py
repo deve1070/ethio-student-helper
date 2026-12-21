@@ -58,11 +58,12 @@ assert r.status_code == 409, r.text  # same email twice
 r = c.post("/v1/auth/signup", json={"email": "not-an-email", "password": "longenough123"})
 assert r.status_code == 422 and "email" in str(r.json()["detail"]), r.text
 
-r = c.post("/v1/auth/signup", json={"email": "bob@example.com", "password": "short"})
-assert r.status_code == 422, r.text  # under min_length=8
+r = c.post("/v1/auth/signup", json={"email": "bob@example.com", "password": "abc"})
+assert r.status_code == 422, r.text  # 3 characters: under PASSWORD_MIN_LENGTH
 
-r = c.post("/v1/auth/signup", json={"password": "longenough123"})
-assert r.status_code == 422, r.text  # neither phone nor email given
+# an email is required: a phone number alone cannot receive a password-reset code
+r = c.post("/v1/auth/signup", json={"phone_number": "0911223344", "password": "longenough123"})
+assert r.status_code == 422, r.text
 
 # ---- 2. login: happy path, wrong password rejected -------------------------------------------------------------
 r = c.post(
@@ -125,6 +126,14 @@ r = c.patch("/v1/auth/me", json={"subjects_selected": ["physics", "mathematics"]
 b = r.json()
 assert r.status_code == 200 and set(b["subjects_selected"]) == {"physics", "mathematics"}
 
+# moving to the other stream drops the subjects only the old one has, and what is left can be saved again
+r = c.patch("/v1/auth/me", json={"stream": "social_science"}, headers=auth_headers)
+assert r.status_code == 200 and r.json()["subjects_selected"] == ["mathematics"], r.text
+r = c.patch("/v1/auth/me", json={"subjects_selected": ["mathematics", "history"]}, headers=auth_headers)
+assert r.status_code == 200, r.text
+r = c.patch("/v1/auth/me", json={"stream": "natural_science", "subjects_selected": ["physics", "mathematics"]}, headers=auth_headers)
+assert r.status_code == 200 and set(r.json()["subjects_selected"]) == {"physics", "mathematics"}, r.text
+
 r = c.patch("/v1/auth/me", json={"exam_date": "2026-11-30", "daily_goal_minutes": 60}, headers=auth_headers)
 b = r.json()
 assert r.status_code == 200 and b["exam_date"] == "2026-11-30" and b["daily_goal_minutes"] == 60
@@ -132,8 +141,8 @@ assert r.status_code == 200 and b["exam_date"] == "2026-11-30" and b["daily_goal
 # ---- 3d. referral codes: every signup gets one; an optional code at signup links the two accounts ----
 assert len(b["referral_code"]) == 8 and b["referral_code"].isupper()
 
-r = c.post("/v1/auth/signup", json={"email": "carol@example.com", "password": "longenough123"})
-assert r.status_code == 200, r.text
+r = c.post("/v1/auth/signup", json={"email": "carol@example.com", "password": "abcd"})
+assert r.status_code == 200, r.text  # 4 characters are enough
 carol_token, carol_id = r.json()["access_token"], r.json()["user_id"]
 carol_me = c.get("/v1/auth/me", headers={"Authorization": f"Bearer {carol_token}"}).json()
 carol_code = carol_me["referral_code"]
