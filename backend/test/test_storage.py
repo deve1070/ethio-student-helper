@@ -27,10 +27,10 @@ calls = []
 
 
 class FakeResponse:
-    def __init__(self, status_code=200, content=b""):
+    def __init__(self, status_code=200, content=b"", text=""):
         self.status_code = status_code
         self.content = content
-        self.text = ""
+        self.text = text
 
     def raise_for_status(self):
         if self.status_code >= 400:
@@ -46,6 +46,10 @@ def fake_get(url, **kw):
     calls.append(("GET", url, kw))
     if "missing" in url:
         return FakeResponse(404)
+    if "no-key" in url:
+        return FakeResponse(400, text='{"statusCode":"404","error":"not_found","code":"NoSuchKey"}')
+    if "no-bucket" in url:
+        return FakeResponse(400, text='{"statusCode":"404","error":"Bucket not found","code":"NoSuchBucket"}')
     return FakeResponse(200, content=b"remote-bytes")
 
 
@@ -60,5 +64,11 @@ assert kw["headers"]["x-upsert"] == "true"
 
 assert storage.download("receipts", "abc.jpg") == b"remote-bytes"
 assert storage.download("receipts", "missing.jpg") is None  # a real 404 - never raises, never guesses
+assert storage.download("receipts", "no-key.jpg") is None  # how Supabase really reports a missing object
+try:
+    storage.download("no-bucket", "abc.jpg")
+    raise AssertionError("a missing bucket must not look like a missing photo")
+except RuntimeError:
+    pass
 
 print("STORAGE TESTS PASSED")

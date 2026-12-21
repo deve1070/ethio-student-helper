@@ -55,10 +55,16 @@ def download(bucket: str, path: str, timeout: float = 30) -> bytes | None:
     resp = httpx.get(
         url, headers={"Authorization": f"Bearer {settings.SUPABASE_SERVICE_KEY}"}, timeout=timeout
     )
-    if resp.status_code == 404:
+    if resp.status_code == 404 or _object_missing(resp):
         return None
     resp.raise_for_status()
     return resp.content
+
+
+def _object_missing(resp) -> bool:
+    """Supabase answers a missing object with HTTP 400 and code NoSuchKey in the body. A missing bucket is also a 400
+    (NoSuchBucket), but that is a setup error, so it is raised instead of being read as "no photo"."""
+    return resp.status_code == 400 and '"NoSuchKey"' in resp.text
 
 
 def delete(bucket: str, path: str) -> None:
