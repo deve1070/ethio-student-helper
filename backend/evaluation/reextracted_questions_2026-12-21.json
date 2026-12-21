@@ -1,0 +1,2917 @@
+{
+ "questions": [
+  {
+   "id": 6367,
+   "old_stem_md5": "e449efbb1fb6613d2440a13ac8cdc8c0",
+   "action": "update",
+   "stem": "The molecular formula for glucose is C6H12O6. What would be the molecular formula for a polymer made by linking ten glucose molecules together by dehydration reaction?",
+   "options": [
+    "C60H120O60",
+    "C60H102O51",
+    "C6H12O6",
+    "C60H111O51"
+   ],
+   "answer": "B",
+   "explanation": "Linking 10 glucose molecules forms 9 bonds and releases 9 water molecules. $C_{60}H_{120}O_{60} - 9H_2O = C_{60}H_{102}O_{51}$."
+  },
+  {
+   "id": 6966,
+   "old_stem_md5": "e8cf8866d25a66e027f4137baf1e112c",
+   "action": "printed_issue",
+   "stem": "There are two models of enzyme action; the lock-and-key model and the induced-fit model. Both of these models suggest that the enzyme catalyses the reaction by lowering the activation energy. In which of the following lock and key model is different? Lock and key model suggests that:",
+   "options": [
+    "substrate molecules are complementary to that of the active site of enzyme",
+    "the enzyme lowers the activation energy putting bonds under strain and break more easily",
+    "binding of substrate molecules produces a conformational change (change in shape) in the active site of enzyme",
+    "enzyme active site and substrate have the same shape"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     3
+    ]
+   },
+   "explanation": "In the lock-and-key model the active site has a fixed shape that exactly fits the substrate, like a key in a lock. Options A and D both state this, so either is accepted.",
+   "note": "Options A (substrate complementary to the active site) and D (active site and substrate have the same shape) both describe the lock-and-key model; the question does not single one out."
+  },
+  {
+   "id": 7504,
+   "old_stem_md5": "334139499a41eda928b86a8f30d59626",
+   "action": "printed_issue",
+   "stem": "Which of the following products are formed during anaerobic respiration of one glucose molecule in animal cells?",
+   "options": [
+    "Ethanol, NAD, 2ATP",
+    "Lactic acid, CO2, 2ATP",
+    "Alcohol, ADP, 2ATP",
+    "Lactic acid, O2, CO2"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Lactic acid and 2 ATP (no CO2 is released)"
+   },
+   "explanation": "Without oxygen, animal (muscle) cells turn glucose into lactic acid and gain only 2 ATP; no carbon dioxide is released. Alcohol and CO2 come from fermentation in yeast and plants, so none of the printed options is right.",
+   "note": "In animal cells anaerobic respiration gives lactic acid and 2 ATP only. Every option lists a wrong product: A and C are alcohol fermentation, B includes CO2, D includes O2."
+  },
+  {
+   "id": 9045,
+   "old_stem_md5": "260da3bb8d45aaf024d1d87be9b97075",
+   "action": "update",
+   "stem": "Question number 1 is based on the following contributions of Ethiopian biologists:\nI. Discovered a 3.3 million-year-old humanoid child fossil.\nII. Identified impact of chemical pesticide hazard on human.\nIII. Discovered and named many new plants.\nIV. Developed drought resistant strain of sorghum.\nWhich one of the following lists of renowned Ethiopian biologists corresponds to I, II, III and IV respectively?",
+   "options": [
+    "Prof. Mogessoe Ashenafi, Dr. Tsehaynesh Asfaw, Prof. Ensermu Kelbesa and Prof. Gebisa Ejeta.",
+    "Dr. Zeresenay Alemseged, Prof. Yalemtsehay Mekonnen, Prof. Ensermu Kelbesa and Prof. Gebisa Ejeta.",
+    "Prof. Ensermu Kelbesa, Dr. Tsehaynesh Asfaw, Prof. Yalemtsehay Mekonnen, and Prof. Gebisa Ejeta.",
+    "Prof. Brihane Asfaw, Prof. Yalemtsehay Mekonnen, Prof. Ensermu Kelbesa and Prof. Gebisa Ejeta."
+   ],
+   "answer": "B",
+   "explanation": "Dr. Zeresenay Alemseged found the 3.3 million-year-old child fossil Selam, Prof. Yalemtsehay Mekonnen studied the health hazards of chemical pesticides, Prof. Ensermu Kelbessa discovered and named many new plants, and Prof. Gebisa Ejeta developed drought-resistant sorghum. That order matches option B."
+  },
+  {
+   "id": 7572,
+   "old_stem_md5": "860518c7fef6a457bb38d1d518801399",
+   "action": "update",
+   "stem": "What is **true** for the following given reaction?\n$Cr_2O_7^{2-} + 14H^+ + 6Cl^- \\rightarrow 2Cr^{3+} + 6Cl_2 + 7H_2O$",
+   "options": [
+    "Cr^3+ is oxidized",
+    "Cl^- is reduced to Cl2",
+    "H^+ is reduced to H2",
+    "Cl^- is oxidized to Cl2"
+   ],
+   "answer": "D",
+   "explanation": "In $Cr_2O_7^{2-} + 14H^+ + 6Cl^- \\rightarrow 2Cr^{3+} + 3Cl_2 + 7H_2O$, chlorine goes from $-1$ in $Cl^-$ to $0$ in $Cl_2$, so $Cl^-$ loses electrons and is oxidized. Chromium goes from $+6$ to $+3$ and is reduced, and $H^+$ only forms water."
+  },
+  {
+   "id": 8867,
+   "old_stem_md5": "acebacccc2925d811e9c6e703c4380f3",
+   "action": "update",
+   "stem": "What is the effect of adding potassium formate, HCOOK, to a 0.1 M solution of formic acid, HCOOH, in the reaction equilibrium: HCOOH(aq) + H2O(l) <-> H3O^+(aq) + HCOO^-(aq)\nI. The degree of ionization of HCOOH decreases\nII. The concentration of hydronium ion increases\nIII. The pH value of the solution increases\nIV. The concentration of formate ion increases\nV. The equilibrium shifts to the right",
+   "options": [
+    "I and II only",
+    "I, II and III only",
+    "I, III and IV",
+    "II, III, IV and V"
+   ],
+   "answer": "C",
+   "explanation": "Potassium formate adds the common ion $HCOO^-$, so the formate concentration rises (IV) and the equilibrium shifts to the left. Less formic acid ionizes (I), $[H_3O^+]$ falls and the pH rises (III). Statements II and V describe the opposite shift, so the answer is I, III and IV."
+  },
+  {
+   "id": 8905,
+   "old_stem_md5": "b16bc512d99f90136e4ca8081a8eaa77",
+   "action": "update",
+   "stem": "Consider the following steps that occur during the nitrogen cycle:\nI. Fixation by bacteria and algae\nII. Nitrification by nitrosomas and nitrobacteria\nIII. Nitrate reduction by microbial action\nIV. Denitrification returns N to the atmosphere\nWhich of the following is the correct sequence in the nitrogen cycle?",
+   "options": [
+    "IV, II, III &I",
+    "I, III, II & IV",
+    "II, I, III & IV",
+    "I, II, III & IV"
+   ],
+   "answer": "D",
+   "explanation": "Nitrogen first enters living things by fixation (I), ammonia is then oxidized to nitrite and nitrate by nitrifying bacteria (II), nitrate is reduced and taken up by microbes and plants (III), and denitrification finally returns $N_2$ to the atmosphere (IV)."
+  },
+  {
+   "id": 8908,
+   "old_stem_md5": "e321230199e68dde12e17af1a8983444",
+   "action": "update",
+   "stem": "Which of the following would be true about Dissolved Oxygen (DO), Biological Oxygen Demand (BOD) and Threshold Limit Value (TLV)?\nI. TLV, the optimum levels of TLV in good quality water are 4 – 8 mg L-1. Whereas water with levels < 4 mg L-1 is considered polluted and unfit for human or animal consumption. DO determined experimentally by measuring BOD at beginning and end of a 5-day period in a sealed sample. BOD the permissible level of a toxic pollutant in the atmosphere to which a healthy individual can be exposed during an 8-hour day without adverse effects.\nII. BOD, the optimum levels of BOD in good quality water are 4 – 8 mg L-1. Whereas water with levels < 4 mg L-1 is considered polluted and unfit for human or animal consumption. TLV determined experimentally by measuring DO at beginning and end of a 5-day period in a sealed sample. DO the permissible level of a toxic pollutant in the atmosphere to which a healthy individual can be exposed during an 8-hour day without adverse effects.\nIII. BOD, the optimum levels of BOD in good quality water are 4 – 8 mg L-1. Whereas water with levels < 4 mg L-1 is considered polluted and unfit for human or animal consumption. DO determined experimentally by measuring BOD at beginning and end of a 5-day period in a sealed sample. TLV the permissible level of a toxic pollutant in the atmosphere to which a healthy individual can be exposed during an 8-hour day without adverse effects.\nIV. DO, the optimum levels of DO in good quality water are 4 – 8 mg L-1. Whereas water with levels < 4 mg L-1 is considered polluted and unfit for human or animal consumption. BOD determined experimentally by measuring DO at beginning and end of a 5-day period in a sealed sample. TLV the permissible level of a toxic pollutant in the atmosphere to which a healthy individual can be exposed during an 8-hour day without adverse effects.",
+   "options": [
+    "I",
+    "II",
+    "III",
+    "IV"
+   ],
+   "answer": "D",
+   "explanation": "Dissolved oxygen (DO) in good-quality water is about 4–8 mg/L, and below 4 mg/L the water is considered polluted. BOD is found by measuring DO at the start and end of a 5-day period in a sealed sample. TLV is the permissible level of a toxic pollutant in air for an 8-hour working day. Only statement IV assigns all three correctly."
+  },
+  {
+   "id": 8921,
+   "old_stem_md5": "16fde21e7d7859544351f80746f6d3eb",
+   "action": "update",
+   "stem": "Which safety precautions are **INCORRECT** about chemicals that are needed for the preparation and testing of ammonia?\nI. Ammonium chloride is harmful, calcium hydroxide is an irritant.\nII. Calcium oxide is corrosive, optional concentrated hydrochloric acid is corrosive.\nIII. Potassium nitrate is harmful and concentrated sulphuric acid is less volatile than nitric acid.\nIV. Wear eye protection throughout. Ammonia gas is toxic and dangerous for the environment and pungent-smelling and must not be inhaled.\nV. The experiments must only be carried out in a fume cupboard or in a well-ventilated laboratory.",
+   "options": [
+    "I, V & IV",
+    "II",
+    "II & IV",
+    "III"
+   ],
+   "answer": "D",
+   "explanation": "Statements I, II, IV and V are correct precautions for preparing and testing ammonia: ammonium chloride is harmful, calcium hydroxide is an irritant, calcium oxide and concentrated HCl are corrosive, eye protection is needed and ammonia must not be inhaled. Statement III is about potassium nitrate and sulphuric acid, which belong to the preparation of nitric acid, not ammonia."
+  },
+  {
+   "id": 8924,
+   "old_stem_md5": "c0f081264813dbec9bd572dee59da255",
+   "action": "update",
+   "stem": "What is the standard cell potential of the oxidation of ammonia, given below?\nNH3(g) + O2(g) → 2N2(g) + H2O(l); ΔG° = −1356 kJ",
+   "options": [
+    "14.04v",
+    "7.02v",
+    "3.51v",
+    "1.17v"
+   ],
+   "answer": "D",
+   "explanation": "Balanced, the reaction is $4NH_3 + 3O_2 \\rightarrow 2N_2 + 6H_2O$, in which 12 electrons are transferred. From $\\Delta G^\\circ = -nFE^\\circ$: $E^\\circ = \\frac{1\\,356\\,000}{12 \\times 96\\,485} \\approx 1.17\\,V$."
+  },
+  {
+   "id": 9215,
+   "old_stem_md5": "f54892e3fa3607dd5fff137e69e8a13c",
+   "action": "update",
+   "stem": "Consider the following steps involved in the preparation of local alcohol (Araki).\nI: Fermentation of the mixture, which converts sugars into ethanol.\nII: Preparation of the raw materials by crushing cereals and mixing them with water.\nIII: Distillation of the fermented mixture to separate ethanol from water.\nIV: Heating the fermented mixture to produce alcohol, which later condenses to liquid alcohol.\nWhich of the following shows the correct sequence of steps in the preparation of local alcohol (Araki)?",
+   "options": [
+    "II -> I -> IV -> III",
+    "I -> II -> III -> IV",
+    "II -> IV -> I -> III",
+    "I -> III -> II -> IV"
+   ],
+   "answer": "A",
+   "explanation": "First the raw materials are crushed and mixed with water (II), then the mixture ferments and sugars become ethanol (I). The fermented mixture is heated so the alcohol vaporizes and condenses (IV), which is how distillation separates ethanol from water (III)."
+  },
+  {
+   "id": 9224,
+   "old_stem_md5": "6c42d8bd16f1a84c90fe0d11150d6a6c",
+   "action": "update",
+   "stem": "The following reaction can be used for the synthesis of CH3CH=CHCH3 as a desired product:\nCH3CH2CHBrCH3 + CH3S^- → CH3CH=CHCH3 + CH3SH + Br^-\nWhat is the atom economy for the above reaction?",
+   "options": [
+    "80%",
+    "48%",
+    "56%",
+    "30.4%"
+   ],
+   "answer": "D",
+   "explanation": "Atom economy = mass of desired product ÷ total mass of reactants × 100%. The reactants are $C_4H_9Br$ (137.0) and $CH_3S^-$ (47.1), 184.1 in total, and the desired product $C_4H_8$ is 56.1. So $\\frac{56.1}{184.1}\\times100\\% \\approx 30.4\\%$."
+  },
+  {
+   "id": 9174,
+   "old_stem_md5": "1db844f4f0922016447e61ba7bc61dbf",
+   "action": "update",
+   "stem": "If Kc1 and Kc2 are the equilibrium constants for the two reactions:\nXeF6(g) + H2O(g) ⇌ XeOF4(g) + 2HF(g) ...... Kc1\nXeF4(g) + XeF6(g) ⇌ XeOF4(g) + XeO3F2(g) ...... Kc2\nWhat is the equilibrium constant for the reaction: XeF4(g) + 2HF(g) ⇌ XeO3F2(g) + H2O(g)?",
+   "options": [
+    "Kc1 - Kc2",
+    "Kc2 - Kc1",
+    "Kc2/Kc1",
+    "Kc1/Kc2"
+   ],
+   "answer": "C",
+   "explanation": "Subtracting reaction 1 from reaction 2 gives $XeF_4 + 2HF \\rightleftharpoons XeO_3F_2 + H_2O$ ($XeF_6$ and $XeOF_4$ cancel). When reactions are subtracted, their constants are divided, so $K = K_{c2}/K_{c1}$."
+  },
+  {
+   "id": 9177,
+   "old_stem_md5": "0cbad4f2bc9264d57ba8111f63f7cf9d",
+   "action": "update",
+   "stem": "Given the following compounds, what would be the correct decreasing order of boiling point?\nI. CH3CH2CH(CH3)CH2COOH\nII. CH3(CH2)4COOH\nIII. CH3CH2C(CH3)2COOH",
+   "options": [
+    "I > III > II",
+    "II > III > I",
+    "III > I > II",
+    "II > I > III"
+   ],
+   "answer": "D",
+   "explanation": "All three are $C_6$ carboxylic acids with the same hydrogen bonding, so branching decides. More branching gives a more compact molecule with less surface contact and weaker London forces. Straight-chain II is highest, then singly branched I, then doubly branched III: II > I > III."
+  },
+  {
+   "id": 9173,
+   "old_stem_md5": "855cf6fa836053c34c7fc3427f5e3ab9",
+   "action": "update",
+   "stem": "The phase change diagram below shows a different physical processes, labeled X, Y, Z, M:\nWhich of the following correctly identifies the processes represented by X, Y, Z, and M?\n| | X | Y | Z | M |\n| A | sublimation | boiling | deposition | freezing |\n| B | Melting | boiling | deposition | freezing |\n| C | Melting | boiling | freezing | condensation |\n| D | Melting | boiling | deposition | sublimation |",
+   "options": [
+    "sublimation boiling deposition freezing",
+    "Melting boiling deposition freezing",
+    "Melting boiling freezing condensation",
+    "Melting boiling deposition sublimation"
+   ],
+   "answer": "C",
+   "explanation": "In the diagram, X (solid → liquid) is melting, Y (liquid → gas) is boiling, Z (liquid → solid) is freezing and M (gas → liquid) is condensation.",
+   "diagram_note": "Phase change diagram with SOLID, LIQUID and GAS. Arrow X points from solid to liquid, Y from liquid to gas, Z from liquid back to solid, and M from gas back to liquid."
+  },
+  {
+   "id": 9057,
+   "old_stem_md5": "959f48fd983d7885777b318d5376ef60",
+   "action": "update",
+   "stem": "Which one of the following scientific name of a dog is correctly written?",
+   "options": [
+    "Canis familiaris",
+    "Canis Famiaris",
+    "*Canis familiaris*",
+    "CANIS FAMILIARIS"
+   ],
+   "answer": "C",
+   "explanation": "In binomial nomenclature the genus starts with a capital letter, the species name is all lowercase, and the whole name is italicised (or underlined when handwritten). Option C, printed in italics as Canis familiaris, follows all these rules."
+  },
+  {
+   "id": 9095,
+   "old_stem_md5": "606ccb966e5096c5f6b41f042e8dc7e8",
+   "action": "printed_issue",
+   "stem": "Predict what would happen to the muscle contraction cycle if a drug effectively blocked all calcium ions from binding troponin?",
+   "options": [
+    "Myosin would bind to actin permanently.",
+    "Tropomyosin would never shift to expose actin binding site.",
+    "The muscle would undergo a continuous power stroke.",
+    "Tropomyosin would never shift to expose actin binding sites."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "explanation": "If calcium cannot bind troponin, troponin does not change shape and tropomyosin stays over the myosin-binding sites on actin, so cross-bridges cannot form and the muscle cannot contract. Options B and D say the same thing.",
+   "note": "Options B and D are the same statement (site/sites); both are correct."
+  },
+  {
+   "id": 6472,
+   "old_stem_md5": "044c82a89ea05e3a82365ef06d97570a",
+   "action": "printed_issue",
+   "stem": "The P^OH of a 0.0008 M NH3 aqueous solution is",
+   "options": [
+    "3.1",
+    "4.1",
+    "5.1",
+    "2.1"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "pOH ≈ 3.9 (using Kb = 1.8 × 10⁻⁵)"
+   },
+   "explanation": "NH3 is a weak base, so it only partly ionizes. With $K_b = 1.8\\times10^{-5}$: $[OH^-] = \\sqrt{K_b \\times C} = \\sqrt{1.8\\times10^{-5}\\times8\\times10^{-4}} \\approx 1.2\\times10^{-4}\\,M$, so $pOH \\approx 3.9$. The value 3.1 would only follow if NH3 ionized completely.",
+   "note": "NH3 is a weak base and no Kb is given. With Kb = 1.8e-5, [OH-] = 1.2e-4 M and pOH is about 3.9, which is not an option; 3.1 only follows if NH3 is treated as fully ionized."
+  },
+  {
+   "id": 7615,
+   "old_stem_md5": "5d3a902f32395667ba648c4f93fa4460",
+   "action": "hide",
+   "note": "The stem does not say what the photon energy is compared with, so 'increases' or 'decreases' has no defined meaning."
+  },
+  {
+   "id": 8871,
+   "old_stem_md5": "6169658fc94098b9df8da6802b8ad207",
+   "action": "printed_issue",
+   "stem": "Which of the following is the most likely to act as an oxidizing agent?",
+   "options": [
+    "A substance with a high reduction potential",
+    "A substance with a high oxidation potential",
+    "A substance that loses electrons easily",
+    "A substance that gains electrons easily"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     3
+    ]
+   },
+   "explanation": "An oxidizing agent is itself reduced, so it gains electrons easily. A high reduction potential measures exactly that tendency, so options A and D describe the same substance.",
+   "note": "Options A (high reduction potential) and D (gains electrons easily) describe the same oxidizing agent; both are correct."
+  },
+  {
+   "id": 9166,
+   "old_stem_md5": "3da0e1ffa343177d1fee3306b89d82af",
+   "action": "printed_issue",
+   "stem": "Given two molecules **X** and **Y** that satisfy the following conditions:\n- Molecule X contains 14 sigma (σ) bonds and no pi (π) bonds.\n- Molecule Y contains 5 sigma (σ) bonds and 1 pi (π) bond.\nWhich of the following molecules can be represented by X and Y respectively?",
+   "options": [
+    "diethyl ether, (CH$_3$CH$_2$)$_2$O and hydrazine, (N$_2$H$_4$)",
+    "diethyl ether, (CH$_3$CH$_2$)$_2$O and carbon dioxide (CO$_2$)",
+    "Ethyl alcohol (CH$_3$CH$_2$OH) and Benzene (C$_6$H$_6$)",
+    "hydrazine, (N$_2$H$_4$) and Chloroform (CHCl$_3$)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "X = diethyl ether; Y would be a molecule such as ethene (C2H4)"
+   },
+   "explanation": "Diethyl ether, $(CH_3CH_2)_2O$, has 10 C–H, 2 C–C and 2 C–O bonds: 14 sigma bonds and no pi bond, so it fits X. Y needs 5 sigma bonds and 1 pi bond, as in ethene ($C_2H_4$). Hydrazine has 5 sigma bonds but no pi bond, and $CO_2$ has 2 sigma and 2 pi bonds, so no printed pair is right.",
+   "note": "Diethyl ether has 14 sigma bonds and no pi bond (X), but no option's Y has 5 sigma and 1 pi bond: hydrazine has 5 sigma and no pi, CO2 has 2 sigma and 2 pi. Ethene would fit Y."
+  },
+  {
+   "id": 9148,
+   "old_stem_md5": "3d51aee872b44c4e5298e3ad527f092d",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 10039,
+   "old_stem_md5": "ebe23ea6c5a388f9dac668e8b23b3614",
+   "action": "update",
+   "stem": "Consider the following redox reaction with their reduction potential:\n| Half reaction | E° (V) |\n| Cu^{2+} (aq) +2e^- $\\longrightarrow$ Cu (s) | +0.34 V |\n| Sn^{2+} (aq) + 2e^- $\\longrightarrow$ Sn (s) | -0.14 V |\n| Zn^{2+} (aq) + 2e^- $\\longrightarrow$ Zn (s) | -0.76 V |\n| Mg^{2+} (aq) +2e^- $\\longrightarrow$ Mg (s) | -2.37 V |\n| Cd^{2+} (aq) + 2e^- $\\longrightarrow$ Cd (s) | -0.41 V |\n| Fe^{2+} (aq) + 2e^- $\\longrightarrow$ Fe (s) | -0.44 V |\nWhich of the following is non-spontaneous?",
+   "options": [
+    "Cu^{2+}(aq) + Sn(s) $\\longrightarrow$ Cu(s) + Sn^{2+}(aq);",
+    "Cu^{2+}(aq) + Zn(s) $\\longrightarrow$ Cu(s) + Zn^{2+}(aq)",
+    "Cu^{2+}(aq) + Mg(s) $\\longrightarrow$ Cu(s) + Mg^{2+}(aq)",
+    "Fe^{2+}(aq) + Cd(s) $\\longrightarrow$ Fe(s) + Cd^{2+}(aq)"
+   ],
+   "answer": "D",
+   "explanation": "A reaction is spontaneous when $E^\\circ_{cell}=E^\\circ_{cathode}-E^\\circ_{anode}$ is positive. For $Fe^{2+}+Cd\\rightarrow Fe+Cd^{2+}$, Fe is reduced and Cd oxidized: $E^\\circ=-0.44-(-0.41)=-0.03\\,V$, which is negative, so it is non-spontaneous. The three reactions with $Cu^{2+}$ all have positive cell potentials."
+  },
+  {
+   "id": 10259,
+   "old_stem_md5": "80360a3621f29e7bb172589d52e60058",
+   "action": "update",
+   "stem": "Given the following standard reduction potentials:\n$Ag^+(aq) + e^- \\rightarrow Ag(s)$; $E^\\circ_{red} = +0.80$ V\n$Cu^{2+}(aq) + 2e^- \\rightarrow Cu(s)$; $E^\\circ_{red} = +0.34$ V\n$Sn^{2+}(aq) + 2e^- \\rightarrow Sn(s)$; $E^\\circ_{red} = -0.14$ V\n$Ni^{2+}(aq) + 2e^- \\rightarrow Ni(s)$; $E^\\circ_{red} = -0.25$ V\n$Fe^{2+}(aq) + 2e^- \\rightarrow Fe(s)$; $E^\\circ_{red} = -0.44$ V\nWhich of the following redox reactions is NOT spontaneous?",
+   "options": [
+    "Ni + Sn^2+ -> Ni^2+ + Sn",
+    "Cu + Fe^2+ -> Cu^2+ + Fe",
+    "Ni + 2Ag^+ -> Ni^2+ + 2Ag",
+    "Sn + Cu^2+ -> Sn^2+ + Cu"
+   ],
+   "answer": "B",
+   "explanation": "$E^\\circ_{cell}=E^\\circ_{cathode}-E^\\circ_{anode}$. For $Cu+Fe^{2+}\\rightarrow Cu^{2+}+Fe$: $E^\\circ=-0.44-(+0.34)=-0.78\\,V$, which is negative, so it is not spontaneous. A ($+0.11\\,V$), C ($+1.05\\,V$) and D ($+0.48\\,V$) are spontaneous."
+  },
+  {
+   "id": 10260,
+   "old_stem_md5": "3c794079e465e40b6cd299d2cd34ea09",
+   "action": "update",
+   "stem": "Given the following reaction:\n$H_2S + HNO_3 \\rightarrow S + NO + H_2O$\nAmong the following, which one is the reducing agent?",
+   "options": [
+    "NO",
+    "HNO3",
+    "S",
+    "H2S"
+   ],
+   "answer": "D",
+   "explanation": "Sulfur goes from $-2$ in $H_2S$ to $0$ in S, so $H_2S$ loses electrons, is oxidized and is the reducing agent. Nitrogen goes from $+5$ in $HNO_3$ to $+2$ in NO, so $HNO_3$ is the oxidizing agent."
+  },
+  {
+   "id": 10289,
+   "old_stem_md5": "3ae0f1602738d99fc8487eb74b3e6fae",
+   "action": "update",
+   "stem": "Consider the following processes during the extraction of aluminium from its ore by Hall's process:\nI. Electrolysis of pure aluminium oxide ($Al_2O_3$)\nII. Bauxite ore ($Al_2O_3 \\cdot 2H_2O$) is heated with NaOH\nIII. Sodium aluminate ($NaAlO_2$) is treated with acid\nIV. Aluminium hydroxide ($Al(OH)_3$) is heated in a furnace\nWhich of the following is the CORRECT order of the extraction process?",
+   "options": [
+    "III -> I -> II -> IV",
+    "II -> III -> IV -> I",
+    "I -> II -> III -> IV",
+    "IV -> II -> I -> III"
+   ],
+   "answer": "B",
+   "explanation": "First bauxite is heated with NaOH, which dissolves the aluminium oxide as sodium aluminate (II). The sodium aluminate is treated with acid to precipitate $Al(OH)_3$ (III), which is heated in a furnace to give pure $Al_2O_3$ (IV). Finally the pure alumina is electrolysed (I)."
+  },
+  {
+   "id": 10301,
+   "old_stem_md5": "902c4d420f7df356ed9f9cfc4ef88672",
+   "action": "update",
+   "stem": "Ruth carried out an experiment on the formation of hydrogen iodide (HI) from elemental hydrogen (H_2) and Iodine (I_2) according to the following reaction:\n$H_2(g) + I_2(g) \\rightarrow 2HI(g)$\nShe recorded the change in the concentration of $H_2$ over time as follows.\n| Time (hr) | 0 | 3 | 6 | 9 |\n| [H_2] (mol/L) | 4 | 2 | 1 | 0.5 |\nWhat is the average rate of reaction after 9 hrs reaction time?",
+   "options": [
+    "0.195 mol/L.hr",
+    "0.389 mol/L.hr",
+    "2.47 mol/L.hr",
+    "2.57 mol/L.hr"
+   ],
+   "answer": "B",
+   "explanation": "$H_2$ has a coefficient of 1, so the average rate equals the rate at which $H_2$ is used up: $\\frac{4-0.5}{9-0}=\\frac{3.5}{9}\\approx0.389$ mol/L·hr."
+  },
+  {
+   "id": 10313,
+   "old_stem_md5": "d306a9a099cf87493cf6fd50b279d4bb",
+   "action": "update",
+   "stem": "What is the Lewis electron dot representation of an element 'X' if it's atomic number is 18?",
+   "options": [
+    "X with eight dots (four pairs)",
+    "X with two dots",
+    "X with four single dots",
+    "X with three single dots"
+   ],
+   "answer": "A",
+   "explanation": "Atomic number 18 is argon, $2,8,8$, with 8 valence electrons. Its Lewis symbol has four pairs of dots around X, as in A."
+  },
+  {
+   "id": 10129,
+   "old_stem_md5": "021782e4bb8fbd97b9899ad766f8b7cd",
+   "action": "printed_issue",
+   "stem": "Which of the following represents parts per million (ppm) of a solution? The ppm of a solution is ______",
+   "options": [
+    "mass percentage of solute \\times 10^3",
+    "mass percentage of solute \\times 10^6",
+    "mass percentage of solvent \\times 10^4",
+    "mass percentage of solvent \\times 10^6"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "mass percentage of solute × $10^4$"
+   },
+   "explanation": "$ppm=\\frac{mass\\ of\\ solute}{mass\\ of\\ solution}\\times10^6$, and mass percentage is the same fraction $\\times10^2$, so ppm equals mass percentage of solute $\\times10^4$.",
+   "note": "ppm = mass % of solute × 10^4; not listed."
+  },
+  {
+   "id": 10135,
+   "old_stem_md5": "fbd6bf9ef10fadb69230cfefb4b046c9",
+   "action": "printed_issue",
+   "stem": "What is the molality of a solution prepared by dissolving 0.425 g of NaNO3 in 50.0 mL of water?",
+   "options": [
+    "0.001 m",
+    "0.005 m",
+    "0.01 m",
+    "0.05 m"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "0.100 m"
+   },
+   "explanation": "Moles of $NaNO_3=\\frac{0.425}{85}=0.00500$ mol, and 50.0 mL of water has a mass of 0.0500 kg. Molality $=\\frac{0.00500}{0.0500}=0.100$ m.",
+   "note": "molality = 0.100 m"
+  },
+  {
+   "id": 10137,
+   "old_stem_md5": "b5640ee54f570b345d278cbaec31be4c",
+   "action": "printed_issue",
+   "stem": "What is the POH of a strong base of 0.001 M Ca(OH)2?",
+   "options": [
+    "3",
+    "2",
+    "11",
+    "12"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "pOH ≈ 2.7"
+   },
+   "explanation": "$Ca(OH)_2$ is a strong base that gives two $OH^-$ ions per formula unit, so $[OH^-]=2\\times0.001=0.002$ M and $pOH=-\\log(0.002)\\approx2.7$.",
+   "note": "pOH = 2.7"
+  },
+  {
+   "id": 10153,
+   "old_stem_md5": "f0acc56179e066e07e5e004390cdfa2b",
+   "action": "hide",
+   "note": "The ion's charge in the printed stem is unreadable and the diagrams depend on it."
+  },
+  {
+   "id": 10193,
+   "old_stem_md5": "9a1fa92d0ed0139ce8b9f3f69a4d8798",
+   "action": "printed_issue",
+   "stem": "Which of the following can be an example of state of matter that takes shape of their containers?",
+   "options": [
+    "Wood",
+    "Ethanol",
+    "Carbon dioxide",
+    "Plasma"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2,
+     3
+    ]
+   },
+   "explanation": "Liquids such as ethanol take the shape of their container, and gases such as carbon dioxide, and plasma, take its shape and fill it. Only a solid such as wood keeps its own shape.",
+   "note": "Liquids, gases and plasma all take the shape of their container."
+  },
+  {
+   "id": 10243,
+   "old_stem_md5": "13eb3c15722157b5fae5f122a4aefe2e",
+   "action": "printed_issue",
+   "stem": "In an experiment to study the effect of temperature for an endothermic reaction at equilibrium for the given reaction below, Co(H2O)6^2+(aq) + 4Cl^-(aq) ⇌ CoCl4^2-(aq) + 6H2O(l) Pink color blue color Which of the following is CORRECT?",
+   "options": [
+    "when the reaction mixture is cooled in an ice bath, the equilibrium mixture turns blue.",
+    "when the reaction mixture is heated in a water bath, the equilibrium mixture turns pink.",
+    "when the reaction mixture is warmed in a water bath, both the forward and reverse reaction are favored equally.",
+    "when the reaction mixture is cooled by the ice bath, the equilibrium concentration of chloride (Cl^-) will be decreased."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Cooling turns the mixture pink and increases $[Cl^-]$; heating turns it blue"
+   },
+   "explanation": "The forward reaction is endothermic. Heating shifts it forward, so the mixture turns blue. Cooling shifts it backward, so it turns pink and the concentration of $Cl^-$ increases. Heating favours the forward reaction, not both equally.",
+   "note": "All four statements are false for an endothermic forward reaction."
+  },
+  {
+   "id": 10319,
+   "old_stem_md5": "c825c6f83f775b298b997b7fd3d7669c",
+   "action": "printed_issue",
+   "stem": "Consider the following reaction for the industrial production of ammonia: N2(g) + 3H2(g) ---------> 2NH3(g) Which of the following statements is TRUE about the reaction quotient (Qc)? (Kc = 1.5 at 375 ^o C, [H2] = 1.8, [N2] = 0.2, [NH3] = 1.2)",
+   "options": [
+    "Qc > Kc, more NH3 will be produced",
+    "Qc = Kc, the system is at equilibrium",
+    "Qc = Kc, more NH3 will be produced",
+    "Qc < Kc, more H2 and N2 will be produced"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$Q_c \\approx 1.23 < K_c$, so more $NH_3$ will be produced"
+   },
+   "explanation": "$Q_c=\\frac{[NH_3]^2}{[N_2][H_2]^3}=\\frac{(1.2)^2}{0.2\\times(1.8)^3}=\\frac{1.44}{1.17}\\approx1.23$, which is less than $K_c=1.5$. The reaction moves forward until $Q_c=K_c$, so more $NH_3$ forms.",
+   "note": "Qc = 1.23 < Kc; more NH3 forms."
+  },
+  {
+   "id": 10327,
+   "old_stem_md5": "67e27aeeaf363eb369f8bb062fb1f768",
+   "action": "printed_issue",
+   "stem": "Which one of the following statement is NOT CORRECT about of voltaic cells in commercial batteries?",
+   "options": [
+    "Oxidazable metals such as Zn will be anode.",
+    "The cathode is positive and anode is negative electrode.",
+    "The oxidation and reduction half reactions should be separated.",
+    "An electrical conducting electrolyte will be placed between the anode and cathode."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "None: all four statements are correct"
+   },
+   "explanation": "In a voltaic cell the easily oxidized metal (such as Zn) is the anode, the anode is the negative electrode and the cathode the positive one, the two half-reactions must be kept apart (by a separator in a battery) so electrons flow through the outer circuit, and an electrolyte connects the electrodes. All four statements are true.",
+   "note": "All four statements are correct."
+  },
+  {
+   "id": 9880,
+   "old_stem_md5": "0e1772427ad553145d54ea8e2aa07b70",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ]
+  },
+  {
+   "id": 10266,
+   "old_stem_md5": "bf499fdc16a851123f72ea91499ac62f",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ]
+  },
+  {
+   "id": 10179,
+   "old_stem_md5": "4fe7a00934c33c44316d7d8738db96b4",
+   "action": "photo_checked",
+   "codes": [
+    "table_flattened"
+   ]
+  },
+  {
+   "id": 7460,
+   "old_stem_md5": "8daa7d506e8bb610d52094c888067845",
+   "action": "update",
+   "stem": "An expansionary demand shock shifts the AD curve to the right, ______",
+   "options": [
+    "Decreasing both P and Y",
+    "Increasing both P and Y",
+    "decreasing P and remaining constant Y",
+    "increasing P and remaining constant Y"
+   ],
+   "answer": "B",
+   "explanation": "When aggregate demand shifts to the right along an upward-sloping aggregate supply curve, the new equilibrium is higher up the curve, so both the price level (P) and real output (Y) increase."
+  },
+  {
+   "id": 7648,
+   "old_stem_md5": "992a62ae0a92f836326cd459c94c6783",
+   "action": "update",
+   "stem": "Which one of the following is best expresses the law of diminishing marginal utility?",
+   "options": [
+    "The more consumption of a product, the smaller is the total and marginal utility from the consumption.",
+    "The less consumption of a product, the greater is the total and marginal utility of the consumption.",
+    "The more consumption of a product, the smaller is the marginal utility from consuming an additional unit.",
+    "The more consumption of a product, the smaller is the total and marginal utility from the consumption."
+   ],
+   "answer": "C",
+   "explanation": "The law of diminishing marginal utility says that as a person consumes more units of a good, the extra satisfaction from each additional unit becomes smaller. Total utility can still rise while marginal utility falls, so options saying total utility falls are wrong."
+  },
+  {
+   "id": 7447,
+   "old_stem_md5": "f976904bde4b6956eee1ddafd3a17f0f",
+   "action": "printed_issue",
+   "stem": "81. When the is negative externality",
+   "options": [
+    "MSC > MPC",
+    "MSC > MPC",
+    "MSC = MPC",
+    "MSC is negative"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1
+    ]
+   },
+   "explanation": "A negative externality is a cost the producer does not pay, so the cost to society is higher than the private cost: $MSC > MPC$. Options A and B are printed the same.",
+   "note": "Options A and B are printed identically (MSC > MPC); both are correct."
+  },
+  {
+   "id": 7706,
+   "old_stem_md5": "d7cc32b86061d285cc93b8479108e6f7",
+   "action": "printed_issue",
+   "stem": "Which one of the following is not true about the GDP?",
+   "options": [
+    "total income earned by all citizens of the country",
+    "The total value of all goods and services sold in economy",
+    "The total value of all final goods and service with in a countries border",
+    "The total value of goods and service of intermediate in country"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1,
+     3
+    ]
+   },
+   "explanation": "GDP is the total value of all final goods and services produced within a country's borders in a year (option C). Income earned by all citizens wherever they live is GNP, not GDP, and GDP counts neither all goods sold (second-hand goods are excluded) nor intermediate goods. So A, B and D are all untrue.",
+   "note": "Options A, B and D are all untrue descriptions of GDP, so the 'not true' question has three answers."
+  },
+  {
+   "id": 7727,
+   "old_stem_md5": "4fedbfd278d8aa9dd9a22e1ff3f6d8f9",
+   "action": "printed_issue",
+   "stem": "An increase in aggregate demand :",
+   "options": [
+    "Lowers real GDP",
+    "Raises the employment rate",
+    "Raises aggregate level of prices",
+    "reduces the employment rate"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2
+    ]
+   },
+   "explanation": "When aggregate demand rises along an upward-sloping aggregate supply curve, firms produce more, so real GDP and employment rise, and the price level rises too. Options B and C are both correct.",
+   "note": "An increase in aggregate demand raises both employment (B) and the price level (C)."
+  },
+  {
+   "id": 7755,
+   "old_stem_md5": "006c18db89d08b4f8fea4340a39fc91c",
+   "action": "printed_issue",
+   "stem": "Which one of the following is mostly likely to cause decreasing aggregate demand?",
+   "options": [
+    "Decreasing interest rate",
+    "Decreasing taxes",
+    "An increasing government spending",
+    "decreasing consumer price index"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "For example, an increase in interest rates or taxes, or a cut in government spending"
+   },
+   "explanation": "Lower interest rates, lower taxes and higher government spending all increase aggregate demand, and a fall in the price level only moves the economy along the AD curve. Aggregate demand would decrease with, for example, higher interest rates, higher taxes or lower government spending.",
+   "note": "Lower interest rates, lower taxes and higher government spending all raise aggregate demand, and a lower price level is a movement along the AD curve."
+  },
+  {
+   "id": 9261,
+   "old_stem_md5": "eb535d13ade687fea03197ce5aa6f3a3",
+   "action": "printed_issue",
+   "stem": "Which of the following best explains why GDP is considered an imperfect measure of economic welfare; EXCEPT",
+   "options": [
+    "GDP fails to reflect how income is distributed among individuals within a country.",
+    "GDP excludes non-market activities such as household production and volunteer work.",
+    "GDP largely account for environmental degradation and resource depletion.",
+    "GDP overestimates welfare because it includes transfer payments as part of production."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     2,
+     3
+    ]
+   },
+   "explanation": "GDP is an imperfect welfare measure because it ignores income distribution (A) and non-market work (B). Statement C is false because GDP does not count environmental damage, and D is false because transfer payments are not counted as production. Both are accepted as the exception.",
+   "note": "Both C (GDP does not account for environmental damage) and D (transfer payments are excluded from GDP) are false, so two options fit the EXCEPT question."
+  },
+  {
+   "id": 7413,
+   "old_stem_md5": "85b8f8599fc4a18dee81d25887002f59",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 7444,
+   "old_stem_md5": "83d0d5d47bde6bded3af6b9cdad0d811",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 7446,
+   "old_stem_md5": "a49e82b2beb1c7a47a49653b728fca3b",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 9228,
+   "old_stem_md5": "d54447ca6a6e0142b394d9500a69e1af",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 9233,
+   "old_stem_md5": "f0d1a2656c78d9c206e910c52536e30a",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 9243,
+   "old_stem_md5": "a72446f8ab556c7e5b1c3e9abe1b42f8",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 9311,
+   "old_stem_md5": "3ccd3db5395899345a21dc40202e3bee",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 6489,
+   "old_stem_md5": "8314dc759d2e547c143855218f76209a",
+   "action": "update",
+   "stem": "a. more than the scale of AIDS pandemic.\nb. scientists, economists and politicians made a powerful plea for international action to fight COVID 19.\nc. and demanded that the disease be recognized as a major problem.\nd. they describe it as \"a disaster looming over the world\".\ne. so more effort should be exerted to overcome the virus.",
+   "options": [
+    "b e a c d",
+    "b c e a d",
+    "b d c a e",
+    "e a b c d"
+   ],
+   "answer": "C",
+   "explanation": "Sentence b introduces the plea to fight COVID-19, and d describes it as \"a disaster looming over the world\". Sentence c continues the plea (\"and demanded that the disease be recognized as a major problem\"), and a completes that clause (\"more than the scale of the AIDS pandemic\"). Sentence e draws the conclusion, so the order is b d c a e."
+  },
+  {
+   "id": 7093,
+   "old_stem_md5": "f5cee2cb00c6ac7b472acaf7cfb4b6d6",
+   "action": "update",
+   "stem": "(Rearrange the given sentences to form a coherent paragraph)\na. This is because they provide essential nutrients that the body needs to function properly.\nb. Eating a variety of fruits and vegetables is crucial for maintaining good health.\nc. Additionally, they are low in calories and high in fiber, making them ideal for weight management.\nd. Therefore, it is recommended to include a wide range of colorful fruits and vegetables in your diet.",
+   "options": [
+    "b, a, c, d",
+    "a, b, c, d",
+    "b, c, a, d",
+    "d, b, a, c"
+   ],
+   "answer": "A",
+   "explanation": "Sentence b states the main idea (fruit and vegetables are crucial for health), a gives the reason (\"This is because...\"), c adds another benefit (\"Additionally...\") and d concludes (\"Therefore...\"). The order is b, a, c, d."
+  },
+  {
+   "id": 7094,
+   "old_stem_md5": "90bbad7d837d08aaeb7e71bfedf54b47",
+   "action": "update",
+   "stem": "(Rearrange the given sentences to form a coherent paragraph)\na. The internet has revolutionized the way we communicate and access information.\nb. However, it has also led to issues such as misinformation and privacy concerns.\nc. Despite these challenges, the benefits of the internet are undeniable.\nd. It allows people to connect with others across the globe and access a wealth of knowledge at their fingertips.",
+   "options": [
+    "a, b, c, d",
+    "d, a, b, c",
+    "b, a, d, c",
+    "a, d, b, c"
+   ],
+   "answer": "D",
+   "explanation": "Sentence a introduces the internet, d explains how it helps (\"It allows people to connect...\"), b turns to its problems (\"However...\") and c concludes (\"Despite these challenges...\"). The order is a, d, b, c."
+  },
+  {
+   "id": 7095,
+   "old_stem_md5": "1cc14cc9569fdfdf1356f75d1263a306",
+   "action": "update",
+   "stem": "(Rearrange the given sentences to form a coherent paragraph)\na. Regular exercise can help prevent chronic diseases such as heart disease and diabetes.\nb. It also improves mental health by reducing symptoms of depression and anxiety.\nc. Exercise is beneficial for both physical and mental health.\nd. Furthermore, it can enhance overall quality of life by boosting energy levels and promoting better sleep.",
+   "options": [
+    "a, c, b, d",
+    "c, b, a, d",
+    "a, b, c, d",
+    "c, a, b, d"
+   ],
+   "answer": "D",
+   "explanation": "Sentence c gives the main idea (exercise helps both body and mind), a gives the physical benefit, b adds the mental benefit (\"It also...\") and d adds a final benefit (\"Furthermore...\"). The order is c, a, b, d."
+  },
+  {
+   "id": 7096,
+   "old_stem_md5": "f95e1fce4c595d6e7c40654a83c489f0",
+   "action": "update",
+   "stem": "(Rearrange the given sentences to form a coherent paragraph)\na. They give us much information about a day-to-day status of the public.\nb. He wrote about the everyday life of the common people and problems of kings and queens.\nc. William Shakespeare wrote plays, dramas, tragedies and comedies.\nd. His plays help us to understand how people interact in their livelihoods.\ne. For example: Hamlet, King Lear, Macbeth, Othello, and the likes.",
+   "options": [
+    "b, d, a, e, c",
+    "d, a, b, c, e",
+    "b, e, a, d, c",
+    "c, e, b, d, a"
+   ],
+   "answer": "D",
+   "explanation": "Sentence c introduces Shakespeare and his plays, e gives examples, b says what he wrote about, d says what his plays help us understand and a adds that they give information about everyday life. The order is c, e, b, d, a."
+  },
+  {
+   "id": 7105,
+   "old_stem_md5": "fb37e4b7ed9c2fb96870747695b23055",
+   "action": "update",
+   "stem": "Instead of hot sauce, which of the following ingredients might the author have reasonably added to enhance the flavor of the muffins?\nI. berries\nII. banana nuts\nIII. chocolate chips",
+   "options": [
+    "I only",
+    "I and II only",
+    "II and III only",
+    "I, II, and III"
+   ],
+   "answer": "D",
+   "explanation": "The directions on the box suggested adding raisins, nuts, berries, or a favourite ingredient such as chocolate chips and banana nut. Berries, banana nuts and chocolate chips are all on that list, so I, II and III are all reasonable choices."
+  },
+  {
+   "id": 7164,
+   "old_stem_md5": "5a39bd5c6f420767b2cd744d9dd743bd",
+   "action": "update",
+   "stem": "Burka: I didn't like broccoli when I was a child.\nUjulu: ______",
+   "options": [
+    "I did",
+    "Neither did I",
+    "So did I",
+    "I didn't also"
+   ],
+   "answer": "B",
+   "explanation": "To agree with a negative past statement we use \"Neither + did + I\": \"Neither did I\" (I didn't like it either)."
+  },
+  {
+   "id": 7166,
+   "old_stem_md5": "30a7e589f9862f731e527964cc74691b",
+   "action": "update",
+   "stem": "Daughter: ______\nMother: I am baking cakes. This is your favorite carrot cake.",
+   "options": [
+    "What are you cooking? It smells so good.",
+    "Am I baking a carrot cake?",
+    "Is carrot cake my favorite, Mom?",
+    "What is your favorite food, Mom?"
+   ],
+   "answer": "A",
+   "explanation": "The mother answers \"I am baking cakes,\" so the daughter must have asked what she is cooking. \"What are you cooking? It smells so good.\" is the only line that fits."
+  },
+  {
+   "id": 7167,
+   "old_stem_md5": "9ae5762068e56b175a004b3b15a415e3",
+   "action": "update",
+   "stem": "Awoke: Did you buy that new phone you were talking about?\nYirga: ______. It was too expensive for my budget.",
+   "options": [
+    "I'm saving up for it.",
+    "No, I couldn't afford it.",
+    "No, I'm not sure yet.",
+    "Yes, I changed my mind."
+   ],
+   "answer": "B",
+   "explanation": "Awoke asks a yes/no question about buying the phone. \"No, I couldn't afford it\" answers directly and gives the reason."
+  },
+  {
+   "id": 7168,
+   "old_stem_md5": "9eb82c5a65c9e7fba435dd07477415a2",
+   "action": "update",
+   "stem": "Son: ______\nMother: I will make roast beef and cream of mushroom soup.",
+   "options": [
+    "Do we have roast beef and cream of mushroom soup every morning?",
+    "I like either roast beef or mushroom for dinner.",
+    "I like neither roast beef nor mushroom for dinner.",
+    "What do we have for dinner tonight?"
+   ],
+   "answer": "D",
+   "explanation": "The mother says what she will make, so the son must have asked about the meal. \"What do we have for dinner tonight?\" is the question her reply answers."
+  },
+  {
+   "id": 7173,
+   "old_stem_md5": "0543420f6261300196cf64a7c51e863d",
+   "action": "update",
+   "stem": "An old man: ______\nPolice: People are probably heading toward the park for the concert.",
+   "options": [
+    "Why is the traffic so heavy today?",
+    "How can I get to the concert, please?",
+    "Why do people heading toward the park for the concert?",
+    "Is the traffic heavy today, police?"
+   ],
+   "answer": "A",
+   "explanation": "The police officer's sentence explains why there are many people and cars on the road. It answers the question \"Why is the traffic so heavy today?\""
+  },
+  {
+   "id": 7174,
+   "old_stem_md5": "8c4660aa2ed34ca5915dcabea69002bd",
+   "action": "update",
+   "stem": "Doctor: ______\nPatient: I ate the usual things, but I lost five pounds recently.",
+   "options": [
+    "Will you eat a lot to increase you weight?",
+    "What do you usually eat to keep fit?",
+    "Were there any changes in your diet or your weight lately?",
+    "Have you ever thought about your diet and your weight?"
+   ],
+   "answer": "C",
+   "explanation": "The patient reports weight loss without eating differently. The doctor asks for more information about recent changes in diet or weight, which helps find the cause."
+  },
+  {
+   "id": 7879,
+   "old_stem_md5": "c54c12ff7dab2159a0eb08630fa621dd",
+   "action": "update",
+   "stem": "Choose the sentence that is correctly punctuated and capitalized.",
+   "options": [
+    "While walking to the store, John saw his friend, who was riding a bike.",
+    "While walking to the store John, saw his friend who, was riding a bike.",
+    "While, walking to the store John saw, his friend who was riding, a bike.",
+    "While walking to the store John saw his friend who was riding a bike."
+   ],
+   "answer": "A",
+   "explanation": "The introductory phrase \"While walking to the store\" is followed by a comma, and the non-defining clause \"who was riding a bike\" is set off by a comma. Options B and C put commas in the wrong places."
+  },
+  {
+   "id": 7880,
+   "old_stem_md5": "c54c12ff7dab2159a0eb08630fa621dd",
+   "action": "update",
+   "stem": "Choose the sentence that is correctly punctuated and capitalized.",
+   "options": [
+    "\"I don't think she will come,\" said Mark, \"even though she promised.\"",
+    "I don't think she will come said, Mark even though she promised.",
+    "I don't think she will come, said Mark, even though she promised.",
+    "\"I don't think she will come\" said Mark even though she promised."
+   ],
+   "answer": "A",
+   "explanation": "When a quotation is interrupted by \"said Mark\", each part goes inside quotation marks, a comma comes before the closing mark of the first part, a comma follows \"Mark\", and the second part continues in lower case."
+  },
+  {
+   "id": 6514,
+   "old_stem_md5": "292798024f478bb5930802a532270f65",
+   "action": "printed_issue",
+   "stem": "The author mentions Chicago in the second paragraph as an example of a city----------",
+   "options": [
+    "that is large",
+    "that is used as a model for population growth",
+    "where population growth exceeded land development",
+    "with an excellent mass transportation system"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "A city where land development (subdivision) outpaced population growth"
+   },
+   "explanation": "The passage uses Chicago as an example where land was divided up for building much faster than the population grew, so land development outpaced population growth. Option C states the reverse, so no printed option matches the passage.",
+   "note": "The passage says land subdivision in Chicago proceeded much faster than population growth; option C states the reverse, and no other option fits."
+  },
+  {
+   "id": 7767,
+   "old_stem_md5": "d295385429d8865e55fbfe648ff97f5e",
+   "action": "printed_issue",
+   "stem": "1. Early humans imitated these natural bridge by chopping down tall trees and placing charm across water. 2. It was built of many logs tied together with ropes 3. The first bridges were simply trees that had channel fallen across stream. 4. The first genuine bridge was laid across the Euphrates river at Babylon about 700BC 5. The bridge over the Euphrates River lasted for decades",
+   "options": [
+    "5,4,1,2,3",
+    "4,1,3,5,2",
+    "5,3,1,4,2",
+    "3,1,5,2,4"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "3, 1, 4, 2, 5"
+   },
+   "explanation": "Sentence 3 describes the first bridges (fallen trees), 1 says people imitated them, 4 introduces the first genuine bridge at Babylon, 2 says how it was built and 5 how long it lasted. The order 3, 1, 4, 2, 5 is not among the options.",
+   "note": "The coherent order is 3, 1, 4, 2, 5 (fallen trees, imitation, first genuine bridge, how it was built, how long it lasted); no option gives it."
+  },
+  {
+   "id": 7881,
+   "old_stem_md5": "c54c12ff7dab2159a0eb08630fa621dd",
+   "action": "printed_issue",
+   "stem": "Choose the sentence that is correctly punctuated and capitalized.",
+   "options": [
+    "The store sells apples, bananas, oranges and pears.",
+    "The store sells apples, bananas, oranges, and pears.",
+    "The store sells, apples bananas, oranges and, pears.",
+    "The store sells apples bananas, oranges, and pears."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1
+    ]
+   },
+   "explanation": "Options A and B differ only in the comma before \"and\" at the end of the list (the serial comma). Both styles are correct in standard English, so either is accepted.",
+   "note": "Options A and B differ only in the serial comma before 'and'; both are standard punctuation."
+  },
+  {
+   "id": 7833,
+   "old_stem_md5": "768b6616460fee17f8fadf07ea903c4a",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 7870,
+   "old_stem_md5": "093ab0263925d895e0e75c8ff54fe414",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 7871,
+   "old_stem_md5": "fa1aa86225080582af0b966fda8ef3a8",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 9325,
+   "old_stem_md5": "0919019c5338b7c232cb9fa5f7e7fd0f",
+   "action": "update",
+   "stem": "Student A: Did you do the math homework? It was so difficult.\nStudent B: Yeah, I spent two hours on it. I think I got most of it right.\nStudent A: ______? I'm stuck on number 5.\nStudent B: Sure, but don't just copy. Try to understand it.",
+   "options": [
+    "Do you want to work together next time",
+    "Can you help me study",
+    "Was it harder than last week's",
+    "Can I see your answers"
+   ],
+   "answer": "D",
+   "explanation": "Student B answers \"Sure, but don't just copy. Try to understand it.\" That reply only makes sense if Student A asked to see B's answers."
+  },
+  {
+   "id": 9326,
+   "old_stem_md5": "208beca3c9bf728123075a73f22fc4bb",
+   "action": "update",
+   "stem": "Traveller: Excuse me, is this the gate for flight 123 to Paris?\nAgent: No, this is gate 10. Flight 123 is at gate 15, but they just started boarding.\nTraveller: ______",
+   "options": [
+    "Oh no, I need to hurry. Thanks!",
+    "Can you call them for me?",
+    "That's a relief.",
+    "I thought it was delayed."
+   ],
+   "answer": "A",
+   "explanation": "The traveller is checking the gate, and the reply that best completes the exchange is the one that reacts to being told it is the wrong gate and thanks the speaker: \"Oh no, I need to hurry. Thanks!\" It is the only option that both responds and closes the conversation politely."
+  },
+  {
+   "id": 9327,
+   "old_stem_md5": "b51c75745acb9d6b845360fb96edc2c8",
+   "action": "update",
+   "stem": "Doctor: Your test results came back, and everything looks normal. But you mentioned you've been feeling tired. Are you getting enough sleep?\nPatient: I try to, but I've been stressed with work.\nDoctor: ______. So, you should try some relaxation techniques.",
+   "options": [
+    "You need more exercise.",
+    "Stress can definitely affect your energy.",
+    "Here's a prescription.",
+    "You should see a specialist."
+   ],
+   "answer": "B",
+   "explanation": "After the patient explains why they are tired, the doctor links tiredness to its cause: \"Stress can definitely affect your energy.\" The test results are normal, so a prescription or a specialist is not the logical next step."
+  },
+  {
+   "id": 9328,
+   "old_stem_md5": "f06872f97de4a0fb348264e002452d6a",
+   "action": "update",
+   "stem": "Cashier: Did you find everything okay today?\nCustomer: Yes, but I couldn't find the organic almond milk. Do you carry it?\nCashier: We do, it's in aisle 4, next to the dairy alternatives.\nCustomer: ______",
+   "options": [
+    "Thanks, I'll grab it quickly.",
+    "Is it on sale?",
+    "I'll just skip it.",
+    "Never mind, I'm in a hurry."
+   ],
+   "answer": "A",
+   "explanation": "The customer tells the cashier an item was not found, the cashier says where it is, and the customer closes politely with \"Thanks, I'll grab it quickly.\" The other options do not respond to being helped."
+  },
+  {
+   "id": 9329,
+   "old_stem_md5": "57cebc552f26e166d474b318c3ac842c",
+   "action": "update",
+   "stem": "Dad: So, son, have you thought about what you want to study in college?\nSon: I'm thinking of majoring in philosophy.\nDad: ______ How will you make it a living?\nSon: I know, but it's what I'm passionate about.",
+   "options": [
+    "That's a great choice!",
+    "Which college offers that?",
+    "Philosophy? That's not very practical.",
+    "You should study something else."
+   ],
+   "answer": "C",
+   "explanation": "The father's next words are \"How will you make it a living?\", which show doubt about philosophy as a career: \"Philosophy? That's not very practical.\""
+  },
+  {
+   "id": 9330,
+   "old_stem_md5": "0be85f78c2d9a27882c31bf1b3311d1f",
+   "action": "update",
+   "stem": "User: I can't log into my account. I forgot my password.\nSupporter: No problem. Click on 'forgot password' and we'll send a reset link to your email.\nUser: I tried, but I'm not getting the email. Maybe it's in spam.\nSupporter: ______ If not, we can manually reset it.",
+   "options": [
+    "Your account might be locked.",
+    "Try using a different email.",
+    "Check your spam folder.",
+    "We'll delete your account."
+   ],
+   "answer": "C",
+   "explanation": "The user forgot the password, so support would send a password-reset email; when the user says it has not arrived, the helpful advice is \"Check your spam folder.\" Deleting the account or using a different email does not solve a forgotten password."
+  },
+  {
+   "id": 9331,
+   "old_stem_md5": "d2576126a3a121ed01f77a55c214c54c",
+   "action": "update",
+   "stem": "Teacher A: Segni and Tizita won the international science competition.\nTeacher B: Really? ______ I am absolutely proud of our school's stars.",
+   "options": [
+    "I expected that.",
+    "That's incredible!",
+    "That's ordinary.",
+    "I doubt it."
+   ],
+   "answer": "B",
+   "explanation": "Winning an international science competition is a great achievement, so the natural reaction is surprise and praise: \"That's incredible!\" \"That's ordinary\" and \"I doubt it\" do not fit good news about students."
+  },
+  {
+   "id": 9333,
+   "old_stem_md5": "77be1c999080e0e45da3a059bbcdae85",
+   "action": "update",
+   "stem": "Manager: We need to increase our sales by 20% this quarter. Any ideas, please?\nEmployee: What if we offer a discount to repeat customers?\nManager: That could work, but we need to ensure it doesn't hurt our profit margins.\nEmployee: True. ______.",
+   "options": [
+    "Maybe a loyalty program instead",
+    "We can increase prices to cover it",
+    "Lets just do it",
+    "It's not my problem"
+   ],
+   "answer": "A",
+   "explanation": "The manager asks for ideas to raise sales, and a loyalty program that brings customers back is a constructive suggestion. Raising prices does not increase the number of sales, and \"It's not my problem\" is unprofessional."
+  },
+  {
+   "id": 9334,
+   "old_stem_md5": "9db77fc38590418e754fa919d60313aa",
+   "action": "update",
+   "stem": "Sibling 1: Have you seen my charger? I need to charge my phone.\nSibling 2: Yes, of course. I saw it in the living room. But I'm using it right now.\nSibling 1: ______? I'm almost out of battery.\nSibling 2: Just a few more minutes. You can use my other one if you want.",
+   "options": [
+    "Why are you using it",
+    "Can you go get it",
+    "How long will you use",
+    "When will you be done"
+   ],
+   "answer": "D",
+   "explanation": "Sibling 1 needs the charger that the other sibling is using, so the polite question is \"When will you be done?\" \"How long will you use\" is ungrammatical, and the other options do not fit someone waiting for the charger."
+  },
+  {
+   "id": 9335,
+   "old_stem_md5": "f6c239672107bb1c64b647fdacc4b928",
+   "action": "update",
+   "stem": "Guest: I'd like to check out of room 405.\nReceptionist: Certainly. How was your stay?\nGuest: It was great, but the air conditioning was a bit noisy.\nReceptionist: ______. Here's your bill.",
+   "options": [
+    "I apologize for that. We'll have maintenance check it.",
+    "That's strange. No one has complained before.",
+    "Would you like a discount?",
+    "Did you report it earlier?"
+   ],
+   "answer": "A",
+   "explanation": "The guest checking out of room 405 reports a problem with the room, and the professional reply from the hotel is an apology and an offer to fix it: \"I apologize for that. We'll have maintenance check it.\" Blaming the guest or saying no one complained before is impolite."
+  },
+  {
+   "id": 9336,
+   "old_stem_md5": "d0b8bf3d1f3610b377f028b8520c2efa",
+   "action": "update",
+   "stem": "Person A: Excuse me, do you know where the nearest subway station is?\nPerson B: Sure, go straight two blocks, then turn left. You'll see the entrance on your right.\nPerson A: ______\nPerson B: I am glad I could assist.",
+   "options": [
+    "I sincerely appreciate your help.",
+    "Well, is that the only one?",
+    "Thanks a lot. Is it far away from here?",
+    "Is it safe around here to walk?"
+   ],
+   "answer": "A",
+   "explanation": "Person B replies \"I am glad I could assist,\" which answers a thank-you for help: \"I sincerely appreciate your help.\""
+  },
+  {
+   "id": 9337,
+   "old_stem_md5": "3d068911a183acc3168a90476a973817",
+   "action": "update",
+   "stem": "Student 1: We need to decide on a topic for our presentation. Do you have any suggestions?\nStudent 2: How about renewable energy? It's a hot topic.\nStudent 3: I was thinking about climate change, but renewable energy is related.\nStudent 1: ______. Then, we can focus on solar power.",
+   "options": [
+    "Those are too different.",
+    "I still like my original idea.",
+    "Let's vote on it.",
+    "Let's go with renewable energy"
+   ],
+   "answer": "D",
+   "explanation": "Student 1 asked for topic suggestions, and the dialogue is completed by agreeing on one of them: \"Let's go with renewable energy.\" This makes the decision the speakers said they needed."
+  },
+  {
+   "id": 9338,
+   "old_stem_md5": "2a37a09f99905f0efa72dd6f1df5b14f",
+   "action": "update",
+   "stem": "ICT Technical: Have you tried restarting your router?\nCustomer: Yes, I did that, but still no internet.\nICT Technical: Okay, let's check the cables. Is the internet light on?\nCustomer: No, it's off.\nICT Technical: ______ Try plugging it into a different port.",
+   "options": [
+    "That might be the reason.",
+    "Call your internet service provider.",
+    "You need a new router.",
+    "Turn it off and on again."
+   ],
+   "answer": "A",
+   "explanation": "The customer has already restarted the router and the internet light is off. The technician sees the cause (\"That might be the reason\") and suggests plugging the cable into a different port."
+  },
+  {
+   "id": 7990,
+   "old_stem_md5": "49a1da96c57c8d1f876c86b8b15b6997",
+   "action": "update",
+   "stem": "What is the annual range of temperature of station \"B\"?",
+   "options": [
+    "11",
+    "13",
+    "12",
+    "10"
+   ],
+   "answer": "D",
+   "explanation": "Annual range = highest monthly mean minus lowest. For station B the highest is 34 degrees C (April) and the lowest is 24 degrees C (January), so $34 - 24 = 10$ degrees C."
+  },
+  {
+   "id": 6697,
+   "old_stem_md5": "63c34f21dcef168981830be68b9d35b5",
+   "action": "hide",
+   "note": "The contour map for items 96-100 is hand-drawn, faint and printed sideways, with no point G and an unclear north arrow."
+  },
+  {
+   "id": 6698,
+   "old_stem_md5": "c777aa1dbd3e291c33c1d4233e74b37a",
+   "action": "hide",
+   "note": "The contour map for items 96-100 is hand-drawn, faint and printed sideways, with no point G and an unclear north arrow."
+  },
+  {
+   "id": 6699,
+   "old_stem_md5": "cdbcf57fb4749c9daf9d5e91458d275d",
+   "action": "hide",
+   "note": "The contour map for items 96-100 is hand-drawn, faint and printed sideways, with no point G and an unclear north arrow."
+  },
+  {
+   "id": 6700,
+   "old_stem_md5": "309d5dca78545d5b57595993abaaea67",
+   "action": "hide",
+   "note": "The contour map for items 96-100 is hand-drawn, faint and printed sideways, with no point G and an unclear north arrow."
+  },
+  {
+   "id": 6701,
+   "old_stem_md5": "7b7c3e5499dc2ed59a0e0dbe34161eb7",
+   "action": "hide",
+   "note": "The contour map for items 96-100 is hand-drawn, faint and printed sideways, with no point G and an unclear north arrow."
+  },
+  {
+   "id": 6694,
+   "old_stem_md5": "8cf0e53345509f6b18ddf5daf340d8a3",
+   "action": "hide",
+   "note": "No option is clearly true about January-February conditions as printed."
+  },
+  {
+   "id": 9349,
+   "old_stem_md5": "7c23d59075ad978a142569cee2fc9f09",
+   "action": "printed_issue",
+   "stem": "If he had been more disciplined, he ______ the project by now.",
+   "options": [
+    "finished",
+    "would finish",
+    "will finish",
+    "had finished"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "would have finished"
+   },
+   "explanation": "A past condition (\"if he had been more disciplined\") with a result that would already be complete (\"by now\") needs would have + past participle: \"he would have finished the project by now.\" None of the printed options has this form.",
+   "note": "Needs 'would have finished'."
+  },
+  {
+   "id": 9370,
+   "old_stem_md5": "ead3dfeb6fe62f08ddee581d25cbb2a0",
+   "action": "printed_issue",
+   "stem": "There was ______ chaos following the announcement ______ the authorities had to deploy peacekeepers.",
+   "options": [
+    "so much / that",
+    "so many / that",
+    "such / that",
+    "too much / for"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2
+    ]
+   },
+   "explanation": "\"Chaos\" is an uncountable noun, so both \"so much chaos ... that\" and \"such chaos ... that\" are correct and mean the same thing. \"So many\" is used with countable nouns.",
+   "note": "so much chaos ... that / such chaos ... that are both correct."
+  },
+  {
+   "id": 9393,
+   "old_stem_md5": "f8efd4fc3bd8d7f3a263964e0bb5763d",
+   "action": "printed_issue",
+   "stem": "Choose the sentence which is **wrongly** punctuated",
+   "options": [
+    "She studied economics; he studied engineering.",
+    "The students's exams were returned yesterday.",
+    "For the camping trip ,we needed three items: a tent, sleeping bags, and food",
+    "I wonder,\" she said, \"if it will rain today.\""
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     2,
+     3
+    ]
+   },
+   "explanation": "Sentence A correctly joins two related clauses with a semicolon. B is wrong because a plural noun ending in -s takes only an apostrophe (students'). C has a comma placed before the space and no full stop, and D is missing the opening quotation mark before \"I wonder\".",
+   "note": "B, C and D are all wrongly punctuated as printed."
+  },
+  {
+   "id": 6706,
+   "old_stem_md5": "1d4fc6bfe80f94343a31e6b1900d1dcf",
+   "action": "printed_issue",
+   "stem": "Where do the westerly winds that reach the northern & southern tips of Africa come from?",
+   "options": [
+    "The Indian Ocean",
+    "The Sub Polar High Pressure Belts",
+    "The Mediterranean Sea",
+    "The Equatorial Low Pressure Belt"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "The subtropical high-pressure belts"
+   },
+   "explanation": "The westerlies blow from the subtropical high-pressure belts (about 30° N and S) towards the subpolar low-pressure belts. In winter they bring rain to the far north and far south of Africa. The sub-polar high, the Indian Ocean, the Mediterranean Sea and the equatorial low are not their source.",
+   "note": "The westerlies come from the subtropical high-pressure belts."
+  },
+  {
+   "id": 7983,
+   "old_stem_md5": "621df64344bea5eb1714a48617a055d8",
+   "action": "printed_issue",
+   "stem": "What is the area of a circle with a radius of 3 cm, given that $\\pi = 3.14$ and the scale is 1 cm to 2 km?",
+   "options": [
+    "$28.26 \\text{ km}^2$",
+    "$56.52 \\text{ km}^2$",
+    "$15.24 \\text{ km}^2$",
+    "$9.42 \\text{ km}^2$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$113.04\\text{ km}^2$"
+   },
+   "explanation": "With 1 cm = 2 km, the radius on the ground is $3\\times2=6$ km, so the area is $3.14\\times6^2=113.04\\text{ km}^2$. (Equivalently, the map area $28.26\\text{ cm}^2$ times $4\\text{ km}^2$ per $\\text{cm}^2$.)",
+   "note": "Ground area 113.04 km²."
+  },
+  {
+   "id": 8310,
+   "old_stem_md5": "72e1523c9dae79e031c8cbc1491c2a00",
+   "action": "photo_checked",
+   "codes": [
+    "unreadable_text"
+   ]
+  },
+  {
+   "id": 7982,
+   "old_stem_md5": "8767c31901eb56f8f8aab065ebb71347",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 7991,
+   "old_stem_md5": "e00af4f23e58069f881bb23c7e8bd339",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 7988,
+   "old_stem_md5": "5d7e0e45a98c4deb67c31872156cd09d",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 8427,
+   "old_stem_md5": "c608c0064d4444fb2d22dbcdeed2abcc",
+   "action": "update",
+   "stem": "The landform from point K to point H is:",
+   "options": [
+    "Col",
+    "Cliff",
+    "Spur",
+    "Saddle"
+   ],
+   "answer": "C",
+   "explanation": "From K to H the contours form V shapes whose points face southwest, toward lower ground (heights fall from 1100 near D toward 750). V-shaped contours pointing downhill show a spur.",
+   "figure_page": 10
+  },
+  {
+   "id": 8428,
+   "old_stem_md5": "108b27c541495f4f5953e2a369e47ada",
+   "action": "update",
+   "stem": "The land from Point M to point N is:",
+   "options": [
+    "Valley",
+    "Cliff",
+    "Hill",
+    "depression."
+   ],
+   "answer": "A",
+   "explanation": "From M down to N the contours form long, narrow V shapes whose points face north, toward higher ground. V-shaped contours pointing uphill show a valley.",
+   "figure_page": 10
+  },
+  {
+   "id": 9518,
+   "old_stem_md5": "3be7f5f27753b50ee4d8e2ea2428f4b9",
+   "action": "update",
+   "stem": "What is the areal scale of the map provided?",
+   "options": [
+    "1cm to 5cm",
+    "2cm to 25km^2",
+    "1cm^2 to 25km^2",
+    "1cm^2 to 0.5km^2"
+   ],
+   "answer": "C",
+   "explanation": "At $1:500{,}000$, 1 cm represents $500{,}000$ cm $= 5$ km. Area scale: $1\\ \\text{cm}^2 = 5 \\times 5 = 25$ km².",
+   "figure_page": 17
+  },
+  {
+   "id": 9519,
+   "old_stem_md5": "0a736018ec988f4721fc1fe69c46c0a5",
+   "action": "update",
+   "stem": "What is the vertical interval used on this topographic map?",
+   "options": [
+    "50",
+    "20",
+    "10",
+    "100"
+   ],
+   "answer": "C",
+   "explanation": "The thick index contours are labelled every 50 m (200, 250, 300), and there are four thin contours between each pair. That divides 50 m into five steps, so the vertical interval is $50 \\div 5 = 10$ m.",
+   "figure_page": 17
+  },
+  {
+   "id": 9520,
+   "old_stem_md5": "a0aae8a7f18ddaa33c90daa7de6b1fc8",
+   "action": "update",
+   "stem": "What type of drainage patterns is indicated on the map?",
+   "options": [
+    "Radial drainage pattern",
+    "Dendritic drainage pattern",
+    "Centripetal drainage pattern",
+    "Trellis drainage pattern"
+   ],
+   "answer": "B",
+   "explanation": "River A and its small tributaries join like the branches of a tree, following valleys that run in many directions. This tree-like arrangement is a dendritic pattern.",
+   "figure_page": 17
+  },
+  {
+   "id": 9521,
+   "old_stem_md5": "0b5e444be346074fe3ffd6e446f96634",
+   "action": "update",
+   "stem": "If the distance between point **D** and **E** on the map is **10cm**, what is the actual ground distance between these points?",
+   "options": [
+    "50km",
+    "240km",
+    "60km",
+    "1200km"
+   ],
+   "answer": "A",
+   "explanation": "$10\\ \\text{cm} \\times 500{,}000 = 5{,}000{,}000$ cm $= 50$ km.",
+   "figure_page": 17
+  },
+  {
+   "id": 9522,
+   "old_stem_md5": "b87a1d104826f1d1488215e1cf475e9b",
+   "action": "update",
+   "stem": "Which of the following land features is represented by letter 'C' on the map?",
+   "options": [
+    "Saddle",
+    "Valley",
+    "Depression",
+    "Hill"
+   ],
+   "answer": "D",
+   "explanation": "C is surrounded by a small closed contour near the top of the 400 m area, with no hachures showing a hollow. A closed contour on high ground marks a hill (summit).",
+   "figure_page": 17
+  },
+  {
+   "id": 9523,
+   "old_stem_md5": "236c83e2f146e0bece57ca9bba529ed4",
+   "action": "update",
+   "stem": "What type of contour line is represented by the letter 'G' on the map?",
+   "options": [
+    "Intermediate contour",
+    "Supplementary contour",
+    "Regular contour",
+    "Index contour"
+   ],
+   "answer": "D",
+   "explanation": "G lies on one of the thick, labelled-interval lines drawn every 50 m. These thicker lines are index contours, which make reading heights easier.",
+   "figure_page": 17
+  },
+  {
+   "id": 9524,
+   "old_stem_md5": "7dfce706f9231c94b0d57bb96cf29d8e",
+   "action": "update",
+   "stem": "According to Ethiopian traditional agro-climatic classification, the area shown on the map is most likely located in which zone?",
+   "options": [
+    "Bereha",
+    "Dega",
+    "Qolla",
+    "Woina dega"
+   ],
+   "answer": "A",
+   "explanation": "The heights on the map range only from about 150 m to just above 400 m. In the Ethiopian traditional zones, land below about 500 m is Bereha (hot lowland), while Qolla starts around 500 m.",
+   "figure_page": 17
+  },
+  {
+   "id": 6788,
+   "old_stem_md5": "3653805339e72907a8c89dfc0424d03f",
+   "action": "update",
+   "stem": "What was the consequence of the battle of Sedan of September 2, 1870?",
+   "options": [
+    "Napoleon and his 100,000 troops surrendered.",
+    "France lost Alsace and Loraine",
+    "The process of Unification of Germany was completed.",
+    "All of the above"
+   ],
+   "answer": "D",
+   "explanation": "At Sedan Napoleon III surrendered with about 100,000 troops. This defeat led to the Treaty of Frankfurt (France lost Alsace-Lorraine) and the proclamation of the German Empire, completing unification."
+  },
+  {
+   "id": 8423,
+   "old_stem_md5": "5e14e26a7ab6b0ca84fc1381c3cd679c",
+   "action": "update",
+   "stem": "The mean monthly temperature of the station is:\n| Month | J | F | M | A | M | J | J | A | S | O | N | D |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| Temp (°C) | 26.5 | 27 | 27.5 | 28 | 28 | 29 | 27.8 | 27.2 | 28 | 26.5 | 27.5 | 27 |",
+   "options": [
+    "28⁰C",
+    "27⁰C",
+    "27.5 ⁰C",
+    "28.5⁰C"
+   ],
+   "answer": "C",
+   "explanation": "Add the 12 monthly temperatures: $26.5+27+27.5+28+28+29+27.8+27.2+28+26.5+27.5+27 = 330$. Divide by 12: $330 \\div 12 = 27.5$ °C.",
+   "section": ""
+  },
+  {
+   "id": 8337,
+   "old_stem_md5": "b4a8f0d732eb0124573db86b66c79984",
+   "action": "printed_issue",
+   "stem": "Block mountains are mainly formed by:",
+   "options": [
+    "Folding",
+    "Volcanism",
+    "Denudation",
+    "Differential erosion"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Faulting"
+   },
+   "explanation": "Block mountains (horsts) form by faulting: a block of land is pushed up between two roughly parallel faults, or the land on either side sinks. Folding forms fold mountains and volcanism forms volcanic mountains.",
+   "note": "Block mountains form by faulting."
+  },
+  {
+   "id": 8363,
+   "old_stem_md5": "2f28f2597042b14c78f91e1cb17c8901",
+   "action": "printed_issue",
+   "stem": "Which of the following is **INCORRECT** about the sea floor spreading the mid-oceanic ridge?",
+   "options": [
+    "It is the area of the formation of oceanic crust",
+    "It is the area of the destruction of oceanic crust",
+    "It is the site the formation of younger rocks",
+    "It is a subduction zone"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "explanation": "A mid-ocean ridge is where plates move apart and new oceanic crust forms, so the youngest rocks are found there. Oceanic crust is destroyed in subduction zones at ocean trenches, so both B and D are incorrect statements about the ridge.",
+   "note": "B and D are both incorrect statements."
+  },
+  {
+   "id": 8385,
+   "old_stem_md5": "ea1099be3881e8a7db58870cbde076ae",
+   "action": "printed_issue",
+   "stem": "Which of the following is the assumption of the Von Thünen's model of agricultural land use?",
+   "options": [
+    "An isotropic self-sufficient state.",
+    "A central market city established at the heart of a plane of physical similarity.",
+    "The cost of land (location rent) decreases nearer to the market.",
+    "Transport costs increase with increasing distance from the market."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1,
+     3
+    ]
+   },
+   "explanation": "Von Thünen assumed an isolated, self-sufficient state on a flat, uniform (isotropic) plain with one central market city, and transport costs that rise with distance from the market. Option C is wrong: land rent is highest nearest the market.",
+   "note": "A, B and D are all assumptions of the model."
+  },
+  {
+   "id": 6760,
+   "old_stem_md5": "ec956387ee6be73a0d87f840b243634f",
+   "action": "printed_issue",
+   "stem": "Who was the leader of the 400 Portuguese soldiers brought by Bermudez?",
+   "options": [
+    "An Armenian Mathew.",
+    "John Bermudez.",
+    "Captain Haris.",
+    "Vasco de Gama."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Christopher da Gama"
+   },
+   "explanation": "The 400 Portuguese soldiers who arrived in 1541 were led by Christopher da Gama, son of Vasco da Gama. John Bermudez was the envoy who had gone to ask for help, and Vasco da Gama himself never came to Ethiopia.",
+   "note": "Christopher da Gama led them."
+  },
+  {
+   "id": 6769,
+   "old_stem_md5": "ec3cd8e969e4216795174ad3fac5c134",
+   "action": "printed_issue",
+   "stem": "What was the immediate cause for the outbreak of the French Revolution?",
+   "options": [
+    "The climatic change which brought an economic collapse.",
+    "The emergence of active political parties.",
+    "The French participation in the American war of independence.",
+    "The uprising of the people of Paris."
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     2,
+     3
+    ]
+   },
+   "explanation": "French help in the American War of Independence left the government bankrupt, which forced the king to call the Estates-General, and the textbook calls this an immediate cause. The immediate action that began the revolution came from the poor of Paris, who stormed the Bastille on 14 July 1789.",
+   "note": "The textbook names both the American war and the Paris uprising as immediate causes."
+  },
+  {
+   "id": 8429,
+   "old_stem_md5": "2f375f6ff0c52d79dc1a14b0eef03e24",
+   "action": "hide",
+   "note": "Depends on fine detail of a hand-drawn contour map that only one solver could read."
+  },
+  {
+   "id": 8430,
+   "old_stem_md5": "c3bde3b3b496a7c2544c7fe84c58eb73",
+   "action": "hide",
+   "note": "Depends on fine detail of a hand-drawn contour map that only one solver could read."
+  },
+  {
+   "id": 8431,
+   "old_stem_md5": "d7cbacc214556c3f3d6f13a79cecb2f0",
+   "action": "hide",
+   "note": "Depends on fine detail of a hand-drawn contour map that only one solver could read."
+  },
+  {
+   "id": 7205,
+   "old_stem_md5": "f1c5bc62fe83738f4bc13abde0cdc655",
+   "action": "update",
+   "stem": "The maximum value of $Z = 3x + 5y$ subject to the constraints\n$x + 4y \\le 24$\n$3x + y \\le 21$\n$x + y \\le 9$\n$x \\ge 0$, $y \\ge 0$\nis:",
+   "options": [
+    "20",
+    "30",
+    "37",
+    "33"
+   ],
+   "answer": "C",
+   "explanation": "The feasible region has corners $(0,0)$, $(7,0)$, $(6,3)$, $(4,5)$ and $(0,6)$. At these corners $Z=3x+5y$ is 0, 21, 33, 37 and 30, so the maximum is $Z=37$ at $(4,5)$, where $x+4y=24$ meets $x+y=9$."
+  },
+  {
+   "id": 6856,
+   "old_stem_md5": "0dd51635283c9ff6639e2689da241b5e",
+   "action": "printed_issue",
+   "stem": "Which one of the following is equal to $\\lim_{x \\to 0} \\frac{\\sin(x-2)}{x^2+x-6}$?",
+   "options": [
+    "$-\\frac{1}{3}$",
+    "$-\\frac{1}{5}$",
+    "$\\frac{1}{3}$",
+    "$\\frac{1}{5}$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\frac{\\sin 2}{6} \\approx 0.15$"
+   },
+   "explanation": "The expression is continuous at $x=0$, so the limit is its value there: $\\frac{\\sin(-2)}{-6}=\\frac{\\sin 2}{6}\\approx0.15$, which is not among the options. If the limit were taken as $x\\to2$, then $\\frac{\\sin(x-2)}{(x-2)(x+3)}\\to\\frac15$.",
+   "note": "As printed (x→0) the limit is sin2/6 ≈ 0.15; the options fit x→2."
+  },
+  {
+   "id": 7040,
+   "old_stem_md5": "edec3ab3903aeafa8db923c29bdd5364",
+   "action": "printed_issue",
+   "stem": "If a family has 4 children, then what is the probability that they have at least 2 girls?",
+   "options": [
+    "1/5",
+    "3/5",
+    "1",
+    "1/2"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\frac{11}{16}$"
+   },
+   "explanation": "With 4 children there are $2^4=16$ equally likely outcomes. At least 2 girls covers $\\binom42+\\binom43+\\binom44=6+4+1=11$ of them, so the probability is $\\frac{11}{16}$.",
+   "note": "P(at least 2 girls) = 11/16, not an option."
+  },
+  {
+   "id": 7071,
+   "old_stem_md5": "0f5563a00bbb0ae1a117223668faa1a2",
+   "action": "printed_issue",
+   "stem": "Let $f(x) = e^{3x-1}$ and $g(x) = \\tan x$. If $F(x) = xf(x) + f(g(x))$, which of the following is equal to $F'(0)$?",
+   "options": [
+    "$3e^{-1}$",
+    "$e^{-1}$",
+    "$\\frac{1}{e}(1+\\frac{1}{e})$",
+    "$\\frac{1}{e}(1+\\frac{3}{e})$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\frac{4}{e}$"
+   },
+   "explanation": "$F'(x)=f(x)+xf'(x)+f'(\\tan x)\\sec^2x$ with $f'(x)=3e^{3x-1}$. At $x=0$: $F'(0)=e^{-1}+0+3e^{-1}\\cdot1=\\frac4e$.",
+   "note": "F'(0) = 4/e, not an option."
+  },
+  {
+   "id": 7077,
+   "old_stem_md5": "83a378d1811863811ee140044f432a96",
+   "action": "printed_issue",
+   "stem": "Which of the following is the solution set of the equation $\\sin 2x - \\sin x = 0$ in the interval of $[0,2\\pi]$?",
+   "options": [
+    "$\\{0, \\frac{\\pi}{3}, \\frac{5\\pi}{3}\\}$",
+    "$\\{0, \\frac{\\pi}{6}, \\frac{11\\pi}{6}, 2\\pi\\}$",
+    "$\\{0, \\frac{\\pi}{6}, \\frac{11\\pi}{6}\\}$",
+    "$\\{0, \\frac{\\pi}{3}, \\frac{5\\pi}{3}, \\pi\\}$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\{0, \\frac{\\pi}{3}, \\pi, \\frac{5\\pi}{3}, 2\\pi\\}$"
+   },
+   "explanation": "$\\sin2x-\\sin x=\\sin x(2\\cos x-1)=0$, so $\\sin x=0$ ($x=0,\\pi,2\\pi$) or $\\cos x=\\frac12$ ($x=\\frac\\pi3,\\frac{5\\pi}3$). Option D lists all of these except $2\\pi$, which is in the closed interval.",
+   "note": "On the closed interval [0, 2π] the solutions are 0, π/3, π, 5π/3, 2π; D omits 2π."
+  },
+  {
+   "id": 7208,
+   "old_stem_md5": "37bd0d4d971f276dda99113c3b06a31e",
+   "action": "update",
+   "stem": "If $R = \\{(x, y): y \\ge x^2 - 1 \\text{ and } y \\le x + 1\\}$, then which one of the following is true?",
+   "options": [
+    "Domain of $R = \\{x: -1 \\le x \\le 2\\}$",
+    "Range of $R = \\{y: -1 \\le y \\le 2\\}$",
+    "$(-2, 1)$ belongs to R",
+    "$(-1, 1)$ does not belong to R."
+   ],
+   "answer": "A",
+   "explanation": "$y \\ge x^2 - 1$ and $y \\le x + 1$ overlap where $x^2 - 1 \\le x + 1$, that is $x^2 - x - 2 \\le 0$, so $-1 \\le x \\le 2$: the domain is $[-1, 2]$. The range is $[-1, 3]$, not $[-1, 2]$, and $(-2, 1)$ fails $y \\le x + 1$. Statement D is also true, since $(-1, 1)$ fails $y \\le x + 1 = 0$."
+  },
+  {
+   "id": 8032,
+   "old_stem_md5": "9d01a5d42c7f830ebfb3fcded5133ef0",
+   "action": "update",
+   "stem": "The inverse of matrix $\\text{A} = \\begin{pmatrix} -2 & -1 \\\\ 3 & 3 \\end{pmatrix}$ is equal to:",
+   "options": [
+    "$\\begin{pmatrix} -1 & \\frac{1}{3} \\\\ -1 & 1 \\end{pmatrix}$",
+    "$\\begin{pmatrix} -1 & -\\frac{1}{3} \\\\ 1 & \\frac{2}{3} \\end{pmatrix}$",
+    "$\\begin{pmatrix} -1 & -1 \\\\ \\frac{1}{2} & \\frac{3}{3} \\end{pmatrix}$",
+    "$\\begin{pmatrix} -1 & \\frac{1}{3} \\\\ -1 & \\frac{2}{3} \\end{pmatrix}$"
+   ],
+   "answer": "B",
+   "explanation": "$\\det A = (-2)(3) - (-1)(3) = -3$. So $A^{-1} = \\frac{1}{-3}\\begin{pmatrix} 3 & 1 \\\\ -3 & -2 \\end{pmatrix} = \\begin{pmatrix} -1 & -\\frac{1}{3} \\\\ 1 & \\frac{2}{3} \\end{pmatrix}$."
+  },
+  {
+   "id": 8931,
+   "old_stem_md5": "5466ddfbe89f8b137451047b302771f6",
+   "action": "update",
+   "stem": "The sequence $a_n$ is defined by $a_1 = 1$ and, for each positive integer $n > 1$, $a_n = (a_{n-1})^2 + 1$. Then $a_4$ is:",
+   "options": [
+    "25",
+    "36",
+    "16",
+    "26"
+   ],
+   "answer": "D",
+   "explanation": "$a_1 = 1$, $a_2 = 1^2 + 1 = 2$, $a_3 = 2^2 + 1 = 5$, $a_4 = 5^2 + 1 = 26$."
+  },
+  {
+   "id": 8056,
+   "old_stem_md5": "0165234a4fd9edbdce942b8ae75a765b",
+   "action": "update",
+   "stem": "The number of days that students were missing from school due to sickness in one year was recorded.\n| Number of days of sickness | 3 | 4 | 5 | 6 | 7 |\n|---|---|---|---|---|---|\n| Frequency | 2 | 4 | 8 | 4 | 2 |\n\nWhat is the variance of the data?",
+   "options": [
+    "1.2",
+    "2.5",
+    "2.7",
+    "1.9"
+   ],
+   "answer": "A",
+   "explanation": "Mean $= \\frac{3(2) + 4(4) + 5(8) + 6(4) + 7(2)}{20} = \\frac{100}{20} = 5$. Variance $= \\frac{2(4) + 4(1) + 8(0) + 4(1) + 2(4)}{20} = \\frac{24}{20} = 1.2$."
+  },
+  {
+   "id": 8973,
+   "old_stem_md5": "ad1582355699bc002029099557739c58",
+   "action": "update",
+   "stem": "Given the following grouped frequency distribution\n| x | 8-12 | 13-17 | 18-22 | 23-27 | 28-32 |\n|---|---|---|---|---|---|\n| f | 3 | 4 | 5 | 6 | 2 |\n\nWhich of the following is the standard deviation of the data?",
+   "options": [
+    "6",
+    "6.5",
+    "\\sqrt{37}",
+    "\\sqrt{37.5}"
+   ],
+   "answer": "D",
+   "explanation": "Midpoints 10, 15, 20, 25, 30 with $N = 20$ give mean $\\frac{400}{20} = 20$. $\\sum f(x - 20)^2 = 300 + 100 + 0 + 150 + 200 = 750$, so the variance is 37.5 and the standard deviation is $\\sqrt{37.5}$."
+  },
+  {
+   "id": 10093,
+   "old_stem_md5": "c646d3d9712e2364e909e58e05b15f7c",
+   "action": "update",
+   "stem": "In a class of twenty students, half of them passed a test out of 30, as reported below.\n| Interval of higher scores | No. of students who scored within the interval |\n|---|---|\n| 16-20 | 6 |\n| 21-25 | 3 |\n| 26-30 | 1 |\n| Total no. of students who passed the test | 10 |\n\nWhat is the variance of the scores?",
+   "options": [
+    "11.25",
+    "7.5",
+    "3.35",
+    "2.73"
+   ],
+   "answer": "A",
+   "explanation": "Using class midpoints 18, 23 and 28 for the 10 students who passed, the mean is $\\frac{6(18) + 3(23) + 28}{10} = 20.5$. $\\sum f(x - \\bar{x})^2 = 6(6.25) + 3(6.25) + 56.25 = 112.5$, so the variance is $\\frac{112.5}{10} = 11.25$."
+  },
+  {
+   "id": 10047,
+   "old_stem_md5": "8d5a67fdd0aa323810617dba00444560",
+   "action": "update",
+   "stem": "If $(\\frac{1}{2})^{x+1} = \\sqrt[3]{\\frac{1}{16}}$, then, what is the numerical value of x?",
+   "options": [
+    "$\\frac{1}{3}$",
+    "$\\frac{5}{3}$",
+    "$-\\frac{1}{3}$",
+    "$-\\frac{5}{3}$"
+   ],
+   "answer": "A",
+   "explanation": "$\\sqrt[3]{\\frac{1}{16}} = 2^{-4/3}$ and $(\\frac{1}{2})^{x+1} = 2^{-(x+1)}$. So $x + 1 = \\frac{4}{3}$ and $x = \\frac{1}{3}$."
+  },
+  {
+   "id": 10060,
+   "old_stem_md5": "be44a1d295da253beb25c850e8875545",
+   "action": "update",
+   "stem": "What result will come up on dividing $2x^2 - 6x + 4$ by $x - 3$?",
+   "options": [
+    "$x - 3$ as quotient",
+    "$-1$ as remainder",
+    "$2x + 4$ as quotient",
+    "$4$ as remainder"
+   ],
+   "answer": "D",
+   "explanation": "$2x^2 - 6x + 4 = (x - 3)(2x) + 4$: the quotient is $2x$ and the remainder is $4$. By the remainder theorem, $f(3) = 18 - 18 + 4 = 4$."
+  },
+  {
+   "id": 10062,
+   "old_stem_md5": "ecf312403cac35803a7095586f673579",
+   "action": "update",
+   "stem": "Which of the following is NOT an exponential expression?",
+   "options": [
+    "$27 \\times 9^{2x}$",
+    "$2^{4x} \\times 2^{5y}$",
+    "$2^3 \\div 11^3$",
+    "$3^x \\div 2^y$"
+   ],
+   "answer": "C",
+   "explanation": "An exponential expression has a variable in the exponent. $2^3 \\div 11^3$ has only constant exponents, so it is just a number; the other three have $x$ or $y$ in an exponent."
+  },
+  {
+   "id": 10068,
+   "old_stem_md5": "05e2872e3bbd9dc71b548205ea2f7106",
+   "action": "update",
+   "stem": "If two lines l_1: y + 2x + 3 = 0 and l_2: y + ax + 3 = 0 are perpendicular to each other, then what is the values of a?",
+   "options": [
+    "2",
+    "1/2",
+    "-2",
+    "-1/2"
+   ],
+   "answer": "D",
+   "explanation": "$l_1$ has slope $-2$ and $l_2$ has slope $-a$. Perpendicular lines have slopes whose product is $-1$: $(-2)(-a) = -1$, so $a = -\\frac{1}{2}$."
+  },
+  {
+   "id": 10070,
+   "old_stem_md5": "0bc64e0ae53c8f1f1d3983292694ad49",
+   "action": "update",
+   "stem": "Imagine an angle in standard position determined by a vector of tail (0,0) and head (3,4). What is the values of its sine?",
+   "options": [
+    "3/5",
+    "4/5",
+    "5/4",
+    "4/3"
+   ],
+   "answer": "B",
+   "explanation": "The vector (3, 4) has length $r = \\sqrt{3^2 + 4^2} = 5$, so $\\sin\\theta = \\frac{y}{r} = \\frac{4}{5}$."
+  },
+  {
+   "id": 8047,
+   "old_stem_md5": "69fd990e11ad340df5a28dc8f11e32a7",
+   "action": "printed_issue",
+   "stem": "What is the gradient (slope) the function f(x) = x^3 + $\\sqrt{x}$ at x = 1 ?",
+   "options": [
+    "-3",
+    "3",
+    "-2",
+    "2"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\frac{7}{2}$"
+   },
+   "explanation": "$f'(x) = 3x^2 + \\frac{1}{2\\sqrt{x}}$, so $f'(1) = 3 + \\frac{1}{2} = \\frac{7}{2}$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8104,
+   "old_stem_md5": "b3476407b43b354f338d9f29b481556f",
+   "action": "printed_issue",
+   "stem": "The solution set of the equation |12 - |4x - 5|| = 13 ?",
+   "options": [
+    "{1, 3/2, 5, 15/2}",
+    "{3/2, 15/2}",
+    "{1, 5}",
+    "{-3/2, 3/5}"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\{-5, \\frac{15}{2}\\}$"
+   },
+   "explanation": "$|12 - |4x - 5|| = 13$ means $12 - |4x - 5| = \\pm 13$. $|4x - 5| = -1$ is impossible, and $|4x - 5| = 25$ gives $x = \\frac{15}{2}$ or $x = -5$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8117,
+   "old_stem_md5": "1382aa8c9be9be2a8af881d72de27f7f",
+   "action": "printed_issue",
+   "stem": "In a sequence {$f_n$}, let $f_1 = 3$, and $f_{n+1} = \\frac{n}{f_n^2}$ for $n \\ge 1$ then $f_4$ is?",
+   "options": [
+    "$\\frac{1}{9}$",
+    "$162$",
+    "$4542$",
+    "$8748$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\frac{1}{8748}$"
+   },
+   "explanation": "$f_2 = \\frac{1}{3^2} = \\frac{1}{9}$, $f_3 = \\frac{2}{(1/9)^2} = 162$, $f_4 = \\frac{3}{162^2} = \\frac{1}{8748}$. Option D prints 8748, without the reciprocal.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8545,
+   "old_stem_md5": "35918508274368b14f5d7fed4dd83193",
+   "action": "printed_issue",
+   "stem": "Let $F(x) = \\log_a x, G(x) = \\log_b x$, $2/3 < a < b < 5/6$. Which of the following is True about the functions $F$ and $G$?",
+   "options": [
+    "$F$ and $G$ are both increasing functions thought their domain",
+    "For $c \\in (0,1]$. $F(c) > G(c) \\geq 0$.",
+    "For $c \\in (0,1]$. $F(c) < G(c) \\leq 0$.",
+    "$y = 0$ is a vertical asymptote for both $F$ and $G$."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$0 \\le F(c) \\le G(c)$"
+   },
+   "explanation": "Both bases are between 0 and 1, so both logarithms are decreasing and are non-negative on (0, 1]. For $0 < c < 1$, $\\ln c < 0$ and $\\ln a < \\ln b < 0$, so $F(c) = \\frac{\\ln c}{\\ln a} < \\frac{\\ln c}{\\ln b} = G(c)$; at $c = 1$ both are 0.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8553,
+   "old_stem_md5": "6440cf29c7db7088a5d8f384adc12a83",
+   "action": "printed_issue",
+   "stem": "Which of the following matrices is **not** in reduced row echelon form (RREF)?",
+   "options": [
+    "**[__{_-1}{2}{3} \\atop {3}{-1}{4} \\atop {1}{0}{0}__]**",
+    "**[__{2}{0}{0} \\atop {0}{-1}{0} \\atop {0}{0}{-1}__]**",
+    "**[__{1}{0}{0} \\atop {0}{1}{4} \\atop {0}{0}{0}__]**",
+    "**[__{1}{2}{3} \\atop {-3}{1}{2} \\atop {3}{-3}{1}__]**"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1,
+     3
+    ]
+   },
+   "explanation": "A matrix in reduced row echelon form has a leading 1 in each non-zero row, zeros above and below each leading 1, and zero rows at the bottom. Only C meets this; A, B and D are all not in reduced row echelon form.",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8554,
+   "old_stem_md5": "acdc39d3102dbd414eac58cbc17d7795",
+   "action": "printed_issue",
+   "stem": "Let $A = \\begin{bmatrix} -1 & 2 \\\\ 1 & 1 \\end{bmatrix}$, $B = \\begin{bmatrix} -1 & 2 \\\\ c & 1 \\end{bmatrix}$. Then, the value of $c$ satisfying the equation $AB + A = \\begin{bmatrix} -3 & -2 \\\\ 1 & -1 \\end{bmatrix}$ is equal to",
+   "options": [
+    "2.5",
+    "-2.5",
+    "-1.5",
+    "0"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "No value of c works"
+   },
+   "explanation": "$AB + A = \\begin{pmatrix} 2c & 2 \\\\ c & 4 \\end{pmatrix}$. Matching the printed matrix needs $2c = -3$ (so $c = -1.5$) but also $c = 1$, and the entries 2 and 4 do not match $-2$ and $-1$ for any $c$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8555,
+   "old_stem_md5": "6ca6426c002b1527fcd294d379a8e747",
+   "action": "printed_issue",
+   "stem": "The population of Addis Ababa increased by 5% each year. At this rate, after how many years will the current population be doubled?",
+   "options": [
+    "25",
+    "35",
+    "20",
+    "40"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "About 14.2 years"
+   },
+   "explanation": "With 5% growth each year the population after $n$ years is $P(1.05)^n$. Doubling needs $1.05^n = 2$, so $n = \\frac{\\ln 2}{\\ln 1.05} \\approx 14.2$ years. Option C (20) would be right only if the growth were 5% of the original population each year.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8563,
+   "old_stem_md5": "32408a608cad3f2e8826cc38fe866ce4",
+   "action": "printed_issue",
+   "stem": "The following is frequency distribution table of grouped data with variable x For the f/f grouped data table below, what is standard deviation of the data?\n| Height | 150-154 | 155-159 | 160-164 | 165-169 |\n| F | 5 | 9 | 6 | 4 |",
+   "options": [
+    "5.67",
+    "5.21",
+    "7.89",
+    "2.12"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "About 4.96 (printed option E, None)"
+   },
+   "explanation": "Midpoints 152, 157, 162, 167 with frequencies 5, 9, 6, 4 ($N = 24$) give mean $\\frac{3813}{24} = 158.875$. $\\sum f(x - \\bar{x})^2 \\approx 590.6$, so the variance is about 24.6 and the standard deviation about 4.96.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8565,
+   "old_stem_md5": "3fddd7886d700170169a485384a3c3cf",
+   "action": "printed_issue",
+   "stem": "Which one of the following is True about the Relation R = {(x,y):y <= e^x + 1, x > 0, y < 2}?",
+   "options": [
+    "Domain of R = (0, +infinity)",
+    "Range of R = (-infinity, 2)",
+    "{(x,y):2 < x <= 3/2, -1 < y < 1} <= R",
+    "{(x,y):-1/-2 < x <= 3/2, 0 < y < 1/3} <= R <= {(x,y):y <= e^x - 1}"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1
+    ]
+   },
+   "explanation": "For $x > 0$, $e^x + 1 > 2$, so the condition $y < 2$ is the binding one: R is $\\{(x, y): x > 0, y < 2\\}$. Its domain is $(0, \\infty)$ and its range is $(-\\infty, 2)$, so A and B are both true.",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8581,
+   "old_stem_md5": "d1a7afc9f82c4397ba9bbc8862845fd3",
+   "action": "printed_issue",
+   "stem": "The value of x satisfying the equation $\\sqrt{2x + 3} + \\sqrt{x - 2} = 4$ is equal to",
+   "options": [
+    "$x = 45, 12$",
+    "$x = 23, 48$",
+    "$x = 83, 3$",
+    "$x = 45, 78$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "x = 3 only"
+   },
+   "explanation": "Squaring an equation can create roots that do not satisfy the original. Checking both values shows only $x = 3$ satisfies the equation; option C also lists 83, which does not.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8588,
+   "old_stem_md5": "5020bdb11f4bea41824966a8b77cc7a2",
+   "action": "printed_issue",
+   "stem": "A total of birr 250 is invested at an interest rate of $10\\%$ per year. The amounts in the account after $5$ years if the interest is compounded semi-annually is equal to",
+   "options": [
+    "$(2.05)^{10}$",
+    "$(1.5)^{10}$",
+    "$(1.05)^{10}$",
+    "$(3.05)^{10}$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$250(1.05)^{10}$ birr"
+   },
+   "explanation": "Semi-annual compounding at 10% a year uses $5\\%$ per half-year for $2 \\times 5 = 10$ periods: the amount is $250(1.05)^{10}$ birr. Option C gives only the growth factor $(1.05)^{10}$, without the principal.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8589,
+   "old_stem_md5": "1c095046f69889ced8bb104d9675b656",
+   "action": "printed_issue",
+   "stem": "Let $g(x) = \\log_{\\frac{1}{3}}(2x - 3)$. Then, the $x-\\text{intercept}$ for the function $g$ is equal to",
+   "options": [
+    "$\\frac{1}{2}$",
+    "$\\frac{3}{2}$",
+    "$1$",
+    "$0$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$x = 2$"
+   },
+   "explanation": "The x-intercept is where $g(x) = 0$, that is $2x - 3 = 1$, so $x = 2$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8596,
+   "old_stem_md5": "eb2e02c6f9ddeff3f43bd17e625c1db9",
+   "action": "printed_issue",
+   "stem": "Let $x$ is the angle of the third quadrant. When $\\tan x = 3$, then the values of $\\cos x$ and $\\sec x$ are respectively",
+   "options": [
+    "$\\sqrt{10}, \\frac{\\sqrt{10}}{10}$",
+    "$\\sqrt{2}, \\frac{\\sqrt{2}}{2}$",
+    "$-\\sqrt{10}, \\frac{-\\sqrt{10}}{10}$",
+    "$-1, 0$"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "$\\cos x = -\\frac{\\sqrt{10}}{10}$, $\\sec x = -\\sqrt{10}$"
+   },
+   "explanation": "In the third quadrant with $\\tan x = 3$, take the point $(-1, -3)$, $r = \\sqrt{10}$: $\\cos x = -\\frac{1}{\\sqrt{10}} = -\\frac{\\sqrt{10}}{10}$ and $\\sec x = -\\sqrt{10}$. Option C gives the two values in the reverse order.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8598,
+   "old_stem_md5": "585b50eafa610c8d1796636943daf690",
+   "action": "printed_issue",
+   "stem": "Let $g(x) = -2\\sin(2x-3) + 5$. Then, which of the following is not true about the function $g$",
+   "options": [
+    "Domain of $g$ is equal to $\\mathbb{R}$",
+    "Range of $g$ is equal to $(-1, 1)$",
+    "$g$ has no $x-\\text{intercept}$",
+    "$g$ has no $y-\\text{intercept}$"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "explanation": "$g$ is defined for every real $x$ (A true). Since $-1 \\le \\sin \\le 1$, the range is $[3, 7]$, not $(-1, 1)$ (B false). Its values are never 0, so it has no x-intercept (C true). $g(0) = -2\\sin(-3) + 5$ exists, so it has a y-intercept (D false).",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8628,
+   "old_stem_md5": "f0f8b56188e61d3b237a87f48e248f94",
+   "action": "printed_issue",
+   "stem": "Consider the relation R = {(x,y) | y^2 = x}. Which of the following is true?",
+   "options": [
+    "R is a function from R -> R",
+    "R fails the vertical line test",
+    "R is one-to-one",
+    "R is a function if restricted to y >= 0"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "explanation": "For $x = 1$, both $y = 1$ and $y = -1$ satisfy $y^2 = x$, so R fails the vertical line test (B). Restricting to $y \\ge 0$ leaves $y = \\sqrt{x}$, a function (D). The printed paper also offers 'E. B and D'.",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8633,
+   "old_stem_md5": "ed0f60b86eb9d1e20a7b9d3fe6f5753c",
+   "action": "printed_issue",
+   "stem": "The value for x satisfying 2^{x+1} = 5.2^x is",
+   "options": [
+    "x = log_2 5",
+    "1",
+    "5",
+    "0"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "No solution"
+   },
+   "explanation": "$2^{x+1} = 2 \\cdot 2^x$, so the equation becomes $2 \\cdot 2^x = 5 \\cdot 2^x$, that is $2 = 5$, which is never true.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8639,
+   "old_stem_md5": "87139e3fe29b8891378af50d472847bd",
+   "action": "printed_issue",
+   "stem": "Which of the following is a factor of the polynomial $f(x) = x^3 - 3x^2 - 4x + 12$",
+   "options": [
+    "x - 3",
+    "x + 3",
+    "x - 2",
+    "x + 2"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2,
+     3
+    ]
+   },
+   "explanation": "$f(x) = x^2(x - 3) - 4(x - 3) = (x - 3)(x^2 - 4) = (x - 3)(x - 2)(x + 2)$, so $x - 3$, $x - 2$ and $x + 2$ are all factors.",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8935,
+   "old_stem_md5": "c3835a1c842ba9f3c74fdf1c0f0a2a4e",
+   "action": "printed_issue",
+   "stem": "The \\( 4^{th} \\) and \\( 8^{th} \\) terms of geometric progression are 3 and 243 respectively, if \\( 0 < r < 1 \\) then its\nCommon ratio is----?",
+   "options": [
+    "\\( -\frac{1}{3} \\)",
+    "\\( \frac{1}{9} \\)",
+    "3",
+    "\\( \frac{1}{3} \\)"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "No ratio with 0 < r < 1 fits"
+   },
+   "explanation": "$ar^3 = 3$ and $ar^7 = 243$ give $r^4 = 81$, so $r = \\pm 3$, which contradicts $0 < r < 1$. If the terms were the other way round ($ar^3 = 243$, $ar^7 = 3$), the ratio would be $\\frac{1}{3}$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 9645,
+   "old_stem_md5": "fed1905652f9ad93fceab1f4397f58b3",
+   "action": "printed_issue",
+   "stem": "Which of the following is a one-to-one correspondence function?",
+   "options": [
+    "$f:\\mathbb{R}\\rightarrow\\mathbb{R}$, $f(x)=3^x$",
+    "$g:[0,\\infty)\\rightarrow[1,\\infty)$, $g(x)=x^2+1$",
+    "$h:[0,\\infty)\\rightarrow[3,\\infty)$, $h(x)=|x-3|$",
+    "$r:[0,\\infty)\\rightarrow[0,\\infty)$, $r(x)=x$"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     1,
+     3
+    ]
+   },
+   "explanation": "$g(x) = x^2 + 1$ is strictly increasing on $[0, \\infty)$ and takes every value in $[1, \\infty)$, and $r(x) = x$ maps $[0, \\infty)$ onto itself one to one. A is not onto $\\mathbb{R}$ and C is not one to one ($h(0) = h(6) = 3$).",
+   "note": "More than one option is correct."
+  },
+  {
+   "id": 8964,
+   "old_stem_md5": "b9814066d129aba89e17855f596bd724",
+   "action": "hide",
+   "note": "The printed values (mean deviation 280, coefficient 8) are impossible for data between 0 and 50."
+  },
+  {
+   "id": 8965,
+   "old_stem_md5": "f9bbae5e25419db200a2943afd8e49cd",
+   "action": "update",
+   "stem": "The following shows a simple frequency distribution of the marks students scored in a test.\n\n| Score (mark) | 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n|---|---|---|---|---|---|---|---|\n| Frequency | 5 | 8 | 9 | 14 | 7 | 5 | 3 |\n\nWhich of the following is not true about the frequency distribution?",
+   "options": [
+    "The interquartile range of the mark is 3.",
+    "The quartile deviation is \\( \\frac{3}{2} \\)",
+    "The \\( (25)^{\\text{th}} \\) percentage of the mark is 8",
+    "The coefficient of range is \\( \\frac{3}{7} \\)"
+   ],
+   "answer": "C",
+   "explanation": "$N = 51$ with cumulative frequencies 5, 13, 22, 36, 43, 48, 51. $Q_1$ (13th value) is 5 and $Q_3$ (39th value) is 8, so the IQR is 3 and the quartile deviation $\\frac{3}{2}$. The 25th percentile equals $Q_1 = 5$, not 8, so C is not true; the coefficient of range is $\\frac{10 - 4}{10 + 4} = \\frac{3}{7}$."
+  },
+  {
+   "id": 9696,
+   "old_stem_md5": "151a197eb1c5385a88afcbdd5f0c705f",
+   "action": "update",
+   "stem": "The following table presents the scores of grade 12 students of a certain school in a Mathematics exam.\n\n| Score | 31-40 | 41-50 | 51-60 | 61-70 | 71-80 | 81-90 | 91-100 |\n|---|---|---|---|---|---|---|---|\n| No. of students | 10 | 9 | 15 | 12 | 10 | 4 | 2 |\n\nWhat is the middle quartile for this data?",
+   "options": [
+    "55.5",
+    "50.5",
+    "60.5",
+    "58.5"
+   ],
+   "answer": "D",
+   "explanation": "The middle quartile is the median. $N = 62$, so the median is the 31st value; cumulative frequencies 10, 19, 34 put it in 51-60 (lower boundary 50.5). Median $= 50.5 + \\frac{31 - 19}{15} \\times 10 = 58.5$."
+  },
+  {
+   "id": 10054,
+   "old_stem_md5": "0f3a5fe018fe77ae8d696e59935298d4",
+   "action": "update",
+   "stem": "Consider the trigonometric table given below. Read the angle in the left column with the top headings, and the angle in the right column with the bottom headings.\n\n| | sin | cos | tan | cot | sec | csc | |\n|---|---|---|---|---|---|---|---|\n| 0° | 0.0000 | 1.0000 | 0.0000 | ... | 1.0000 | ... | 90° |\n| 30° | 0.5000 | 0.8660 | 0.5774 | 1.732 | 1.155 | 2.0000 | 60° |\n| 40° | 0.6428 | 0.7660 | 0.8391 | 1.192 | 1.305 | 1.556 | 50° |\n| 45° | 0.7071 | 0.7071 | 1.0000 | 1.0000 | 1.414 | 1.414 | 45° |\n| | cos | sin | cot | tan | csc | sec | |\n\nWhat is the measure of angle $\\theta$, if the secant of $\\theta$ is 1.155?",
+   "options": [
+    "30°",
+    "40°",
+    "50°",
+    "60°"
+   ],
+   "answer": "A",
+   "explanation": "In the table the row for $30^\\circ$ has $\\sec 30^\\circ = 1.155$ (read with the left-hand angle column). So $\\theta = 30^\\circ$, consistent with $\\sec 30^\\circ = \\frac{2}{\\sqrt{3}} \\approx 1.155$."
+  },
+  {
+   "id": 8649,
+   "old_stem_md5": "b1f333323d781b0d03213c3aa8ea5f8f",
+   "action": "printed_issue",
+   "stem": "Two trains, A and B, are moving in the same direction on parallel tracks. Train A is traveling at a constant velocity of 40 m/s, and train B is traveling at a constant velocity of 60 m/s. At time t = 0, the front of train A is 100 meters behind the rear of train B. How long will it take for the front of train A to be 200 meters ahead of the front of train B?",
+   "options": [
+    "10 s",
+    "15 s",
+    "20 s",
+    "30 s"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Train A never overtakes train B"
+   },
+   "explanation": "Train A (40 m/s) is slower than train B (60 m/s) and starts behind it, so the gap only grows and A never gets ahead of B.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8662,
+   "old_stem_md5": "30ac1ab2ebb3d4559f10d421b6725c96",
+   "action": "printed_issue",
+   "stem": "A 5 kg block is moving horizontally at 2 m/s. It collides head-on with a 3 kg block moving horizontally in the opposite direction at 4 m/s. If the two blocks stick together after the collision, what is the velocity (magnitude and direction) of the combined mass?",
+   "options": [
+    "0.25 m/s in the original direction of the 5 kg block.",
+    "0.5 m/s in the original direction of the 3 kg block.",
+    "1 m/s in the original direction of the 5 kg block.",
+    "1 m/s in the original direction of the 3 kg block."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "0.25 m/s in the original direction of the 3 kg block"
+   },
+   "explanation": "Momentum is conserved: $5(2) + 3(-4) = -2$ kg m/s, so the joined blocks move at $\\frac{-2}{8} = -0.25$ m/s, that is 0.25 m/s in the 3 kg block's original direction.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8720,
+   "old_stem_md5": "36f35c47c8b6aa913b94ce385e1721cb",
+   "action": "printed_issue",
+   "stem": "A pump lifts 50kg of water to a height of 10m in 5 seconds. What is the average power out of the pump? (Use g = 10m/s^2)",
+   "options": [
+    "A 100W",
+    "B 980W",
+    "C 2500W",
+    "D 4900W"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "1000 W"
+   },
+   "explanation": "Average power = work ÷ time = $\\frac{mgh}{t} = \\frac{50 \\times 10 \\times 10}{5} = 1000$ W. Option B (980 W) uses g = 9.8 m/s², not the stated 10.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8743,
+   "old_stem_md5": "30bb7cdb3a6ff338b2ba6f9012559f3e",
+   "action": "printed_issue",
+   "stem": "Which of the following logic gate combinations will always produce a high output if at least one of its inputs is high?",
+   "options": [
+    "AND gate followed by a NOT gate",
+    "OR gate followed by a NOT gate",
+    "NAND gate",
+    "NOR gate"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "An OR gate"
+   },
+   "explanation": "An OR gate gives a high output whenever at least one input is high. Each listed option ends in an inversion (NOT, NAND, NOR) and gives a low output for some input with a high bit.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8995,
+   "old_stem_md5": "bc0acaaa70333881b1236aac37dc230b",
+   "action": "printed_issue",
+   "stem": "The acceleration due to gravity on the surface of the Earth is g. If the Earth shrinks to 25% of its radius without any change of its mass. What will be the acceleration due to gravity on its surface?",
+   "options": [
+    "g",
+    "2g",
+    "3g",
+    "4g"
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "16g"
+   },
+   "explanation": "$g = \\frac{GM}{R^2}$. With the same mass and the radius reduced to $\\frac{R}{4}$, $g' = \\frac{GM}{(R/4)^2} = 16g$.",
+   "note": "No option is correct as printed."
+  },
+  {
+   "id": 8654,
+   "old_stem_md5": "c5fb7d56f751c5078be6e77cfa9876f0",
+   "action": "hide",
+   "note": "The train's initial speed is covered by a figure on the printed page."
+  },
+  {
+   "id": 8668,
+   "old_stem_md5": "afc7703385f43d52c3bcd95104ff6faf",
+   "action": "hide",
+   "note": "The angle and friction coefficient are covered by a figure on the printed page."
+  },
+  {
+   "id": 8669,
+   "old_stem_md5": "a472c864a714277d05b1321b8531904f",
+   "action": "hide",
+   "note": "The question text is covered by a figure on the printed page."
+  },
+  {
+   "id": 8706,
+   "old_stem_md5": "869e0470f3cd4ccab73c272001505d41",
+   "action": "hide",
+   "note": "The circuit is not described fully enough to solve."
+  },
+  {
+   "id": 8738,
+   "old_stem_md5": "470f79df2dcdc6f5e6809dda0965f4e2",
+   "action": "hide",
+   "note": "The final flux value is missing from the printed question."
+  },
+  {
+   "id": 8037,
+   "old_stem_md5": "9603e5d791a7c4979e03db08c538f325",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ]
+  },
+  {
+   "id": 8547,
+   "old_stem_md5": "4922fad22a3ac49f09903e85111a13d8",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ]
+  },
+  {
+   "id": 8608,
+   "old_stem_md5": "8d7a0f90cf70e7c87460262ecaeb562f",
+   "action": "photo_checked",
+   "codes": [
+    "identical_options"
+   ]
+  },
+  {
+   "id": 8641,
+   "old_stem_md5": "4f361a2bfbb5832c9d35fc54962a262a",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 7264,
+   "old_stem_md5": "d21140ec5bd11667976560eafac65a38",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 8990,
+   "old_stem_md5": "4f5f1c5b2c4dd940d3c121aeb5a8ed26",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 9042,
+   "old_stem_md5": "cd1db6e7868f18768bd277dbc8802d6e",
+   "action": "photo_checked",
+   "codes": [
+    "figure_not_transcribed"
+   ]
+  },
+  {
+   "id": 8200,
+   "old_stem_md5": "fbb1d62fd5875e0cc5b09741ff842333",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 8746,
+   "old_stem_md5": "081a272e0b14d37856275bc8a5892e01",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 8747,
+   "old_stem_md5": "4e0ba0100dd76251115cd24b902ff475",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 8749,
+   "old_stem_md5": "287828cb9808da38e4392fb6e0bb6cc4",
+   "action": "photo_checked",
+   "codes": [
+    "dialogue_incomplete"
+   ]
+  },
+  {
+   "id": 9782,
+   "old_stem_md5": "09f2da99a8fa6d61d8ef72bfa78b7ed0",
+   "action": "photo_checked",
+   "codes": [
+    "options_borrowed"
+   ]
+  },
+  {
+   "id": 9783,
+   "old_stem_md5": "7e976724390527f3e965446ea505709d",
+   "action": "photo_checked",
+   "codes": [
+    "options_borrowed"
+   ]
+  },
+  {
+   "id": 7341,
+   "old_stem_md5": "78f1e7ebdb03b0d927059275f0d4bd7e",
+   "action": "update",
+   "stem": "Alert villagers nabbed by a group of bandits armed with murderous weapons. Courses of action:\nI. The villagers should be provided sophisticated weapons.\nII. The villagers should be rewarded for their courage and unity.",
+   "options": [
+    "If only I follows",
+    "If only II follows",
+    "If neither I nor II follows",
+    "If either I or II follows"
+   ],
+   "answer": "B",
+   "explanation": "Giving villagers sophisticated weapons would spread arms and violence and is not a practical step, so I does not follow. Rewarding their courage and unity encourages others to resist criminals, so II follows."
+  },
+  {
+   "id": 8182,
+   "old_stem_md5": "61c45d6eaf6d4461a64f85efa515e334",
+   "action": "update",
+   "stem": "' 1 ' The central Government has recently declared to finish the rebate on farming.\n' 2 ' The central Government faced financial loss on account of giving rebate on farming for the last few years.",
+   "options": [
+    "If statement ' 1 ' is the cause and statement ' 2 ' is its effect.",
+    "If statement ' 2 ' is the cause and statement ' 1 ' is its effect.",
+    "If both the statements ' 1 ' and ' 2 ' are effects of independent causes.",
+    "If both the statements ' 1 ' and ' 2 ' are effects of some common cause."
+   ],
+   "answer": "B",
+   "explanation": "The government lost money for several years by giving the rebate (statement 2), and that loss is why it declared an end to the rebate (statement 1). Statement 2 is the cause and statement 1 its effect."
+  },
+  {
+   "id": 9770,
+   "old_stem_md5": "fa61d1425a5f25902e668f7f77e97156",
+   "action": "update",
+   "stem": "Choose the word which cannot be categorized under the same group or category.",
+   "options": [
+    "Reader",
+    "Publisher",
+    "Reporter",
+    "Writer"
+   ],
+   "answer": "A",
+   "explanation": "A publisher, a reporter and a writer all produce written material, while a reader only receives it, so Reader is the odd one out."
+  },
+  {
+   "id": 9771,
+   "old_stem_md5": "fa61d1425a5f25902e668f7f77e97156",
+   "action": "update",
+   "stem": "Choose the word which cannot be categorized under the same group or category.",
+   "options": [
+    "Violin",
+    "Drum",
+    "Piano",
+    "Guitar"
+   ],
+   "answer": "B",
+   "explanation": "The violin, piano and guitar all make their sound with strings and play definite musical notes. A drum is a percussion instrument with no strings, so it is the odd one out."
+  },
+  {
+   "id": 9772,
+   "old_stem_md5": "fa61d1425a5f25902e668f7f77e97156",
+   "action": "update",
+   "stem": "Choose the word which cannot be categorized under the same group or category.",
+   "options": [
+    "Albert Einstein",
+    "William Shakespeare",
+    "Chinua Achebe",
+    "Wole Soyinka"
+   ],
+   "answer": "A",
+   "explanation": "Shakespeare, Achebe and Soyinka are writers, while Albert Einstein was a physicist, so he is the odd one out."
+  },
+  {
+   "id": 8183,
+   "old_stem_md5": "3d027379e55da08f8c73aa2ca8f9675a",
+   "action": "printed_issue",
+   "stem": "Two statements ' X ' and ' Y 'are given. These statements may be either independent Causes or maybe effects of independent causes or a common cause. One of these statements may be the effect of the other statements. Read both the statements and decide which of the following choice correctly depicts the relationship between these two statements 'X ' Rural and Semi - urban areas in the country have been suffering due to load shedding for quite some time. 'Y ' if the Government is not able to overcome the power crisis, load shedding will be extended even to the urban areas.",
+   "options": [
+    "If statement ' X ' is the cause and statement ' Y ' is its effect.",
+    "If statement ' Y ' is the cause and statement ' X ' is its effect.",
+    "If both the statements ' X ' and ' Y ' are independent causes.",
+    "If both the statements ' X ' and ' Y ' are effects of independent causes."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "Both statements are effects of a common cause"
+   },
+   "explanation": "Both statements come from the same power shortage: it has already caused load shedding in rural areas (X) and may extend it to urban areas (Y). Neither causes the other, so they are effects of a common cause, which is not among the options.",
+   "note": "The fitting relation (common cause) is not offered."
+  },
+  {
+   "id": 7351,
+   "old_stem_md5": "b1179b536ae395302f956f8ca7f3a81b",
+   "action": "update",
+   "stem": "A car travels $\\frac{3}{5}$ of a distance at $60\\text{km/hr}$ and the remaining at $90\\text{km/hr}$. what is the average speed of the car?",
+   "options": [
+    "$72\\text{km/hr}$",
+    "$75\\text{km/hr}$",
+    "$66\\text{km/hr}$",
+    "$70\\text{km/hr}$"
+   ],
+   "answer": "D",
+   "explanation": "Take a distance of 450 km: 270 km at 60 km/hr takes 4.5 h and 180 km at 90 km/hr takes 2 h, so the average speed is $\\frac{450}{6.5} \\approx 69.2$ km/hr. The closest option is 70 km/hr."
+  },
+  {
+   "id": 8198,
+   "old_stem_md5": "0eacebf80d4ee518703d5e5e02589870",
+   "action": "printed_issue",
+   "stem": "\"As I left the peaceful sleeping village, the mist over the marshes was rising, to show me the great un known world I was entering............ \"What does the writer want to say?",
+   "options": [
+    "The village was",
+    "The village was unknown.",
+    "I was new for the village.",
+    "I was amazed by the mist."
+   ],
+   "printed_issue": {
+    "kind": "no_correct_option",
+    "correct_answer": "The writer was leaving his familiar home to begin a new, unknown life"
+   },
+   "explanation": "The writer leaves a calm village he knows and the rising mist reveals 'the great unknown world' ahead: he is starting a new stage of life. None of the complete options says this.",
+   "note": "Option A is cut off on the printed page and no complete option fits."
+  },
+  {
+   "id": 8221,
+   "old_stem_md5": "3a2d3356a0694ff858f9e6e724d02c21",
+   "action": "printed_issue",
+   "stem": "Which one of the following a term in the sequence 6, 14, 22...",
+   "options": [
+    "278",
+    "258",
+    "246",
+    "264"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     2
+    ]
+   },
+   "explanation": "The sequence is arithmetic with first term 6 and difference 8, so its terms are $6 + 8k$. $278 = 6 + 8 \\times 34$ and $246 = 6 + 8 \\times 30$ are both terms; 258 and 264 are not.",
+   "note": "278 and 246 are both terms."
+  },
+  {
+   "id": 8750,
+   "old_stem_md5": "e1d76ea5016b8207b5879119ea422fdd",
+   "action": "printed_issue",
+   "stem": "Wheel is to car as propeller is to _______.",
+   "options": [
+    "boat",
+    "plane",
+    "train",
+    "bicycle"
+   ],
+   "printed_issue": {
+    "kind": "multiple_correct",
+    "accepted": [
+     0,
+     1
+    ]
+   },
+   "explanation": "A wheel is the part that moves a car forward; a propeller moves a boat through water and a propeller plane through air, so both A and B complete the analogy.",
+   "note": "Propellers drive both boats and planes."
+  },
+  {
+   "id": 7153,
+   "old_stem_md5": "4ad5e1b6cd14d46dfdf66dba9a87543b",
+   "action": "update",
+   "stem": "The building, ______________ was destroyed in the fire, has now been rebuilt with the collaboration of the local leaders.",
+   "options": [
+    "what",
+    "that",
+    "in which",
+    "who"
+   ],
+   "answer": "B",
+   "explanation": "A relative pronoun for a thing that acts as the subject of \"was destroyed\" is needed. \"What\" and \"who\" are wrong, and \"in which\" would need a different verb. Of the options, only \"that\" can stand for \"the building\"; in careful writing \"which\" is used after a comma, but it is not offered."
+  },
+  {
+   "id": 7179,
+   "old_stem_md5": "4b92fae43c1777d67a1d221b2481ef40",
+   "action": "update",
+   "stem": "Which one of the following statements can not be a topic sentence?",
+   "options": [
+    "Ethiopia is the home of diversified nations.",
+    "Procrastination is one of the factors that affect students' result.",
+    "Children should get the right diet at the right age.",
+    "Homelessness is the emerging problem of many nations."
+   ],
+   "answer": "A",
+   "explanation": "A topic sentence must have a topic and a controlling idea that the paragraph can develop or argue. \"Ethiopia is the home of diversified nations\" is a simple statement of fact that needs no support, while the others give a point that can be explained."
+  },
+  {
+   "id": 7184,
+   "old_stem_md5": "56764ddb0771cf8f2de2fc761a1b103d",
+   "action": "update",
+   "stem": "'*We can easily see from these few examples the extent of foreign influences on our languages, our arts and our eating habits.'* This is most likely taken from the ______ section of an essay.",
+   "options": [
+    "body",
+    "summary",
+    "conclusion",
+    "introduction"
+   ],
+   "answer": "C",
+   "explanation": "The sentence sums up what the earlier examples have shown (\"We can easily see from these few examples ...\"). Summing up the points of the body is the job of the conclusion."
+  },
+  {
+   "id": 7212,
+   "old_stem_md5": "75addd702a457a6de44bec02f3a2e74d",
+   "action": "update",
+   "stem": "Given a skew -symmetrical matrix $A = \\begin{pmatrix} 0 & 1 & 0 \\\\ -1 & a & -10 \\\\ 0 & b & 0 \\end{pmatrix}$, then what are possible values of a and b respectively?",
+   "options": [
+    "$a = 10$ and $b = 0$",
+    "$a = 0$ and $b = -10$",
+    "$a = 0$ and $b = 10$",
+    "$a = -10$ and $b = 0$"
+   ],
+   "answer": "C",
+   "explanation": "A skew-symmetric matrix has $A^T=-A$, so its diagonal entries are 0, giving $a=0$. Also $a_{32}=-a_{23}=-(-10)=10$, so $b=10$."
+  },
+  {
+   "id": 7308,
+   "old_stem_md5": "dee19f5f65bbdb48f69e486dc90692ab",
+   "action": "update",
+   "stem": "SURREPTITIOUS: OBVIOUS",
+   "options": [
+    "Scholar: professional",
+    "Harmonious: musical",
+    "Pacifying: enraging",
+    "Sponsored: bribed"
+   ],
+   "answer": "C",
+   "explanation": "Surreptitious means secret or done stealthily, which is the opposite of obvious. Pacifying (calming) and enraging (making angry) are also opposites. The other pairs are related in meaning rather than opposite."
+  },
+  {
+   "id": 7314,
+   "old_stem_md5": "a515ceb01c3d5dfed645d14b0184a45e",
+   "action": "update",
+   "stem": "**Solitary**",
+   "options": [
+    "Married",
+    "Populous",
+    "Lonely",
+    "Bachelor"
+   ],
+   "answer": "B",
+   "explanation": "Solitary describes a person or place that is alone or isolated, with no one around. Populous means full of people, which is the opposite. Lonely is close to a synonym of solitary."
+  }
+ ],
+ "passages": [
+  {
+   "paper_id": 99,
+   "passage_key": "reread_27_38",
+   "title": "Education in Ethiopia",
+   "text": "Education in Ethiopia has seen substantial progress over the past few decades, with significant improvements in access, infrastructure, and literacy rates. The government has made education a priority, aiming to increase enrollment at all levels, especially in rural areas. Primary education is free and compulsory for children and enrollment rates have grown rapidly in recent years. However, challenges remain, including overcrowded classrooms, a lack of educational resources, and disparities between urban and rural areas. Despite these obstacles, the government is committed to addressing these issues and improving the quality of education across the country.\n\nSecondary education is also expanding, with more schools being built in both urban and rural areas. While the number of students enrolled in secondary education has increased, there are still limitations, such as insufficient teachers and materials. Higher education in Ethiopia has grown significantly in the past two decades, with the establishment of new universities and colleges. Ethiopian universities have seen an influx of students, with many pursuing degrees in fields like engineering, health sciences, and business. However, the quality of education in higher institutions remains a concern, with some universities facing challenges related to outdated curricula, underfunded facilities, and the need for more qualified professors.\n\nDespite the government's efforts to improve the educational system, Ethiopia faces challenges that hinder the development of its education sector. Poverty, cultural factors, and geographical barriers continue to limit access to education, particularly for girls and children in remote areas. The government, alongside international organizations, is working to address these issues by providing scholarships, building more schools, and offering adult literacy programs. Education is seen as a key to Ethiopia's development, and the government is taking steps to ensure that more children and young adults receive the education they need to contribute to the country's future.",
+   "question_ids": [
+    7788,
+    7789,
+    7790,
+    7791,
+    7792,
+    7793,
+    7794,
+    7795,
+    7796,
+    7797,
+    7798,
+    7799
+   ]
+  },
+  {
+   "paper_id": 105,
+   "passage_key": "reread_1_15",
+   "title": "The Magical Library",
+   "text": "(1) In a quiet corner of the bustling city, there stood an old, dusty library. While most people hurried past, its unassuming exterior hid an incredible secret. The librarian, an elderly woman named Ms. Abernathy, was not an ordinary librarian; she was the guardian of a magical library.\n\n(2) One sunny afternoon, Sarah, an eighth-grader with an **insatiable** love for books, stumbled upon the library. She had always been drawn to stories of magic and adventure, and something about the library's **unassuming** facade piqued her curiosity. As she stepped inside, a small bell above the door tinkled, announcing her arrival. Ms. Abernathy greeted her with a warm smile, sensing Sarah's keen interest in books.\n\n(3) Sarah soon discovered the true enchantment of the library. Its shelves held volumes that could transport readers to other worlds. **She** found herself immersed in tales of knights and dragons, enchanted forests, and talking animals. **These books** had a way of making her feel like she was right there, part of the adventure.\n\n(4) As the weeks passed, Sarah spent hours at the library, delving into one captivating story after another. She uncovered a book about a boy who could fly, and as she read, she felt her feet lifting off the ground. She found herself soaring over the city, experiencing the thrill of flight. Another day, she read about a time-traveling watch, and suddenly, she was witnessing historical events unfold before her eyes.\n\n(5) One day, as Sarah was browsing the shelves, she noticed a book titled \"The Lost Amulet of Althoria.\" The cover featured a golden amulet with a shimmering blue gem. Ms. Abernathy explained that **this** was a unique book—it was unfinished. No one knew how the story ended because no reader had ever returned the book. Sarah decided to take on the challenge.\n\n(6) She opened the book and was immediately drawn into a tale of a young adventurer, Alaric, on a quest to find the lost amulet. She felt herself journeying through dark forests, crossing **treacherous** rivers, and facing mythical creatures. The more she read, the deeper she became entangled in the story. It was as though **she** had become Alaric, feeling **his** determination and bravery.\n\n(7) As the days turned into weeks, Sarah's friends and family grew concerned. She had become so **absorbed** in the book that she neglected her usual activities. Ms. Abernathy gently reminded her to take breaks, but Sarah was determined to reach the end of the story.\n\n(8) Finally, one evening, as Sarah read the last page, she found herself standing in a clearing, facing an **ornate** door. Through the door, she saw a dazzling chamber with the lost amulet resting on a pedestal. With a deep breath, she opened the door and approached the amulet. As she touched **it**, a burst of blue light enveloped her, and she felt herself returning to the library.\n\n(9) When she opened her eyes, she was back among the dusty bookshelves, holding the book in her hands. Ms. Abernathy congratulated her on completing the unfinished story. Sarah had not only finished the tale but had also experienced an adventure unlike any other.\n\n(10) From that day on, Sarah continued to visit the magical library, understanding that the real magic was not just in the stories but in the way they made her feel and the adventures they allowed her to live.",
+   "question_ids": [
+    8232,
+    8233,
+    8234,
+    8235,
+    8236,
+    8237,
+    8238,
+    8239,
+    8240,
+    8241,
+    8242,
+    8243,
+    8244,
+    8245,
+    8246
+   ]
+  },
+  {
+   "paper_id": 105,
+   "passage_key": "reread_98_100",
+   "title": "A personal letter",
+   "text": "1. ______\n\n20th Sept., 2016\n\nDear Tesfaye,\n\nI read about your Grade 12 National Exam results on our school's notice board today. It is really pleasurable. I am very proud to say that you are a good model student for all of us. I am sure you will do your best in the future.\n\nPlease, give my best regards to your classmates.\n\n2. ______,\n\nHelen",
+   "question_ids": [
+    8329,
+    8330,
+    8331
+   ]
+  },
+  {
+   "paper_id": 100,
+   "passage_key": "reread_107_108",
+   "title": "Population by age group",
+   "text": "| Country | Children (0-14) | Adults (15-64) | Old age (65+) |\n|---|---|---|---|\n| A | 12,400,000 | 32,500,000 | 6,800,000 |\n| B | 15,500,000 | 20,200,000 | 2,800,000 |\n| C | 5,000,000 | 8,600,000 | 1,500,000 |\n| D | 8,500,000 | 4,300,000 | 2,000,000 |",
+   "question_ids": [
+    7988,
+    7989
+   ]
+  },
+  {
+   "paper_id": 100,
+   "passage_key": "reread_109_110",
+   "title": "Climatic data of a hypothetical region",
+   "text": "| Station | | J | F | M | A | M | J | J | A | S | O | N | D |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| A | Temp (°C) | 19 | 19 | 21 | 24 | 29 | 31 | 32 | 32 | 31 | 29 | 25 | 22 |\n| A | Rain (mm) | 18 | 18 | 16 | 8 | 2 | 0 | 0 | 0 | 0 | 1 | 3 | 13 |\n| B | Temp (°C) | 24 | 26 | 31 | 34 | 30 | 28 | 26 | 26 | 28 | 30 | 30 | 27 |\n| B | Rain (mm) | 1 | 0 | 3 | 19 | 56 | 125 | 219 | 276 | 178 | 60 | 3 | 0 |",
+   "question_ids": [
+    7990,
+    7991
+   ]
+  },
+  {
+   "paper_id": 119,
+   "passage_key": "reread_84_88",
+   "title": "Climatic data of four stations",
+   "text": "| Station | | J | F | M | A | M | J | J | A | S | O | N | D |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| P | Temp (°C) | 30 | 29 | 24 | 25 | 24 | 22 | 20 | 20 | 29 | 30 | 27 | 30 |\n| P | Rainfall (mm) | 0 | 0 | 0 | 15 | 55 | 72 | 89 | 100 | 75 | 19 | 11 | 0 |\n| Q | Temp (°C) | 27 | 28 | 29 | 29 | 28 | 23 | 24 | 26 | 26 | 27 | 27 | 28 |\n| Q | Rainfall (mm) | 26 | 51 | 102 | 152 | 254 | 483 | 279 | 76 | 127 | 203 | 56 | 32 |\n| R | Temp (°C) | -12 | -10 | -8 | -3 | 8 | 21 | 24 | 19 | 5 | -5 | -10 | -16 |\n| R | Rainfall (mm) | 8 | 7 | 5 | 6 | 14 | 22 | 32 | 31 | 14 | 12 | 9 | 8 |\n| S | Temp (°C) | 27 | 27 | 27 | 27 | 28 | 28 | 29 | 28 | 27 | 27 | 27 | 27 |\n| S | Rainfall (mm) | 251 | 188 | 189 | 195 | 171 | 173 | 174 | 103 | 173 | 206 | 251 | 269 |",
+   "question_ids": [
+    9508,
+    9509,
+    9510,
+    9511,
+    9512
+   ]
+  },
+  {
+   "paper_id": 125,
+   "passage_key": "reread_45_49",
+   "title": "Sentence completion",
+   "text": "A sense of happiness and fulfillment, not personal gain, is the best (1)\\_\\_\\_\\_\\_ and reward for one's achievements. Expecting a reward of wealth or recognition for achieving a (2)\\_\\_\\_\\_\\_ can lead to disappointment and (3)\\_\\_\\_\\_\\_. If we want to be happy in what we do in (4)\\_\\_\\_\\_\\_, we should not seek achievement for the sake of winning wealth and fame. The personal satisfaction of a (5)\\_\\_\\_\\_\\_ well done is its own reward.",
+   "question_ids": [
+    9944,
+    9945,
+    9946,
+    9947,
+    9948
+   ]
+  },
+  {
+   "paper_id": 125,
+   "passage_key": "reread_56_59",
+   "title": "Teacher schedule",
+   "text": "The director of a small rural primary school plans to assign six teachers (Kargebo, Melaku, Nahom, Paulos, Robel and Samson) to help students after school from Monday to Saturday, one teacher a day, according to the following rules:\n\n- Melaku must be before Robel.\n- Paulos must help on Tuesday.\n- Kargebo must tutor on the day immediately before or after Nahom.",
+   "question_ids": [
+    9955,
+    9956,
+    9957,
+    9958
+   ]
+  }
+ ]
+}
