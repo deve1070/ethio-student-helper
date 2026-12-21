@@ -108,6 +108,10 @@ export function OnboardingPage() {
     return [...streamSubjects.common, ...streamSubjects.natural_only, ...streamSubjects.social_only].sort()
   }, [streamSubjects, stream])
 
+  // Only subjects this step shows are counted and saved: one picked before the student went back and changed
+  // stream (Biology, then Social Science) has no button to untick it, and the backend refuses it.
+  const chosenSubjects = subjectsSelected.filter((s) => availableSubjects.includes(s))
+
   const daysLeft = useMemo(() => {
     if (!examDate) return null
     const ms = new Date(examDate + "T00:00:00").getTime() - new Date(new Date().toDateString()).getTime()
@@ -269,9 +273,9 @@ export function OnboardingPage() {
               subtitle="You can change this later from your profile."
               onSkip={finish}
               cta={
-                <Cta loading={saving} onClick={() => saveAndNext({ subjects_selected: subjectsSelected })}>
-                  {subjectsSelected.length > 0
-                    ? `Continue with ${subjectsSelected.length} subjects`
+                <Cta loading={saving} disabled={!streamSubjects} onClick={() => saveAndNext({ subjects_selected: chosenSubjects })}>
+                  {chosenSubjects.length > 0
+                    ? `Continue with ${chosenSubjects.length} subjects`
                     : "Continue"}
                 </Cta>
               }
@@ -382,7 +386,7 @@ export function OnboardingPage() {
               <div className="mt-7 flex w-full flex-wrap justify-center gap-2">
                 {[
                   stream && (stream === "natural_science" ? "Natural Science" : "Social Science"),
-                  subjectsSelected.length > 0 && `${subjectsSelected.length} subjects`,
+                  chosenSubjects.length > 0 && `${chosenSubjects.length} subjects`,
                   daysLeft !== null && `${daysLeft} days to your ESSLCE`,
                   (GOAL_OPTIONS.find((g) => g.minutes === dailyGoalMinutes)?.label ?? "") + " / day",
                 ]

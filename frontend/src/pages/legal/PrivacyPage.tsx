@@ -3,7 +3,7 @@
 // Keep it in step with those files when what is stored changes.
 import { usePublicConfig } from "../../lib/publicConfig"
 
-const UPDATED = "12 December 2026"
+const UPDATED = "22 December 2026"
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -25,7 +25,8 @@ export function PrivacyPage() {
 
       <Section title="What we collect">
         <p>
-          <strong>Your account:</strong> your name, your phone number or email address, a password (stored only as a
+          <strong>Your account:</strong> your name, your email address (or the phone
+          number, on accounts made with one before December 2026), a password (stored only as a
           secure hash), your grade, stream, chosen subjects, exam date, daily study goal and, if you choose one, your
           school.
         </p>

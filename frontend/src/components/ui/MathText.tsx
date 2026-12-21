@@ -11,11 +11,15 @@ import katex from "katex"
 // one of these unwrapped (confirmed live - a student-facing explanation came back as a whole raw
 // \begin{aligned} block with no delimiters at all, which this regex's other four alternatives can't match,
 // so the ENTIRE reply fell through as literal text instead of rendering). This is a safety net for
-// whatever the prompt instruction doesn't catch, not a replacement for it - the \1 backreference requires
+// whatever the prompt instruction doesn't catch, not a replacement for it - the \2 backreference requires
 // \end{} to name the SAME environment \begin{} opened.
-const MATH = /\\begin\{(aligned|align)\}([\s\S]*?)\\end\{\1\}|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]*?)\$/g
-// Same bold handling as RichText.tsx, reused here so a math-bearing string doesn't lose it.
-const BOLD = /\*\*(.+?)\*\*/g
+//
+// The first alternative is an escaped character in the ordinary text, such as the "\_\_\_\_" of a printed blank: LaTeX
+// needs the backslash, a reader must not see it. Inside a formula the formula alternative starts first, so KaTeX still
+// gets its own "\%" and "\_". A stray backslash straight before "\(" is dropped too.
+const MATH = /\\([_%&#$]|(?=\\[([]))|\\begin\{(aligned|align)\}([\s\S]*?)\\end\{\2\}|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]*?)\$/g
+// **bold**, or *italic* when the star opens a word and closes one, so "2 * 3 * 4" stays as it is.
+const EMPHASIS = /\*\*(.+?)\*\*|(^|[\s("“])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![\w*])/g
 
 function renderMath(latex: string, displayMode: boolean): string {
   try {
@@ -28,18 +32,25 @@ function renderMath(latex: string, displayMode: boolean): string {
   }
 }
 
-function plainSegments(text: string, keyPrefix: string): React.ReactNode[] {
+function plainSegments(raw: string, keyPrefix: string): React.ReactNode[] {
+  // some explanations write emphasis as LaTeX outside any formula: "matches option \\textbf{B}"
+  const text = raw.replace(/\\textbf\{([^{}]*)\}/g, "**$1**").replace(/\\textit\{([^{}]*)\}/g, "*$1*")
   const parts: React.ReactNode[] = []
   let last = 0
   let i = 0
-  BOLD.lastIndex = 0
+  EMPHASIS.lastIndex = 0
   let m: RegExpExecArray | null
-  while ((m = BOLD.exec(text))) {
-    if (m.index > last) parts.push(<Fragment key={`${keyPrefix}-${i++}`}>{text.slice(last, m.index)}</Fragment>)
+  while ((m = EMPHASIS.exec(text))) {
+    const before = text.slice(last, m.index) + (m[2] ?? "")
+    if (before) parts.push(<Fragment key={`${keyPrefix}-${i++}`}>{before}</Fragment>)
     parts.push(
-      <strong key={`${keyPrefix}-${i++}`} className="font-semibold text-inherit">
-        {m[1]}
-      </strong>,
+      m[1] !== undefined ? (
+        <strong key={`${keyPrefix}-${i++}`} className="font-semibold text-inherit">
+          {m[1]}
+        </strong>
+      ) : (
+        <em key={`${keyPrefix}-${i++}`}>{m[3]}</em>
+      ),
     )
     last = m.index + m[0].length
   }
@@ -47,8 +58,8 @@ function plainSegments(text: string, keyPrefix: string): React.ReactNode[] {
   return parts
 }
 
-/** Renders text that may contain LaTeX math as real KaTeX HTML, plus **bold** (RichText.tsx's own
- * handling, reused here) for everything else - replaces the backend's PNG-image math rendering on the
+/** Renders text that may contain LaTeX math as real KaTeX HTML, plus **bold** and
+ * *italic* for everything else - replaces the backend's PNG-image math rendering on the
  * web app (Telegram still gets the PNG, it has no way to run JS; see
  * docs/dev_plans/better_study_notes.md). Used wherever a response carries LaTeX-bearing text: study
  * notes, elaborate, ask-about-this-question, exam answer explanations.
@@ -129,14 +140,25 @@ function InlineMath({ text, className }: { text: string; className?: string }) {
     const parts: React.ReactNode[] = []
     let last = 0
     let i = 0
+    let plain = "" // ordinary text since the last formula, kept whole so a **bold** phrase with a blank in it stays one
     MATH.lastIndex = 0
     let m: RegExpExecArray | null
     while ((m = MATH.exec(text))) {
-      if (m.index > last) parts.push(...plainSegments(text.slice(last, m.index), `t${i++}`))
-      const [, envName, envContent, block1, inline1, block2, inline2] = m
+      plain += text.slice(last, m.index)
+      last = m.index + m[0].length
+      if (m[1] !== undefined) {
+        plain += m[1]
+        continue
+      }
+      const [, , envName, envContent, block1, inline1, block2, inline2] = m
       const latex =
         envContent !== undefined ? `\\begin{${envName}}${envContent}\\end{${envName}}` : block1 ?? inline1 ?? block2 ?? inline2 ?? ""
       const displayMode = envContent !== undefined || block1 !== undefined || block2 !== undefined
+      // a formula card is already on its own line; the line breaks around it would add empty lines
+      if (displayMode) plain = plain.replace(/\n[ \t]*$/, "")
+      if (plain) parts.push(...plainSegments(plain, `t${i++}`))
+      plain = ""
+      if (displayMode) last += /^[ \t]*\n?/.exec(text.slice(last))![0].length
       const html = { __html: renderMath(latex, displayMode) }
       parts.push(
         displayMode ? (
@@ -150,9 +172,10 @@ function InlineMath({ text, className }: { text: string; className?: string }) {
           <span key={`m${i++}`} dangerouslySetInnerHTML={html} />
         ),
       )
-      last = m.index + m[0].length
+      MATH.lastIndex = last
     }
-    if (last < text.length) parts.push(...plainSegments(text.slice(last), `t${i++}`))
+    plain += text.slice(last)
+    if (plain) parts.push(...plainSegments(plain, `t${i++}`))
     return parts
   }, [text])
 

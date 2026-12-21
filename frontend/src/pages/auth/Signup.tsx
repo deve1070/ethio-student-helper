@@ -4,7 +4,7 @@ import { GraduationCap } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/ui/Primitives"
 import { useAuth } from "../../lib/auth"
-import { errorMessage } from "../../lib/api"
+import { errorMessage, PASSWORD_MIN_LENGTH } from "../../lib/api"
 import { rememberedReferralCode } from "../../lib/signupSource"
 
 const GRADES = [9, 10, 11, 12]
@@ -13,7 +13,7 @@ export function SignupPage() {
   const { signup } = useAuth()
   const navigate = useNavigate()
   const [fullName, setFullName] = useState("")
-  const [identifier, setIdentifier] = useState("")
+  const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [grade, setGrade] = useState(12)
   const [params] = useSearchParams()
@@ -30,11 +30,9 @@ export function SignupPage() {
     setError(null)
     setLoading(true)
     try {
-      const isEmail = identifier.includes("@")
       await signup({
         full_name: fullName || undefined,
-        email: isEmail ? identifier : undefined,
-        phone_number: isEmail ? undefined : identifier,
+        email: email.trim(),
         password,
         grade_level: grade,
         referral_code: referralCode.trim() || undefined,
@@ -65,20 +63,24 @@ export function SignupPage() {
           <Field label="Full name" htmlFor="fullName">
             <TextInput id="fullName" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </Field>
-          <Field label="Phone or email" htmlFor="identifier">
+          <Field label="Email" htmlFor="email">
             <TextInput
-              id="identifier"
-              autoComplete="username"
-              value={identifier}
-              onChange={(e) => setIdentifier(e.target.value)}
+              id="email"
+              type="email"
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
               required
             />
+            <p className="mt-1 text-xs text-zinc-500">
+              Use an email you can open: we send the code there if you forget your password.
+            </p>
           </Field>
-          <Field label="Password" htmlFor="password">
+          <Field label={`Password (${PASSWORD_MIN_LENGTH} or more characters)`} htmlFor="password">
             <PasswordInput
               id="password"
               autoComplete="new-password"
-              minLength={8}
+              minLength={PASSWORD_MIN_LENGTH}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required

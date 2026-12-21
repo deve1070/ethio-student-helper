@@ -16,8 +16,7 @@ interface AuthContextValue {
   refreshProfile: () => Promise<void>
   login: (identifier: string, password: string) => Promise<void>
   signup: (body: {
-    phone_number?: string
-    email?: string
+    email: string
     password: string
     full_name?: string
     grade_level?: number

@@ -116,11 +116,13 @@ export interface PasswordResetRequestResponse {
   status: "code_sent" | "no_channel" | "email_busy" | "too_many"
   channels: ("email" | "telegram")[]
 }
+/** The shortest password the backend accepts (backend/config/constants.py PASSWORD_MIN_LENGTH). */
+export const PASSWORD_MIN_LENGTH = 4
+
 export const auth = {
   publicConfig: () => get<PublicConfig>("/v1/auth/public-config"),
   signup: (body: {
-    phone_number?: string
-    email?: string
+    email: string
     password: string
     full_name?: string
     grade_level?: number

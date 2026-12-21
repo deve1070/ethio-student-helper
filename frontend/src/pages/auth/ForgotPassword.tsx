@@ -4,7 +4,7 @@ import { GraduationCap } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/ui/Primitives"
 import { useAuth } from "../../lib/auth"
-import { auth as authApi, errorMessage, type PasswordResetRequestResponse } from "../../lib/api"
+import { auth as authApi, errorMessage, PASSWORD_MIN_LENGTH, type PasswordResetRequestResponse } from "../../lib/api"
 import { usePublicConfig } from "../../lib/publicConfig"
 
 type Step = "identifier" | "code" | Exclude<PasswordResetRequestResponse["status"], "code_sent">
@@ -79,7 +79,7 @@ export function ForgotPasswordPage() {
 
         {step === "identifier" && (
           <form onSubmit={onRequest} className="flex flex-col gap-4">
-            <Field label="Phone or email" htmlFor="identifier">
+            <Field label="Email" htmlFor="identifier">
               <TextInput
                 id="identifier"
                 autoComplete="username"
@@ -115,7 +115,7 @@ export function ForgotPasswordPage() {
               our Telegram bot and send:
             </p>
             <p className="rounded-lg bg-zinc-100 px-3 py-2 font-mono text-sm text-zinc-800">
-              /login {identifier || "<phone or email>"} &lt;your current password&gt;
+              /login {identifier || "<your email>"} &lt;your current password&gt;
             </p>
             <p className="text-sm text-zinc-700">
               Then come back and try again. If you don't remember your password and the account has no
@@ -131,7 +131,7 @@ export function ForgotPasswordPage() {
               )}
             </p>
             <Button variant="secondary" fullWidth onClick={() => setStep("identifier")}>
-              Try a different phone or email
+              Try a different email
             </Button>
             <Link to="/login" className="text-center text-sm font-medium text-brand-700 hover:underline">
               Back to login
@@ -151,11 +151,11 @@ export function ForgotPasswordPage() {
                 required
               />
             </Field>
-            <Field label="New password" htmlFor="newPassword">
+            <Field label={`New password (${PASSWORD_MIN_LENGTH} or more characters)`} htmlFor="newPassword">
               <PasswordInput
                 id="newPassword"
                 autoComplete="new-password"
-                minLength={8}
+                minLength={PASSWORD_MIN_LENGTH}
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
                 required

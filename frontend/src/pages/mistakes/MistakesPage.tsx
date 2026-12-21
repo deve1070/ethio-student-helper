@@ -9,7 +9,6 @@ import { WhyWrongNote } from "../../components/question/WhyWrongNote"
 import { PrintedIssueNote } from "../../components/question/PrintedIssueNote"
 import { ReadingPassage } from "../../components/esslce/ReadingPassage"
 import { MathText } from "../../components/ui/MathText"
-import { RichText } from "../../components/ui/RichText"
 import { useAuth } from "../../lib/auth"
 import {
   errorMessage,
@@ -159,7 +158,7 @@ export function MistakesPage() {
                 <Card key={m.question_id} className="flex flex-col gap-3 p-4">
                   {m.section && (
                     <p className="rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">
-                      <RichText text={m.section} />
+                      <MathText text={m.section} />
                     </p>
                   )}
                   {m.passage_text && <ReadingPassage title={m.passage_title} text={m.passage_text} />}

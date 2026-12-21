@@ -56,7 +56,8 @@ export function LoginPage() {
             <p className="rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Your account has been deleted.</p>
           )}
           {error && <ErrorBanner message={error} />}
-          <Field label="Phone or email" htmlFor="identifier">
+          {/* a plain text box: accounts made with a phone number before signup became email-only still log in with it */}
+          <Field label="Email" htmlFor="identifier">
             <TextInput
               id="identifier"
               autoComplete="username"

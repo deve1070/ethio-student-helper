@@ -25,15 +25,18 @@ function SectionBlock({ section }: { section: StudyNoteSection }) {
     <div className={isSub ? "ml-4 border-l-2 border-zinc-100 pl-4" : ""}>
       <p className={isSub ? "text-sm font-semibold text-zinc-800" : "text-base font-semibold text-zinc-900"}>
         <span className="mr-1.5 text-zinc-400">{section.number}</span>
-        {section.heading}
+        <MathText text={section.heading} />
       </p>
-      <p className="mt-1 text-[15px] leading-relaxed text-zinc-700">
+      {/* whitespace-pre-line: the notes put list items and solution steps on lines of their own */}
+      <div className="mt-1 text-[15px] leading-relaxed whitespace-pre-line text-zinc-700">
         <MathText text={section.summary} />
-      </p>
+      </div>
       {section.examples.map((example, i) => (
         <div key={i} className="mt-2 rounded-lg bg-emerald-50 p-3 text-[14px] leading-relaxed text-zinc-700">
           <p className="mb-1 text-xs font-semibold tracking-wide text-emerald-700 uppercase">Example</p>
-          <MathText text={example} />
+          <div className="whitespace-pre-line">
+            <MathText text={example} />
+          </div>
         </div>
       ))}
       {citationLine(section.citation) && (
@@ -52,7 +55,9 @@ function NoteContent({ note }: { note: StudyNote }) {
       <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
         <Lightbulb className="size-4 text-brand-600" aria-hidden /> Overview
       </p>
-      <p className="text-[15px] leading-relaxed text-zinc-700">{note.overview}</p>
+      <div className="text-[15px] leading-relaxed whitespace-pre-line text-zinc-700">
+        <MathText text={note.overview} />
+      </div>
       <div className="mt-4 flex flex-col gap-4">
         {note.sections.map((s) => (
           <SectionBlock key={s.number} section={s} />
