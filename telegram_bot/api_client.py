@@ -296,35 +296,37 @@ def practice_report(
     )
 
 
-# ---- ESSLCE (Grade-12 national exam past papers) mode -------------------------------------------------------
-def esslce_subjects(telegram_user_id: int) -> dict:
-    return _get(telegram_user_id, "/v1/esslce/subjects", {})
+# ---- Grade-12 exam bank: ESSLCE (national), model and pilot exams -------------------------------------------
+# Every read names its section, kind = "national" | "model" | "pilot", so the three are never mixed.
+def esslce_subjects(telegram_user_id: int, kind: str) -> dict:
+    return _get(telegram_user_id, "/v1/esslce/subjects", {"kind": kind})
 
 
-def esslce_papers(telegram_user_id: int, subject: str) -> dict:
-    return _get(telegram_user_id, "/v1/esslce/papers", {"subject": subject})
+def esslce_papers(telegram_user_id: int, kind: str, subject: str) -> dict:
+    return _get(telegram_user_id, "/v1/esslce/papers", {"kind": kind, "subject": subject})
 
 
-def esslce_units(telegram_user_id: int, subject: str) -> dict:
-    return _get(telegram_user_id, "/v1/esslce/units", {"subject": subject})
+def esslce_units(telegram_user_id: int, kind: str, subject: str) -> dict:
+    return _get(telegram_user_id, "/v1/esslce/units", {"kind": kind, "subject": subject})
 
 
-def esslce_skills(telegram_user_id: int, subject: str) -> dict:
-    return _get(telegram_user_id, "/v1/esslce/skills", {"subject": subject})
+def esslce_skills(telegram_user_id: int, kind: str, subject: str) -> dict:
+    return _get(telegram_user_id, "/v1/esslce/skills", {"kind": kind, "subject": subject})
 
 
-def esslce_progress(telegram_user_id: int, subject: str) -> dict:
-    return _get(telegram_user_id, "/v1/esslce/progress", {"subject": subject})
+def esslce_progress(telegram_user_id: int, kind: str, subject: str) -> dict:
+    return _get(telegram_user_id, "/v1/esslce/progress", {"kind": kind, "subject": subject})
 
 
-def esslce_diagnostic(telegram_user_id: int, subject: str, count: int = 15) -> dict:
+def esslce_diagnostic(telegram_user_id: int, kind: str, subject: str, count: int = 15) -> dict:
     return _post(
-        telegram_user_id, "/v1/esslce/diagnostic", {"subject": subject, "count": count}
+        telegram_user_id, "/v1/esslce/diagnostic", {"kind": kind, "subject": subject, "count": count}
     )
 
 
 def esslce_next(
     telegram_user_id: int,
+    kind: str,
     subject: str,
     paper_id: int | None = None,
     unit: str | None = None,
@@ -334,7 +336,7 @@ def esslce_next(
     review_due: bool = False,
     count: int = 5,
 ) -> dict:
-    body = {"subject": subject, "count": count}
+    body = {"kind": kind, "subject": subject, "count": count}
     if paper_id is not None:
         body["paper_id"] = paper_id
     if unit is not None:

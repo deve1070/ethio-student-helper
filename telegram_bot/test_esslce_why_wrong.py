@@ -54,33 +54,45 @@ ask = s._question_screen()
 assert "📋 Directions: complete the dialogue.\n\nFantahun:" in ask.text, ask.text
 s.queue = [{"id": 43, "item_no": 4, "stem": "Plain", "options": ["a", "b", "c", "d"]}]
 assert "📋" not in s._question_screen().text
-# ---- past national, pilot and model papers are separate lists; one kind skips the choice
+# ---- ESSLCE, model and pilot exams are separate sections: the section is chosen first and every read sends it
 PAPERS = [{"id": 1, "title": "Chemistry National Exam 2015 E.C.", "exam_kind": "national", "ready_for_students": 80},
           {"id": 2, "title": "Chemistry Pilot Exam 2016 E.C. (booklet 016)", "exam_kind": "pilot", "ready_for_students": 80},
           {"id": 3, "title": "Chemistry Model Exam 2015 E.C. (Addis Ababa Education Bureau)", "exam_kind": "model", "ready_for_students": 79}]
 
 
-class PapersApi:
-    papers = PAPERS
+class SectionApi:
+    def __init__(self):
+        self.kinds = []
 
-    def esslce_papers(self, uid, subject):
-        return {"papers": self.papers}
+    def esslce_subjects(self, uid, kind):
+        self.kinds.append(kind)
+        return {"subjects": [{"subject": "chemistry", "questions": 80}]}
+
+    def esslce_papers(self, uid, kind, subject):
+        self.kinds.append(kind)
+        return {"papers": [p for p in PAPERS if p["exam_kind"] == kind]}
 
 
-ps = EsslceSession(PapersApi(), 7)
-ps.subject = "chemistry"
-kinds = ps._papers_screen(back="em|exam")
-assert [b[0] for b in kinds.buttons] == [("Past national exams (1)", "ept|national"), ("Pilot exams (1)", "ept|pilot"),
-                                         ("Model exams (1)", "ept|model"), ("‹ Back", "em|exam")], kinds.buttons
-models = ps.handle("ept|model")
+api = SectionApi()
+ps = EsslceSession(api, 7)
+sections = ps.start()
+assert [b[0] for b in sections.buttons] == [("ESSLCE exams", "esk|national"), ("Model exams", "esk|model"),
+                                            ("Pilot exams", "esk|pilot")], sections.buttons
+try:
+    ps.handle("em|exam")  # no section chosen yet: a stale menu, never a mixed list
+    raise AssertionError("em| without a section should be rejected")
+except FlowError:
+    pass
+modes = ps.handle("esk|model")
+assert modes.text.startswith("Model exams") and modes.buttons[-1][0] == ("‹ Back", "esk|back")
+subjects = ps.handle("em|exam")
+assert subjects.buttons[0][0] == ("Chemistry (80)", "es|0") and subjects.buttons[-1][0] == ("‹ Back", "esk|model")
+papers = ps.handle("es|0")
 from telegram_bot.practice_flow import clip  # noqa: E402
 
-assert models.buttons[0][0] == (f"{clip(PAPERS[2]['title'], 52)} (79)", "ep|0")
-assert models.buttons[-1][0] == ("‹ Back", "ept|back") and ps.handle("ept|back").buttons == kinds.buttons
-ps.handle("ept|model")
-assert ps.papers[0]["id"] == 3  # ep|0 now picks the model paper
-PapersApi.papers = PAPERS[:1]
-only = ps._papers_screen(back="em|exam")
-assert only.buttons[0][0][1] == "ep|0" and "past national exams" in only.text
+assert [b[0] for b in papers.buttons] == [(f"{clip(PAPERS[2]['title'], 52)} (79)", "ep|0"), ("‹ Back", "em|exam")]
+assert "model exams" in papers.text and ps.papers[0]["id"] == 3
+assert api.kinds == ["model", "model"], api.kinds  # every read named the model section
+assert ps.handle("esk|back").buttons == sections.buttons
 
 print("ESSLCE WHY-WRONG TESTS PASSED")

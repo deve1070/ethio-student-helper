@@ -14,16 +14,17 @@ from telegram_bot.practice_flow import FlowError, Screen, clip, pretty_subject, 
 
 LETTERS = ("A", "B", "C", "D")
 BATCH = 5
-# the backend's exam_kind values, in list order, with the names students see
-PAPER_KINDS = {"national": "Past national exams", "pilot": "Pilot exams", "model": "Model exams"}
+# The exam sections, in list order, with the names students see. A session works inside one section: every
+# backend read sends its kind, so ESSLCE (national), model and pilot exams are never mixed.
+EXAM_SECTIONS = {"national": "ESSLCE exams", "model": "Model exams", "pilot": "Pilot exams"}
 
 
 class EsslceSession:
     def __init__(self, api, user_id: int):
         self.api, self.user_id = api, user_id
-        self.mode = None  # "practice" | "exam"
+        self.kind = None  # the exam section: a key of EXAM_SECTIONS, chosen first
+        self.mode = None  # "practice" | "exam" | "diagnostic"
         self.subjects, self.papers = [], []
-        self.all_papers, self.papers_back = [], "em|exam"
         self.subject = None
         self.paper_id = None  # set only when scoped to one specific year (exam mode, or practice "pick a year")
         self.paper_title = None
@@ -45,27 +46,40 @@ class EsslceSession:
     # ---- entry -----------------------------------------------------------------------------------------------
     def start(self) -> Screen:
         return Screen(
-            "ESSLCE Grade 12 practice — how do you want to practice?",
+            "Grade 12 exams — which exams do you want to practice?",
+            [[(label, f"esk|{kind}")] for kind, label in EXAM_SECTIONS.items()],
+        )
+
+    def on_section(self, kind: str) -> Screen:
+        if kind not in EXAM_SECTIONS:
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
+        self.kind = kind
+        return Screen(
+            f"{EXAM_SECTIONS[kind]} — how do you want to practice?",
             [
                 [("One question at a time", "em|practice")],
                 [("Full exam — results at the end", "em|exam")],
                 [("📋 Take a Diagnostic Test", "em|diagnostic")],
+                [("‹ Back", "esk|back")],
             ],
         )
 
     def handle(self, data: str):
         """Dispatch one button press. Returns a Screen, or None to ignore (e.g. a double tap)."""
         kind, *rest = data.split("|")
+        if kind == "esk" and rest:
+            return self.start() if rest[0] == "back" else self.on_section(rest[0])
+        # Menu and question-loop buttons read the session's section; without one the session is stale. The
+        # explain, ask and why-wrong buttons work on one question id and need no section (exam_handler.py and
+        # mass_challenge.py open a fresh session just for them).
+        if kind in ("em", "es", "ep", "epc", "eu", "ek", "er", "en") and self.kind is None:
+            raise FlowError("This menu has expired. Tap 🎓 ESSLCE past papers to start again.")
         if kind == "em" and rest:
             return self.on_mode(rest[0])
         if kind == "es" and rest:
             return self.on_subject(int(rest[0]))
         if kind == "ep" and rest:
             return self.on_paper(int(rest[0]))
-        if kind == "ept" and rest:
-            if rest[0] == "back":
-                return self._papers_screen(self.papers_back)
-            return self.on_paper_kind(rest[0])
         if kind == "epc" and rest:
             return self.on_practice_choice(rest[0])
         if kind == "eu" and rest:
@@ -97,14 +111,18 @@ class EsslceSession:
         self.incorrect_only = False
         self.review_due = False
         self._recommendation = None
-        self.subjects = self.api.esslce_subjects(self.user_id)["subjects"]
+        self.subjects = self.api.esslce_subjects(self.user_id, self.kind)["subjects"]
         if not self.subjects:
-            return Screen("There are no ESSLCE questions ready for students yet.")
+            return Screen(
+                f"There are no {EXAM_SECTIONS[self.kind].lower()} ready for students yet.",
+                [[("‹ Back", f"esk|{self.kind}")]],
+            )
         rows = [
             [(f"{pretty_subject(s['subject'])} ({s['questions']})", f"es|{i}")]
             for i, s in enumerate(self.subjects)
         ]
-        return Screen("Choose a subject:", rows)
+        rows.append([("‹ Back", f"esk|{self.kind}")])
+        return Screen(f"{EXAM_SECTIONS[self.kind]}: choose a subject", rows)
 
     def on_subject(self, index: int) -> Screen:
         if not 0 <= index < len(self.subjects):
@@ -130,7 +148,7 @@ class EsslceSession:
         return self._papers_screen(back="em|exam")
 
     def _start_diagnostic(self) -> Screen:
-        res = self.api.esslce_diagnostic(self.user_id, self.subject)
+        res = self.api.esslce_diagnostic(self.user_id, self.kind, self.subject)
         self.queue = res["questions"]
         self.current = None
         self.exam_results = []
@@ -211,35 +229,19 @@ class EsslceSession:
         return self._question_screen()
 
     def _papers_screen(self, back: str) -> Screen:
-        """Past national, pilot and model exams are separate lists: with more than one kind ready, the kind is
-        chosen first (ept|<kind>), then a paper from that list (ep|<index into self.papers>)."""
-        self.all_papers = self.api.esslce_papers(self.user_id, self.subject)["papers"]
-        self.papers_back = back
-        if not self.all_papers:
+        """The papers of this subject in the session's section; ep|<index into self.papers> picks one."""
+        self.papers = self.api.esslce_papers(self.user_id, self.kind, self.subject)["papers"]
+        if not self.papers:
             return Screen(f"No {pretty_subject(self.subject)} papers are ready yet.", [[("‹ Back", back)]])
-        kinds = [k for k in PAPER_KINDS if any(p["exam_kind"] == k for p in self.all_papers)]
-        if len(kinds) == 1:
-            return self._paper_list(kinds[0], back)
-        rows = [[(f"{PAPER_KINDS[k]} ({sum(p['exam_kind'] == k for p in self.all_papers)})", f"ept|{k}")] for k in kinds]
-        rows.append([("‹ Back", back)])
-        return Screen(f"{pretty_subject(self.subject)}: which exams?", rows)
-
-    def on_paper_kind(self, kind: str) -> Screen:
-        if kind not in PAPER_KINDS or not getattr(self, "all_papers", None):
-            raise FlowError("This menu has expired. Send /esslce to start again.")
-        return self._paper_list(kind, "ept|back")
-
-    def _paper_list(self, kind: str, back: str) -> Screen:
-        self.papers = [p for p in self.all_papers if p["exam_kind"] == kind]
         rows = [
             [(f"{clip(p['title'], 52)} ({p['ready_for_students']})", f"ep|{i}")]
             for i, p in enumerate(self.papers)
         ]
         rows.append([("‹ Back", back)])
-        return Screen(f"{pretty_subject(self.subject)} {PAPER_KINDS[kind].lower()}: choose a paper", rows)
+        return Screen(f"{pretty_subject(self.subject)} {EXAM_SECTIONS[self.kind].lower()}: choose a paper", rows)
 
     def _units_screen(self) -> Screen:
-        self.units = self.api.esslce_units(self.user_id, self.subject)["units"]
+        self.units = self.api.esslce_units(self.user_id, self.kind, self.subject)["units"]
         if not self.units:
             return Screen(
                 f"No {pretty_subject(self.subject)} questions are tagged to a unit yet.",
@@ -271,7 +273,7 @@ class EsslceSession:
         return self._question_screen()
 
     def _skills_screen(self) -> Screen:
-        self.skills = self.api.esslce_skills(self.user_id, self.subject)["skills"]
+        self.skills = self.api.esslce_skills(self.user_id, self.kind, self.subject)["skills"]
         if not self.skills:
             return Screen(
                 f"{pretty_subject(self.subject)} doesn't have skill-based practice available.",
@@ -301,7 +303,7 @@ class EsslceSession:
         return self._question_screen()
 
     def _progress_screen(self) -> Screen:
-        data = self.api.esslce_progress(self.user_id, self.subject)
+        data = self.api.esslce_progress(self.user_id, self.kind, self.subject)
         self._recommendation = data.get("recommendation")
         lines = [f"📊 {pretty_subject(self.subject)} progress"]
         if not data["attempted"]:
@@ -372,7 +374,7 @@ class EsslceSession:
         self.queue, self.current = [], None
         self.exam_results = []
         self.answered = self.correct = 0
-        res = self.api.esslce_next(self.user_id, self.subject, paper_id=self.paper_id)
+        res = self.api.esslce_next(self.user_id, self.kind, self.subject, paper_id=self.paper_id)
         self.queue = res["questions"]
         if not self.queue:
             back = "em|exam" if self.mode == "exam" else "em|practice"
@@ -383,6 +385,7 @@ class EsslceSession:
     def _refill(self) -> None:
         res = self.api.esslce_next(
             self.user_id,
+            self.kind,
             self.subject,
             unit=self.unit,
             grade=self.unit_grade,

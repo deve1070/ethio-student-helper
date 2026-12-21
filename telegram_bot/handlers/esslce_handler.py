@@ -188,8 +188,9 @@ async def send_screen(bot, chat_id: int, screen) -> None:
 
 
 async def weekly_practice_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """wp|<subject>|<unit_index> - the weekly report's "Practise this unit" button. Opens ESSLCE
-    practice on that unit through the same EsslceSession steps the /esslce unit picker uses."""
+    """wp|<subject>|<unit_index> - the weekly report's "Practise this unit" button. Opens practice on that unit
+    in the ESSLCE (national) section, whose unit list the report's unit_index points into, through the same
+    EsslceSession steps the /esslce unit picker uses."""
     query = update.callback_query
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
@@ -197,10 +198,10 @@ async def weekly_practice_callback(update: Update, context: ContextTypes.DEFAULT
         return
     _, subject, index = query.data.split("|")
     session = EsslceSession(api_client, user_id)
-    session.mode, session.subject = "practice", subject
+    session.kind, session.mode, session.subject = "national", "practice", subject
     context.user_data[SESSION_KEY] = session
     try:
-        session.units = (await asyncio.to_thread(api_client.esslce_units, user_id, subject))["units"]
+        session.units = (await asyncio.to_thread(api_client.esslce_units, user_id, "national", subject))["units"]
         screen = await asyncio.to_thread(session.on_unit, int(index))
     except FlowError:
         await query.answer("That unit isn't available any more. Tap 🎓 ESSLCE past papers to pick another.", show_alert=True)
