@@ -11,9 +11,12 @@ Input: a JSON record like evaluation/reextracted_questions_2026-12-11.json with 
            official); a changed answer is stored as 'ai_derived' with reviewed_by='key_correction'; a question
            that had no answer gets it as 'ai_derived', cross_check_status='agreed', reviewed_by='double_solve'
            (only answers two independent solvers agreed on are put in a record). Flags about the old text are dropped (flags_after_reread). "section", when present,
-           replaces the stored heading (null or "" removes a wrongly attached heading). With "hold": "<reason>"
-           the text is repaired but the question is set to needs_review with the flag "hold: <reason>" instead of
-           being approved (a printed key that does not fit the printed question waits for a person's decision).
+           replaces the stored heading (null or "" removes a wrongly attached heading), and "diagram_note" and
+           "figure_page", when present, replace the stored description of the question's figure and the page photo
+           it is printed on. With "hold": "<reason>"
+           only the text is repaired: the stored answer, its source and its explanation stay as they are, and the
+           question is set to needs_review with the flag "hold: <reason>" (a printed key that differs from the
+           proposed "answer" waits for a person's decision).
   printed_issue - the printed question itself is faulty but still teaches something: no option is correct
            ({"kind": "no_correct_option", "correct_answer": ...}) or several are ({"kind":
            "multiple_correct", "accepted": [...]}). Replace stem/options with the text re-read from the photo,
@@ -74,9 +77,11 @@ def _already_applied(q: EsslceQuestion, e: dict) -> bool:
             e["stem"], e["options"], e["printed_issue"], "approved", e["explanation"].strip())
     same_explanation = "explanation" not in e or q.explanation == e["explanation"].strip()
     same_section = "section" not in e or q.section == (e["section"] or None)
-    status = "needs_review" if "hold" in e else "approved"
-    return same_explanation and same_section and (q.stem, q.options, q.answer_index, q.review_status) == (
-        e["stem"], e["options"], LETTERS.index(e["answer"]), status)
+    same_note = all(k not in e or getattr(q, k) == e[k] for k in ("diagram_note", "figure_page"))
+    same_text = same_section and same_note and (q.stem, q.options) == (e["stem"], e["options"])
+    if "hold" in e:
+        return same_text and q.review_status == "needs_review" and HOLD_PREFIX + e["hold"] in (q.flags or [])
+    return same_text and same_explanation and (q.answer_index, q.review_status) == (LETTERS.index(e["answer"]), "approved")
 
 
 def apply(db, record: dict) -> dict:
@@ -115,6 +120,14 @@ def apply(db, record: dict) -> dict:
         q.flags = flags_after_reread(q.flags)
         if "section" in e:
             q.section = e["section"] or None
+        for k in ("diagram_note", "figure_page"):
+            if k in e:
+                setattr(q, k, e[k])
+        if "hold" in e:
+            q.review_status, q.reviewed_at = "needs_review", datetime.utcnow()
+            q.flags = (q.flags or []) + [HOLD_PREFIX + e["hold"]]
+            updated += 1
+            continue
         new = LETTERS.index(e["answer"])
         if q.answer_index is None:
             q.answer_index, q.answer_source = new, "ai_derived"
@@ -129,11 +142,7 @@ def apply(db, record: dict) -> dict:
             q.explanation = e["explanation"].strip()
         q.reviewed_at = datetime.utcnow()
         q.reviewed_by = q.reviewed_by or "reextract"
-        if "hold" in e:
-            q.review_status = "needs_review"
-            q.flags = (q.flags or []) + [HOLD_PREFIX + e["hold"]]
-        else:
-            q.review_status = "approved"
+        q.review_status = "approved"
         updated += 1
     passages = 0
     for p in record.get("passages", []):

@@ -60,7 +60,8 @@ assert apply_keys(db, corr)["already_corrected"] == 1, "second run must be a no-
 record = {
     "questions": [
         {"id": garbled.id, "old_stem_md5": md5("Garbled stem"), "action": "update", "stem": "Clean stem",
-         "options": ["w", "x", "y", "z"], "answer": "A", "explanation": "Because w."},
+         "options": ["w", "x", "y", "z"], "answer": "A", "explanation": "Because w.",
+         "diagram_note": "Arrow M points from gas to liquid.", "figure_page": 10},
         {"id": faulty.id, "old_stem_md5": md5("Two options are identical"), "action": "hide"},
         {"id": stale.id, "old_stem_md5": md5("something else"), "action": "update", "stem": "S",
          "options": ["1", "2", "3", "4"], "answer": "B", "explanation": "e"},
@@ -76,6 +77,7 @@ db.expire_all()
 g = db.get(EsslceQuestion, garbled.id)
 assert (g.stem, g.options, g.answer_index, g.answer_source, g.explanation) == (
     "Clean stem", ["w", "x", "y", "z"], 0, "official_key", "Because w."), "unchanged key must stay official"
+assert (g.diagram_note, g.figure_page) == ("Arrow M points from gas to liquid.", 10)
 assert g.passage_id is not None
 f = db.get(EsslceQuestion, faulty.id)
 assert f.review_status == "needs_review" and HIDE_FLAG in f.flags and f.answer_index == 1
@@ -107,7 +109,8 @@ checks = {"questions": [
     {"id": printed_dup.id, "old_stem_md5": md5("Printed with two equal options"), "action": "photo_checked",
      "codes": ["identical_options"]},
     {"id": key_misfit.id, "old_stem_md5": md5("Sign lost ? here"), "action": "update", "stem": "Sign lost - here",
-     "options": ["a", "b", "c", "d"], "answer": "B", "hold": "official key does not fit the printed numbers"},
+     "options": ["a", "b", "c", "d"], "answer": "C", "explanation": "Proposed C.",
+     "hold": "official key does not fit the printed numbers"},
 ]}
 r = apply_text(db, checks)
 db.commit()
@@ -117,8 +120,9 @@ d = db.get(EsslceQuestion, printed_dup.id)
 assert (d.flags, d.review_status, d.stem) == (["photo_checked: identical_options"], "approved",
                                               "Printed with two equal options"), d.__dict__
 k = db.get(EsslceQuestion, key_misfit.id)
-assert (k.stem, k.answer_index, k.answer_source, k.review_status, k.flags) == (
-    "Sign lost - here", 1, "official_key", "needs_review",
+# the proposed C is not stored: the official key B and its explanation wait for a person's decision
+assert (k.stem, k.answer_index, k.answer_source, k.explanation, k.review_status, k.flags) == (
+    "Sign lost - here", 1, "official_key", None, "needs_review",
     ["needs_figure", "hold: official key does not fit the printed numbers"]), k.__dict__
 assert apply_text(db, checks)["already_applied"] == 2, "second run must be a no-op"
 # the held question is then served as printed with no correct option: the hold flag goes, the old key is dropped
