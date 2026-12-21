@@ -21,10 +21,14 @@ _CONTROL_FIXES = [(re.compile(re.escape(ch) + rf"(?=(?:{rest})(?![a-zA-Z]))"), "
                   for ch, (letter, rest) in _CONTROL.items()]
 _NEWLINE_COMMAND = re.compile(r"\n(?=(?:eq|abla|otin)(?![a-zA-Z]))")  # inside a formula only: \neq, \nabla, \notin
 _DOUBLE_ESCAPED_NEWLINE = re.compile(r"\\n(?![a-zA-Z])")  # the two characters \ n, meant as a line break
+# outside a formula "\n" is never a LaTeX command, except the few that the formula wrapping below still recognizes
+_PLAIN_ESCAPED_NEWLINE = re.compile(r"\\n(?!(?:eq|e|abla|u|otin|ot|i|exists)(?![a-zA-Z]))")
 _LINE_END_BACKSLASH = re.compile(r"(?<!\\)\\+[ \t]*(?=\n|$)")
 
 _MATH = re.compile(
     r"\\begin\{(aligned|align)\}[\s\S]*?\\end\{\1\}|\\\[[\s\S]*?\\\]|\\\([\s\S]*?\\\)|\$\$[\s\S]*?\$\$|\$[^$\n]*?\$")
+# a formula opened with one form and closed with the other: "\( ... \]" or "\[ ... \)"
+_MISMATCHED = re.compile(r"\\\(((?:(?!\\[()\[\]]).)*?)\\\]|\\\[((?:(?!\\[()\[\]])[\s\S])*?)\\\)")
 _UNCLOSED_INLINE = re.compile(r"\\\(((?:(?!\\\(|\\\)|\n).)*?)([.,;:]?[ \t]*)(?=\n|\\\(|$)")
 
 _BRACES = r"\{(?:[^{}\n]|\{(?:[^{}\n]|\{[^{}\n]*\})*\})*\}"
@@ -69,9 +73,11 @@ def clean_latex_text(text: str) -> str:
     out, last = [], 0
 
     def plain(part: str) -> str:
+        part = _PLAIN_ESCAPED_NEWLINE.sub("\n", part)
         part = _LINE_END_BACKSLASH.sub("", part)
         return _wrap_bare(part)
 
+    text = _MISMATCHED.sub(lambda m: f"\\({m.group(1)}\\)" if m.group(1) is not None else f"\\[{m.group(2)}\\]", text)
     # a formula that was opened and never closed is closed at the end of its line
     text = _UNCLOSED_INLINE.sub(lambda m: f"\\({m.group(1)}\\){m.group(2)}", text)
     for m in _MATH.finditer(text):

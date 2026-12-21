@@ -19,6 +19,9 @@ CASES = [
     ("involved?\\\nSolution: x", "involved?\nSolution: x"),
     (r"\[\text{Zn | Zn^{2+}}\]", r"\[\mathrm{Zn\ |\ Zn^{2+}}\]"),
     ("(so v_0 = 5)", r"(so \(v_0\) = 5)"),
+    (r"Max \(E = 1.18\,\text{V}. \] The end.", r"Max \(E = 1.18\,\text{V}. \) The end."),
+    (r"Max \[E = 2 \) end", r"Max \[E = 2 \] end"),
+    (r"bonds?\nSolution: \(a \ne b\) and \neq here", "bonds?\nSolution: \\(a \\ne b\\) and \\(\\neq\\) here"),
     # left alone
     (r"\(a_n = a_1 + (n-1)d\) and $x^2$ and \[\frac{1}{2}\]", None),
     (r"\begin{aligned}a &= b \\ c &= d\end{aligned}", None),
