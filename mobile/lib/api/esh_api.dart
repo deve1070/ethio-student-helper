@@ -53,23 +53,26 @@ class AuthApi {
 class EsslceApi {
   EsslceApi(this.h);
   final ApiClient h;
-  Future<List<SubjectCount>> subjects() async => listOf((await h.get('/v1/esslce/subjects') as Json)['subjects'], SubjectCount.fromJson);
-  Future<List<EsslcePaper>> papers(String subject) async =>
-      listOf((await h.get('/v1/esslce/papers', {'subject': subject}) as Json)['papers'], EsslcePaper.new);
+  // Every exam-bank read names its section (kind: national, model or pilot), so the three are never mixed.
+  Future<List<SubjectCount>> subjects(String kind) async =>
+      listOf((await h.get('/v1/esslce/subjects', {'kind': kind}) as Json)['subjects'], SubjectCount.fromJson);
+  Future<List<EsslcePaper>> papers(String kind, String subject) async =>
+      listOf((await h.get('/v1/esslce/papers', {'kind': kind, 'subject': subject}) as Json)['papers'], EsslcePaper.new);
   Future<EsslceCover> cover(int paperId) async => EsslceCover(await h.get('/v1/esslce/papers/$paperId/cover') as Json);
-  Future<List<EsslceUnit>> units(String subject) async =>
-      listOf((await h.get('/v1/esslce/units', {'subject': subject}) as Json)['units'], EsslceUnit.fromJson);
-  Future<List<SubjectCount>> skills(String subject) async => listOf(
-      (await h.get('/v1/esslce/skills', {'subject': subject}) as Json)['skills'],
+  Future<List<EsslceUnit>> units(String kind, String subject) async =>
+      listOf((await h.get('/v1/esslce/units', {'kind': kind, 'subject': subject}) as Json)['units'], EsslceUnit.fromJson);
+  Future<List<SubjectCount>> skills(String kind, String subject) async => listOf(
+      (await h.get('/v1/esslce/skills', {'kind': kind, 'subject': subject}) as Json)['skills'],
       (j) => SubjectCount(j['skill'] as String, (j['questions'] as num).toInt()));
-  Future<EsslceProgress> progress(String subject) async => EsslceProgress(await h.get('/v1/esslce/progress', {'subject': subject}) as Json);
-  Future<List<EsslceMistake>> mistakes(String subject, {int count = 20}) async =>
-      listOf(await h.get('/v1/esslce/mistakes', {'subject': subject, 'count': count}), EsslceMistake.new);
-  Future<List<EsslceQuestion>> diagnostic(String subject, {int count = 15, String? stream}) async => listOf(
-      (await h.post('/v1/esslce/diagnostic', {'subject': subject, 'count': count, 'stream': ?stream}) as Json)['questions'],
+  Future<EsslceProgress> progress(String kind, String subject) async =>
+      EsslceProgress(await h.get('/v1/esslce/progress', {'kind': kind, 'subject': subject}) as Json);
+  Future<List<EsslceMistake>> mistakes(String kind, String subject, {int count = 20}) async =>
+      listOf(await h.get('/v1/esslce/mistakes', {'kind': kind, 'subject': subject, 'count': count}), EsslceMistake.new);
+  Future<List<EsslceQuestion>> diagnostic(String kind, String subject, {int count = 15, String? stream}) async => listOf(
+      (await h.post('/v1/esslce/diagnostic', {'kind': kind, 'subject': subject, 'count': count, 'stream': ?stream}) as Json)['questions'],
       EsslceQuestion.new);
-  Future<List<EsslceQuestion>> next(Json args) async =>
-      listOf((await h.post('/v1/esslce/next', args) as Json)['questions'], EsslceQuestion.new);
+  Future<List<EsslceQuestion>> next(String kind, Json args) async =>
+      listOf((await h.post('/v1/esslce/next', {'kind': kind, ...args}) as Json)['questions'], EsslceQuestion.new);
   Future<EsslceAnswer> answer(int questionId, int chosen, String mode) async =>
       EsslceAnswer(await h.post('/v1/esslce/answer', {'question_id': questionId, 'chosen_index': chosen, 'mode': mode}) as Json);
   Future<WrongChoiceNote?> whyWrong(int questionId, int chosen) async =>

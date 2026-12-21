@@ -3,6 +3,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import 'api/models.dart' show examSectionLabels;
 import 'screens/account/account_screens.dart';
 import 'screens/auth/auth_screens.dart';
 import 'screens/esslce/esslce_screens.dart';
@@ -35,7 +36,7 @@ GoRouter buildRouter(Session session) => GoRouter(
           branches: [
             StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/practice', builder: (_, _) => const PracticeSubjectsScreen())]),
-            StatefulShellBranch(routes: [GoRoute(path: '/esslce', builder: (_, _) => const EsslceSubjectsScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/exams', builder: (_, _) => const ExamSectionsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/leaderboard', builder: (_, _) => const LeaderboardScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
           ],
@@ -57,19 +58,39 @@ GoRouter buildRouter(Session session) => GoRouter(
             path: '/practice/:subject/session',
             builder: (_, s) => PracticeSessionScreen(
                 subject: s.pathParameters['subject']!, units: s.uri.queryParameters['units']?.split('|'))),
-        GoRoute(path: '/esslce/:subject', builder: (_, s) => EsslceModeScreen(subject: s.pathParameters['subject']!)),
-        GoRoute(path: '/esslce/:subject/papers', builder: (_, s) => EsslcePapersScreen(subject: s.pathParameters['subject']!)),
-        GoRoute(path: '/esslce/:subject/units', builder: (_, s) => EsslceUnitsScreen(subject: s.pathParameters['subject']!)),
+        // ESSLCE, model and pilot exams: one section each, never mixed. An unknown kind goes back to the section list.
         GoRoute(
-            path: '/esslce/:subject/start',
-            builder: (_, s) => EsslceCoverScreen(
-                subject: s.pathParameters['subject']!, paperId: int.parse(s.uri.queryParameters['paperId'] ?? '0'))),
-        GoRoute(
-            path: '/esslce/:subject/session',
-            builder: (_, s) => EsslceSessionScreen(subject: s.pathParameters['subject']!, params: s.uri.queryParameters)),
-        GoRoute(
-            path: '/esslce/:subject/summary',
-            builder: (_, s) => EsslceSummaryScreen(subject: s.pathParameters['subject']!, data: s.extra as Map<String, dynamic>?)),
+          path: '/exams/:kind',
+          redirect: (_, s) => examSectionLabels.containsKey(s.pathParameters['kind']) ? null : '/exams',
+          builder: (_, s) => EsslceSubjectsScreen(kind: s.pathParameters['kind']!),
+          routes: [
+            GoRoute(
+                path: ':subject',
+                builder: (_, s) => EsslceModeScreen(kind: s.pathParameters['kind']!, subject: s.pathParameters['subject']!)),
+            GoRoute(
+                path: ':subject/papers',
+                builder: (_, s) => EsslcePapersScreen(kind: s.pathParameters['kind']!, subject: s.pathParameters['subject']!)),
+            GoRoute(
+                path: ':subject/units',
+                builder: (_, s) => EsslceUnitsScreen(kind: s.pathParameters['kind']!, subject: s.pathParameters['subject']!)),
+            GoRoute(
+                path: ':subject/start',
+                builder: (_, s) => EsslceCoverScreen(
+                    kind: s.pathParameters['kind']!,
+                    subject: s.pathParameters['subject']!,
+                    paperId: int.parse(s.uri.queryParameters['paperId'] ?? '0'))),
+            GoRoute(
+                path: ':subject/session',
+                builder: (_, s) => EsslceSessionScreen(
+                    kind: s.pathParameters['kind']!, subject: s.pathParameters['subject']!, params: s.uri.queryParameters)),
+            GoRoute(
+                path: ':subject/summary',
+                builder: (_, s) => EsslceSummaryScreen(
+                    kind: s.pathParameters['kind']!,
+                    subject: s.pathParameters['subject']!,
+                    data: s.extra as Map<String, dynamic>?)),
+          ],
+        ),
       ],
     );
 

@@ -25,10 +25,11 @@ String taskRoute(StudyPlanTask t) {
   if (t.kind == 'notes' && s != null) return t.unit != null ? '/notes/${_enc(s)}/${_enc(t.unit!)}' : '/notes/${_enc(s)}';
   if (t.kind == 'practice' && s != null) return t.unit != null ? '/practice/${_enc(s)}/session?units=${_enc(t.unit!)}' : '/practice/${_enc(s)}';
   if (t.kind == 'esslce' && s != null) {
+    // the plan prepares for the national exam, so it opens the ESSLCE section
     final skill = t.j['skill'] as String?;
-    if (t.unit != null) return '/esslce/${_enc(s)}/session?mode=practice&unit=${_enc(t.unit!)}';
-    if (skill != null) return '/esslce/${_enc(s)}/session?mode=practice&skill=${_enc(skill)}';
-    return '/esslce/${_enc(s)}';
+    if (t.unit != null) return examPath('national', s, '/session?mode=practice&unit=${_enc(t.unit!)}');
+    if (skill != null) return examPath('national', s, '/session?mode=practice&skill=${_enc(skill)}');
+    return examPath('national', s);
   }
   return '/';
 }
@@ -103,8 +104,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ListTileCard(
                 leading: const Icon(Icons.event_repeat, color: accent),
                 title: 'Review due: ${prettySubject(r['subject'] as String)}',
-                subtitle: '${r['due']} questions to review today',
-                onTap: () => context.push('/esslce/${_enc(r['subject'] as String)}/session?mode=practice&review=1'),
+                subtitle: '${examSectionLabels[r['kind']] ?? ''} · ${r['due']} questions to review today',
+                onTap: () => context.push(examPath(r['kind'] as String, r['subject'] as String, '/session?mode=practice&review=1')),
               ),
             Card(
               child: Padding(

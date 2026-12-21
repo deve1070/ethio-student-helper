@@ -216,7 +216,14 @@ class _SourcePicker extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SegmentedButton<String>(
-          segments: const [ButtonSegment(value: 'esslce', label: Text('Grade 12 exams')), ButtonSegment(value: 'practice', label: Text('Textbook'))],
+          // One segment per exam section (exam kinds are never mixed), then textbook practice.
+          segments: const [
+            ButtonSegment(value: 'national', label: Text('ESSLCE')),
+            ButtonSegment(value: 'model', label: Text('Model')),
+            ButtonSegment(value: 'pilot', label: Text('Pilot')),
+            ButtonSegment(value: 'practice', label: Text('Textbook')),
+          ],
+          showSelectedIcon: false,
           selected: {source},
           onSelectionChanged: (s) => onSource(s.first),
         ),
@@ -242,7 +249,7 @@ class MistakesScreen extends StatefulWidget {
 
 class _MistakesScreenState extends State<MistakesScreen> {
   late final EshApi api = _api(context);
-  String source = 'esslce';
+  String source = 'national';  // 'practice', or an exam section's kind
   List<String> subjects = [];
   String? subject;
   Future<List<Object>>? items;
@@ -255,7 +262,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
 
   Future<void> _subjects() async {
     final grade = _grade(context);
-    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects();
+    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
     setState(() {
       subjects = list.map((s) => s.subject).toList();
       subject = subjects.isEmpty ? null : subjects.first;
@@ -269,7 +276,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
         ? Future.value(const [])
         : source == 'practice'
             ? api.practice.mistakes(_grade(context), s)
-            : api.esslce.mistakes(s);
+            : api.esslce.mistakes(source, s);
   }
 
   @override
@@ -309,7 +316,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
                   label: const Text('Practice these again'),
                   onPressed: () => context.push(source == 'practice'
                       ? '/practice/${_enc(subject!)}/session'
-                      : '/esslce/${_enc(subject!)}/session?mode=practice&incorrectOnly=1'),
+                      : examPath(source, subject, '/session?mode=practice&incorrectOnly=1')),
                 ),
                 const SizedBox(height: 12),
                 for (final m in list) m is EsslceMistake ? _esslce(m) : _practice(m as PracticeMistake),
@@ -359,7 +366,7 @@ class ProgressScreen extends StatefulWidget {
 
 class _ProgressScreenState extends State<ProgressScreen> {
   late final EshApi api = _api(context);
-  String source = 'esslce';
+  String source = 'national';  // 'practice', or an exam section's kind
   List<String> subjects = [];
   String? subject;
   Future<Object?>? data;
@@ -372,7 +379,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   Future<void> _subjects() async {
     final grade = _grade(context);
-    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects();
+    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
     setState(() {
       subjects = list.map((s) => s.subject).toList();
       subject = subjects.isEmpty ? null : subjects.first;
@@ -382,7 +389,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   void _load() {
     final s = subject;
-    data = s == null ? Future.value(null) : source == 'practice' ? api.practice.progress(_grade(context), s) : api.esslce.progress(s);
+    data = s == null ? Future.value(null) : source == 'practice' ? api.practice.progress(_grade(context), s) : api.esslce.progress(source, s);
   }
 
   @override

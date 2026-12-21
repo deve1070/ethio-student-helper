@@ -85,8 +85,10 @@ MockClient fakeBackend() => MockClient((req) async {
         case '/v1/progress/readiness':
           return json({'exam_date': null, 'days_left': null, 'subjects': []});
         case '/v1/esslce/papers':
-          return json({'subject': 'chemistry', 'papers': papers});
+          final kind = req.url.queryParameters['kind'];
+          return json({'subject': 'chemistry', 'papers': [for (final p in papers) if (p['exam_kind'] == kind) p]});
         case '/v1/esslce/next':
+          calls.add('next kind=${(jsonDecode(req.body) as Map)['kind']}');
           return json({'paper_id': null, 'questions': [question]});
         case '/v1/esslce/answer':
           return json({
@@ -131,26 +133,29 @@ void main() {
     expect((session.store as MemoryTokenStore).token, 't0k');
   });
 
-  testWidgets('past national, pilot and model papers are separate tabs', (tester) async {
+  testWidgets('the Exams tab lists the ESSLCE, model and pilot sections, and each lists only its own papers', (tester) async {
     final session = await startApp(tester, token: 't0k');
     expect(session.signedIn, isTrue);
-    final router = (tester.widget(find.byType(MaterialApp)) as MaterialApp).routerConfig!;
-    (router as dynamic).push('/esslce/chemistry/papers');
+    await tester.tap(find.text('Exams'));
     await tester.pumpAndSettle();
-    expect(find.text('Past national exams'), findsOneWidget);
-    expect(find.text('Pilot exams'), findsOneWidget);
+    expect(find.text('ESSLCE exams'), findsOneWidget);
     expect(find.text('Model exams'), findsOneWidget);
+    expect(find.text('Pilot exams'), findsOneWidget);
+    final router = (tester.widget(find.byType(MaterialApp)) as MaterialApp).routerConfig!;
+    (router as dynamic).push('/exams/national/chemistry/papers');
+    await tester.pumpAndSettle();
     expect(find.text('Chemistry National Exam 2015 E.C.'), findsOneWidget);
     expect(find.textContaining('Model Exam 2015'), findsNothing);
-    await tester.tap(find.text('Model exams'));
+    (router as dynamic).push('/exams/model/chemistry/papers');
     await tester.pumpAndSettle();
     expect(find.text('Chemistry Model Exam 2015 E.C. (Addis Ababa Education Bureau)'), findsOneWidget);
+    expect(find.text('Chemistry National Exam 2015 E.C.'), findsNothing);
   });
 
   testWidgets('practice: a wrong answer marks both options, says why the pick looked right, and explains', (tester) async {
     await startApp(tester, token: 't0k');
     final router = (tester.widget(find.byType(MaterialApp)) as MaterialApp).routerConfig!;
-    (router as dynamic).push('/esslce/chemistry/session?mode=practice');
+    (router as dynamic).push('/exams/national/chemistry/session?mode=practice');
     await tester.pumpAndSettle();
     expect(find.text('Chemistry National Exam 2015 E.C. · Question 7'), findsOneWidget);
     await tester.tap(find.text('Argon'));
@@ -161,6 +166,7 @@ void main() {
     expect(find.text('Why A looked right'), findsOneWidget);
     expect(find.textContaining('Neon has two electron shells.'), findsOneWidget);
     expect(calls, contains('POST /v1/esslce/answer'));
+    expect(calls, contains('next kind=national'));
     expect(find.text('Finish'), findsOneWidget);
   });
 

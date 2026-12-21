@@ -1,6 +1,7 @@
-// Grade 12 exam practice (frontend/src/pages/esslce/*): subjects -> how to practice -> past national, pilot and model
-// papers in separate lists -> cover -> session (practice with instant feedback, a full mock exam graded at the end,
-// or a diagnostic) -> summary. Topic practice pools questions from every paper.
+// Grade 12 exam practice (frontend/src/pages/esslce/*): section (ESSLCE, model or pilot exams) -> subjects -> how to
+// practice -> papers -> cover -> session (practice with instant feedback, a full mock exam graded at the end, or a
+// diagnostic) -> summary. Every screen below the section list carries its kind, so the sections are never mixed.
+// Topic practice pools questions from every paper of the section.
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -19,26 +20,46 @@ import '../../ui/widgets.dart';
 EshApi _api(BuildContext c) => c.read<Session>().api;
 String _enc(String s) => Uri.encodeComponent(s);
 
-class EsslceSubjectsScreen extends StatelessWidget {
-  const EsslceSubjectsScreen({super.key});
+/// The Exams tab: one card per section.
+class ExamSectionsScreen extends StatelessWidget {
+  const ExamSectionsScreen({super.key});
+  static const icons = {'national': Icons.school, 'model': Icons.assignment_outlined, 'pilot': Icons.science_outlined};
 
   @override
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Grade 12 exams')),
+        body: ListView(padding: const EdgeInsets.all(16), children: [
+          for (final kind in examSectionLabels.keys)
+            ListTileCard(
+              leading: CircleAvatar(backgroundColor: brandSoft, child: Icon(icons[kind], color: brandDark, size: 22)),
+              title: examSectionLabels[kind]!,
+              subtitle: examSectionDescriptions[kind],
+              onTap: () => context.push(examPath(kind)),
+            ),
+        ]),
+      );
+}
+
+class EsslceSubjectsScreen extends StatelessWidget {
+  const EsslceSubjectsScreen({super.key, required this.kind});
+  final String kind;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text(examSectionLabels[kind]!)),
         body: Loader<List<SubjectCount>>(
-          load: () => _api(context).esslce.subjects(),
+          load: () => _api(context).esslce.subjects(kind),
           builder: (context, subjects, _) => subjects.isEmpty
-              ? const EmptyState('No exam papers ready yet', icon: Icons.school_outlined)
+              ? EmptyState('No ${examSectionLabels[kind]!.toLowerCase()} ready yet', icon: Icons.school_outlined)
               : ListView(padding: const EdgeInsets.all(16), children: [
-                  const Text('Past national exams, pilot exams and model exams, with explanations.',
-                      style: TextStyle(color: muted)),
+                  Text(examSectionDescriptions[kind]!, style: const TextStyle(color: muted)),
                   const SizedBox(height: 14),
                   for (final s in subjects)
                     ListTileCard(
                       leading: _SubjectIcon(s.subject),
                       title: prettySubject(s.subject),
                       subtitle: '${s.questions} questions',
-                      onTap: () => context.push('/esslce/${_enc(s.subject)}'),
+                      onTap: () => context.push(examPath(kind, s.subject)),
                     ),
                 ]),
         ),
@@ -66,16 +87,17 @@ class _SubjectIcon extends StatelessWidget {
 }
 
 class EsslceModeScreen extends StatelessWidget {
-  const EsslceModeScreen({super.key, required this.subject});
+  const EsslceModeScreen({super.key, required this.kind, required this.subject});
+  final String kind;
   final String subject;
 
   @override
   Widget build(BuildContext context) {
-    final base = '/esslce/${_enc(subject)}';
+    final base = examPath(kind, subject);
     return Scaffold(
       appBar: AppBar(title: Text(prettySubject(subject))),
       body: Loader<EsslceProgress>(
-        load: () => _api(context).esslce.progress(subject),
+        load: () => _api(context).esslce.progress(kind, subject),
         builder: (context, p, _) => ListView(padding: const EdgeInsets.all(16), children: [
           if (p.attempted > 0)
             Padding(
@@ -98,13 +120,13 @@ class EsslceModeScreen extends StatelessWidget {
           ListTileCard(
             leading: const Icon(Icons.layers_outlined, color: brand),
             title: 'Practice by topic',
-            subtitle: 'Pick a unit, then practice its questions from every paper.',
+            subtitle: 'Pick a unit, then practice its questions from every paper in this section.',
             onTap: () => context.push('$base/units'),
           ),
           ListTileCard(
             leading: const Icon(Icons.assignment_outlined, color: brand),
             title: 'Mock exam',
-            subtitle: 'A full paper: past national, pilot or model exam. Results at the end.',
+            subtitle: 'A full paper, timed, with results at the end.',
             onTap: () => context.push('$base/papers'),
           ),
           ListTileCard(
@@ -157,51 +179,37 @@ class _AccuracyRow extends StatelessWidget {
   }
 }
 
-/// Past national, pilot and model exams are separate lists (a tab bar when more than one kind has papers).
+/// The full papers of one subject in one section, for a timed mock exam.
 class EsslcePapersScreen extends StatelessWidget {
-  const EsslcePapersScreen({super.key, required this.subject});
+  const EsslcePapersScreen({super.key, required this.kind, required this.subject});
+  final String kind;
   final String subject;
 
   @override
-  Widget build(BuildContext context) => Loader<List<EsslcePaper>>(
-        load: () => _api(context).esslce.papers(subject),
-        builder: (context, papers, _) {
-          final kinds = examKindLabels.keys.where((k) => papers.any((p) => p.examKind == k)).toList();
-          Widget list(String kind) => ListView(padding: const EdgeInsets.all(16), children: [
-                for (final p in papers.where((p) => p.examKind == kind))
-                  ListTileCard(
-                    title: p.title,
-                    subtitle: [
-                      '${p.readyForStudents} questions',
-                      if (p.durationMinutes != null) '${p.durationMinutes} min',
-                    ].join(' · '),
-                    onTap: () => context.push('/esslce/${_enc(subject)}/start?paperId=${p.id}'),
-                  ),
-              ]);
-          if (kinds.length <= 1) {
-            return Scaffold(
-              appBar: AppBar(title: Text('${prettySubject(subject)} papers')),
-              body: papers.isEmpty
-                  ? const EmptyState('No papers ready for a mock exam yet', icon: Icons.description_outlined)
-                  : list(kinds.first),
-            );
-          }
-          return DefaultTabController(
-            length: kinds.length,
-            child: Scaffold(
-              appBar: AppBar(
-                title: Text('${prettySubject(subject)} papers'),
-                bottom: TabBar(tabs: [for (final k in kinds) Tab(text: examKindLabels[k])]),
-              ),
-              body: TabBarView(children: [for (final k in kinds) list(k)]),
-            ),
-          );
-        },
+  Widget build(BuildContext context) => Scaffold(
+        appBar: AppBar(title: Text('${prettySubject(subject)} papers')),
+        body: Loader<List<EsslcePaper>>(
+          load: () => _api(context).esslce.papers(kind, subject),
+          builder: (context, papers, _) => papers.isEmpty
+              ? const EmptyState('No papers ready for a mock exam yet', icon: Icons.description_outlined)
+              : ListView(padding: const EdgeInsets.all(16), children: [
+                  for (final p in papers)
+                    ListTileCard(
+                      title: p.title,
+                      subtitle: [
+                        '${p.readyForStudents} questions',
+                        if (p.durationMinutes != null) '${p.durationMinutes} min',
+                      ].join(' · '),
+                      onTap: () => context.push(examPath(kind, subject, '/start?paperId=${p.id}')),
+                    ),
+                ]),
+        ),
       );
 }
 
 class EsslceCoverScreen extends StatelessWidget {
-  const EsslceCoverScreen({super.key, required this.subject, required this.paperId});
+  const EsslceCoverScreen({super.key, required this.kind, required this.subject, required this.paperId});
+  final String kind;
   final String subject;
   final int paperId;
 
@@ -212,7 +220,7 @@ class EsslceCoverScreen extends StatelessWidget {
           load: () async {
             final api = _api(context);
             final cover = await api.esslce.cover(paperId);
-            final papers = await api.esslce.papers(subject);
+            final papers = await api.esslce.papers(kind, subject);
             return (cover, papers.where((p) => p.id == paperId).firstOrNull?.durationMinutes);
           },
           builder: (context, data, _) {
@@ -235,7 +243,7 @@ class EsslceCoverScreen extends StatelessWidget {
               const SizedBox(height: 20),
               FilledButton(
                 onPressed: () => context.pushReplacement(
-                    '/esslce/${_enc(subject)}/session?mode=exam&paperId=$paperId${minutes != null ? '&minutes=$minutes' : ''}'),
+                    examPath(kind, subject, '/session?mode=exam&paperId=$paperId${minutes != null ? '&minutes=$minutes' : ''}')),
                 child: const Text('Start exam'),
               ),
             ]);
@@ -245,7 +253,8 @@ class EsslceCoverScreen extends StatelessWidget {
 }
 
 class EsslceUnitsScreen extends StatelessWidget {
-  const EsslceUnitsScreen({super.key, required this.subject});
+  const EsslceUnitsScreen({super.key, required this.kind, required this.subject});
+  final String kind;
   final String subject;
 
   @override
@@ -254,12 +263,12 @@ class EsslceUnitsScreen extends StatelessWidget {
         body: Loader<(List<EsslceUnit>, List<SubjectCount>)>(
           load: () async {
             final api = _api(context);
-            return (await api.esslce.units(subject), await api.esslce.skills(subject));
+            return (await api.esslce.units(kind, subject), await api.esslce.skills(kind, subject));
           },
           builder: (context, data, _) {
             final (units, skills) = data;
             if (units.isEmpty && skills.isEmpty) return const EmptyState('No topics ready for practice yet', icon: Icons.layers_outlined);
-            final base = '/esslce/${_enc(subject)}/session?mode=practice';
+            final base = examPath(kind, subject, '/session?mode=practice');
             final byGrade = <int, List<EsslceUnit>>{};
             for (final u in units) {
               byGrade.putIfAbsent(u.grade, () => []).add(u);
@@ -298,7 +307,8 @@ class SessionResult {
 }
 
 class EsslceSessionScreen extends StatefulWidget {
-  const EsslceSessionScreen({super.key, required this.subject, required this.params});
+  const EsslceSessionScreen({super.key, required this.kind, required this.subject, required this.params});
+  final String kind;
   final String subject;
   final Map<String, String> params;
 
@@ -351,8 +361,8 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
     final p = widget.params;
     try {
       final qs = mode == 'diagnostic'
-          ? await api.esslce.diagnostic(widget.subject)
-          : await api.esslce.next({
+          ? await api.esslce.diagnostic(widget.kind, widget.subject)
+          : await api.esslce.next(widget.kind, {
               'subject': widget.subject,
               if (paperId != null) 'paper_id': paperId,
               if (paperId == null) ...{
@@ -430,7 +440,7 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
   void _finish({bool timeUp = false}) {
     timer?.cancel();
     final ordered = [for (final q in questions!) if (results[q.id] != null) results[q.id]!];
-    context.pushReplacement('/esslce/${_enc(widget.subject)}/summary',
+    context.pushReplacement(examPath(widget.kind, widget.subject, '/summary'),
         extra: {'mode': mode, 'results': ordered, 'timeUp': timeUp});
   }
 
@@ -572,7 +582,8 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
 }
 
 class EsslceSummaryScreen extends StatelessWidget {
-  const EsslceSummaryScreen({super.key, required this.subject, required this.data});
+  const EsslceSummaryScreen({super.key, required this.kind, required this.subject, required this.data});
+  final String kind;
   final String subject;
   final Map<String, dynamic>? data;
 
@@ -634,7 +645,7 @@ class EsslceSummaryScreen extends StatelessWidget {
             ),
         ],
         const SizedBox(height: 12),
-        FilledButton(onPressed: () => context.go('/esslce/${_enc(subject)}'), child: const Text('Done')),
+        FilledButton(onPressed: () => context.go(examPath(kind, subject)), child: const Text('Done')),
       ]),
     );
   }

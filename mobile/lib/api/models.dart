@@ -178,7 +178,18 @@ class PracticeProgress {
 }
 
 // ---------------------------------------------------------------- ESSLCE (national, pilot and model exams)
-const examKindLabels = {'national': 'Past national exams', 'pilot': 'Pilot exams', 'model': 'Model exams'};
+// National ESSLCE exams, model exams and pilot exams are separate sections of the app, never mixed
+// (docs/dev_plans/exam_kind_sections.md). Map order is the order the sections are listed in.
+const examSectionLabels = {'national': 'ESSLCE exams', 'model': 'Model exams', 'pilot': 'Pilot exams'};
+const examSectionDescriptions = {
+  'national': 'Past Grade 12 national exams (ESSLCE) set by EAES.',
+  'model': 'Mock exams prepared by education bureaus and schools in the national exam format.',
+  'pilot': 'EAES trial exams given before the national exam.',
+};
+
+/// The route of a section page: the section's subject list, or a page of one subject in it.
+String examPath(String kind, [String? subject, String rest = '']) =>
+    '/exams/$kind${subject != null ? '/${Uri.encodeComponent(subject)}' : ''}$rest';
 
 class EsslceQuestion {
   EsslceQuestion(this.j);
