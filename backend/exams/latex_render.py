@@ -39,6 +39,7 @@ _MATRIX_BRACKETS = {
 # write (JSON text "\\n" decodes to the two characters backslash+n, not an actual newline) - but a REAL
 # LaTeX command starting "\n" (\neq, \nabla, \notin, ...) is always followed by more letters. Only
 # collapse the former: a bare "\n" not followed by another letter.
+_ESCAPED_CHAR = re.compile(r"\\([_%&#])")
 _DOUBLE_ESCAPED_NEWLINE = re.compile(r"\\n(?![a-zA-Z])")
 # Common commands mathtext genuinely doesn't support, each with a safe substitution that preserves the
 # math (not a guess - \Leftrightarrow and plain parens are confirmed mathtext-renderable): dropping
@@ -151,7 +152,13 @@ def _to_mathtext(text: str) -> str:
             for ln in inner.split("\n")
         )
 
-    return _BLOCK.sub(repl, text)
+    # outside a formula an escaped character ("\\_\\_\\_" for a printed blank) is shown without its backslash
+    out, last = [], 0
+    for m in _BLOCK.finditer(text):
+        out += [_ESCAPED_CHAR.sub(r"\1", text[last:m.start()]), repl(m)]
+        last = m.end()
+    out.append(_ESCAPED_CHAR.sub(r"\1", text[last:]))
+    return "".join(out)
 
 
 _OUTER_WRAP = re.compile(r"^\s*(?:\\\[(.*)\\\]|\\\((.*)\\\)|\$\$(.*)\$\$|\$(.*)\$)\s*$", re.S)

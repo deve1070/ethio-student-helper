@@ -110,4 +110,8 @@ assert render_latex_png(det_3x3) is not None
 assert "(2,1;3,4)" in _to_mathtext(r"\[\begin{pmatrix}2 & 1\\ 3 & 4\end{pmatrix}\]")
 assert "[2,1;3,4]" in _to_mathtext(r"\[\begin{bmatrix}2 & 1\\ 3 & 4\end{bmatrix}\]")
 
+# a printed blank next to a formula keeps its underscores and loses the LaTeX backslashes; the formula keeps its own
+got = _to_mathtext(r"\_\_\_ is \(5\%\) of it")
+assert got == r"___ is $5\%$ of it", got
+
 print("LATEX RENDER TESTS PASSED")

@@ -37,6 +37,20 @@ from llm.retry import invoke_with_retry
 _ESCAPE_TOKEN = re.compile(r'\\\\|\\(?!["\\/bfnrt]|u[0-9a-fA-F]{4})')
 
 
+# The same slip with a command whose first letter IS a JSON escape character parses without any error and silently
+# loses the backslash: "\frac" becomes a form feed and "rac", "\times" a tab and "imes" (found in a saved study note).
+# Only whole LaTeX command names are repaired. \neq, \ne and \nu are left out on purpose: these replies also carry
+# Python code, where "\nu = 20" or "\neq = ..." is a new line that assigns a variable.
+_LATEX_AS_ESCAPE = re.compile(
+    r"\\\\|\\(?=(?:frac|forall|beta|bar|binom|boxed|begin|big[lr]?|bullet|boldsymbol|times|text|theta|tan|tanh|tau|tfrac|to|"
+    r"triangle|therefore|tilde|top|rho|right|rightarrow|rangle|nabla|notin|nexists)(?![a-zA-Z]))"
+)
+
+
+def _fix_latex_escapes(text: str) -> str:
+    return _LATEX_AS_ESCAPE.sub(r"\\\\", text)  # an already doubled pair stays as it is
+
+
 def _fix_invalid_escapes(text: str) -> str:
     def repl(m: re.Match) -> str:
         tok = m.group(0)
@@ -52,7 +66,7 @@ def parse_json_object(raw: str) -> dict | None:
     start, end = raw.find("{"), raw.rfind("}")
     if start == -1 or end <= start:
         return None
-    candidate = raw[start : end + 1]
+    candidate = _fix_latex_escapes(raw[start : end + 1])
     try:
         data = json.loads(candidate)
     except json.JSONDecodeError:

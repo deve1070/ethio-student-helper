@@ -18,6 +18,7 @@ from db.models import Chunk, Textbook
 from llm.client import parse_json_object
 from practice.validate import quote_in_passage
 from retriever.citation import citation_for
+from utils.latex_text import clean_latex_text
 from utils.units import unit_sort_key
 
 from .models import StudyNote, StudyNoteView
@@ -51,6 +52,17 @@ def available_units(db, grade: int, subject: str) -> list[str]:
         .all()
     )
     return sorted({u for (u,) in rows}, key=unit_sort_key)
+
+
+# Appended to every prompt below: how formulas and lists must be written for the apps to display them.
+FORMAT_RULES = """
+
+Formatting, for every text field:
+- Put EVERY formula, equation, variable with a subscript or power, and ion or chemical formula inside LaTeX delimiters: \\( ... \\) \
+inside a sentence, \\[ ... \\] on its own line. Never write a LaTeX command, ^ or _ outside them, and close every one you open.
+- Your reply is JSON, so write each LaTeX backslash twice: "\\\\(v = \\\\frac{s}{t}\\\\)".
+- Inside \\text{...} use plain words only; write ions and formulas with \\mathrm, e.g. \\(\\mathrm{Cu^{2+}}\\).
+- Start a new line for each list item ("- item") and each step of a solution. Never end a line with a backslash."""
 
 
 UNIT_PROMPT = """You are writing hierarchical Study Notes for an Ethiopian Grade {grade} student on the \
@@ -291,9 +303,9 @@ def _numbered_sections(db, data: dict, excerpts: list[str], vector_ids: list[str
         out.append(
             {
                 "number": number,
-                "heading": heading.strip(),
-                "summary": summary.strip(),
-                "examples": [e.strip() for e in examples if isinstance(e, str) and e.strip()]
+                "heading": clean_latex_text(heading.strip()),
+                "summary": clean_latex_text(summary.strip()),
+                "examples": [clean_latex_text(e.strip()) for e in examples if isinstance(e, str) and e.strip()]
                 if isinstance(examples, list)
                 else [],
                 "citation": citation_for(db, vector_ids[src_idx]),
@@ -409,6 +421,7 @@ def generate_note(
     else:
         prompt = UNIT_PROMPT.format(grade=grade, subject=subject, unit=unit, context=context)
 
+    prompt += FORMAT_RULES
     on_stage("Writing your notes...")
 
     # ENGLISH_UNIT_PROMPT's requirement that every point come with a real example (never just a bare
@@ -476,11 +489,11 @@ def generate_note(
             except Exception:  # noqa: BLE001 - keep the original summary rather than crash the whole note
                 continue
             if repaired:
-                s["summary"] = repaired
+                s["summary"] = clean_latex_text(repaired)
 
     return {
         "resolved": True,
-        "overview": data["overview"].strip(),
+        "overview": clean_latex_text(data["overview"].strip()),
         "sections": sections,
         "is_calculation": is_calculation,
     }

@@ -17,6 +17,7 @@ from llm.client import parse_json_object
 from retriever.citation import citation_for
 from sqlalchemy import and_, or_
 from sqlalchemy.orm import joinedload, selectinload
+from utils.latex_text import clean_latex_text
 from utils.logging import logger
 
 from .answer_key import has_key, key_text, single_key
@@ -462,18 +463,6 @@ def run_verification_code(code: str, timeout: float = 5.0) -> str | None:
     return lines[-1] if lines else None
 
 
-# An LLM's raw JSON output sometimes double-escapes a backslash before a newline it meant to write (JSON
-# text "\\n" decodes to the literal characters backslash+n, not an actual newline) - seen once in real
-# output (exams/latex_render.py has the same fix, for the same reason, applied again at render time as a
-# second line of defense). A real LaTeX command starting "\n" (\neq, \nabla, ...) is always followed by
-# more letters, so this never touches one.
-_DOUBLE_ESCAPED_NEWLINE = re.compile(r"\\n(?![a-zA-Z])")
-
-
-def _clean_latex(text: str) -> str:
-    return _DOUBLE_ESCAPED_NEWLINE.sub("\n", text)
-
-
 def _normalize_math_text(s: str) -> str:
     return re.sub(r"\s+", "", s)
 
@@ -521,7 +510,7 @@ def solve_question_calculation(llm, q: EsslceQuestion) -> dict:
     return {
         "resolved": True,
         "answer_index": idx,
-        "explanation": _clean_latex(latex.strip()),
+        "explanation": clean_latex_text(latex.strip()),
         "verification_code": code.strip(),
         "verification_output": computed,
     }
@@ -948,7 +937,7 @@ def elaborate_calculation(llm, q: EsslceQuestion) -> dict:
     if computed is None or not _results_match(computed, correct):
         return unresolved
 
-    return {"resolved": True, "content": _clean_latex(latex.strip()), "is_calculation": True}
+    return {"resolved": True, "content": clean_latex_text(latex.strip()), "is_calculation": True}
 
 
 def elaborate_question(
