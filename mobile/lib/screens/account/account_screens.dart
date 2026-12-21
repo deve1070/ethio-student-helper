@@ -435,8 +435,9 @@ class ProfileScreen extends StatelessWidget {
     final session = context.read<Session>();
     final streams = await session.api.auth.streams().catchError((_) => StreamSubjects([], [], []));
     if (!context.mounted) return;
-    final chosen = {...?session.profile?.subjectsSelected};
     final all = streams.forStream(session.profile?.stream)..sort();
+    // a saved subject that this stream does not show cannot be unticked here, so it is not sent back
+    final chosen = {...?session.profile?.subjectsSelected}.where(all.contains).toSet();
     final ok = await showDialog<bool>(
       context: context,
       builder: (c) => StatefulBuilder(

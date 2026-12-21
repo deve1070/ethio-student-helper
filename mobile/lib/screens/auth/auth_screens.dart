@@ -9,6 +9,9 @@ import '../../api/client.dart';
 import '../../state/session.dart';
 import '../../ui/theme.dart';
 
+/// The shortest password the backend accepts (backend/config/constants.py PASSWORD_MIN_LENGTH).
+const passwordMinLength = 4;
+
 class _AuthFrame extends StatelessWidget {
   const _AuthFrame({required this.title, required this.subtitle, required this.children});
   final String title, subtitle;
@@ -63,7 +66,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool busy = false, hide = true;
 
   Future<void> _submit() async {
-    if (id.text.trim().isEmpty || pw.text.isEmpty) return setState(() => error = 'Enter your phone or email and password.');
+    if (id.text.trim().isEmpty || pw.text.isEmpty) return setState(() => error = 'Enter your email and password.');
     setState(() => (busy = true, error = null));
     final session = context.read<Session>();
     try {
@@ -83,8 +86,8 @@ class _LoginScreenState extends State<LoginScreen> {
           TextField(
               controller: id,
               keyboardType: TextInputType.emailAddress,
-              autofillHints: const [AutofillHints.telephoneNumber, AutofillHints.email],
-              decoration: const InputDecoration(labelText: 'Phone number or email')),
+              autofillHints: const [AutofillHints.email],
+              decoration: const InputDecoration(labelText: 'Email')),
           const SizedBox(height: 12),
           TextField(
             controller: pw,
@@ -119,16 +122,14 @@ class _SignupScreenState extends State<SignupScreen> {
   bool busy = false, hide = true;
 
   Future<void> _submit() async {
-    final ident = id.text.trim();
-    if (ident.isEmpty) return setState(() => error = 'Enter your phone number or email.');
-    if (pw.text.length < 8) return setState(() => error = 'Use at least 8 characters for your password.');
+    final email = id.text.trim();
+    if (!RegExp(r'^\S+@\S+\.\S+$').hasMatch(email)) return setState(() => error = 'Enter your email address, like name@gmail.com.');
+    if (pw.text.length < passwordMinLength) return setState(() => error = 'Use at least $passwordMinLength characters for your password.');
     setState(() => (busy = true, error = null));
     final session = context.read<Session>();
-    final isEmail = ident.contains('@');
     try {
       await session.signIn(await session.api.auth.signup(
-        phone: isEmail ? null : ident,
-        email: isEmail ? ident : null,
+        email: email,
         password: pw.text,
         fullName: name.text.trim().isEmpty ? null : name.text.trim(),
         grade: grade,
@@ -148,13 +149,18 @@ class _SignupScreenState extends State<SignupScreen> {
         children: [
           TextField(controller: name, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Full name')),
           const SizedBox(height: 12),
-          TextField(controller: id, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Phone number or email')),
+          TextField(
+              controller: id,
+              keyboardType: TextInputType.emailAddress,
+              autofillHints: const [AutofillHints.email],
+              decoration: const InputDecoration(
+                  labelText: 'Email', helperMaxLines: 2, helperText: 'Use an email you can open: we send the code there if you forget your password.')),
           const SizedBox(height: 12),
           TextField(
             controller: pw,
             obscureText: hide,
             decoration: InputDecoration(
-                labelText: 'Password (8+ characters)',
+                labelText: 'Password ($passwordMinLength or more characters)',
                 suffixIcon: IconButton(icon: Icon(hide ? Icons.visibility : Icons.visibility_off), onPressed: () => setState(() => hide = !hide))),
           ),
           const SizedBox(height: 16),
@@ -223,7 +229,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _confirm() async {
-    if (pw.text.length < 8) return setState(() => error = 'Use at least 8 characters for your password.');
+    if (pw.text.length < passwordMinLength) return setState(() => error = 'Use at least $passwordMinLength characters for your password.');
     setState(() => (busy = true, error = null));
     final session = context.read<Session>();
     try {
@@ -240,13 +246,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         title: 'Reset your password',
         subtitle: 'We send a code to your email or your linked Telegram.',
         children: [
-          TextField(controller: id, enabled: !sent, decoration: const InputDecoration(labelText: 'Phone number or email')),
+          TextField(controller: id, enabled: !sent, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
           const SizedBox(height: 12),
           if (sent) ...[
             if (info != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(info!, style: const TextStyle(color: brandDark))),
             TextField(controller: code, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Code')),
             const SizedBox(height: 12),
-            TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'New password')),
+            TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'New password ($passwordMinLength or more characters)')),
             const SizedBox(height: 16),
           ],
           _Error(error),

@@ -28,6 +28,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   List<String> get steps => [if (session.grade >= 11) 'stream', 'subjects', 'exam', 'goal'];
 
+  /// Only subjects the subjects step shows are saved: one picked before the student went back and changed stream
+  /// (Biology, then Social Science) has no row to untick it, and the backend refuses it.
+  List<String> get chosen {
+    final visible = (streams?.forStream(stream) ?? const <String>[]).toSet();
+    return subjects.where(visible.contains).toList();
+  }
+
   @override
   void initState() {
     super.initState();
@@ -82,13 +89,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   bool _canContinue(String s) => switch (s) {
         'stream' => stream != null,
-        'subjects' => subjects.isNotEmpty,
+        'subjects' => chosen.isNotEmpty,
         _ => true,
       };
 
   Json _fields(String s) => switch (s) {
         'stream' => {'stream': stream},
-        'subjects' => {'subjects_selected': subjects.toList()},
+        'subjects' => {'subjects_selected': chosen},
         'exam' => examDate == null ? <String, dynamic>{} : {'exam_date': examDate!.toIso8601String().substring(0, 10)},
         _ => {'daily_goal_minutes': goal},
       };

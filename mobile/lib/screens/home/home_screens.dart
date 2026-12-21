@@ -472,7 +472,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                             child: Padding(
                               padding: const EdgeInsets.all(14),
                               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                                Text('${s.number} ${s.heading}'.trim(), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+                                MathText('${s.number} ${s.heading}'.trim(), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
                                 const SizedBox(height: 6),
                                 MathText(s.summary),
                                 for (final ex in s.examples)

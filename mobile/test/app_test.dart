@@ -3,7 +3,10 @@ import 'dart:convert';
 
 import 'package:esh_student/api/client.dart';
 import 'package:esh_student/api/esh_api.dart';
+import 'package:esh_student/api/models.dart';
 import 'package:esh_student/main.dart';
+import 'package:esh_student/screens/auth/auth_screens.dart';
+import 'package:esh_student/screens/onboarding/onboarding_screen.dart';
 import 'package:esh_student/state/session.dart';
 import 'package:esh_student/ui/math_text.dart';
 import 'package:flutter/material.dart';
@@ -11,6 +14,7 @@ import 'package:flutter_math_fork/flutter_math.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:provider/provider.dart';
 
 class MemoryTokenStore implements TokenStore {
   String? token;
@@ -223,5 +227,75 @@ void main() {
     expect(find.byType(Math), findsNWidgets(2));
     expect(find.textContaining('The area is', findRichText: true), findsOneWidget);
     expect(find.textContaining('done.', findRichText: true), findsOneWidget);
+  });
+
+  testWidgets('a printed blank shows its underscores without the LaTeX backslashes; emphasis and formulas still work', (tester) async {
+    await tester.pumpWidget(const MaterialApp(
+      home: Scaffold(body: MathText(r'She _\_\_\_ home **at \_\_ once**. See *Homo erectus*, 2 * 3 * 4, \(5\%\).')),
+    ));
+    expect(find.textContaining('She ____ home at __ once. See Homo erectus, 2 * 3 * 4,', findRichText: true), findsOneWidget);
+    expect(tester.widget<Math>(find.byType(Math)).ast, isNotNull);
+    expect(unescapeText(r'a \_\_ b'), 'a __ b');
+  });
+
+  testWidgets('signup asks for an email, not a phone number, and accepts a 4-character password', (tester) async {
+    tester.view.physicalSize = const Size(1080, 3000); // tall enough that the button stays built below the error line
+    addTearDown(tester.view.reset);
+    Map<String, dynamic>? sent;
+    final session = Session(
+        EshApi(ApiClient(inner: MockClient((r) async {
+          if (r.url.path == '/v1/auth/signup') sent = jsonDecode(r.body) as Map<String, dynamic>;
+          return http.Response('{"detail": "stop here"}', 400, headers: {'content-type': 'application/json'});
+        }))),
+        MemoryTokenStore());
+    await tester.pumpWidget(ChangeNotifierProvider.value(value: session, child: const MaterialApp(home: SignupScreen())));
+    Future<void> submit(String id, String pw) async {
+      await tester.enterText(find.byType(TextField).at(1), id);
+      await tester.enterText(find.byType(TextField).at(2), pw);
+      await tester.ensureVisible(find.text('Create account'));
+      await tester.tap(find.text('Create account'));
+      await tester.pumpAndSettle();
+    }
+
+    await submit('0911000000', 'abcd');
+    expect(sent, isNull);
+    expect(find.textContaining('Enter your email address'), findsOneWidget);
+    await submit('abel@example.com', 'abcd');
+    expect(sent!['email'], 'abel@example.com');
+    expect(sent!.containsKey('phone_number'), isFalse);
+  });
+
+  testWidgets('onboarding: a subject picked before switching stream is not sent with the new stream', (tester) async {
+    final bodies = <Map<String, dynamic>>[];
+    http.Response ok(Object o) => http.Response(jsonEncode(o), 200, headers: {'content-type': 'application/json'});
+    final session = Session(
+        EshApi(ApiClient(inner: MockClient((r) async {
+          if (r.method == 'PATCH') {
+            bodies.add(jsonDecode(r.body) as Map<String, dynamic>);
+            return ok(profile);
+          }
+          return ok({
+            'common': ['mathematics'],
+            'natural_only': ['biology'],
+            'social_only': ['history'],
+          });
+        }))),
+        MemoryTokenStore());
+    session.setProfile(Profile({...profile, 'stream': 'natural_science', 'subjects_selected': ['biology'], 'onboarding_completed': false}));
+    await tester.pumpWidget(ChangeNotifierProvider.value(value: session, child: const MaterialApp(home: OnboardingScreen())));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Social Science'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(find.text('Biology'), findsNothing);
+    await tester.tap(find.text('History'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Continue'));
+    await tester.pumpAndSettle();
+    expect(bodies, [
+      {'stream': 'social_science'},
+      {'subjects_selected': ['history']},
+    ]);
   });
 }

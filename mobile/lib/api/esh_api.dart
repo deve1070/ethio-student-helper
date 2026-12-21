@@ -25,10 +25,9 @@ class AuthApi {
   AuthApi(this.h);
   final ApiClient h;
   Future<PublicConfig> publicConfig() async => PublicConfig(await h.get('/v1/auth/public-config') as Json);
-  Future<TokenResponse> signup({String? phone, String? email, required String password, String? fullName, int? grade, String? referralCode}) async =>
+  Future<TokenResponse> signup({required String email, required String password, String? fullName, int? grade, String? referralCode}) async =>
       TokenResponse.fromJson(await h.post('/v1/auth/signup', {
-        'phone_number': ?phone,
-        'email': ?email,
+        'email': email,
         'password': password,
         'full_name': ?fullName,
         'grade_level': ?grade,

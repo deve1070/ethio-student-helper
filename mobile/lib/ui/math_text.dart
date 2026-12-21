@@ -1,5 +1,5 @@
 // Text that may hold LaTeX, rendered with flutter_math_fork: the same five delimiter forms as the web's
-// frontend/src/components/ui/MathText.tsx (an unwrapped \begin{aligned}, \[ \], \( \), $$ $$, $ $) and its **bold**.
+// frontend/src/components/ui/MathText.tsx (an unwrapped \begin{aligned}, \[ \], \( \), $$ $$, $ $) and its **bold** and *italic*.
 // A formula on its own line (\[ \], $$ $$, aligned) gets its own tinted card; inline maths sits in the sentence.
 // LaTeX the renderer cannot parse is shown as the raw text, never as a broken widget.
 // A table printed with a question is stored one row per line ("| 1 | 0.5 | 10 |", or "Tuition fees | 120 | 60" in
@@ -7,9 +7,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_math_fork/flutter_math.dart';
 
+// The first alternative is an escaped character in the ordinary text, such as the "\_\_\_\_" of a printed blank: LaTeX
+// needs the backslash, a reader must not see it. Inside a formula the formula alternative starts first. A stray backslash straight before "\(" is dropped too.
 final _math = RegExp(
-    r'\\begin\{(aligned|align)\}([\s\S]*?)\\end\{\1\}|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]*?)\$');
-final _bold = RegExp(r'\*\*(.+?)\*\*');
+    r'\\([_%&#$]|(?=\\[(\[]))|\\begin\{(aligned|align)\}([\s\S]*?)\\end\{\2\}|\\\[([\s\S]*?)\\\]|\\\(([\s\S]*?)\\\)|\$\$([\s\S]*?)\$\$|\$([^$\n]*?)\$');
+// **bold**, or *italic* when the star opens a word and closes one, so "2 * 3 * 4" stays as it is.
+final _emphasis = RegExp(r'\*\*(.+?)\*\*|(^|[\s("“])\*([^*\s](?:[^*\n]*[^*\s])?)\*(?![\w*])');
+
+/// The text without the backslash of an escaped character, for places that show a line of plain text.
+String unescapeText(String text) => text.replaceAllMapped(RegExp(r'\\([_%&#$])'), (m) => m.group(1)!);
 
 bool _isRow(String line) {
   final t = line.trim();
@@ -101,6 +107,12 @@ class MathText extends StatelessWidget {
     final blocks = <Widget>[];
     var spans = <InlineSpan>[];
     var last = 0;
+    var plain = ''; // ordinary text since the last formula, kept whole so a **bold** phrase with a blank in it stays one
+
+    void flushPlain() {
+      if (plain.isNotEmpty) spans.addAll(_plain(plain));
+      plain = '';
+    }
 
     void flushSpans() {
       if (spans.isNotEmpty) {
@@ -110,10 +122,21 @@ class MathText extends StatelessWidget {
     }
 
     for (final m in _math.allMatches(text)) {
-      if (m.start > last) spans.addAll(_plain(text.substring(last, m.start)));
-      final env = m.group(1);
-      final display = env != null || m.group(3) != null || m.group(5) != null;
-      final latex = env != null ? '\\begin{$env}${m.group(2)}\\end{$env}' : (m.group(3) ?? m.group(4) ?? m.group(5) ?? m.group(6) ?? '');
+      plain += text.substring(last, m.start);
+      last = m.end;
+      if (m.group(1) != null) {
+        plain += m.group(1)!;
+        continue;
+      }
+      final env = m.group(2);
+      final display = env != null || m.group(4) != null || m.group(6) != null;
+      final latex = env != null ? '\\begin{$env}${m.group(3)}\\end{$env}' : (m.group(4) ?? m.group(5) ?? m.group(6) ?? m.group(7) ?? '');
+      // a formula card is already on its own line; the line breaks around it would add empty lines
+      if (display) {
+        plain = plain.replaceFirst(RegExp(r'\n[ \t]*$'), '');
+        last += RegExp(r'^[ \t]*\n?').firstMatch(text.substring(last))!.end;
+      }
+      flushPlain();
       if (display) {
         flushSpans();
         blocks.add(Container(
@@ -133,20 +156,27 @@ class MathText extends StatelessWidget {
           child: Math.tex(latex, mathStyle: MathStyle.text, textStyle: base, onErrorFallback: (_) => Text(latex, style: base)),
         ));
       }
-      last = m.end;
     }
-    if (last < text.length) spans.addAll(_plain(text.substring(last)));
+    plain += text.substring(last);
+    flushPlain();
     flushSpans();
     if (blocks.length == 1) return blocks.first;
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: blocks);
   }
 
-  List<InlineSpan> _plain(String s) {
+  List<InlineSpan> _plain(String raw) {
+    // some explanations write emphasis as LaTeX outside any formula: "matches option \textbf{B}"
+    final s = raw
+        .replaceAllMapped(RegExp(r'\\textbf\{([^{}]*)\}'), (m) => '**${m.group(1)}**')
+        .replaceAllMapped(RegExp(r'\\textit\{([^{}]*)\}'), (m) => '*${m.group(1)}*');
     final out = <InlineSpan>[];
     var last = 0;
-    for (final m in _bold.allMatches(s)) {
-      if (m.start > last) out.add(TextSpan(text: s.substring(last, m.start)));
-      out.add(TextSpan(text: m.group(1), style: const TextStyle(fontWeight: FontWeight.w700)));
+    for (final m in _emphasis.allMatches(s)) {
+      final before = s.substring(last, m.start) + (m.group(2) ?? '');
+      if (before.isNotEmpty) out.add(TextSpan(text: before));
+      out.add(m.group(1) != null
+          ? TextSpan(text: m.group(1), style: const TextStyle(fontWeight: FontWeight.w700))
+          : TextSpan(text: m.group(3), style: const TextStyle(fontStyle: FontStyle.italic)));
       last = m.end;
     }
     if (last < s.length) out.add(TextSpan(text: s.substring(last)));

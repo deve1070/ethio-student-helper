@@ -121,7 +121,7 @@ Answer from what the backend stores (see the privacy policy at `frontend/src/pag
 | Data type | Collected | Shared | Purpose | Optional |
 |---|---|---|---|---|
 | Name | yes | no | Account management | no |
-| Phone number or email address | yes | no | Account management | no |
+| Email address (phone number on older accounts) | yes | no | Account management | no |
 | Photos (payment receipt) | yes | no | Purchase verification | yes |
 | Purchase history (transaction IDs) | yes | no | Purchase verification | yes |
 | App interactions (answers, progress) | yes | no | App functionality | no |

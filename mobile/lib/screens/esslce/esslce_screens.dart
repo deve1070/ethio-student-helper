@@ -626,7 +626,7 @@ class EsslceSummaryScreen extends StatelessWidget {
                   shape: const Border(),
                   leading: Icon(r.answer.isCorrect ? Icons.check_circle : Icons.cancel, color: r.answer.isCorrect ? good : bad),
                   title: Text('Question ${r.question.itemNo}'),
-                  subtitle: Text(r.question.stem.split('\n').first, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  subtitle: Text(unescapeText(r.question.stem.split('\n').first), maxLines: 1, overflow: TextOverflow.ellipsis),
                   childrenPadding: const EdgeInsets.fromLTRB(14, 0, 14, 14),
                   children: [
                     MathText(r.question.stem),
