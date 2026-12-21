@@ -7,7 +7,8 @@ import { ReadinessCard } from "../components/ui/ReadinessCard"
 import { Spinner } from "../components/ui/Primitives"
 import { StudyPlanTaskRow } from "../components/ui/StudyPlanTaskRow"
 import { useAuth } from "../lib/auth"
-import { esslce, studyPlan, type StudyPlanResponse, type StudyPlanTask } from "../lib/api"
+import { esslce, studyPlan, type ExamKind, type StudyPlanResponse, type StudyPlanTask } from "../lib/api"
+import { EXAM_SECTIONS, examPath } from "../lib/examSections"
 import { taskHref, todayIso } from "../lib/studyPlanTasks"
 
 function daysUntil(dateStr: string): number {
@@ -27,7 +28,7 @@ export function DashboardPage() {
     }
   })
 
-  const [review, setReview] = useState<{ subject: string; due: number }[]>([])
+  const [review, setReview] = useState<{ kind: ExamKind; subject: string; due: number }[]>([])
   useEffect(() => {
     esslce
       .reviewCount()
@@ -123,13 +124,12 @@ export function DashboardPage() {
           <div className="flex flex-wrap gap-2">
             {review.map((r) => (
               <button
-                key={r.subject}
-                onClick={() =>
-                  navigate(`/esslce/${encodeURIComponent(r.subject)}/session?mode=practice&review=1`)
-                }
+                key={r.kind + r.subject}
+                onClick={() => navigate(`${examPath(r.kind, r.subject)}/session?mode=practice&review=1`)}
                 className="rounded-full bg-brand-50 px-3 py-1.5 text-sm font-medium capitalize text-brand-800 hover:bg-brand-100"
               >
-                {r.subject.replace(/_/g, " ")} · {r.due}
+                {r.subject.replace(/_/g, " ")}
+                {r.kind !== "national" ? ` (${EXAM_SECTIONS[r.kind].label.replace(" exams", "")})` : ""} · {r.due}
               </button>
             ))}
           </div>

@@ -6,12 +6,14 @@ import { Card } from "../../components/ui/Card"
 import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { MathText } from "../../components/ui/MathText"
 import { errorMessage, esslce, type EsslceExamCover } from "../../lib/api"
+import { examPath, useExamKind } from "../../lib/examSections"
 
 // The real printed cover of these past papers (NEAEA / EUEE) - confirmed against the source scans -
 // only ever shows "BOOKLET CODE: 00" / "TIME ALLOWED: 00" as unfilled placeholders, never a real
 // value, so this page shows only what the paper actually carries: its own identity and its own
 // section directions, never a fabricated code or time limit.
 export function EsslceCoverPage() {
+  const kind = useExamKind()
   const { subject = "" } = useParams()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -31,7 +33,7 @@ export function EsslceCoverPage() {
       .catch((e) => setError(errorMessage(e)))
   }, [paperId])
 
-  const backTo = `/esslce/${encodeURIComponent(subject)}/papers`
+  const backTo = `${examPath(kind, subject)}/papers`
 
   return (
     <div className="flex flex-col gap-4">
@@ -82,7 +84,7 @@ export function EsslceCoverPage() {
             fullWidth
             size="lg"
             onClick={() =>
-              navigate(`/esslce/${encodeURIComponent(subject)}/session?mode=exam&paperId=${cover.paper_id}`)
+              navigate(`${examPath(kind, subject)}/session?mode=exam&paperId=${cover.paper_id}`)
             }
           >
             Begin exam

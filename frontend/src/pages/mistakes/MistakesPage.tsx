@@ -17,9 +17,14 @@ import {
   practice,
   type EsslceMistake,
   type PracticeMistake,
+  type ExamKind,
 } from "../../lib/api"
+import { examPath } from "../../lib/examSections"
 
-type Source = "practice" | "esslce"
+// Practice questions, or one exam section: exam kinds are never mixed (docs/dev_plans/exam_kind_sections.md).
+type Source = "practice" | ExamKind
+const SOURCES: Source[] = ["practice", "national", "model", "pilot"]
+const SOURCE_LABELS: Record<Source, string> = { practice: "Practice", national: "ESSLCE", model: "Model", pilot: "Pilot" }
 
 export function MistakesPage() {
   const { gradeLevel } = useAuth()
@@ -38,7 +43,8 @@ export function MistakesPage() {
     setSubjects(null)
     setSubject(null)
     setSubjectsError(null)
-    const request = source === "practice" ? practice.subjects(gradeLevel) : esslce.subjects()
+    setEsslceMistakes(null)
+    const request = source === "practice" ? practice.subjects(gradeLevel) : esslce.subjects(source)
     request
       .then((r) => {
         const names = r.subjects.map((s) => s.subject)
@@ -52,7 +58,7 @@ export function MistakesPage() {
     if (!subject) return
     setDataError(null)
     const request =
-      source === "practice" ? practice.mistakes(gradeLevel, subject) : esslce.mistakes(subject)
+      source === "practice" ? practice.mistakes(gradeLevel, subject) : esslce.mistakes(source, subject)
     request
       .then((r) => {
         if (source === "practice") setPracticeMistakes(r as PracticeMistake[])
@@ -71,7 +77,7 @@ export function MistakesPage() {
       if (unit) params.set("unit", unit)
       else if (skill) params.set("skill", skill)
       else params.set("incorrectOnly", "1")
-      navigate(`/esslce/${encodeURIComponent(subject)}/session?${params.toString()}`)
+      navigate(`${examPath(source, subject)}/session?${params.toString()}`)
     }
   }
 
@@ -80,7 +86,7 @@ export function MistakesPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2 rounded-xl bg-zinc-100 p-1">
-        {(["practice", "esslce"] as Source[]).map((s) => (
+        {SOURCES.map((s) => (
           <button
             key={s}
             onClick={() => setSource(s)}
@@ -89,7 +95,7 @@ export function MistakesPage() {
               (source === s ? "bg-white text-brand-700 shadow-sm" : "text-zinc-500 hover:text-zinc-700")
             }
           >
-            {s === "practice" ? "Practice" : "ESSLCE"}
+            {SOURCE_LABELS[s]}
           </button>
         ))}
       </div>
@@ -149,7 +155,7 @@ export function MistakesPage() {
                   </Button>
                 </Card>
               ))}
-              {(source === "esslce" ? (esslceMistakes ?? []) : []).map((m) => (
+              {(source !== "practice" ? (esslceMistakes ?? []) : []).map((m) => (
                 <Card key={m.question_id} className="flex flex-col gap-3 p-4">
                   {m.section && (
                     <p className="rounded-lg bg-amber-50 p-3 text-sm leading-relaxed text-amber-900">

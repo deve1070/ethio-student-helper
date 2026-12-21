@@ -1,35 +1,44 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ChevronRight, GraduationCap } from "lucide-react"
+import { ArrowLeft, ChevronRight, GraduationCap } from "lucide-react"
 import { CardButton } from "../../components/ui/Card"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce } from "../../lib/api"
+import { EXAM_SECTIONS, examPath, useExamKind } from "../../lib/examSections"
 
 export function EsslceSubjectsPage() {
+  const kind = useExamKind()
   const navigate = useNavigate()
   const [subjects, setSubjects] = useState<{ subject: string; questions: number }[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     esslce
-      .subjects()
+      .subjects(kind)
       .then((r) => setSubjects(r.subjects))
       .catch((e) => setError(errorMessage(e)))
-  }, [])
+  }, [kind])
 
   if (error) return <ErrorBanner message={error} />
   if (!subjects) return <FullPageSpinner />
   if (subjects.length === 0) {
-    return <EmptyState icon={GraduationCap} title="No exam papers ready yet" />
+    return <EmptyState icon={GraduationCap} title={`No ${EXAM_SECTIONS[kind].label.toLowerCase()} ready yet`} />
   }
 
   return (
     <div className="flex flex-col gap-2.5">
-      <p className="mb-1 text-sm text-zinc-500">Grade 12 national exam (ESSLCE) past papers.</p>
+      <button
+        onClick={() => navigate("/exams")}
+        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700 lg:hidden"
+      >
+        <ArrowLeft className="size-4" aria-hidden /> Exams
+      </button>
+      <h2 className="text-xl font-semibold text-zinc-900">{EXAM_SECTIONS[kind].label}</h2>
+      <p className="mb-1 text-sm text-zinc-500">{EXAM_SECTIONS[kind].description}</p>
       {subjects.map((s) => (
         <CardButton
           key={s.subject}
-          onClick={() => navigate(`/esslce/${encodeURIComponent(s.subject)}`)}
+          onClick={() => navigate(examPath(kind, s.subject))}
           className="flex items-center justify-between p-4"
         >
           <div>

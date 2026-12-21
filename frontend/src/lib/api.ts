@@ -396,28 +396,33 @@ export interface UnitInsight {
   tips: string[]
 }
 export const esslce = {
-  subjects: () => get<{ subjects: { subject: string; questions: number }[] }>("/v1/esslce/subjects"),
-  papers: (subject: string) => get<{ subject: string; papers: EsslcePaper[] }>("/v1/esslce/papers", { subject }),
+  subjects: (kind: ExamKind) =>
+    get<{ subjects: { subject: string; questions: number }[] }>("/v1/esslce/subjects", { kind }),
+  papers: (kind: ExamKind, subject: string) =>
+    get<{ subject: string; papers: EsslcePaper[] }>("/v1/esslce/papers", { kind, subject }),
   paperCover: (paperId: number) => get<EsslceExamCover>(`/v1/esslce/papers/${paperId}/cover`),
-  units: (subject: string) =>
+  units: (kind: ExamKind, subject: string) =>
     get<{ subject: string; units: { unit: string; grade: number; questions: number }[] }>(
       "/v1/esslce/units",
-      { subject },
+      { kind, subject },
     ),
-  skills: (subject: string) =>
+  skills: (kind: ExamKind, subject: string) =>
     get<{ subject: string; skills: { skill: string; questions: number }[] }>("/v1/esslce/skills", {
+      kind,
       subject,
     }),
-  progress: (subject: string) => get<EsslceProgress>("/v1/esslce/progress", { subject }),
-  mistakes: (subject: string, count = 20) =>
-    get<EsslceMistake[]>("/v1/esslce/mistakes", { subject, count }),
-  diagnostic: (subject: string, count = 15, stream?: string) =>
+  progress: (kind: ExamKind, subject: string) => get<EsslceProgress>("/v1/esslce/progress", { kind, subject }),
+  mistakes: (kind: ExamKind, subject: string, count = 20) =>
+    get<EsslceMistake[]>("/v1/esslce/mistakes", { kind, subject, count }),
+  diagnostic: (kind: ExamKind, subject: string, count = 15, stream?: string) =>
     post<{ paper_id: number | null; questions: EsslceQuestion[] }>("/v1/esslce/diagnostic", {
+      kind,
       subject,
       count,
       ...(stream ? { stream } : {}),
     }),
   next: (args: {
+    kind: ExamKind
     subject: string
     paper_id?: number
     stream?: string
@@ -443,7 +448,7 @@ export const esslce = {
   unitInsight: (subject: string, unit: string, grade: number) =>
     get<UnitInsight>("/v1/esslce/unit-insight", { subject, unit, grade }),
   reviewCount: () =>
-    get<{ total: number; subjects: { subject: string; due: number }[] }>("/v1/esslce/review-count"),
+    get<{ total: number; subjects: { kind: ExamKind; subject: string; due: number }[] }>("/v1/esslce/review-count"),
   examSummary: (paper_id: number) => post<ExamSummary>("/v1/esslce/exam-summary", { paper_id }),
 }
 

@@ -3,6 +3,7 @@ import { Navigate, Route, Routes, useSearchParams } from "react-router-dom"
 import { AppShell } from "./components/layout/AppShell"
 import { FullPageSpinner } from "./components/ui/Primitives"
 import { useAuth } from "./lib/auth"
+import { ExamSectionRoute } from "./components/layout/ExamSectionRoute"
 import { LoginPage } from "./pages/auth/Login"
 import { SignupPage } from "./pages/auth/Signup"
 const ForgotPasswordPage = lazy(() => import("./pages/auth/ForgotPassword").then((m) => ({ default: m.ForgotPasswordPage })))
@@ -18,6 +19,7 @@ const MistakesPage = lazy(() => import("./pages/mistakes/MistakesPage").then((m)
 const NotesSubjectsPage = lazy(() => import("./pages/notes/NotesSubjects").then((m) => ({ default: m.NotesSubjectsPage })))
 const NotesUnitsPage = lazy(() => import("./pages/notes/NotesUnits").then((m) => ({ default: m.NotesUnitsPage })))
 const NotesDetailPage = lazy(() => import("./pages/notes/NotesDetail").then((m) => ({ default: m.NotesDetailPage })))
+const ExamSectionsPage = lazy(() => import("./pages/esslce/ExamSections").then((m) => ({ default: m.ExamSectionsPage })))
 const EsslceSubjectsPage = lazy(() => import("./pages/esslce/EsslceSubjects").then((m) => ({ default: m.EsslceSubjectsPage })))
 const EsslceModePickerPage = lazy(() => import("./pages/esslce/EsslceModePicker").then((m) => ({ default: m.EsslceModePickerPage })))
 const EsslcePapersPage = lazy(() => import("./pages/esslce/EsslcePapers").then((m) => ({ default: m.EsslcePapersPage })))
@@ -123,13 +125,16 @@ export default function App() {
         <Route path="/notes/:subject" element={<NotesUnitsPage />} />
         <Route path="/notes/:subject/:unit" element={<NotesDetailPage />} />
 
-        <Route path="/esslce" element={<EsslceSubjectsPage />} />
-        <Route path="/esslce/:subject" element={<EsslceModePickerPage />} />
-        <Route path="/esslce/:subject/papers" element={<EsslcePapersPage />} />
-        <Route path="/esslce/:subject/start" element={<EsslceCoverPage />} />
-        <Route path="/esslce/:subject/units" element={<EsslceUnitsPage />} />
-        <Route path="/esslce/:subject/session" element={<EsslceSessionPage />} />
-        <Route path="/esslce/:subject/summary" element={<EsslceSummaryPage />} />
+        <Route path="/exams" element={<ExamSectionsPage />} />
+        <Route path="/exams/:kind" element={<ExamSectionRoute />}>
+          <Route index element={<EsslceSubjectsPage />} />
+          <Route path=":subject" element={<EsslceModePickerPage />} />
+          <Route path=":subject/papers" element={<EsslcePapersPage />} />
+          <Route path=":subject/start" element={<EsslceCoverPage />} />
+          <Route path=":subject/units" element={<EsslceUnitsPage />} />
+          <Route path=":subject/session" element={<EsslceSessionPage />} />
+          <Route path=":subject/summary" element={<EsslceSummaryPage />} />
+        </Route>
 
         <Route path="/subscription" element={<CreditsPage />} />
         <Route path="/subscribe" element={<BuyPage />} />

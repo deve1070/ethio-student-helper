@@ -16,9 +16,14 @@ import {
   type EsslceProgress,
   type PracticeProgress,
   type TrendPoint,
+  type ExamKind,
 } from "../../lib/api"
+import { examPath } from "../../lib/examSections"
 
-type Source = "practice" | "esslce"
+// Practice questions, or one exam section: exam kinds are never mixed (docs/dev_plans/exam_kind_sections.md).
+type Source = "practice" | ExamKind
+const SOURCES: Source[] = ["practice", "national", "model", "pilot"]
+const SOURCE_LABELS: Record<Source, string> = { practice: "Practice", national: "ESSLCE", model: "Model", pilot: "Pilot" }
 
 interface MasteryRow {
   key: string
@@ -58,7 +63,8 @@ export function ProgressPage() {
     setSubjects(null)
     setSubject(null)
     setSubjectsError(null)
-    const request = source === "practice" ? practice.subjects(gradeLevel) : esslce.subjects()
+    setEsslceData(null)
+    const request = source === "practice" ? practice.subjects(gradeLevel) : esslce.subjects(source)
     request
       .then((r) => {
         const names = r.subjects.map((s) => s.subject)
@@ -72,7 +78,7 @@ export function ProgressPage() {
     if (!subject) return
     setLoadingData(true)
     setDataError(null)
-    const request = source === "practice" ? practice.progress(gradeLevel, subject) : esslce.progress(subject)
+    const request = source === "practice" ? practice.progress(gradeLevel, subject) : esslce.progress(source, subject)
     request
       .then((r) => {
         if (source === "practice") setPracticeData(r as PracticeProgress)
@@ -141,16 +147,16 @@ export function ProgressPage() {
       } else {
         params.set("skill", weakRow.label)
       }
-      navigate(`/esslce/${encodeURIComponent(subject)}/session?${params.toString()}`)
+      navigate(`${examPath(source, subject)}/session?${params.toString()}`)
     } else {
-      navigate(`/esslce/${encodeURIComponent(subject)}/session?mode=practice&incorrectOnly=1`)
+      navigate(`${examPath(source, subject)}/session?mode=practice&incorrectOnly=1`)
     }
   }
 
   return (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2 rounded-xl bg-zinc-100 p-1">
-        {(["practice", "esslce"] as Source[]).map((s) => (
+        {SOURCES.map((s) => (
           <button
             key={s}
             onClick={() => setSource(s)}
@@ -159,7 +165,7 @@ export function ProgressPage() {
               (source === s ? "bg-white text-brand-700 shadow-sm" : "text-zinc-500 hover:text-zinc-700")
             }
           >
-            {s === "practice" ? "Practice" : "ESSLCE"}
+            {SOURCE_LABELS[s]}
           </button>
         ))}
       </div>

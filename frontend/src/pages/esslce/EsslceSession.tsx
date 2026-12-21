@@ -13,9 +13,11 @@ import { AskChatPanel } from "../../components/esslce/AskChatPanel"
 import { ReadingPassage } from "../../components/esslce/ReadingPassage"
 import { MathText } from "../../components/ui/MathText"
 import { errorMessage, esslce, type EsslceAnswer, type EsslceMode, type EsslceQuestion } from "../../lib/api"
+import { examPath, useExamKind } from "../../lib/examSections"
 import type { ExamResultItem } from "./EsslceSummary"
 
 export function EsslceSessionPage() {
+  const kind = useExamKind()
   const { subject = "" } = useParams()
   const navigate = useNavigate()
   const [params] = useSearchParams()
@@ -52,10 +54,10 @@ export function EsslceSessionPage() {
 
     const request =
       mode === "diagnostic"
-        ? esslce.diagnostic(subject)
+        ? esslce.diagnostic(kind, subject)
         : paperId
-          ? esslce.next({ subject, paper_id: paperId })
-          : esslce.next({
+          ? esslce.next({ kind, subject, paper_id: paperId })
+          : esslce.next({ kind,
               subject,
               incorrect_only: incorrectOnly,
               review_due: reviewDue,
@@ -66,7 +68,7 @@ export function EsslceSessionPage() {
             })
 
     request.then((r) => setQuestions(r.questions)).catch((e) => setError(errorMessage(e)))
-  }, [subject, mode, paperId, incorrectOnly, reviewDue, unit, skill, unitGrade])
+  }, [kind, subject, mode, paperId, incorrectOnly, reviewDue, unit, skill, unitGrade])
 
   useEffect(load, [load])
 
@@ -74,7 +76,7 @@ export function EsslceSessionPage() {
     const ordered = questions
       ? questions.map((q) => results.current.get(q.id)).filter((r): r is ExamResultItem => !!r)
       : []
-    navigate(`/esslce/${encodeURIComponent(subject)}/summary`, {
+    navigate(`${examPath(kind, subject)}/summary`, {
       state: { mode, subject, results: ordered },
       replace: true,
     })
@@ -139,7 +141,7 @@ export function EsslceSessionPage() {
     finish()
   }
 
-  const backTo = `/esslce/${encodeURIComponent(subject)}`
+  const backTo = `${examPath(kind, subject)}`
   const current = questions?.[index]
 
   return (

@@ -4,8 +4,10 @@ import { ArrowLeft, ClipboardList, Layers, ListChecks, Target, TrendingDown } fr
 import { CardButton } from "../../components/ui/Card"
 import { Badge, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce, type EsslceProgress } from "../../lib/api"
+import { examPath, useExamKind } from "../../lib/examSections"
 
 export function EsslceModePickerPage() {
+  const kind = useExamKind()
   const { subject = "" } = useParams()
   const navigate = useNavigate()
   const [progress, setProgress] = useState<EsslceProgress | null>(null)
@@ -13,10 +15,10 @@ export function EsslceModePickerPage() {
 
   useEffect(() => {
     esslce
-      .progress(subject)
+      .progress(kind, subject)
       .then(setProgress)
       .catch((e) => setError(errorMessage(e)))
-  }, [subject])
+  }, [kind, subject])
 
   const rec = progress?.recommendation
   const recLabel = rec ? (rec.kind === "unit" ? rec.unit : rec.skill) : null
@@ -24,7 +26,7 @@ export function EsslceModePickerPage() {
   return (
     <div className="flex flex-col gap-4">
       <button
-        onClick={() => navigate("/esslce")}
+        onClick={() => navigate(examPath(kind))}
         className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
       >
         <ArrowLeft className="size-4" aria-hidden /> Subjects
@@ -50,7 +52,7 @@ export function EsslceModePickerPage() {
 
           <CardButton
             className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}/session?mode=practice`)}
+            onClick={() => navigate(`${examPath(kind, subject)}/session?mode=practice`)}
           >
             <IconBubble icon={ListChecks} tone="brand" />
             <div className="flex-1">
@@ -64,7 +66,7 @@ export function EsslceModePickerPage() {
               className="flex items-center gap-4 p-4"
               onClick={() =>
                 navigate(
-                  `/esslce/${encodeURIComponent(subject)}/session?mode=practice&incorrectOnly=1`,
+                  `${examPath(kind, subject)}/session?mode=practice&incorrectOnly=1`,
                 )
               }
             >
@@ -78,7 +80,7 @@ export function EsslceModePickerPage() {
 
           <CardButton
             className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}/units`)}
+            onClick={() => navigate(`${examPath(kind, subject)}/units`)}
           >
             <IconBubble icon={Layers} tone="zinc" />
             <div className="flex-1">
@@ -91,7 +93,7 @@ export function EsslceModePickerPage() {
 
           <CardButton
             className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}/papers`)}
+            onClick={() => navigate(`${examPath(kind, subject)}/papers`)}
           >
             <IconBubble icon={ClipboardList} tone="zinc" />
             <div className="flex-1">
@@ -102,7 +104,7 @@ export function EsslceModePickerPage() {
 
           <CardButton
             className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}/session?mode=diagnostic`)}
+            onClick={() => navigate(`${examPath(kind, subject)}/session?mode=diagnostic`)}
           >
             <IconBubble icon={Target} tone="accent" />
             <div className="flex-1">
@@ -119,7 +121,7 @@ export function EsslceModePickerPage() {
                   key={u.unit + u.grade}
                   onClick={() =>
                     navigate(
-                      `/esslce/${encodeURIComponent(subject)}/session?mode=practice&unit=${encodeURIComponent(u.unit)}&grade=${u.grade}`,
+                      `${examPath(kind, subject)}/session?mode=practice&unit=${encodeURIComponent(u.unit)}&grade=${u.grade}`,
                     )
                   }
                   className="flex items-center justify-between py-1 text-sm"
@@ -140,7 +142,7 @@ export function EsslceModePickerPage() {
                   key={s.skill}
                   onClick={() =>
                     navigate(
-                      `/esslce/${encodeURIComponent(subject)}/session?mode=practice&skill=${encodeURIComponent(s.skill)}`,
+                      `${examPath(kind, subject)}/session?mode=practice&skill=${encodeURIComponent(s.skill)}`,
                     )
                   }
                   className="flex items-center justify-between py-1 text-sm"

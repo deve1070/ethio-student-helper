@@ -5,6 +5,7 @@ import { CardButton } from "../../components/ui/Card"
 import { UnitInsightPanel } from "../../components/esslce/UnitInsightPanel"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce } from "../../lib/api"
+import { examPath, useExamKind } from "../../lib/examSections"
 
 interface UnitRow {
   grade: number
@@ -17,6 +18,7 @@ interface SkillRow {
 }
 
 export function EsslceUnitsPage() {
+  const kind = useExamKind()
   const { subject = "" } = useParams()
   const navigate = useNavigate()
   const [units, setUnits] = useState<UnitRow[] | null>(null)
@@ -24,13 +26,13 @@ export function EsslceUnitsPage() {
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
-    Promise.all([esslce.units(subject), esslce.skills(subject)])
+    Promise.all([esslce.units(kind, subject), esslce.skills(kind, subject)])
       .then(([u, s]) => {
         setUnits(u.units)
         setSkills(s.skills)
       })
       .catch((e) => setError(errorMessage(e)))
-  }, [subject])
+  }, [kind, subject])
 
   const loaded = units !== null && skills !== null
   const empty = loaded && units!.length === 0 && skills!.length === 0
@@ -38,7 +40,7 @@ export function EsslceUnitsPage() {
   return (
     <div className="flex flex-col gap-4">
       <button
-        onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}`)}
+        onClick={() => navigate(`${examPath(kind, subject)}`)}
         className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
       >
         <ArrowLeft className="size-4" aria-hidden /> {subject.replace(/_/g, " ")}
@@ -58,7 +60,7 @@ export function EsslceUnitsPage() {
               <CardButton
                 onClick={() =>
                   navigate(
-                    `/esslce/${encodeURIComponent(subject)}/session?mode=practice&unit=${encodeURIComponent(u.unit)}&grade=${u.grade}`,
+                    `${examPath(kind, subject)}/session?mode=practice&unit=${encodeURIComponent(u.unit)}&grade=${u.grade}`,
                   )
                 }
                 className="flex items-center justify-between p-4"
@@ -84,7 +86,7 @@ export function EsslceUnitsPage() {
               key={s.skill}
               onClick={() =>
                 navigate(
-                  `/esslce/${encodeURIComponent(subject)}/session?mode=practice&skill=${encodeURIComponent(s.skill)}`,
+                  `${examPath(kind, subject)}/session?mode=practice&skill=${encodeURIComponent(s.skill)}`,
                 )
               }
               className="flex items-center justify-between p-4"

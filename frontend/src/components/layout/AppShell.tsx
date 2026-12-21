@@ -2,19 +2,30 @@ import { Suspense, useEffect, useState } from "react"
 import { NavLink, Outlet, useLocation } from "react-router-dom"
 import clsx from "clsx"
 import { FullPageSpinner } from "../ui/Primitives"
-import { BarChart3, BookOpenCheck, BookText, CalendarDays, CreditCard, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User, type LucideIcon } from "lucide-react"
+import { BarChart3, BookOpenCheck, BookText, CalendarDays, ClipboardList, CreditCard, FlaskConical, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User, type LucideIcon } from "lucide-react"
 import { useOnline } from "../../lib/useOnline"
 
-// Five tabs fit a phone with readable labels. Progress is reached from Home, Subscription from Profile.
+// Five tabs fit a phone with readable labels. Progress is reached from Home, Subscription from Profile. The phone's
+// Exams tab opens the list of exam sections; the desktop sidebar lists the three sections themselves.
 type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean }
 
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", icon: Home, end: true },
   { to: "/practice", label: "Practice", icon: BookOpenCheck },
-  { to: "/esslce", label: "ESSLCE", icon: GraduationCap },
+  { to: "/exams", label: "Exams", icon: GraduationCap },
   { to: "/leaderboard", label: "Ranks", icon: Trophy },
   { to: "/profile", label: "Profile", icon: User },
 ]
+
+const SIDEBAR_ITEMS: NavItem[] = NAV_ITEMS.flatMap((item) =>
+  item.to === "/exams"
+    ? [
+        { to: "/exams/national", label: "ESSLCE exams", icon: GraduationCap },
+        { to: "/exams/model", label: "Model exams", icon: ClipboardList },
+        { to: "/exams/pilot", label: "Pilot exams", icon: FlaskConical },
+      ]
+    : [item],
+)
 
 // On a desktop screen the sidebar has room for the pages a phone reaches from Home or Profile.
 const MORE_ITEMS: NavItem[] = [
@@ -29,7 +40,10 @@ const MORE_ITEMS: NavItem[] = [
 const TITLES: Record<string, string> = {
   "/": "Ethiopian Student Helper",
   "/practice": "Practice",
-  "/esslce": "ESSLCE Exam Bank",
+  "/exams": "Exams",
+  "/exams/national": "ESSLCE exams",
+  "/exams/model": "Model exams",
+  "/exams/pilot": "Pilot exams",
   "/leaderboard": "Leaderboard",
   "/progress": "Progress",
   "/mistakes": "Mistake Review",
@@ -44,6 +58,8 @@ const TITLES: Record<string, string> = {
 
 function currentTitle(pathname: string): string {
   if (TITLES[pathname]) return TITLES[pathname]
+  const section = pathname.split("/").slice(0, 3).join("/")  // /exams/<kind>/... keeps its section's title
+  if (TITLES[section]) return TITLES[section]
   const root = "/" + pathname.split("/")[1]
   return TITLES[root] ?? "Ethiopian Student Helper"
 }
@@ -81,7 +97,7 @@ export function AppShell() {
           <img src="/icon-192.png" alt="" className="size-8 rounded-lg" />
           <span className="text-[15px] font-semibold text-zinc-900">Ethiopian Student Helper</span>
         </div>
-        {[...NAV_ITEMS, ...MORE_ITEMS].map(({ to, label, icon: Icon, end }, i) => (
+        {[...SIDEBAR_ITEMS, ...MORE_ITEMS].map(({ to, label, icon: Icon, end }, i) => (
           <NavLink
             key={to}
             to={to}
@@ -89,7 +105,7 @@ export function AppShell() {
             className={({ isActive }) =>
               clsx(
                 "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                i === NAV_ITEMS.length && "mt-4",
+                i === SIDEBAR_ITEMS.length && "mt-4",
                 isActive ? "bg-brand-50 text-brand-700" : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900",
               )
             }

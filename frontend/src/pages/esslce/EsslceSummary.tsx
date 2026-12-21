@@ -3,6 +3,7 @@ import { ArrowLeft, Check, PartyPopper, X } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Card } from "../../components/ui/Card"
 import { ProgressBar } from "../../components/ui/Primitives"
+import { examPath, useExamKind } from "../../lib/examSections"
 
 export interface ExamResultItem {
   itemNo: number
@@ -21,13 +22,14 @@ interface LocationState {
 }
 
 export function EsslceSummaryPage() {
+  const kind = useExamKind()
   const { subject: subjectParam = "" } = useParams()
   const navigate = useNavigate()
   const location = useLocation()
   const state = location.state as LocationState | null
 
   if (!state) {
-    navigate(`/esslce/${encodeURIComponent(subjectParam)}`, { replace: true })
+    navigate(examPath(kind, subjectParam), { replace: true })
     return null
   }
 
@@ -38,7 +40,7 @@ export function EsslceSummaryPage() {
   return (
     <div className="flex flex-col gap-5">
       <button
-        onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}`)}
+        onClick={() => navigate(`${examPath(kind, subject)}`)}
         className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
       >
         <ArrowLeft className="size-4" aria-hidden /> {subject.replace(/_/g, " ")}
@@ -84,7 +86,7 @@ export function EsslceSummaryPage() {
         ))}
       </div>
 
-      <Button onClick={() => navigate(`/esslce/${encodeURIComponent(subject)}`)} fullWidth>
+      <Button onClick={() => navigate(`${examPath(kind, subject)}`)} fullWidth>
         Done
       </Button>
     </div>
