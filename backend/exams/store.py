@@ -1400,7 +1400,7 @@ def eligible_skill_strands(db, subject: str, exam_kinds: tuple = EXAM_KINDS) -> 
     return [{"skill": s, "questions": n} for s, n in sorted(counts.items())]
 
 
-def diagnostic_questions(db, subject: str, count: int = 15, stream: str | None = None) -> list:
+def diagnostic_questions(db, subject: str, exam_kinds: tuple, count: int = 15, stream: str | None = None) -> list:
     """A fixed, one-shot set of questions DELIBERATELY spread across this subject's units/skills, for a
     baseline check - unlike practice.selection.pick_questions (optimized for mastery over an ongoing
     session), this optimizes for topic COVERAGE in a single short test. Round-robins one question per
@@ -1413,7 +1413,8 @@ def diagnostic_questions(db, subject: str, count: int = 15, stream: str | None =
     skill_strand() read (topic links, passage_id, part, section) - not full EsslceQuestion ORM
     objects (stem/options/explanation/verification_code and all), same reason as eligible_units()/
     eligible_skill_strands() above. Only the final `count`-sized selection is fetched as real rows,
-    since that's the only part that actually needs to be rendered to a student."""
+    since that's the only part that actually needs to be rendered to a student. exam_kinds: which papers count (one
+    section of the app serves one kind)."""
     light_q = (
         db.query(
             EsslceQuestion.id,
@@ -1422,7 +1423,7 @@ def diagnostic_questions(db, subject: str, count: int = 15, stream: str | None =
             EsslceQuestion.section,
         )
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
-        .filter(EsslcePaper.subject == subject, eligible_filter())
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind.in_(exam_kinds), eligible_filter())
     )
     if stream:
         light_q = light_q.filter(EsslcePaper.stream == stream)
@@ -1845,15 +1846,19 @@ def readiness(progress: dict, exam_weights: list[dict], axis: str) -> dict:
     return {"projected": projected, "coverage": covered, "answered": answered}
 
 
-def student_progress(db, user_id, subject: str) -> dict:
+def student_progress(db, user_id, subject: str, exam_kinds: tuple) -> dict:
     """Per-unit and per-skill-strand accuracy for one student in one subject, from their own attempt
     history. The LATEST attempt per question wins (same ordered-by-timestamp pattern as /next's practice
     pool and /exam-summary), so retrying a question updates its contribution instead of double-counting
     both tries. Units and skills are two independent breakdowns of the SAME attempts (a Reading
     Comprehension item has both a unit via best_unit() and a skill via skill_strand()) - a student can see
-    either axis, whichever the subject actually has."""
+    either axis, whichever the subject actually has. exam_kinds: which papers' attempts count - one kind for a
+    section's own progress page, every kind for readiness and the study plan (what the student knows)."""
     paper_ids = [
-        p.id for p in db.query(EsslcePaper.id).filter(EsslcePaper.subject == subject).all()
+        p.id
+        for p in db.query(EsslcePaper.id)
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind.in_(exam_kinds))
+        .all()
     ]
     empty = {"units": [], "skills": [], "attempted": 0, "correct": 0}
     if not paper_ids:
@@ -1934,9 +1939,9 @@ def review_due(history: list, now: datetime) -> bool:
     return now >= history[-1][1] + timedelta(days=REVIEW_INTERVALS_DAYS[streak])
 
 
-def review_due_ids(db, user_id, subject: str | None = None) -> dict:
-    """{question_id: subject} for every question due for spaced review right now, among questions
-    still eligible to serve."""
+def review_due_ids(db, user_id) -> dict:
+    """{question_id: (exam_kind, subject)} for every question due for spaced review right now, among questions
+    still eligible to serve. The exam kind lets each caller keep the review inside one section."""
     query = (
         db.query(EsslceAttempt.question_id, EsslceAttempt.is_correct, EsslceAttempt.created_at)
         .filter(EsslceAttempt.user_id == user_id)
@@ -1950,13 +1955,11 @@ def review_due_ids(db, user_id, subject: str | None = None) -> dict:
     if not due:
         return {}
     rows = (
-        db.query(EsslceQuestion.id, EsslcePaper.subject)
+        db.query(EsslceQuestion.id, EsslcePaper.exam_kind, EsslcePaper.subject)
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
         .filter(EsslceQuestion.id.in_(due), eligible_filter())
     )
-    if subject is not None:
-        rows = rows.filter(EsslcePaper.subject == subject)
-    return dict(rows.all())
+    return {qid: (kind, subject) for qid, kind, subject in rows.all()}
 
 
 def recommend_focus(progress: dict) -> dict | None:

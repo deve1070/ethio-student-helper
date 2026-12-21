@@ -9,6 +9,7 @@ from auth.dependencies import get_current_user, require_bot_internal_token
 from db.models import TelegramLink, User
 from db.models_practice import QuizAttempt
 from db.session import get_db
+from exams.identity import EXAM_KINDS
 from exams.models import EsslceAttempt, EsslcePaper
 from config.constants import ESSLCE_SKILL_STRAND_SUBJECTS, subject_visible
 from exams.store import (
@@ -44,8 +45,9 @@ def weakest_unit(db: Session, user_id) -> dict | None:
     """The single weakest ESSLCE unit across every subject this student has practised, using the
     same per-subject signal the ESSLCE progress screen already recommends from (recommend_focus:
     lowest accuracy among units with enough attempts to mean something). unit_index is that unit's
-    position in eligible_units(subject) - the same list the bot's unit picker shows - so a button
-    can open practice on exactly that unit. None until some unit has enough attempts."""
+    position in the national-exam section's eligible_units(subject) - the same list the bot's ESSLCE unit picker
+    shows - so a button can open practice on exactly that unit (None when national papers lack the unit). None
+    until some unit has enough attempts."""
     subjects = [
         row[0]
         for row in db.query(EsslcePaper.subject)
@@ -55,14 +57,14 @@ def weakest_unit(db: Session, user_id) -> dict | None:
     ]
     best = None
     for subject in subjects:
-        focus = recommend_focus(student_progress(db, user_id, subject))
+        focus = recommend_focus(student_progress(db, user_id, subject, EXAM_KINDS))
         if focus is None or focus["kind"] != "unit":
             continue
         if best is None or focus["accuracy"] < best["accuracy"]:
             best = {**focus, "subject": subject}
     if best is None:
         return None
-    units = eligible_units(db, best["subject"])
+    units = eligible_units(db, best["subject"], ("national",))
     index = next(
         (i for i, u in enumerate(units) if u["unit"] == best["unit"] and u["grade"] == best["grade"]), None
     )
@@ -135,7 +137,7 @@ def exam_readiness(db: Session = Depends(get_db), user: User = Depends(get_curre
         weights = eligible_skill_strands(db, subject, national) if skills else eligible_units(db, subject, national)
         if not weights:
             continue
-        r = readiness(student_progress(db, user.id, subject), weights, "skills" if skills else "units")
+        r = readiness(student_progress(db, user.id, subject, EXAM_KINDS), weights, "skills" if skills else "units")
         out.append({"subject": subject, **r})
     days_left = (user.exam_date - today_local()).days if user.exam_date else None
     return {"exam_date": user.exam_date, "days_left": days_left, "subjects": out}

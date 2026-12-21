@@ -187,44 +187,66 @@ app.dependency_overrides[R.get_current_user] = lambda: user
 c = TestClient(app)
 
 # ---- 1. /subjects, /papers: only eligible questions count -----------------------------------------------------
-r = c.get("/v1/esslce/subjects")
+r = c.get("/v1/esslce/subjects", params={"kind": "national"})
 by_subject = {s["subject"]: s["questions"] for s in r.json()["subjects"]}
 assert by_subject == {"mathematics": 3, "english": 2}, r.json()
 
-r = c.get("/v1/esslce/papers", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/papers", params={"kind": "national", "subject": "mathematics"})
 assert r.json()["papers"][0]["ready_for_students"] == 3, r.json()
 
-r = c.get("/v1/esslce/papers", params={"subject": "chemistry"})
+r = c.get("/v1/esslce/papers", params={"kind": "national", "subject": "chemistry"})
 assert r.status_code == 404, r.text  # no chemistry paper at all
 
 # both fixture subjects (mathematics, english) are COMMON_SUBJECTS - stream filtering never hides them,
 # for either stream (config/constants.py's subject_visible is tested directly in test_auth_route.py;
 # this just confirms /subjects actually calls it without wrongly excluding a common subject)
 user.stream = "natural_science"
-r = c.get("/v1/esslce/subjects")
+r = c.get("/v1/esslce/subjects", params={"kind": "national"})
 assert {s["subject"] for s in r.json()["subjects"]} == {"mathematics", "english"}, r.json()
 user.stream = "social_science"
-r = c.get("/v1/esslce/subjects")
+r = c.get("/v1/esslce/subjects", params={"kind": "national"})
 assert {s["subject"] for s in r.json()["subjects"]} == {"mathematics", "english"}, r.json()
 user.stream = None
 
 # ---- 2. /next without paper_id: practice pool, only eligible questions -----------------------------------------
-r = c.post("/v1/esslce/next", json={"subject": "mathematics", "count": 10})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "count": 10})
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == MATH_ELIGIBLE_IDS, r.json()  # m_no_key/m_diagram/m_pending never served
 
 # ---- 3. /next WITH paper_id: ALL eligible items of that one paper, ascending item_no ----------------------------
-r = c.post("/v1/esslce/next", json={"subject": "mathematics", "paper_id": math_paper.id})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "paper_id": math_paper.id})
 items = {q["item_no"]: q for q in r.json()["questions"]}
 assert list(items) == [1, 2, 6], r.json()
 # the diagram item's real source page photo rides along, base64-encoded; the other two never carry one
 assert items[6]["diagram_image_base64"] == base64.b64encode(FAKE_PAGE_BYTES).decode()
 assert items[1]["diagram_image_base64"] is None and items[2]["diagram_image_base64"] is None
 
-r = c.post("/v1/esslce/next", json={"subject": "english", "paper_id": english_paper.id})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "english", "paper_id": english_paper.id})
 q = r.json()["questions"][0]
 assert q["passage_text"] == "Once upon a time..."  # reading-comprehension item carries its passage
 assert q["passage_title"] == "A reading passage"
+
+# ---- 3a. sections: national, model and pilot papers are never mixed -------------------------------------------
+model_paper = EM.EsslcePaper(subject="mathematics", year_ec=2017, year_gc=2025, exam_kind="model", provider="aaeb")
+db.add(model_paper)
+db.commit()
+mm1 = mk(model_paper, 1, "model 1+1=?", ["1", "2", "3", "4"], 1)
+r = c.get("/v1/esslce/subjects", params={"kind": "model"})
+assert r.json()["subjects"] == [{"subject": "mathematics", "questions": 1}], r.json()
+r = c.get("/v1/esslce/subjects", params={"kind": "pilot"})
+assert r.json()["subjects"] == [], r.json()
+r = c.get("/v1/esslce/papers", params={"kind": "model", "subject": "mathematics"})
+assert [p["id"] for p in r.json()["papers"]] == [model_paper.id], r.json()
+r = c.get("/v1/esslce/papers", params={"kind": "national", "subject": "mathematics"})
+assert [p["id"] for p in r.json()["papers"]] == [math_paper.id], r.json()
+r = c.post("/v1/esslce/next", json={"kind": "model", "subject": "mathematics", "count": 10})
+assert {q["id"] for q in r.json()["questions"]} == {mm1.id}, r.json()
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "paper_id": model_paper.id})
+assert r.status_code == 404, r.text  # a model paper is not served in the national section
+r = c.post("/v1/esslce/diagnostic", json={"kind": "model", "subject": "mathematics", "count": 5})
+assert {q["id"] for q in r.json()["questions"]} == {mm1.id}, r.json()
+r = c.get("/v1/esslce/subjects")
+assert r.status_code == 422, r.text  # the section is required: no request mixes the kinds
 
 # ---- 3b. /units + /next with unit filter: pool scoped to one (grade, unit), across every year -----------------
 db.add_all([
@@ -233,39 +255,39 @@ db.add_all([
 ])
 db.commit()
 
-r = c.get("/v1/esslce/units", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/units", params={"kind": "national", "subject": "mathematics"})
 by_unit = {(u["grade"], u["unit"]): u["questions"] for u in r.json()["units"]}
 assert by_unit == {(11, "Unit 2: Algebra"): 1, (12, "Unit 5: Calculus"): 1}, r.json()
 
 r = c.post(
     "/v1/esslce/next",
-    json={"subject": "mathematics", "unit": "Unit 2: Algebra", "grade": 11, "count": 10},
+    json={"kind": "national", "subject": "mathematics", "unit": "Unit 2: Algebra", "grade": 11, "count": 10},
 )
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == {m1.id}, r.json()  # m2 is a different unit, never pooled in
 
 r = c.post(
-    "/v1/esslce/next", json={"subject": "mathematics", "unit": "no such unit", "count": 10}
+    "/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "unit": "no such unit", "count": 10}
 )
 assert r.json()["questions"] == [], r.json()
 
 # ---- 3b2. /diagnostic: stratified across unit/skill groups, not the mastery-ordered mixed pool -----------------
-r = c.post("/v1/esslce/diagnostic", json={"subject": "mathematics", "count": 15})
+r = c.post("/v1/esslce/diagnostic", json={"kind": "national", "subject": "mathematics", "count": 15})
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == {m1.id, m2.id, m_diagram_ok.id}, r.json()  # 3 distinct groups (Algebra, Calculus, uncategorized)
 
-r = c.post("/v1/esslce/diagnostic", json={"subject": "chemistry", "count": 15})
+r = c.post("/v1/esslce/diagnostic", json={"kind": "national", "subject": "chemistry", "count": 15})
 assert r.status_code == 404, r.text  # no chemistry paper at all
 
 # ---- 3c. /skills + /next with skill filter: English/SAT's own section structure, not a textbook topic ----------
-r = c.get("/v1/esslce/skills", params={"subject": "english"})
+r = c.get("/v1/esslce/skills", params={"kind": "national", "subject": "english"})
 by_skill = {s["skill"]: s["questions"] for s in r.json()["skills"]}
 assert by_skill == {"Reading Comprehension": 1, "Grammar": 1}, r.json()  # e1 via passage_id, e2 via part/section
 
-r = c.get("/v1/esslce/skills", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/skills", params={"kind": "national", "subject": "mathematics"})
 assert r.json()["skills"] == [], r.json()  # mathematics isn't organized by skill strand at all
 
-r = c.post("/v1/esslce/next", json={"subject": "english", "skill": "Grammar", "count": 10})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "english", "skill": "Grammar", "count": 10})
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == {e2.id}, r.json()  # e1 is Reading Comprehension, never pooled into a Grammar-scoped request
 
@@ -296,7 +318,7 @@ by_item = {row["item_no"]: row["is_correct"] for row in b["results"]}
 assert by_item == {1: True, 2: False}, b
 
 # ---- 5b. /progress: this student's own attempt history, aggregated per unit/skill, with a recommendation -------
-r = c.get("/v1/esslce/progress", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/progress", params={"kind": "national", "subject": "mathematics"})
 b = r.json()
 assert b["attempted"] == 2 and b["correct"] == 1 and b["skills"] == []
 by_unit = {u["unit"]: u for u in b["units"]}
@@ -304,27 +326,27 @@ assert by_unit["Unit 2: Algebra"]["accuracy"] == 1.0 and by_unit["Unit 5: Calcul
 assert b["recommendation"] is None  # only 1 distinct question attempted per unit - below MIN_ATTEMPTS_FOR_SIGNAL, never a confident guess
 assert len(b["trend"]) == 7 and b["trend"][-1]["attempts"] == 2 and b["trend"][-1]["accuracy"] == 0.5  # both m1/m2 attempts just made, today
 
-r = c.get("/v1/esslce/progress", params={"subject": "english"})
+r = c.get("/v1/esslce/progress", params={"kind": "national", "subject": "english"})
 b = r.json()
 assert b["attempted"] == 1 and b["correct"] == 0
 assert b["skills"] == [{"skill": "Reading Comprehension", "attempted": 1, "correct": 0, "accuracy": 0.0, "level": "not enough data"}]  # e1, via its passage_id; 1 attempt < MIN_ATTEMPTS_FOR_SIGNAL
 assert b["recommendation"] is None  # below MIN_ATTEMPTS_FOR_SIGNAL - never a confident guess from 1 question
 
-r = c.get("/v1/esslce/progress", params={"subject": "history"})
+r = c.get("/v1/esslce/progress", params={"kind": "national", "subject": "history"})
 b = r.json()
 assert b["attempted"] == 0 and b["correct"] == 0 and b["units"] == [] and b["skills"] == [] and b["recommendation"] is None
 assert b["trend"] == [{"date": d["date"], "attempts": 0, "accuracy": None} for d in b["trend"]]  # no history attempts at all
 
 # ---- 5c. /next with incorrect_only: pool scoped to questions this student's LATEST attempt got wrong -----------
-r = c.post("/v1/esslce/next", json={"subject": "mathematics", "incorrect_only": True, "count": 10})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "incorrect_only": True, "count": 10})
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == {m2.id}, r.json()  # m1 was answered correctly, m_diagram_ok was never attempted - neither counts
 
-r = c.post("/v1/esslce/next", json={"subject": "english", "incorrect_only": True, "count": 10})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "english", "incorrect_only": True, "count": 10})
 ids = {q["id"] for q in r.json()["questions"]}
 assert ids == {e1.id}, r.json()  # e1 was answered wrong; e2 was never attempted
 
-r = c.post("/v1/esslce/next", json={"subject": "history", "incorrect_only": True, "count": 10})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "history", "incorrect_only": True, "count": 10})
 assert r.json()["questions"] == [], r.json()  # no attempts at all in this subject
 
 # ---- 6. /elaborate: grounded path, cached per-question (not re-generated on a second call) ---------------------
@@ -438,23 +460,23 @@ db.query(EM.EsslceAttempt).filter(EM.EsslceAttempt.question_id == m2.id).update(
     {EM.EsslceAttempt.created_at: datetime.datetime.utcnow() - datetime.timedelta(seconds=100)}
 )
 db.commit()
-r = c.get("/v1/esslce/mistakes", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/mistakes", params={"kind": "national", "subject": "mathematics"})
 b = r.json()
 assert [m["question_id"] for m in b] == [m_diagram_ok.id, m2.id], b  # newest wrong first
 assert b[0]["chosen_index"] == 1 and b[0]["correct_indices"] == [0] and b[0]["unit"] is None  # no topic link for m_diagram_ok
 assert b[1]["chosen_index"] == 0 and b[1]["correct_indices"] == [1] and b[1]["unit"] == "Unit 5: Calculus"
 assert b[1]["explanation_image_base64"], b[1]  # mathematics is a calculation subject - m2's LaTeX explanation renders
-r = c.get("/v1/esslce/mistakes", params={"subject": "english"})
+r = c.get("/v1/esslce/mistakes", params={"kind": "national", "subject": "english"})
 b = r.json()
 assert [m["question_id"] for m in b] == [e1.id] and b[0]["skill"] == "Reading Comprehension" and b[0]["unit"] is None, b
 assert b[0]["explanation_image_base64"] is None  # english is not a calculation subject - plain text only
 assert b[0]["passage_text"] == "Once upon a time...", b  # a Reading Comprehension mistake must carry its passage too, not just /next
 assert b[0]["passage_title"] == "A reading passage"
-r = c.get("/v1/esslce/mistakes", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/mistakes", params={"kind": "national", "subject": "mathematics"})
 assert all(m["passage_text"] is None for m in r.json())  # no passage for these - must not be given one from somewhere else
 # re-answering correctly retires a mistake (latest attempt wins), same as /progress and /next
 c.post("/v1/esslce/answer", json={"question_id": m2.id, "chosen_index": 1, "mode": "practice"})
-r = c.get("/v1/esslce/mistakes", params={"subject": "mathematics"})
+r = c.get("/v1/esslce/mistakes", params={"kind": "national", "subject": "mathematics"})
 assert [m["question_id"] for m in r.json()] == [m_diagram_ok.id], r.json()
 
 # ---- 10. stem_image_base64: set when the stem or an option contains LaTeX math (any subject, not
@@ -463,7 +485,7 @@ m_arrow = mk(
     math_paper, 7, "Leaves $\\rightarrow$ Grasshoppers $\\rightarrow$ Rodents. If rodents decrease, there will be",
     ["an increase in leopards", "fewer grasshoppers", "no change", "an increase in grasshoppers"], 3,
 )
-r = c.post("/v1/esslce/next", json={"subject": "mathematics", "paper_id": math_paper.id})
+r = c.post("/v1/esslce/next", json={"kind": "national", "subject": "mathematics", "paper_id": math_paper.id})
 by_id = {q["id"]: q for q in r.json()["questions"]}
 assert by_id[m_arrow.id]["stem_image_base64"], by_id[m_arrow.id]  # stem has LaTeX -> rendered
 assert by_id[m1.id]["stem_image_base64"] is None, by_id[m1.id]  # "2+2=?" has no LaTeX -> not rendered
@@ -494,7 +516,7 @@ assert r.json()["why_wrong"] == {"chosen_index": 3, **NOTES["D"]}, r.json()  # s
 r = c.post("/v1/esslce/answer", json={"question_id": e1.id, "chosen_index": 0, "mode": "practice"})
 assert r.json()["why_wrong"] is None  # correct
 c.post("/v1/esslce/answer", json={"question_id": e1.id, "chosen_index": 1, "mode": "practice"})
-r = c.get("/v1/esslce/mistakes", params={"subject": "english"})
+r = c.get("/v1/esslce/mistakes", params={"kind": "national", "subject": "english"})
 e1_mistake = next(m for m in r.json() if m["question_id"] == e1.id)
 assert e1_mistake["why_wrong"] == {"chosen_index": 1, **NOTES["B"]}, e1_mistake
 

@@ -19,7 +19,6 @@ from db.models import User
 from db.session import get_db
 from exams.answer_key import answer_note, correct_indices
 from exams.answer_key import is_correct as key_is_correct
-from exams.identity import EXAM_KINDS
 from exams.latex_render import contains_latex_math, render_latex_png
 from exams.models import EsslceAttempt, EsslcePaper, EsslcePassage, EsslceQuestion, EsslceTopicLink
 from explanations.wrong_choice import WrongChoiceNote, as_response, esslce_context, get_or_create_note, note_for, note_llm
@@ -68,6 +67,12 @@ def _fresh_textbook_store():
 
 
 # ---- request / response models ------------------------------------------
+# Which section of the app a request comes from: national ESSLCE exams, model exams or pilot exams
+# (docs/dev_plans/exam_kind_sections.md). Every read that picks questions for a student is limited to one kind,
+# so the three are never mixed.
+ExamKind = Literal["national", "pilot", "model"]
+
+
 class EsslceQuestionOut(BaseModel):
     id: int
     item_no: int
@@ -92,6 +97,7 @@ class EsslceQuestionOut(BaseModel):
 
 class NextRequest(BaseModel):
     subject: str = Field(..., min_length=1)
+    kind: ExamKind
     paper_id: int | None = None  # set -> "whole exam" mode: every eligible question of this paper, in order
     stream: str | None = None
     unit: str | None = None  # pool across every year's questions linked to this one textbook unit
@@ -216,13 +222,16 @@ class MistakeItem(BaseModel):
 
 @router.get("/mistakes", response_model=list[MistakeItem])
 def mistakes(
-    subject: str, count: int = 20, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    subject: str, kind: ExamKind, count: int = 20, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ) -> list[MistakeItem]:
-    """This student's most recently wrong answers in this subject (latest attempt per question only),
-    newest first. Only questions still eligible() are shown - the same gate /next and /answer use, so a
+    """This student's most recently wrong answers in this subject's papers of one exam kind (latest attempt per
+    question only), newest first. Only questions still eligible() are shown - the same gate /next and /answer use, so a
     question withdrawn since being attempted never resurfaces here."""
     is_calculation = subject in CALCULATION_SUBJECTS
-    paper_ids = [p.id for p in db.query(EsslcePaper.id).filter(EsslcePaper.subject == subject).all()]
+    paper_ids = [
+        p.id
+        for p in db.query(EsslcePaper.id).filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind == kind).all()
+    ]
     if not paper_ids:
         return []
     rows = (
@@ -386,8 +395,8 @@ def _build_outputs(db: Session, questions: list[EsslceQuestion]) -> list[EsslceQ
 
 # ---- routes -----------------------------------------------------------------
 @router.get("/subjects")
-def subjects(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict:
-    """ESSLCE subjects with at least one eligible (approved, keyed, no-diagram) question.
+def subjects(kind: ExamKind, db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict:
+    """Subjects with at least one eligible (approved, keyed, no-diagram) question in papers of this exam kind.
 
     Counts via a SQL aggregate (JOIN + GROUP BY), not by loading every paper's every question as
     a Python ORM object and checking eligible() on each one in a loop - confirmed live in
@@ -399,7 +408,7 @@ def subjects(db: Session = Depends(get_db), user: User = Depends(get_current_use
     rows = (
         db.query(EsslcePaper.subject, func.count(EsslceQuestion.id))
         .join(EsslceQuestion, EsslceQuestion.paper_id == EsslcePaper.id)
-        .filter(eligible_filter())
+        .filter(EsslcePaper.exam_kind == kind, eligible_filter())
         .group_by(EsslcePaper.subject)
         .all()
     )
@@ -415,16 +424,13 @@ def subjects(db: Session = Depends(get_db), user: User = Depends(get_current_use
 @router.get("/papers")
 def papers(
     subject: str,
-    kind: str | None = None,
+    kind: ExamKind,
     db: Session = Depends(get_db),
     user: User = Depends(get_current_user),
 ) -> dict:
-    """Papers of this subject ready for a 'whole exam' attempt (>=1 eligible question) - same SQL-
+    """Papers of this subject and exam kind ready for a 'whole exam' attempt (>=1 eligible question) - same SQL-
     aggregate approach as /subjects above, for the same reason (avoids materializing every
-    question of every paper in this subject just to count them). `kind` limits the list to national, pilot or model
-    papers (the app shows them as separate lists); without it every kind is returned, each row saying which."""
-    if kind is not None and kind not in EXAM_KINDS:
-        raise HTTPException(status_code=422, detail=f"kind must be one of {', '.join(EXAM_KINDS)}.")
+    question of every paper in this subject just to count them)."""
     rows_q = (
         db.query(
             EsslcePaper.id,
@@ -442,9 +448,9 @@ def papers(
         )
         .join(EsslceQuestion, EsslceQuestion.paper_id == EsslcePaper.id)
         .filter(EsslcePaper.subject == subject, eligible_filter())
-        .filter(*([EsslcePaper.exam_kind == kind] if kind else []))
+        .filter(EsslcePaper.exam_kind == kind)
         .group_by(EsslcePaper.id)
-        .order_by(EsslcePaper.exam_kind, EsslcePaper.year_ec, EsslcePaper.provider)
+        .order_by(EsslcePaper.year_ec, EsslcePaper.provider)
         .all()
     )
     rows = [
@@ -528,31 +534,35 @@ def paper_cover(
 
 @router.get("/units")
 def units(
-    subject: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    subject: str, kind: ExamKind, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ) -> dict:
-    """Units with >=1 eligible question, for a 'practice by unit' picker (pools across every year)."""
-    return {"subject": subject, "units": eligible_units(db, subject)}
+    """Units with >=1 eligible question in this exam kind's papers, for a 'practice by unit' picker (pools across
+    every year)."""
+    return {"subject": subject, "units": eligible_units(db, subject, (kind,))}
 
 
 @router.get("/skills")
 def skills(
-    subject: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    subject: str, kind: ExamKind, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ) -> dict:
     """Skill strands (Grammar, Vocabulary, Reading Comprehension, ...) with >=1 eligible question, for
     subjects not organized by textbook topic (English, SAT) - empty for every other subject."""
-    return {"subject": subject, "skills": eligible_skill_strands(db, subject)}
+    return {"subject": subject, "skills": eligible_skill_strands(db, subject, (kind,))}
 
 
 @router.get("/progress", response_model=ProgressResponse)
 def progress(
-    subject: str, db: Session = Depends(get_db), user: User = Depends(get_current_user)
+    subject: str, kind: ExamKind, db: Session = Depends(get_db), user: User = Depends(get_current_user)
 ) -> ProgressResponse:
-    """Per-unit/per-skill accuracy from this student's OWN attempt history, plus the single weakest area
-    with enough attempts to be a real signal (not a guess from one lucky or unlucky question)."""
-    data = student_progress(db, user.id, subject)
+    """Per-unit/per-skill accuracy from this student's OWN attempt history on this exam kind's papers, plus the
+    single weakest area with enough attempts to be a real signal (not a guess from one lucky or unlucky question)."""
+    data = student_progress(db, user.id, subject, (kind,))
     for row in data["units"] + data["skills"]:
         row["level"] = classify_level(row["accuracy"], row["attempted"], MIN_ATTEMPTS_FOR_SIGNAL)
-    paper_ids = [p.id for p in db.query(EsslcePaper.id).filter(EsslcePaper.subject == subject).all()]
+    paper_ids = [
+        p.id
+        for p in db.query(EsslcePaper.id).filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind == kind).all()
+    ]
     rows = (
         db.query(EsslceAttempt.created_at, EsslceAttempt.is_correct)
         .filter(EsslceAttempt.user_id == user.id, EsslceAttempt.paper_id.in_(paper_ids))
@@ -567,6 +577,7 @@ def progress(
 
 class DiagnosticRequest(BaseModel):
     subject: str = Field(..., min_length=1)
+    kind: ExamKind
     stream: str | None = None
     count: int = Field(15, ge=5, le=30)
 
@@ -579,7 +590,7 @@ def diagnostic(
     not the mastery-ordered mixed pool /next uses for ongoing practice. Graded the same stateless way as
     every other question (mode='diagnostic' on /answer); the bot defers results to the end, same as exam
     mode, but spans every year's paper rather than one specific one."""
-    rows = diagnostic_questions(db, request.subject, request.count, request.stream)
+    rows = diagnostic_questions(db, request.subject, (request.kind,), request.count, request.stream)
     if not rows:
         raise HTTPException(
             status_code=404, detail=f"No {request.subject} questions are ready for a diagnostic yet."
@@ -620,14 +631,14 @@ def unit_insight(subject: str, unit: str, grade: int | None = None, db: Session 
 
 @router.get("/review-count")
 def review_count(db: Session = Depends(get_db), user: User = Depends(get_current_user)) -> dict:
-    """How many questions are due for spaced review today, per subject - for the dashboard card and
-    the bot's practice menu."""
+    """How many questions are due for spaced review today, per exam kind and subject - for the dashboard card and
+    the bot's practice menu, which link each row into its own section."""
     counts: dict = {}
-    for subject in review_due_ids(db, user.id).values():
-        counts[subject] = counts.get(subject, 0) + 1
+    for key in review_due_ids(db, user.id).values():
+        counts[key] = counts.get(key, 0) + 1
     return {
         "total": sum(counts.values()),
-        "subjects": [{"subject": s, "due": n} for s, n in sorted(counts.items())],
+        "subjects": [{"kind": k, "subject": s, "due": n} for (k, s), n in sorted(counts.items())],
     }
 
 
@@ -637,7 +648,7 @@ def next_questions(
 ) -> NextResponse:
     if request.paper_id is not None:
         paper = db.get(EsslcePaper, request.paper_id)
-        if paper is None or paper.subject != request.subject:
+        if paper is None or paper.subject != request.subject or paper.exam_kind != request.kind:
             raise HTTPException(status_code=404, detail="Paper not found for that subject.")
         rows = sorted((q for q in paper.questions if eligible(q)), key=lambda q: q.item_no)
         if not rows:
@@ -659,7 +670,7 @@ def next_questions(
             EsslceQuestion.section,
         )
         .join(EsslcePaper, EsslceQuestion.paper_id == EsslcePaper.id)
-        .filter(EsslcePaper.subject == request.subject, eligible_filter())
+        .filter(EsslcePaper.subject == request.subject, EsslcePaper.exam_kind == request.kind, eligible_filter())
     )
     if request.stream:
         light_q = light_q.filter(EsslcePaper.stream == request.stream)
@@ -723,8 +734,8 @@ def next_questions(
     if request.incorrect_only:
         candidates = [r for r in candidates if r.id in last and not last[r.id][0]]
     if request.review_due:
-        due = review_due_ids(db, user.id, request.subject)
-        candidates = [r for r in candidates if r.id in due]
+        due = review_due_ids(db, user.id)
+        candidates = [r for r in candidates if due.get(r.id) == (request.kind, request.subject)]
     if not candidates:
         return NextResponse(paper_id=None, questions=[])
 

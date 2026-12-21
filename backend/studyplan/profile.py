@@ -9,6 +9,7 @@ import datetime
 
 from config.constants import COMMON_SUBJECTS, NATURAL_ONLY_SUBJECTS, SOCIAL_ONLY_SUBJECTS, SUPPORTED_GRADES
 from db.models import User
+from exams.identity import EXAM_KINDS
 from exams.store import MIN_ATTEMPTS_FOR_SIGNAL, student_progress, unit_stats
 from notes.store import available_units, viewed_units
 from practice.progress import attempt_rows, weak_units_across_subjects
@@ -66,7 +67,7 @@ def _touched_units(db, user: User, subject: str) -> set[tuple[int, str]]:
     attempt (only ever at the student's current grade - that bank has no older-grade content to
     practice from, so it can't signal coverage of earlier grades on its own)."""
     touched = viewed_units(db, user.id, subject)
-    touched |= {(row["grade"], row["unit"]) for row in student_progress(db, user.id, subject)["units"]}
+    touched |= {(row["grade"], row["unit"]) for row in student_progress(db, user.id, subject, EXAM_KINDS)["units"]}
     if user.grade_level:
         touched |= {
             (user.grade_level, unit)
@@ -86,7 +87,7 @@ def subject_profile(db, user: User, subject: str, weak_practice_rows: list[tuple
     touched = (_touched_units(db, user, subject) & full) if full else set()
     uncovered = sorted(full - touched, key=lambda gu: (gu[0], unit_sort_key(gu[1])))
 
-    progress = student_progress(db, user.id, subject)
+    progress = student_progress(db, user.id, subject, EXAM_KINDS)
     weak_esslce = [
         {"unit": r["unit"], "skill": None, "accuracy": r["accuracy"]}
         for r in progress["units"]

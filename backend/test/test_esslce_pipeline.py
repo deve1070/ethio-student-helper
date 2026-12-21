@@ -470,23 +470,23 @@ def stamp(q, ok, i):
     db.commit()
 stamp(q1, False, 1); stamp(q1, False, 2)                                      # q1: wrong, then wrong again
 
-empty_prog = ST.student_progress(db, uuid.uuid4(), "chemistry")               # a student with no attempts at all
+empty_prog = ST.student_progress(db, uuid.uuid4(), "chemistry", ST.EXAM_KINDS)               # a student with no attempts at all
 assert empty_prog == {"units": [], "skills": [], "attempted": 0, "correct": 0}
 assert ST.recommend_focus(empty_prog) is None
 
-prog = ST.student_progress(db, uid, "chemistry")
+prog = ST.student_progress(db, uid, "chemistry", ST.EXAM_KINDS)
 assert prog["attempted"] == 1 and prog["correct"] == 0 and prog["skills"] == []        # 1 DISTINCT question (q1), latest attempt counted once
 by_unit = {r["unit"]: r for r in prog["units"]}
 assert by_unit["Unit 4: Periodic Classification"] == {"grade": 9, "unit": "Unit 4: Periodic Classification", "attempted": 1, "correct": 0, "accuracy": 0.0}
 assert ST.recommend_focus(prog) is None            # only 1 distinct question attempted in this unit so far - below MIN_ATTEMPTS_FOR_SIGNAL, never guessed
 
 stamp(q1, True, 3)                                 # q1's LATEST attempt flips to correct - must overwrite the two old wrong ones, not accumulate alongside them
-prog2 = ST.student_progress(db, uid, "chemistry")
+prog2 = ST.student_progress(db, uid, "chemistry", ST.EXAM_KINDS)
 by_unit2 = {r["unit"]: r for r in prog2["units"]}
 assert by_unit2["Unit 4: Periodic Classification"] == {"grade": 9, "unit": "Unit 4: Periodic Classification", "attempted": 1, "correct": 1, "accuracy": 1.0}
 
 stamp(q6b, True, 4)                                # a second, independent unit now has its own (perfect) record
-prog3 = ST.student_progress(db, uid, "chemistry")
+prog3 = ST.student_progress(db, uid, "chemistry", ST.EXAM_KINDS)
 by_unit3 = {r["unit"]: r for r in prog3["units"]}
 assert by_unit3["Unit 7: Household Chemicals"]["accuracy"] == 1.0 and prog3["attempted"] == 2
 
@@ -508,7 +508,7 @@ assert rec["kind"] == "unit" and rec["unit"] == "U1" and rec["accuracy"] == 0.0 
 n_eligible_chem = sum(
     1 for p in db.query(EsslcePaper).filter_by(subject="chemistry").all() for q in p.questions if ST.eligible(q)
 )
-diag_all = ST.diagnostic_questions(db, "chemistry", count=100)
+diag_all = ST.diagnostic_questions(db, "chemistry", ST.EXAM_KINDS, count=100)
 assert len(diag_all) == n_eligible_chem  # requesting more than exists returns everything, no duplicates
 assert len({q.id for q in diag_all}) == n_eligible_chem  # every one a distinct question row
 def _group_key(q):
@@ -517,9 +517,9 @@ def _group_key(q):
         return f"unit:{u[1]}"
     s = ST.skill_strand(q)
     return f"skill:{s}" if s else "uncategorized"
-diag_two = ST.diagnostic_questions(db, "chemistry", count=2)
+diag_two = ST.diagnostic_questions(db, "chemistry", ST.EXAM_KINDS, count=2)
 assert len(diag_two) == 2 and len({_group_key(q) for q in diag_two}) == 2  # one from each of 2 DIFFERENT groups
-assert ST.diagnostic_questions(db, "no such subject") == []
+assert ST.diagnostic_questions(db, "no such subject", ST.EXAM_KINDS) == []
 
 # ---- 7. the command line, end to end (SQLite session and fake models stand in for the project's)
 sys.modules["db.session"] = types.SimpleNamespace(SessionLocal=Session)
