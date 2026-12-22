@@ -90,10 +90,11 @@ def repair_stem(question):
 
 
 def normalize(text: str) -> str:
-    """Lower case, punctuation removed, spaces collapsed, for comparing wording. A minus sign in front of a number is
-    kept as the word "minus", since it changes the value: "-3.30" and "3.30" are different options."""
+    """Lower case, punctuation removed, spaces collapsed, for comparing wording. A minus sign in front of a number, a
+    LaTeX command, a bracket or a variable is kept as the word "minus", since it changes the value: "-3.30" and "3.30",
+    and "-\\frac{4}{3}" and "\\frac{4}{3}", are different options. A hyphen inside a word or a range is not a minus."""
     text = unicodedata.normalize("NFKC", str(text)).lower().replace("−", "-")
-    text = re.sub(r"(?<![\w.])-(?=\s?\d)", " minus ", text)
+    text = re.sub(r"(?<![\w.])-(?=\s?[\w\\(])", " minus ", text)
     text = re.sub(r"[^\w\s]", " ", text)
     return " ".join(text.split())
 

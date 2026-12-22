@@ -431,6 +431,7 @@ assert (
 
 # a minus sign changes a value, so negative and positive options are distinct (but a hyphen in a word is not a minus)
 assert normalize("-3.30") != normalize("3.30") and normalize("\\(10^{-7}\\)") != normalize("\\(10^{7}\\)")
+assert normalize("\\(-\\frac{4}{3}\\)") != normalize("\\(\\frac{4}{3}\\)") and normalize("-x + 1") != normalize("x + 1")
 assert normalize("well-known") == "well known" and normalize("pages 30-32") == normalize("pages 30 32")
 assert "options are not distinct" not in check_question(good(options=["3.30", "10.70", "4.70", "-3.30"], answer_index=0), PASSAGE)
 
