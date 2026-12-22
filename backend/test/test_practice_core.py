@@ -197,7 +197,7 @@ q_trend = good(
 )
 gen = LLM(json.dumps([q_good, q_wrongkey, q_badquote]))
 solve = LLM(
-    json.dumps([{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}, {"reasoning": "Cesium is the least.", "answer": 0, "level": "recall"}])
+    json.dumps([{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}, {"working": "Cesium is the least.", "answer": 0, "level": "recall"}])
 )  # solver answers fluorine for Q1 (agrees) and 'sodium?'... index 0 for Q2 (cesium = correct, disagrees with the wrong key 1)
 acc, rej = generate_for_passage(gen, solve, PASSAGE, n=3)
 assert (
@@ -221,7 +221,7 @@ assert (
     and PASSAGE in sp
 )
 # solver says "cannot answer" -> dropped; garbage reply -> dropped; generator garbage -> nothing
-acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM('[{"reasoning": "Not stated.", "answer": -1}]'), PASSAGE)
+acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM('[{"working": "Not stated.", "answer": -1}]'), PASSAGE)
 assert acc == [] and rej["blind solver: passage cannot answer it"] == 1
 acc, rej = generate_for_passage(LLM(json.dumps([q_good])), LLM("sorry"), PASSAGE)
 assert acc == [] and rej["blind solver reply unusable"] == 1
@@ -242,12 +242,12 @@ assert (
 )
 # the blind solver's level sets the difficulty; the writer's own label is ignored
 acc, _ = generate_for_passage(
-    LLM(json.dumps([good(difficulty="extreme")])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "multi_step"}]'), PASSAGE
+    LLM(json.dumps([good(difficulty="extreme")])), LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "multi_step"}]'), PASSAGE
 )
 assert acc and acc[0]["difficulty"] == "hard" and acc[0]["kind"] == "concept" and acc[0]["verification_code"] is None
 # an answer without a level is unusable
 acc, rej = generate_for_passage(
-    LLM(json.dumps([good()])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE
+    LLM(json.dumps([good()])), LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE
 )
 assert acc == [] and rej["blind solver reply unusable"] == 1
 
@@ -312,7 +312,7 @@ q_mid = good(
 )
 log = []
 acc, rej = generate_for_passage(
-    LLM(json.dumps([q_lead, q_mid])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE, rejected_log=log
+    LLM(json.dumps([q_lead, q_mid])), LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE, rejected_log=log
 )
 assert (
     len(acc) == 1
@@ -353,7 +353,7 @@ assert snap_quote("too short", PASSAGE) is None
 q_reword = good(
     supporting_quote="Fluorine is the most electronegative element, with a value of about 4.0"
 )
-acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE)
+acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE)
 assert (
     len(acc) == 1
     and quote_in_passage(acc[0]["supporting_quote"], PASSAGE)
@@ -369,7 +369,7 @@ acc, rej = generate_for_passage(
             ]
         )
     ),
-    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
+    LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
 assert acc == [] and rej["supporting_quote is not in the passage"] == 1
@@ -466,15 +466,15 @@ assert resolve_subject("chemisty", av) == (None, "chemistry") and resolve_subjec
 ) == ("mathematics", None)
 print("ALL PRACTICE CORE TESTS PASSED")
 
-# ---- worked reasoning: a one-line explanation is rejected; the checker's own reasoning is kept
+# ---- worked reasoning: a one-line explanation is rejected; the checker's own working is kept
 assert any("too short" in p for p in check_question(good(explanation="Fluorine is 4.0."), PASSAGE))
 acc, _ = generate_for_passage(
     LLM(json.dumps([good()])),
-    LLM('[{"reasoning": "The passage gives fluorine the top value, 4.0.", "answer": 1, "level": "recall"}]'),
+    LLM('[{"working": "The passage gives fluorine the top value, 4.0.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
-assert acc and acc[0]["check_reasoning"] == "The passage gives fluorine the top value, 4.0."
-# a reply of bare numbers (no reasoning) is unusable now
+assert acc and acc[0]["check_working"] == "The passage gives fluorine the top value, 4.0."
+# a reply of bare numbers (no working) is unusable now
 acc, rej = generate_for_passage(LLM(json.dumps([good()])), LLM("[1]"), PASSAGE)
 assert acc == [] and rej["blind solver reply unusable"] == 1
 assert "worked reasoning of 3 to 5 sentences" in __import__("practice.generator", fromlist=["x"]).GENERATE_PROMPT
@@ -493,7 +493,7 @@ assert repair_explanation("The passage states that fluorine is 4.0, as the text 
 assert repair_explanation("The textbook says so.") == "The textbook says so."
 acc, _ = generate_for_passage(
     LLM(json.dumps([good(explanation="The passage gives fluorine the value 4.0." + LONG)])),
-    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
+    LLM('[{"working": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
 assert acc and acc[0]["explanation"].startswith("The textbook gives fluorine")

@@ -11,7 +11,7 @@ One folder per textbook under the run folder (WORK below), holding:
     to_check.json   written by `screen`: each passage with its questions, without answers, for the checker
     screened.json   written by `screen`: the same questions with their answers (the checker must not read it)
     CHECKER.md      written by `screen`: the rules for the checker agent
-    answers*.json   written by the CHECKER agent: {"<passage id>": [{"reasoning": "...", "answer": 2}, ...]}; may be
+    answers*.json   written by the CHECKER agent: {"<passage id>": [{"working": "...", "answer": 2}, ...]}; may be
                     split over answers_1.json, answers_2.json, ... the same way
 
 Two kinds of question (practice/validate.py VALID_KINDS): `--kind concept` (default) asks what the textbook states;
@@ -125,9 +125,9 @@ question has a "kind": "concept" or "problem". Save the answers in `answers.json
 `answers_1.json`, `answers_2.json`, ..., for many passages), as one JSON object mapping each passage id to a list with
 one answer per question, in the same order:
 
-    {{"<passage id>": [{{"reasoning": "...", "answer": 2, "level": "one_step"}}, ...], ...}}
+    {{"<passage id>": [{{"working": "...", "answer": 2, "level": "one_step"}}, ...], ...}}
 
-"reasoning" is your own work for THAT question: for a concept question 1 to 3 sentences naming what the passage says
+"working" is your own work for THAT question: for a concept question 1 to 3 sentences naming what the passage says
 that settles it; for a problem your own step-by-step calculation with its numbers. A reused or generic reason
 ("The passage states this directly.") makes the whole file be refused. "answer" is the number (0-3) of the correct
 option, or -1 when a concept question is not settled by the passage, or a problem is unclear, has no correct option
@@ -239,10 +239,10 @@ def _answers(raw) -> list:
 
 
 def checked_one_by_one(answered: dict) -> bool:
-    """Whether the checker reasoned about each question. One checker answered 75 questions in 18 seconds with the
+    """Whether the checker worked through each question. One checker answered 75 questions in 18 seconds with the
     same sentence ("The passage states this directly.") as every reason; that is not a blind check, so a book whose
     reasons are missing or mostly repeated is refused."""
-    reasons = [a.get("reasoning") for answers in answered.values() if isinstance(answers, list)
+    reasons = [a.get("working") for answers in answered.values() if isinstance(answers, list)
                for a in answers if isinstance(a, dict)]
     filled = [r.strip() for r in reasons if isinstance(r, str) and len(r.strip()) >= 15]
     return bool(reasons) and len(filled) == len(reasons) and len(set(filled)) >= 0.9 * len(filled)

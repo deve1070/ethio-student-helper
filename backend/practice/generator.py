@@ -9,11 +9,11 @@ Flow for one passage:
                  verification code is run and must compute the keyed option and no other
   3. BLIND SOLVE a second call (a different model) answers each question from the
                  passage ALONE (solving a problem itself), without seeing the key, the
-                 quote, the explanation or the code, writing its reasoning before its
+                 quote, the explanation or the code, writing its working before its
                  answer and labelling the question's level; if it
                  picks a different option (or says the passage can't answer),
                  the question is wrong or ambiguous and is dropped. A kept
-                 question carries that reasoning as "check_reasoning", so a
+                 question carries that working as "check_working", so a
                  person reviewing a run can read why the checker agreed
   4. SHUFFLE    options are shuffled deterministically
 """
@@ -108,13 +108,13 @@ SOLVE_PROMPT = """Answer each multiple-choice question using the passage below. 
 - [concept]: the answer must be stated in the passage or follow directly from it. Do not use outside knowledge.
 - [problem]: a calculation, or an application of a formula, law or rule the passage teaches. Solve it yourself, step
   by step, with that rule, the values the problem gives and ordinary mathematics.
-For each question, first write your reasoning: for a concept question 1 to 3 sentences naming what the passage says
+For each question, first write your working: for a concept question 1 to 3 sentences naming what the passage says
 that settles it; for a problem your own working with the numbers. Then give the number (0-3) of the correct option,
 and the question's level: "recall" (a stated fact), "one_step" (one rule applied once, or one inference) or
 "multi_step" (two or more steps, or two ideas combined). Give -1 when the passage does not settle a concept question,
 or when a problem is unclear, has no correct option or has more than one.
 Reply with a JSON array only, one object per question, in order:
-[{{"reasoning": "...", "answer": 2, "level": "one_step"}}]
+[{{"working": "...", "answer": 2, "level": "one_step"}}]
 
 PASSAGE:
 {passage}
@@ -141,20 +141,20 @@ def parse_json_array(raw: str):
 
 
 def solver_answer(item) -> tuple[int, str, str] | None:
-    """(answer, reasoning, level) from one item of a blind solver's reply, or None when it is unusable. Shared by the
+    """(answer, working, level) from one item of a blind solver's reply, or None when it is unusable. Shared by the
     model solver (blind_solve) and the checker agents' answer files (scripts/agent_questions.py)."""
     if not isinstance(item, dict):
         return None
-    answer, reasoning, level = item.get("answer"), item.get("reasoning"), item.get("level")
+    answer, working, level = item.get("answer"), item.get("working"), item.get("level")
     if isinstance(answer, bool) or not isinstance(answer, int) or not -1 <= answer <= 3:
         return None
     if answer != -1 and level not in LEVEL_DIFFICULTY:
         return None
-    return answer, reasoning.strip() if isinstance(reasoning, str) else "", level
+    return answer, working.strip() if isinstance(working, str) else "", level
 
 
 def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str, str] | None]:
-    """(answer, reasoning, level) chosen by a second call that sees no keys, per question.
+    """(answer, working, level) chosen by a second call that sees no keys, per question.
     None = unusable reply for that question."""
     listing = "\n\n".join(
         f"{i + 1}. [{q['kind']}] {q['question']}\n"
@@ -233,11 +233,11 @@ def screen_candidates(raw: list, passage: str, n: int, existing, reject: Rejecti
 
 def accept_solved(candidates: list[dict], answers: list, reject: Rejections) -> list[dict]:
     """Steps 3-4 once the blind solver has answered: keep a question only when the solver, which saw no key, picked
-    the keyed option; then shuffle its options. answers[i] is (answer, reasoning, level), or None for an unusable
+    the keyed option; then shuffle its options. answers[i] is (answer, working, level), or None for an unusable
     reply. The solver's level, not the writer's own label, sets the stored difficulty."""
     accepted = []
     for q, solved in zip(candidates, answers):
-        answer, check_reasoning, level = solved if solved is not None else (None, "", None)
+        answer, check_working, level = solved if solved is not None else (None, "", None)
         if answer is None:
             reject("blind solver reply unusable", q)
         elif answer == -1:
@@ -259,7 +259,7 @@ def accept_solved(candidates: list[dict], answers: list, reject: Rejections) -> 
                     "level": level,
                     "difficulty": LEVEL_DIFFICULTY[level],
                     "content_hash": h,
-                    "check_reasoning": check_reasoning,
+                    "check_working": check_working,
                 }
             )
     return accepted

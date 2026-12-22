@@ -60,16 +60,16 @@ def test_screen_then_accept():
         assert "answer_index" not in json.dumps(to_check)  # the checker never sees the key
         screened = json.loads((folder / "screened.json").read_text())
 
-        agree = accept_solved(screened["p1"], aq._answers([{"reasoning": "stated", "answer": 0, "level": "recall"}]), Rejections())
+        agree = accept_solved(screened["p1"], aq._answers([{"working": "stated", "answer": 0, "level": "recall"}]), Rejections())
         assert len(agree) == 1 and agree[0]["options"][agree[0]["answer_index"]] == "Bacteria and archaeans"
         assert agree[0]["difficulty"] == "easy" and agree[0]["kind"] == "concept"
         reject = Rejections()
-        assert accept_solved(screened["p1"], aq._answers([{"reasoning": "unsure", "answer": -1}]), reject) == []
+        assert accept_solved(screened["p1"], aq._answers([{"working": "unsure", "answer": -1}]), reject) == []
         assert reject.counts["blind solver: passage cannot answer it"] == 1
 
         # a checker that gives the same reason for every question did not check them one by one
-        assert aq.checked_one_by_one({"p1": [{"reasoning": "Biogas comes from bacteria and archaeans.", "answer": 0}]})
-        same = {"p1": [{"reasoning": "The passage states this directly.", "answer": 0}] * 5}
+        assert aq.checked_one_by_one({"p1": [{"working": "Biogas comes from bacteria and archaeans.", "answer": 0}]})
+        same = {"p1": [{"working": "The passage states this directly.", "answer": 0}] * 5}
         assert not aq.checked_one_by_one(same)
 
 
@@ -93,7 +93,7 @@ def test_problem_code_is_run():
         to_check = json.dumps(json.loads((folder / "to_check.json").read_text()))
         assert "verification_code" not in to_check and "Fraction" not in to_check  # the checker solves it itself
 
-        kept = accept_solved(screened, aq._answers([{"reasoning": "s = 0 + 1/2 * 2 * 25 = 25 m", "answer": 0,
+        kept = accept_solved(screened, aq._answers([{"working": "s = 0 + 1/2 * 2 * 25 = 25 m", "answer": 0,
                                                      "level": "multi_step"}]), Rejections())
         assert kept[0]["kind"] == "problem" and kept[0]["difficulty"] == "hard" and "Fraction" in kept[0]["verification_code"]
 
