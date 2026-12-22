@@ -6,20 +6,17 @@ import {
   Atom,
   BookOpenCheck,
   BookText,
-  Calculator,
   Calendar,
   Check,
-  FlaskConical,
-  Globe2,
   GraduationCap,
   Landmark,
   Loader2,
   MessageCircleQuestion,
-  Sigma,
-  Trophy,
 } from "lucide-react"
 import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { TelegramIcon } from "../../components/ui/icons/TelegramIcon"
+import { ConnectTelegramBotButton } from "../../components/promo/PromoButtons"
+import { TRIAL_DAYS } from "../../lib/premium"
 import { useAuth } from "../../lib/auth"
 import { auth, errorMessage, type StreamSubjects } from "../../lib/api"
 import "./onboarding.css"
@@ -28,9 +25,9 @@ type Step = "welcome" | "stream" | "subjects" | "examDate" | "goal" | "done"
 
 const FEATURES = [
   { icon: MessageCircleQuestion, title: "Ask a question", description: "Answers from your own textbooks", color: "from-brand-400 to-brand-600" },
-  { icon: BookOpenCheck, title: "Practice", description: "Questions by subject and unit", color: "from-accent-400 to-accent-600" },
-  { icon: GraduationCap, title: "ESSLCE exam bank", description: "Real past papers and mock exams", color: "from-sky-400 to-indigo-600" },
-  { icon: BookText, title: "Study notes", description: "Summaries and worked examples", color: "from-emerald-400 to-teal-600" },
+  { icon: BookOpenCheck, title: "Textbook questions", description: "Questions by subject and topic", color: "from-accent-400 to-accent-600" },
+  { icon: GraduationCap, title: "Past national exams", description: "Real past exams to practise", color: "from-sky-400 to-indigo-600" },
+  { icon: BookText, title: "Study notes", description: "Short notes and worked examples", color: "from-emerald-400 to-teal-600" },
   { icon: Calendar, title: "Study plan", description: "A daily plan to your exam date", color: "from-rose-400 to-pink-600" },
   { icon: TelegramIcon, title: "Daily group practice", description: "Compete with students on Telegram", color: "from-[#5cc8f5] to-[#1f8fd1]" },
 ]
@@ -42,17 +39,12 @@ const GOAL_OPTIONS = [
   { minutes: 180, label: "3+ hours", description: "For top performers", emoji: "🏆" },
 ]
 
-// background glyphs: icon, horizontal position (%), size (px), rise duration (s), start delay (s)
-const FLOATERS = [
-  [Atom, 6, 34, 19, 0],
-  [Sigma, 22, 26, 23, 6],
-  [FlaskConical, 40, 30, 21, 11],
-  [Globe2, 58, 38, 25, 3],
-  [Calculator, 74, 28, 20, 9],
-  [BookText, 88, 32, 24, 14],
-  [Landmark, 14, 24, 27, 17],
-  [Trophy, 66, 22, 22, 20],
-] as const
+// A phone with little memory or few processor cores gets no motion at all, so taps never lag behind an animation.
+// Cheap phones almost never turn on the system "reduce motion" setting, so that setting alone is not enough.
+function isLowEndDevice(): boolean {
+  const memory = (navigator as Navigator & { deviceMemory?: number }).deviceMemory
+  return (navigator.hardwareConcurrency ?? 8) <= 4 || (memory !== undefined && memory <= 2)
+}
 
 const CONFETTI_COLORS = ["#3fb99a", "#f2a73b", "#71d3b6", "#ffffff", "#f472b6", "#60a5fa"]
 
@@ -72,6 +64,7 @@ export function OnboardingPage() {
     return s
   }, [gradeLevel])
 
+  const [lite] = useState(isLowEndDevice)
   const [stepIndex, setStepIndex] = useState(0)
   const [direction, setDirection] = useState<"fwd" | "back">("fwd")
   const step = steps[stepIndex]
@@ -82,6 +75,7 @@ export function OnboardingPage() {
   const [dailyGoalMinutes, setDailyGoalMinutes] = useState(60)
 
   const [streamSubjects, setStreamSubjects] = useState<StreamSubjects | null>(null)
+  const [subjectsSaved, setSubjectsSaved] = useState(false)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -108,9 +102,24 @@ export function OnboardingPage() {
     return [...streamSubjects.common, ...streamSubjects.natural_only, ...streamSubjects.social_only].sort()
   }, [streamSubjects, stream])
 
+  // The subjects step starts with every subject of the student's stream ticked: most students study all of them, and
+  // a student who taps Continue without looking still gets a full plan. Done once per stream, so unticking every
+  // subject on purpose is not undone.
+  const filledFor = useRef<string | null>(null)
+  useEffect(() => {
+    if (step !== "subjects" || !streamSubjects) return
+    const key = stream ?? "none"
+    if (filledFor.current === key) return
+    filledFor.current = key
+    setSubjectsSelected((cur) => (cur.some((s) => availableSubjects.includes(s)) ? cur : availableSubjects))
+  }, [step, streamSubjects, stream, availableSubjects])
+
   // Only subjects this step shows are counted and saved: one picked before the student went back and changed
   // stream (Biology, then Social Science) has no button to untick it, and the backend refuses it.
   const chosenSubjects = subjectsSelected.filter((s) => availableSubjects.includes(s))
+
+  // a plan is made from saved subjects; skipping the subjects question leaves none (unless the profile had some)
+  const hasPlan = subjectsSaved || !!fullProfile?.subjects_selected?.length
 
   const daysLeft = useMemo(() => {
     if (!examDate) return null
@@ -130,14 +139,16 @@ export function OnboardingPage() {
     setStepIndex((i) => Math.max(0, i - 1))
   }
 
-  async function saveAndNext(fields: Parameters<typeof auth.updateMe>[0]) {
+  async function saveAndNext(fields: Parameters<typeof auth.updateMe>[0]): Promise<boolean> {
     setSaving(true)
     setError(null)
     try {
       if (Object.keys(fields).length > 0) await auth.updateMe(fields)
       goNext()
+      return true
     } catch (e) {
       setError(errorMessage(e))
+      return false
     } finally {
       setSaving(false)
     }
@@ -163,26 +174,24 @@ export function OnboardingPage() {
   const progress = (stepIndex / (steps.length - 1)) * 100
 
   return (
-    <div className="ob-stage relative min-h-dvh overflow-clip text-white">
-      <Background />
-
+    <div className="ob-stage relative min-h-dvh overflow-clip text-white" data-lite={lite || undefined}>
       <div className="relative z-10 mx-auto flex min-h-dvh max-w-xl flex-col px-5 pt-6 pb-8">
-        <header className="mb-6 flex h-9 items-center gap-3">
+        <header className="mb-6 flex h-11 items-center gap-3">
           {showChrome ? (
             <button
               onClick={goBack}
               aria-label="Back"
-              className="flex size-9 shrink-0 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
+              className="flex size-11 shrink-0 items-center justify-center rounded-full bg-white/10 transition hover:bg-white/20"
             >
-              <ArrowLeft className="size-4" aria-hidden />
+              <ArrowLeft className="size-5" aria-hidden />
             </button>
           ) : (
-            <div className="size-9 shrink-0" />
+            <div className="size-11 shrink-0" />
           )}
-          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+          <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-white/15">
             <div className="ob-progress-fill h-full rounded-full" style={{ width: `${Math.max(progress, 4)}%` }} />
           </div>
-          <div className="size-9 shrink-0" />
+          <div className="size-11 shrink-0" />
         </header>
 
         {error && (
@@ -196,9 +205,7 @@ export function OnboardingPage() {
             <div className="flex flex-1 flex-col">
               <div className="flex flex-col items-center pt-4 text-center">
                 <div className="relative mb-7">
-                  <span className="ob-ring" />
-                  <span className="ob-ring" />
-                  <div className="ob-logo relative flex size-20 items-center justify-center rounded-[1.75rem] bg-gradient-to-br from-brand-300 to-brand-600 shadow-[0_20px_50px_-12px_rgba(63,185,154,0.8)]">
+                  <div className="relative flex size-20 items-center justify-center rounded-[1.75rem] bg-gradient-to-br from-brand-300 to-brand-600 shadow-[0_20px_50px_-12px_rgba(63,185,154,0.8)]">
                     <GraduationCap className="size-10 text-white" aria-hidden />
                   </div>
                 </div>
@@ -209,7 +216,7 @@ export function OnboardingPage() {
                   Ethiopian Student Helper
                 </h1>
                 <p className="ob-rise-in mt-3 max-w-xs text-[15px] text-white/70" style={stagger(2)}>
-                  Everything you need to pass the ESSLCE, in one place.
+                  Everything you need to pass the Grade 12 national exam, in one place.
                 </p>
               </div>
 
@@ -220,7 +227,7 @@ export function OnboardingPage() {
                       <f.icon className="size-5 text-white" aria-hidden />
                     </div>
                     <p className="text-sm leading-snug font-semibold">{f.title}</p>
-                    <p className="mt-0.5 text-xs leading-snug text-white/60">{f.description}</p>
+                    <p className="mt-0.5 text-sm leading-snug text-white/80">{f.description}</p>
                   </div>
                 ))}
               </div>
@@ -238,8 +245,7 @@ export function OnboardingPage() {
           {step === "stream" && (
             <StepLayout
               title="What's your stream?"
-              subtitle={`Grade ${gradeLevel} splits into two streams. Pick yours.`}
-              onSkip={finish}
+              subtitle={`Grade ${gradeLevel} has two streams. Choose yours, so you see the right subjects.`}
               cta={
                 <Cta disabled={!stream} loading={saving} onClick={() => saveAndNext({ stream: stream! })}>
                   Continue
@@ -259,7 +265,7 @@ export function OnboardingPage() {
                     </div>
                     <div className="flex-1">
                       <p className="text-lg font-semibold">{s.name}</p>
-                      <p className="text-sm text-white/60">{s.subjects}</p>
+                      <p className="text-sm text-white/80">{s.subjects}</p>
                     </div>
                   </ChoiceCard>
                 ))}
@@ -269,11 +275,11 @@ export function OnboardingPage() {
 
           {step === "subjects" && (
             <StepLayout
-              title="Which subjects are you focusing on?"
-              subtitle="You can change this later from your profile."
-              onSkip={finish}
+              title="These are your subjects"
+              subtitle="Tap a subject to remove it. You can change this later from your profile."
+              onSkip={goNext}
               cta={
-                <Cta loading={saving} disabled={!streamSubjects} onClick={() => saveAndNext({ subjects_selected: chosenSubjects })}>
+                <Cta loading={saving} disabled={!streamSubjects} onClick={() => saveAndNext({ subjects_selected: chosenSubjects }).then((ok) => ok && setSubjectsSaved(true))}>
                   {chosenSubjects.length > 0
                     ? `Continue with ${chosenSubjects.length} subjects`
                     : "Continue"}
@@ -308,9 +314,9 @@ export function OnboardingPage() {
 
           {step === "examDate" && (
             <StepLayout
-              title="When is your ESSLCE?"
-              subtitle="We'll count down with you and plan your revision. Leave it blank if you're not sure yet."
-              onSkip={finish}
+              title="When is your national exam?"
+              subtitle="We count the days with you and plan your study. Leave it empty if you are not sure yet."
+              onSkip={goNext}
               cta={
                 <Cta loading={saving} onClick={() => saveAndNext(examDate ? { exam_date: examDate } : {})}>
                   Continue
@@ -323,7 +329,7 @@ export function OnboardingPage() {
                     {daysLeft ?? "?"}
                   </span>
                 </div>
-                <p className="mt-1 text-sm font-medium text-white/70">
+                <p className="mt-1 text-sm font-medium text-white/80">
                   {daysLeft === null ? "Pick your exam date" : "days to go"}
                 </p>
                 <input
@@ -340,8 +346,8 @@ export function OnboardingPage() {
           {step === "goal" && (
             <StepLayout
               title="How much time can you study each day?"
-              subtitle="Small daily sessions beat last-minute cramming."
-              onSkip={finish}
+              subtitle="A little every day works better than a lot the night before."
+              onSkip={goNext}
               cta={
                 <Cta loading={saving} onClick={() => saveAndNext({ daily_goal_minutes: dailyGoalMinutes })}>
                   Continue
@@ -362,7 +368,7 @@ export function OnboardingPage() {
                       {g.emoji}
                     </span>
                     <p className="mt-1 font-semibold">{g.label}</p>
-                    <p className="text-xs leading-snug text-white/60">{g.description}</p>
+                    <p className="text-sm leading-snug text-white/80">{g.description}</p>
                   </button>
                 ))}
               </div>
@@ -371,7 +377,7 @@ export function OnboardingPage() {
 
           {step === "done" && (
             <div className="relative flex flex-1 flex-col items-center justify-center text-center">
-              <Confetti />
+              {!lite && <Confetti />}
               <svg viewBox="0 0 110 110" className="size-28" aria-hidden>
                 <circle cx="55" cy="55" r="48" fill="rgba(63,185,154,0.15)" stroke="#71d3b6" strokeWidth="5" className="ob-draw-circle" strokeLinecap="round" />
                 <path d="M34 57 l14 14 l28 -30" fill="none" stroke="#ffffff" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" className="ob-draw-tick" />
@@ -379,15 +385,17 @@ export function OnboardingPage() {
               <h1 className="ob-rise-in ob-shimmer mt-6 text-3xl font-bold" style={stagger(8)}>
                 You're all set!
               </h1>
-              <p className="ob-rise-in mt-2 text-white/70" style={stagger(9)}>
-                Your study plan is ready. Let's get started.
+              <p className="ob-rise-in mt-2 text-white/85" style={stagger(9)}>
+                {hasPlan
+                  ? "Your study plan is ready. Let's get started."
+                  : "You can set up your study plan later from Profile."}
               </p>
 
               <div className="mt-7 flex w-full flex-wrap justify-center gap-2">
                 {[
                   stream && (stream === "natural_science" ? "Natural Science" : "Social Science"),
-                  chosenSubjects.length > 0 && `${chosenSubjects.length} subjects`,
-                  daysLeft !== null && `${daysLeft} days to your ESSLCE`,
+                  hasPlan && chosenSubjects.length > 0 && `${chosenSubjects.length} subjects`,
+                  daysLeft !== null && `${daysLeft} days to your national exam`,
                   (GOAL_OPTIONS.find((g) => g.minutes === dailyGoalMinutes)?.label ?? "") + " / day",
                 ]
                   .filter(Boolean)
@@ -398,32 +406,16 @@ export function OnboardingPage() {
                   ))}
               </div>
 
-              <div className="mt-auto w-full pt-10">
+              <div className="mt-auto flex w-full flex-col gap-3 pt-10 text-left">
+                <ConnectTelegramBotButton tone="dark" hint={`Get reminders and ${TRIAL_DAYS} free Premium days (new students).`} />
                 <Cta loading={saving} onClick={finish} className="ob-rise-in" style={stagger(14)}>
-                  Go to Dashboard <ArrowRight className="size-5" aria-hidden />
+                  Start studying <ArrowRight className="size-5" aria-hidden />
                 </Cta>
               </div>
             </div>
           )}
         </div>
       </div>
-    </div>
-  )
-}
-
-function Background() {
-  return (
-    <div className="pointer-events-none absolute inset-0" aria-hidden>
-      <div className="ob-blob -top-24 -left-20 size-80 bg-brand-500" />
-      <div className="ob-blob top-1/3 -right-24 size-72 bg-accent-500" style={{ animationDelay: "-6s", opacity: 0.3 }} />
-      <div className="ob-blob -bottom-24 left-1/4 size-96 bg-brand-700" style={{ animationDelay: "-12s" }} />
-      {FLOATERS.map(([Icon, left, size, duration, delay], i) => (
-        <Icon
-          key={i}
-          className="ob-float"
-          style={{ left: `${left}%`, width: size, height: size, animationDuration: `${duration}s`, animationDelay: `${delay}s` }}
-        />
-      ))}
     </div>
   )
 }
@@ -439,22 +431,25 @@ function StepLayout({
   subtitle: string
   children: ReactNode
   cta: ReactNode
-  onSkip: () => void
+  /** no Skip on a step that must be answered (the stream decides which subjects the student sees) */
+  onSkip?: () => void
 }) {
   return (
     <div className="flex flex-1 flex-col">
       <h1 className="ob-rise-in text-2xl leading-tight font-bold" style={stagger(0)}>
         {title}
       </h1>
-      <p className="ob-rise-in mt-2 mb-6 text-[15px] text-white/65" style={stagger(1)}>
+      <p className="ob-rise-in mt-2 mb-6 text-[15px] text-white/80" style={stagger(1)}>
         {subtitle}
       </p>
       {children}
       <div className="mt-auto flex flex-col gap-3 pt-8">
         {cta}
-        <button onClick={onSkip} className="text-center text-sm font-medium text-white/45 transition hover:text-white/80">
-          Skip for now
-        </button>
+        {onSkip && (
+          <button onClick={onSkip} className="h-11 text-center text-[15px] font-medium text-white/80 transition hover:text-white">
+            Skip this question
+          </button>
+        )}
       </div>
     </div>
   )
@@ -541,7 +536,7 @@ function GoalRing({ minutes }: { minutes: number }) {
             {hours < 1 ? minutes : hours}
             {minutes >= 180 && "+"}
           </span>
-          <span className="text-xs font-medium tracking-wide text-white/60 uppercase">
+          <span className="text-sm font-medium text-white/80">
             {hours < 1 ? "minutes" : hours === 1 ? "hour" : "hours"}
           </span>
         </div>

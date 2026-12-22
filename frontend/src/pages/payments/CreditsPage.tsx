@@ -1,74 +1,81 @@
-import { useEffect, useState } from "react"
-import { useNavigate } from "react-router-dom"
-import { Crown, Sparkles } from "lucide-react"
-import { Button } from "../../components/ui/Button"
+import { Check, Crown } from "lucide-react"
 import { Card } from "../../components/ui/Card"
 import { ErrorBanner, FullPageSpinner, ProgressBar } from "../../components/ui/Primitives"
-import { errorMessage, payments, type EntitlementResponse } from "../../lib/api"
-import { usePublicConfig } from "../../lib/publicConfig"
+import { ConnectTelegramBotButton, GetPremiumButton, JoinTelegramButton } from "../../components/promo/PromoButtons"
+import { TRIAL_DAYS } from "../../lib/premium"
+import { useAuth } from "../../lib/auth"
+import { useEntitlement } from "../../lib/entitlement"
+import { formatDate } from "../../lib/studyPlanTasks"
+
+const BENEFITS = [
+  "Unlimited answers from your textbooks",
+  "Unlimited study notes for every topic",
+  "Unlimited \"Explain more\" and questions about any exam question",
+  "Join the evening practice group on Telegram",
+]
 
 export function CreditsPage() {
-  const navigate = useNavigate()
-  const price = usePublicConfig()?.subscription_price_etb
-  const [data, setData] = useState<EntitlementResponse | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const { fullProfile } = useAuth()
+  const data = useEntitlement()
 
-  useEffect(() => {
-    payments
-      .entitlement()
-      .then(setData)
-      .catch((e) => setError(errorMessage(e)))
-  }, [])
-
-  if (error) return <ErrorBanner message={error} />
+  if (data === null) return <ErrorBanner message="Couldn't load your plan. Check your internet and open this page again." />
   if (!data) return <FullPageSpinner />
 
   return (
     <div className="flex flex-col gap-4">
-      <Card className="flex flex-col items-center gap-3 p-6 text-center">
-        <div className="flex size-14 items-center justify-center rounded-full bg-accent-400/20">
-          {data.has_active_subscription ? (
-            <Crown className="size-7 text-accent-600" aria-hidden />
-          ) : (
-            <Sparkles className="size-7 text-accent-600" aria-hidden />
-          )}
+      <Card className="flex flex-col gap-4 p-5">
+        <div className="flex items-center gap-3">
+          <div className="flex size-12 shrink-0 items-center justify-center rounded-full bg-accent-400/20">
+            <Crown className="size-6 text-accent-600" aria-hidden />
+          </div>
+          <div>
+            <p className="text-lg font-semibold text-zinc-900">Premium</p>
+            <p className="text-sm text-zinc-600">
+              {data.has_active_subscription
+                ? data.subscription_expires_at
+                  ? `You have Premium until ${formatDate(data.subscription_expires_at.slice(0, 10))}.`
+                  : "You have Premium."
+                : "Pay once for one full year."}
+            </p>
+          </div>
         </div>
-        {data.has_active_subscription ? (
-          <>
-            <p className="text-lg font-semibold text-zinc-900">Active subscription</p>
-            <p className="text-sm text-zinc-500">
-              Unlimited access to every AI feature
-              {data.subscription_expires_at
-                ? ` until ${new Date(data.subscription_expires_at).toLocaleDateString()}`
-                : ""}
-              .
-            </p>
-          </>
-        ) : (
-          <>
-            <p className="text-3xl font-semibold text-zinc-900">
-              {data.free_actions_used} / {data.free_actions_quota}
-            </p>
-            <p className="text-sm text-zinc-500">free previews used</p>
-            <ProgressBar
-              value={(data.free_actions_used / data.free_actions_quota) * 100}
-              className="mt-1 w-full"
-            />
-          </>
-        )}
+        <ul className="flex flex-col gap-2">
+          {BENEFITS.map((b) => (
+            <li key={b} className="flex items-start gap-2 text-[15px] text-zinc-800">
+              <Check className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden /> {b}
+            </li>
+          ))}
+        </ul>
       </Card>
 
-      {!data.has_active_subscription && (
-        <Button size="lg" fullWidth onClick={() => navigate("/subscribe")}>
-          {price ? `Subscribe for ${price} ETB/year` : "Subscribe"}
-        </Button>
-      )}
+      {data.has_active_subscription ? (
+        <>
+          <p className="text-[15px] text-zinc-700">Thank you for getting Premium. Everything above is open to you.</p>
+          <JoinTelegramButton />
+        </>
+      ) : (
+        <>
+          <Card className="flex flex-col gap-2 p-4">
+            <p className="text-[15px] text-zinc-800">
+              Free plan: you have used {data.free_actions_used} of {data.free_actions_quota} free uses.
+            </p>
+            <ProgressBar value={(data.free_actions_used / data.free_actions_quota) * 100} />
+            <p className="text-sm text-zinc-600">
+              Asking a question, making notes for a new topic, "Explain more" and asking about an exam question each use
+              one. Practising questions is always free.
+            </p>
+          </Card>
 
-      <p className="text-center text-xs text-zinc-400">
-        {data.has_active_subscription
-          ? "Thanks for subscribing - it covers notes, explain, elaborations, ask-about-question, and exam solving for a full year."
-          : `Every student gets ${data.free_actions_quota} free previews across notes, explain, elaborations, and ask-about-question. Subscribe once for a full year of unlimited access.`}
-      </p>
+          <GetPremiumButton to="/subscribe" look="button" />
+
+          {fullProfile && !fullProfile.telegram_linked && (
+            <div className="flex flex-col gap-2">
+              <p className="text-center text-sm text-zinc-600">{`Or try Premium free for ${TRIAL_DAYS} days: connect our Telegram bot.`}</p>
+              <ConnectTelegramBotButton hint="New students get the free days once." />
+            </div>
+          )}
+        </>
+      )}
     </div>
   )
 }

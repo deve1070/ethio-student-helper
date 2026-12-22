@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams, useSearchParams } from "react-router-dom"
-import { ArrowLeft, FileText } from "lucide-react"
+import { FileText } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Card } from "../../components/ui/Card"
 import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { MathText } from "../../components/ui/MathText"
 import { errorMessage, esslce, type EsslceExamCover } from "../../lib/api"
-import { examPath, useExamKind } from "../../lib/examSections"
+import { examPath, subjectName, useExamKind } from "../../lib/examSections"
 
-// The real printed cover of these past papers (NEAEA / EUEE) - confirmed against the source scans -
-// only ever shows "BOOKLET CODE: 00" / "TIME ALLOWED: 00" as unfilled placeholders, never a real
-// value, so this page shows only what the paper actually carries: its own identity and its own
-// section directions, never a fabricated code or time limit.
+// The page before a full past exam: what the student needs to know before starting (how many questions, the time
+// when the paper has one, that answers can be changed, that leaving loses them), then the paper's own printed
+// directions. The printed covers only ever show "BOOKLET CODE: 00" / "TIME ALLOWED: 00" as unfilled placeholders,
+// so no booklet code is shown, and a time only when the paper's record has one.
 export function EsslceCoverPage() {
   const kind = useExamKind()
   const { subject = "" } = useParams()
@@ -20,6 +20,8 @@ export function EsslceCoverPage() {
   const paperId = params.get("paperId") ? Number(params.get("paperId")) : undefined
 
   const [cover, setCover] = useState<EsslceExamCover | null>(null)
+  // undefined until the paper list has answered: Begin waits for it, so the clock is never skipped by accident
+  const [minutes, setMinutes] = useState<number | null | undefined>(undefined)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -31,48 +33,52 @@ export function EsslceCoverPage() {
       .paperCover(paperId)
       .then(setCover)
       .catch((e) => setError(errorMessage(e)))
-  }, [paperId])
-
-  const backTo = `${examPath(kind, subject)}/papers`
+    // the time limit of this paper, when it has one, starts the exam clock
+    esslce
+      .papers(kind, subject)
+      .then((r) => setMinutes(r.papers.find((p) => p.id === paperId)?.duration_minutes ?? null))
+      .catch(() => setMinutes(null))
+  }, [paperId, kind, subject])
 
   return (
     <div className="flex flex-col gap-4">
-      <button
-        onClick={() => navigate(backTo)}
-        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Back
-      </button>
-
       {error && <ErrorBanner message={error} />}
       {!cover && !error && <FullPageSpinner />}
 
       {cover && (
         <>
-          <Card className="flex flex-col items-center gap-1 p-6 text-center">
-            <FileText className="size-6 text-zinc-400" aria-hidden />
-            <p className="mt-1 text-xs font-semibold uppercase tracking-wide text-zinc-500">
-              National Educational Assessment and Examinations Agency
-            </p>
-            <p className="text-xs uppercase tracking-wide text-zinc-400">
-              Ethiopian Secondary School Leaving Certificate Examination
-            </p>
-            <p className="mt-2 text-lg font-bold capitalize text-zinc-900">
-              {subject.replace(/_/g, " ")} Examination
-            </p>
-            <p className="text-sm text-zinc-500">{cover.title}</p>
-            <div className="mt-3 w-full border-t border-zinc-100 pt-3 text-sm text-zinc-600">
-              Number of items: <span className="font-semibold text-zinc-900">{cover.item_count}</span>
+          <Card className="flex flex-col gap-3 p-5">
+            <div className="flex items-center gap-3">
+              <FileText className="size-6 shrink-0 text-brand-600" aria-hidden />
+              <div>
+                <p className="text-lg font-semibold capitalize text-zinc-900">{subjectName(subject)}</p>
+                <p className="text-sm text-zinc-600">{cover.title}</p>
+              </div>
             </div>
+            <ul className="flex list-disc flex-col gap-1.5 pl-5 text-[15px] leading-relaxed text-zinc-700">
+              <li>
+                <span className="font-semibold text-zinc-900">{cover.item_count} questions</span>
+                {minutes ? (
+                  <>
+                    {" "}in <span className="font-semibold text-zinc-900">{minutes} minutes</span>. The clock starts when you press Begin.
+                  </>
+                ) : minutes === null ? (
+                  ". There is no time limit."
+                ) : (
+                  "."
+                )}
+              </li>
+              <li>You can go back and change your answers before you submit.</li>
+              <li>Your score shows when you press Submit.</li>
+              <li>If you leave before you submit, your answers are lost.</li>
+            </ul>
           </Card>
 
           {cover.sections.length > 0 && (
             <Card className="flex flex-col gap-3 p-5">
-              <p className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-                General directions
-              </p>
+              <p className="text-[15px] font-semibold text-zinc-900">Instructions from the exam paper</p>
               {cover.sections.map((s, i) => (
-                <p key={i} className="text-sm leading-relaxed text-zinc-700">
+                <p key={i} className="text-[15px] leading-relaxed text-zinc-700">
                   <MathText text={s} />
                 </p>
               ))}
@@ -83,8 +89,9 @@ export function EsslceCoverPage() {
             variant="primary"
             fullWidth
             size="lg"
+            loading={minutes === undefined}
             onClick={() =>
-              navigate(`${examPath(kind, subject)}/session?mode=exam&paperId=${cover.paper_id}`)
+              navigate(`${examPath(kind, subject)}/session?mode=exam&paperId=${cover.paper_id}${minutes ? `&minutes=${minutes}` : ""}`)
             }
           >
             Begin exam

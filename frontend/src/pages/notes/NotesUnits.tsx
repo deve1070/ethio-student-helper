@@ -1,48 +1,48 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, ChevronRight } from "lucide-react"
+import { BookText, ChevronRight } from "lucide-react"
 import { CardButton } from "../../components/ui/Card"
-import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
-import { useAuth } from "../../lib/auth"
+import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, notes } from "../../lib/api"
+import { subjectName } from "../../lib/examSections"
+import { useStudyGrade } from "../../lib/studyGrade"
 
 export function NotesUnitsPage() {
   const { subject = "" } = useParams()
-  const { gradeLevel } = useAuth()
+  const { grade, link, isOwnGrade } = useStudyGrade()
   const navigate = useNavigate()
   const [units, setUnits] = useState<string[] | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
     notes
-      .units(gradeLevel, subject)
+      .units(grade, subject)
       .then((r) => setUnits(r.units))
       .catch((e) => setError(errorMessage(e)))
-  }, [gradeLevel, subject])
+  }, [grade, subject])
 
   return (
     <div className="flex flex-col gap-4">
-      <button
-        onClick={() => navigate("/notes")}
-        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Subjects
-      </button>
-      <h2 className="-mt-2 text-xl font-semibold capitalize text-zinc-900">{subject.replace(/_/g, " ")}</h2>
+      <h2 className="text-xl font-semibold capitalize text-zinc-900">
+        {subjectName(subject)}
+        {!isOwnGrade && <span className="normal-case text-zinc-500">{` · Grade ${grade}`}</span>}
+      </h2>
+      <p className="-mt-2 text-[15px] text-zinc-700">Choose a topic.</p>
 
       {error && <ErrorBanner message={error} />}
       {!units && !error && <FullPageSpinner />}
+      {units && units.length === 0 && <EmptyState icon={BookText} title="No topics ready yet" description="Try another subject or check again soon." />}
 
-      {units && (
+      {units && units.length > 0 && (
         <div className="flex flex-col gap-2.5">
           {units.map((u) => (
             <CardButton
               key={u}
-              onClick={() => navigate(`/notes/${encodeURIComponent(subject)}/${encodeURIComponent(u)}`)}
+              onClick={() => navigate(link(`/notes/${encodeURIComponent(subject)}/${encodeURIComponent(u)}`))}
               className="flex items-center justify-between p-4"
             >
               <p className="font-medium text-zinc-900">{u}</p>
-              <ChevronRight className="size-5 text-zinc-300" aria-hidden />
+              <ChevronRight className="size-5 text-zinc-400" aria-hidden />
             </CardButton>
           ))}
         </div>

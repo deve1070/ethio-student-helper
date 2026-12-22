@@ -22,6 +22,10 @@ export function SignupPage() {
   const [referralCode, setReferralCode] = useState(() =>
     (params.get("ref") ?? rememberedReferralCode() ?? "").trim().toUpperCase().slice(0, 16),
   )
+  // Most students have no invite code, so the empty box is hidden behind "I have an invite code"; a code that came
+  // with the link is shown filled in instead.
+  const [invitedCode] = useState(referralCode)
+  const [showCodeBox, setShowCodeBox] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
 
@@ -54,7 +58,7 @@ export function SignupPage() {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-zinc-900">Create your account</h1>
-            <p className="mt-1 text-sm text-zinc-500">It only takes a minute.</p>
+            <p className="mt-1 text-[15px] text-zinc-600">It only takes a minute.</p>
           </div>
         </div>
 
@@ -67,13 +71,16 @@ export function SignupPage() {
             <TextInput
               id="email"
               type="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               autoComplete="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <p className="mt-1 text-xs text-zinc-500">
-              Use an email you can open: we send the code there if you forget your password.
+            <p className="mt-1 text-sm text-zinc-600">
+              Use an email you can open. If you forget your password, we send a code there.
             </p>
           </Field>
           <Field label={`Password (${PASSWORD_MIN_LENGTH} or more characters)`} htmlFor="password">
@@ -105,26 +112,38 @@ export function SignupPage() {
               ))}
             </div>
           </Field>
-          <Field label="Referral code (optional)" htmlFor="referralCode">
-            <TextInput
-              id="referralCode"
-              value={referralCode}
-              onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
-              placeholder="e.g. 7K3PQRXM"
-            />
-          </Field>
+          {invitedCode ? (
+            <p className="rounded-lg bg-brand-50 px-3 py-2.5 text-[15px] text-brand-900">
+              Invited by a friend: code <span className="font-mono font-semibold">{invitedCode}</span>
+            </p>
+          ) : showCodeBox ? (
+            <Field label="Invite code" htmlFor="referralCode">
+              <TextInput
+                id="referralCode"
+                autoCapitalize="characters"
+                autoComplete="off"
+                value={referralCode}
+                onChange={(e) => setReferralCode(e.target.value.toUpperCase())}
+                placeholder="For example: 7K3PQRXM"
+              />
+            </Field>
+          ) : (
+            <button type="button" onClick={() => setShowCodeBox(true)} className="h-11 self-start text-[15px] font-medium text-brand-700 hover:underline">
+              I have an invite code
+            </button>
+          )}
           <Button type="submit" size="lg" fullWidth loading={loading}>
             Create account
           </Button>
         </form>
 
-        <p className="mt-6 text-center text-sm text-zinc-500">
+        <p className="mt-6 text-center text-[15px] text-zinc-600">
           Already have an account?{" "}
-          <Link to="/login" className="font-medium text-brand-700 hover:underline">
+          <Link to="/login" className="inline-flex h-11 items-center font-medium text-brand-700 hover:underline">
             Log in
           </Link>
         </p>
-        <p className="mt-3 text-center text-xs text-zinc-400">
+        <p className="mt-3 text-center text-sm text-zinc-600">
           By creating an account you agree to our{" "}
           <Link to="/privacy" className="underline">
             privacy policy

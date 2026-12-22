@@ -19,10 +19,10 @@ export function InstallAppCard({ onDismiss }: { onDismiss?: () => void }) {
         <Download className="size-5 text-white" aria-hidden />
       </div>
       <div className="flex-1">
-        <p className="text-sm font-semibold text-zinc-900">Install the app</p>
+        <p className="text-[15px] font-semibold text-zinc-900">Install the app</p>
         {canInstall ? (
           <>
-            <p className="mt-0.5 text-sm text-zinc-600">Add Ethiopian Student Helper to your home screen for quick, full-screen access.</p>
+            <p className="mt-0.5 text-sm text-zinc-600">Put Ethiopian Student Helper on your home screen so you can open it with one tap.</p>
             <Button size="sm" className="mt-2" onClick={promptInstall}>
               Install
             </Button>
@@ -35,8 +35,8 @@ export function InstallAppCard({ onDismiss }: { onDismiss?: () => void }) {
         )}
       </div>
       {onDismiss && (
-        <button onClick={onDismiss} aria-label="Dismiss" className="text-zinc-400 hover:text-zinc-600">
-          <X className="size-4" aria-hidden />
+        <button onClick={onDismiss} aria-label="Close" className="-mt-2 -mr-2 flex size-11 shrink-0 items-center justify-center rounded-lg text-zinc-500 hover:bg-zinc-100 hover:text-zinc-700">
+          <X className="size-5" aria-hidden />
         </button>
       )}
     </Card>

@@ -47,7 +47,7 @@ export function LoginPage() {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-zinc-900">Welcome back</h1>
-            <p className="mt-1 text-sm text-zinc-500">Log in to continue studying.</p>
+            <p className="mt-1 text-[15px] text-zinc-600">Log in to continue studying.</p>
           </div>
         </div>
 
@@ -57,9 +57,14 @@ export function LoginPage() {
           )}
           {error && <ErrorBanner message={error} />}
           {/* a plain text box: accounts made with a phone number before signup became email-only still log in with it */}
-          <Field label="Email" htmlFor="identifier">
+          <Field label="Email or phone number" htmlFor="identifier">
+            {/* no capital first letter and no autocorrect: a phone keyboard changing "abebe@" to "Abebe@" looks like a wrong password */}
             <TextInput
               id="identifier"
+              inputMode="email"
+              autoCapitalize="none"
+              autoCorrect="off"
+              spellCheck={false}
               autoComplete="username"
               value={identifier}
               onChange={(e) => setIdentifier(e.target.value)}
@@ -80,15 +85,15 @@ export function LoginPage() {
           </Button>
         </form>
 
-        <p className="mt-4 text-center text-sm">
-          <Link to="/forgot-password" className="font-medium text-brand-700 hover:underline">
+        <p className="mt-2 text-center text-[15px]">
+          <Link to="/forgot-password" className="inline-flex h-11 items-center px-2 font-medium text-brand-700 hover:underline">
             Forgot password?
           </Link>
         </p>
 
-        <p className="mt-6 text-center text-sm text-zinc-500">
+        <p className="mt-4 text-center text-[15px] text-zinc-600">
           New here?{" "}
-          <Link to="/signup" className="font-medium text-brand-700 hover:underline">
+          <Link to="/signup" className="inline-flex h-11 items-center font-medium text-brand-700 hover:underline">
             Create an account
           </Link>
         </p>

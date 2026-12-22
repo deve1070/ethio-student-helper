@@ -9,9 +9,9 @@ const STATUS_TONE = { pending: "warning", paid: "success", rejected: "danger" } 
 const STATUS_LABEL = { pending: "Waiting", paid: "Paid", rejected: "Rejected" } as const
 const METHOD_LABEL = { telebirr: "Telebirr", cbe: "CBE" } as const
 
-const etb = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} ETB`
+const etb = (n: number) => `${n.toLocaleString(undefined, { maximumFractionDigits: 2 })} Birr`
 
-const INVITE_TEXT = "Join me on Ethiopian Student Helper to practise past ESSLCE exams:"
+const INVITE_TEXT = "Join me on Ethiopian Student Helper to practise past national exams:"
 
 // Referral code and invite link, earnings and payouts. A friend who signs up from the link (or types the code)
 // counts once their first payment is approved. A student withdraws their whole available balance to a
@@ -72,22 +72,22 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
   const hasPending = (summary?.pending_etb ?? 0) > 0
 
   return (
-    <Card className="flex flex-col gap-3 border-brand-200 bg-gradient-to-br from-brand-50 to-white p-4">
+    <Card tone="invite" className="flex flex-col gap-3 p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Users className="size-4 text-brand-600" aria-hidden />
-          <p className="text-sm font-semibold text-zinc-900">Refer & earn</p>
+          <p className="text-[15px] font-semibold text-zinc-900">Invite friends, earn money</p>
         </div>
-        {reward !== undefined && <Badge tone="brand">{reward} ETB / friend</Badge>}
+        {reward !== undefined && <Badge tone="brand">{reward} Birr a friend</Badge>}
       </div>
       <p className="text-sm text-zinc-600">
-        Share your invite link or code. When a friend signs up with it and becomes a paying student, you earn{" "}
-        {reward !== undefined ? `${reward} ETB` : "a reward"}.
+        Share your invite link or code. When a friend signs up with it and pays for Premium, you get{" "}
+        {reward !== undefined ? `${reward} Birr` : "money"}.
       </p>
       <div className="flex flex-col gap-2">
         <button
           onClick={() => copy("link")}
-          className="flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left"
+          className="flex min-h-12 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 py-2.5 text-left"
           aria-label="Copy invite link"
         >
           <Link2 className="size-4 shrink-0 text-brand-600" aria-hidden />
@@ -99,10 +99,10 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
         </Button>
         <button
           onClick={() => copy("code")}
-          className="flex items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2"
+          className="flex min-h-12 items-center justify-between rounded-lg border border-zinc-200 bg-zinc-50 px-3 py-2"
           aria-label="Copy referral code"
         >
-          <span className="text-xs text-zinc-500">Or share your code</span>
+          <span className="text-sm text-zinc-600">Or share your code</span>
           <span className="flex items-center gap-2">
             <span className="font-mono text-base font-semibold tracking-wider text-zinc-900">{code}</span>
             {copied === "code" ? <Check className="size-4 text-emerald-600" aria-hidden /> : <Copy className="size-4 text-zinc-400" aria-hidden />}
@@ -117,7 +117,7 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
             <Stat label="Withdrawn" value={etb(summary.paid_etb)} />
             <Stat label="Available" value={etb(summary.available_etb)} highlight />
           </div>
-          <p className="text-xs text-zinc-500">
+          <p className="text-sm text-zinc-600">
             {summary.paid_referrals === 0
               ? "No paid referrals yet."
               : `${summary.paid_referrals} paying student${summary.paid_referrals === 1 ? "" : "s"} referred`}
@@ -145,7 +145,7 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
                     type="button"
                     onClick={() => setMethod(m)}
                     className={
-                      "h-10 rounded-lg border text-sm font-medium transition-colors " +
+                      "h-11 rounded-lg border text-sm font-medium transition-colors " +
                       (method === m ? "border-brand-600 bg-brand-50 text-brand-700" : "border-zinc-300 text-zinc-600 hover:bg-zinc-50")
                     }
                   >
@@ -183,10 +183,10 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
                 <div key={r.payout_id} className="flex items-center justify-between gap-3 px-3 py-2.5 text-sm">
                   <div className="min-w-0">
                     <p className="font-medium text-zinc-900">{etb(r.amount_etb)}</p>
-                    <p className="truncate text-xs text-zinc-500">
+                    <p className="truncate text-sm text-zinc-600">
                       {METHOD_LABEL[r.method]} {r.account_number} · {new Date(r.created_at).toLocaleDateString()}
                     </p>
-                    {r.admin_note && <p className="truncate text-xs text-zinc-500">{r.admin_note}</p>}
+                    {r.admin_note && <p className="truncate text-sm text-zinc-600">{r.admin_note}</p>}
                   </div>
                   <Badge tone={STATUS_TONE[r.status]}>{STATUS_LABEL[r.status]}</Badge>
                 </div>
@@ -202,7 +202,7 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
 function Stat({ label, value, highlight }: { label: string; value: string; highlight?: boolean }) {
   return (
     <div className={"rounded-lg px-2 py-2 " + (highlight ? "bg-brand-600 text-white" : "bg-white ring-1 ring-brand-100")}>
-      <p className={"text-[11px] " + (highlight ? "text-brand-100" : "text-zinc-500")}>{label}</p>
+      <p className={"text-xs " + (highlight ? "text-brand-50" : "text-zinc-600")}>{label}</p>
       <p className={"text-sm font-bold " + (highlight ? "" : "text-zinc-900")}>{value}</p>
     </div>
   )

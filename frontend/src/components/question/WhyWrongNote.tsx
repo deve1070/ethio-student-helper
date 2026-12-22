@@ -67,16 +67,16 @@ export function WhyWrongNote({
   }
   if (state === "loading") {
     return (
-      <p className="flex items-center gap-2 text-sm text-zinc-500">
+      <p className="flex items-center gap-2 text-sm text-zinc-600">
         <Spinner /> {loadingLabel}
       </p>
     )
   }
   if (state === "error") {
     return (
-      <p className="text-sm text-zinc-500">
-        {`Couldn't explain ${letter} right now.`}{" "}
-        <button onClick={fetchNote} className="font-medium text-brand-700 hover:underline">
+      <p className="flex flex-wrap items-center gap-x-2 text-sm text-zinc-600">
+        {`Couldn't explain ${letter} right now.`}
+        <button onClick={fetchNote} className="h-11 font-medium text-brand-700 hover:underline">
           Try again
         </button>
       </p>

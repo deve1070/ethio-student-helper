@@ -41,11 +41,11 @@ export function ElaboratePanel({ questionId }: { questionId: number }) {
 
   return (
     <Card className="flex flex-col gap-3 p-4">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
-        <Lightbulb className="size-4 text-accent-600" aria-hidden /> Deeper explanation
+      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-zinc-900">
+        <Lightbulb className="size-4 text-accent-600" aria-hidden /> More explanation
       </p>
       {state === "loading" && (
-        <div className="flex items-center gap-2 text-sm text-zinc-500">
+        <div className="flex items-center gap-2 text-sm text-zinc-600">
           <Spinner /> {loadingLabel}
         </div>
       )}
@@ -57,12 +57,12 @@ export function ElaboratePanel({ questionId }: { questionId: number }) {
             <MathText text={data.content} />
           </p>
           {data.citation && (
-            <p className="flex items-center gap-1.5 text-xs text-zinc-400">
-              <BookMarked className="size-3.5" aria-hidden />
-              {data.citation.textbook}, Grade {data.citation.grade}
+            <p className="flex items-start gap-1.5 text-sm text-zinc-600">
+              <BookMarked className="mt-0.5 size-4 shrink-0" aria-hidden />
+              From your textbook: {data.citation.textbook}, Grade {data.citation.grade}
               {data.citation.unit_or_chapter ? ` - ${data.citation.unit_or_chapter}` : ""}
               {data.citation.section ? ` - ${data.citation.section}` : ""}
-              {data.citation.page_start ? `, p. ${data.citation.page_start}` : ""}
+              {data.citation.page_start ? `, page ${data.citation.page_start}` : ""}
             </p>
           )}
         </>

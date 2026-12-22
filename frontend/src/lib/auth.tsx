@@ -10,7 +10,6 @@ interface AuthContextValue {
   isAuthenticated: boolean
   profile: LocalProfile | null
   gradeLevel: number
-  setGradeLevel: (g: number) => void
   /** null while the real profile hasn't been fetched yet; a routing gate should wait, not redirect */
   fullProfile: Profile | null
   refreshProfile: () => Promise<void>
@@ -80,10 +79,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       isAuthenticated: profile !== null,
       profile,
       gradeLevel: profile?.gradeLevel ?? 12,
-      setGradeLevel: (g: number) => {
-        localStorage.setItem(GRADE_KEY, String(g))
-        setProfile((p) => (p ? { ...p, gradeLevel: g } : p))
-      },
       fullProfile,
       refreshProfile,
       login: async (identifier, password) => {

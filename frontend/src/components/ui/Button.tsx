@@ -20,10 +20,11 @@ const variantClasses: Record<Variant, string> = {
   danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 disabled:bg-red-300",
 }
 
+// Every size is at least 44px tall, the smallest target a thumb hits reliably on a phone.
 const sizeClasses: Record<Size, string> = {
-  sm: "h-8 px-3 text-sm gap-1.5 rounded-lg",
-  md: "h-10 px-4 text-sm gap-2 rounded-lg",
-  lg: "h-12 px-5 text-base gap-2 rounded-xl",
+  sm: "h-11 px-4 text-[15px] gap-1.5 rounded-lg",
+  md: "h-12 px-5 text-base gap-2 rounded-lg",
+  lg: "h-14 px-6 text-base gap-2 rounded-xl",
 }
 
 export const Button = forwardRef<HTMLButtonElement, Props>(function Button(

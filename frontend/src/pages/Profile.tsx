@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react"
+import { type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import {
   BarChart3,
@@ -8,6 +8,7 @@ import {
   ChevronRight,
   Clock,
   Heart,
+  LifeBuoy,
   LogOut,
   Megaphone,
   Pencil,
@@ -19,8 +20,9 @@ import { Card } from "../components/ui/Card"
 import { InstallAppCard } from "../components/ui/InstallAppCard"
 import { ReferralCard } from "../components/profile/ReferralCard"
 import { BotTipsSwitch, SchoolPicker } from "../components/profile/SettingsRows"
+import { ConnectTelegramBotButton, GetPremiumButton } from "../components/promo/PromoButtons"
 import { useAuth } from "../lib/auth"
-import { payments } from "../lib/api"
+import { useEntitlement } from "../lib/entitlement"
 
 function daysUntil(dateStr: string): number {
   const ms = new Date(dateStr + "T00:00:00").getTime() - new Date().setHours(0, 0, 0, 0)
@@ -30,23 +32,10 @@ function daysUntil(dateStr: string): number {
 const GOAL_LABELS: Record<number, string> = { 30: "30 minutes", 60: "1 hour", 120: "2 hours", 180: "3+ hours" }
 const STREAM_LABELS = { natural_science: "Natural Science", social_science: "Social Science" } as const
 
-// "https://t.me/some_bot" -> "@some_bot", so the link text always names the bot actually configured
-function telegramHandle(url: string): string {
-  const name = url.replace(/\/+$/, "").split("/").pop()
-  return name ? `@${name}` : url
-}
-
 export function ProfilePage() {
   const { logout, gradeLevel, fullProfile } = useAuth()
-  const [subscribed, setSubscribed] = useState<boolean | null>(null)
-  const [showLinkHelp, setShowLinkHelp] = useState(false)
-
-  useEffect(() => {
-    payments
-      .entitlement()
-      .then((e) => setSubscribed(e.has_active_subscription))
-      .catch(() => setSubscribed(null))
-  }, [])
+  const entitlement = useEntitlement()
+  const subscribed = entitlement ? entitlement.has_active_subscription : null
 
   const p = fullProfile
   const initial = (p?.full_name || p?.email || p?.phone_number || "S").trim().charAt(0).toUpperCase()
@@ -68,81 +57,75 @@ export function ProfilePage() {
           </div>
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold text-zinc-900">{p?.full_name || "Student"}</p>
-            <p className="truncate text-sm text-zinc-500">
+            <p className="truncate text-sm text-zinc-600">
               {`Grade ${gradeLevel}`}
               {p?.stream && ` · ${STREAM_LABELS[p.stream]}`}
             </p>
           </div>
-          <Link
-            to="/onboarding?edit=1"
-            className="flex shrink-0 items-center gap-1 rounded-full bg-zinc-100 px-3 py-1.5 text-xs font-medium text-zinc-700 hover:bg-zinc-200"
-          >
-            <Pencil className="size-3.5" aria-hidden /> Edit
-          </Link>
         </div>
         {setupChips.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {setupChips.map((c) => (
-              <span key={c.text} className="flex items-center gap-1.5 rounded-full bg-zinc-50 px-2.5 py-1 text-xs text-zinc-600 ring-1 ring-zinc-200">
+              <span key={c.text} className="flex items-center gap-1.5 rounded-full bg-zinc-50 px-3 py-1.5 text-sm text-zinc-700 ring-1 ring-zinc-200">
                 <c.icon className="size-3.5 text-brand-600" aria-hidden /> {c.text}
               </span>
             ))}
           </div>
         )}
+        <Link
+          to="/onboarding?edit=1"
+          className="flex h-11 items-center justify-center gap-1.5 rounded-lg border border-zinc-300 text-[15px] font-medium text-zinc-800 hover:bg-zinc-50"
+        >
+          <Pencil className="size-4" aria-hidden /> Edit my details
+        </Link>
       </Card>
 
       <Section title="Your account">
         <Row
           to="/subscription"
           icon={Wallet}
-          label="Subscription"
-          value={subscribed === null ? undefined : subscribed ? "Active" : "Free plan"}
+          label="Premium"
+          value={subscribed === null ? undefined : subscribed ? "Active" : "Free"}
           valueTone={subscribed ? "good" : undefined}
         />
+        {subscribed === false && (
+          <div className="px-3 py-3">
+            <GetPremiumButton />
+          </div>
+        )}
         <Row to="/progress" icon={BarChart3} label="Progress" />
-        {p?.telegram_bot_url && (
-          <>
-            <Row
-              icon={Bot}
-              label="Telegram bot"
-              value={p.telegram_linked ? "Connected" : "Connect"}
-              valueTone={p.telegram_linked ? "good" : "action"}
-              onClick={p.telegram_linked ? undefined : () => setShowLinkHelp((v) => !v)}
-            />
-            {!p.telegram_linked && showLinkHelp && (
-              <div className="flex flex-col gap-2 px-4 pb-4 text-sm text-zinc-600">
-                <p>Link your account to practise from the bot and to reset your password through Telegram. Open the bot and send:</p>
-                <p className="rounded-lg bg-zinc-100 px-3 py-2 font-mono text-xs text-zinc-800">
-                  /login {p.email || p.phone_number || "<phone or email>"} &lt;your password&gt;
-                </p>
-                <a href={p.telegram_bot_url} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
-                  {`Open ${telegramHandle(p.telegram_bot_url)}`} →
-                </a>
-              </div>
-            )}
-          </>
+        {p?.telegram_bot_url &&
+          (p.telegram_linked ? (
+            <Row icon={Bot} label="Telegram bot" value="Connected" valueTone="good" />
+          ) : (
+            <div className="px-3 py-3">
+              <ConnectTelegramBotButton />
+            </div>
+          ))}
+        {p?.telegram_channel_url && (
+          <Row href={p.telegram_channel_url} icon={LifeBuoy} label="Get help" hint="Message us on our Telegram channel." />
         )}
       </Section>
 
       {p?.referral_code && <ReferralCard code={p.referral_code} inviteLink={p.invite_link} />}
 
-      {(p?.telegram_channel_url || p?.private_group_url) && (
+      {p && (p.telegram_channel_url || p.telegram_bot_url) && (
         <Section title="Community">
           {p.telegram_channel_url && (
-            <Row
-              href={p.telegram_channel_url}
-              icon={Megaphone}
-              label="Our Telegram channel"
-              hint="Updates, exam tips and announcements"
-            />
+            <Row href={p.telegram_channel_url} icon={Megaphone} label="Our Telegram channel" hint="News, exam tips and announcements." />
           )}
-          {p.private_group_url && (
-            <Row
-              href={p.private_group_url}
-              icon={Trophy}
-              label="Daily mass practice group"
-              hint="Subscribers only. Link the bot first so your join request is approved."
-            />
+          {/* The server sends the group link only to Premium students. The group lets in only accounts with the bot
+              linked, so a Premium student without the bot is told to connect it first. */}
+          {p.private_group_url ? (
+            p.telegram_linked ? (
+              <Row href={p.private_group_url} icon={Trophy} label="Evening practice group" hint="Answer the same questions as other students every evening." />
+            ) : (
+              <Row icon={Trophy} label="Evening practice group" hint="Connect the Telegram bot above first, so we can let you in." />
+            )
+          ) : (
+            subscribed === false && (
+              <Row to="/subscription" icon={Trophy} label="Evening practice group (Premium)" hint="Premium students practise together every evening." />
+            )
           )}
         </Section>
       )}
@@ -158,11 +141,11 @@ export function ProfilePage() {
         <LogOut className="size-4" aria-hidden /> Log out
       </Button>
 
-      <Link to="/delete-account" className="text-center text-sm font-medium text-red-600 hover:text-red-700">
+      <Link to="/delete-account" className="flex h-11 items-center justify-center text-sm font-medium text-red-700 hover:text-red-800">
         Delete account
       </Link>
 
-      <p className="flex items-center justify-center gap-1.5 pb-2 text-xs text-zinc-400">
+      <p className="flex items-center justify-center gap-1.5 pb-2 text-xs text-zinc-500">
         Ethiopian Student Helper · Made with <Heart className="size-3 fill-current text-rose-400" aria-hidden />{" "}
         by Dawit and Betsinat
       </p>
@@ -173,7 +156,7 @@ export function ProfilePage() {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
     <section className="flex flex-col gap-2">
-      <h2 className="px-1 text-xs font-semibold tracking-wide text-zinc-500 uppercase">{title}</h2>
+      <h2 className="px-1 text-sm font-semibold text-zinc-700">{title}</h2>
       <Card className="flex flex-col divide-y divide-zinc-100 overflow-hidden">{children}</Card>
     </section>
   )
@@ -206,14 +189,14 @@ function Row({
         <Icon className="size-4.5 text-brand-700" aria-hidden />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block text-sm font-medium text-zinc-900">{label}</span>
-        {hint && <span className="block text-xs text-zinc-500">{hint}</span>}
+        <span className="block text-[15px] font-medium text-zinc-900">{label}</span>
+        {hint && <span className="block text-sm text-zinc-600">{hint}</span>}
       </span>
-      {value && <span className={`shrink-0 text-sm ${valueTone ? VALUE_TONES[valueTone] : "text-zinc-500"}`}>{value}</span>}
-      {(to || href || onClick) && <ChevronRight className="size-4 shrink-0 text-zinc-300" aria-hidden />}
+      {value && <span className={`shrink-0 text-sm font-medium ${valueTone ? VALUE_TONES[valueTone] : "text-zinc-600"}`}>{value}</span>}
+      {(to || href || onClick) && <ChevronRight className="size-5 shrink-0 text-zinc-400" aria-hidden />}
     </>
   )
-  const cls = "flex w-full items-center gap-3 px-4 py-3 text-left transition-colors"
+  const cls = "flex min-h-14 w-full items-center gap-3 px-4 py-3 text-left transition-colors"
   if (to) return <Link to={to} className={`${cls} hover:bg-zinc-50`}>{body}</Link>
   if (href)
     return (

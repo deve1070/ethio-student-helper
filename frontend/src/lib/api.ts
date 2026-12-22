@@ -7,7 +7,7 @@
 // existing `import { errorMessage, setToken, ... } from "./api"` keeps working unchanged -
 // they moved out so lib/sse.ts (which explain.ask/notes.note below depend on) can use them
 // without importing this file back and creating a circular module dependency.
-import { ApiError, BASE, getToken, notifyUnauthorized, setToken } from "./apiAuth"
+import { apiErrorFromResponse, BASE, getToken, notifyUnauthorized, setToken } from "./apiAuth"
 import { streamGet, streamPost } from "./sse"
 import { signupSource } from "./signupSource"
 
@@ -32,15 +32,7 @@ async function request<T>(
     setToken(null)
     notifyUnauthorized()
   }
-  if (!res.ok) {
-    let detail: unknown = res.statusText
-    try {
-      detail = (await res.json()).detail ?? detail
-    } catch {
-      /* non-JSON error body */
-    }
-    throw new ApiError(res.status, detail)
-  }
+  if (!res.ok) throw await apiErrorFromResponse(res)
   if (res.status === 204) return undefined as T
   return res.json() as Promise<T>
 }
@@ -109,6 +101,7 @@ export interface PublicConfig {
   referral_reward_etb: number
   payment_telebirr_number: string
   payment_cbe_account: string
+  payment_account_name: string
 }
 export interface PasswordResetRequestResponse {
   // code_sent: the code reached `channels`. no_channel: no email and no linked Telegram (or no such account).
@@ -138,6 +131,9 @@ export const auth = {
     post<PasswordResetRequestResponse>("/v1/auth/password-reset/request", { identifier }),
   confirmPasswordReset: (identifier: string, code: string, new_password: string) =>
     post<TokenResponse>("/v1/auth/password-reset/confirm", { identifier, code, new_password }),
+  // A link that opens the Telegram bot and links this account there, with no typing. The link works for
+  // expires_in_seconds, so it is asked for at the moment the student taps the button.
+  telegramLinkCode: () => post<{ url: string; expires_in_seconds: number }>("/v1/auth/telegram-link-code"),
 }
 
 // ---------------------------------------------------------------- explain

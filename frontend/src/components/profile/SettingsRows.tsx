@@ -32,7 +32,7 @@ export function SchoolPicker() {
 
   return (
     <div className="flex flex-col gap-1.5 px-4 py-3">
-      <label htmlFor="school" className="flex items-center gap-3 text-sm font-medium text-zinc-900">
+      <label htmlFor="school" className="flex items-center gap-3 text-[15px] font-medium text-zinc-900">
         <SchoolIcon className="size-4.5 text-zinc-500" aria-hidden /> Your school
         {fullProfile?.is_ambassador && (
           <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">Ambassador</span>
@@ -43,7 +43,7 @@ export function SchoolPicker() {
         value={fullProfile?.school_id ?? ""}
         disabled={saving}
         onChange={(e) => choose(e.target.value)}
-        className="h-10 w-full rounded-lg border border-zinc-300 bg-white px-3 text-sm text-zinc-900 focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
+        className="h-12 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base text-zinc-900 focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
       >
         <option value="">Not chosen</option>
         {list.map((s) => (
@@ -52,7 +52,7 @@ export function SchoolPicker() {
           </option>
         ))}
       </select>
-      <p className="text-xs text-zinc-500">
+      <p className={`text-sm ${failed ? "text-red-700" : "text-zinc-600"}`}>
         {failed ? "Couldn't save. Try again." : "Every question you answer counts for your school in the weekly ranking."}
       </p>
     </div>
@@ -75,22 +75,22 @@ export function BotTipsSwitch() {
     }
   }
 
+  // the whole row is the switch, so the tap target is the full width, not only the small toggle
   return (
-    <div className="flex items-center justify-between gap-3 px-4 py-3">
+    <button
+      role="switch"
+      aria-checked={on}
+      disabled={saving}
+      onClick={toggle}
+      className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-zinc-50"
+    >
       <span className="min-w-0">
-        <span className="block text-sm font-medium text-zinc-900">Tips from the bot</span>
-        <span className="block text-xs text-zinc-500">Exam countdown and reminders when you've been away, at most one a day</span>
+        <span className="block text-[15px] font-medium text-zinc-900">Tips from the bot</span>
+        <span className="block text-sm text-zinc-600">Exam countdown and reminders when you have been away. At most one a day.</span>
       </span>
-      <button
-        role="switch"
-        aria-checked={on}
-        disabled={saving}
-        onClick={toggle}
-        className={`relative h-6 w-11 shrink-0 rounded-full transition-colors ${on ? "bg-brand-600" : "bg-zinc-300"}`}
-      >
-        <span className={`absolute top-0.5 size-5 rounded-full bg-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
-        <span className="sr-only">Tips from the bot</span>
-      </button>
-    </div>
+      <span className={`relative h-7 w-12 shrink-0 rounded-full transition-colors ${on ? "bg-brand-600" : "bg-zinc-400"}`} aria-hidden>
+        <span className={`absolute top-0.5 size-6 rounded-full bg-white shadow transition-all ${on ? "left-[22px]" : "left-0.5"}`} />
+      </span>
+    </button>
   )
 }

@@ -5,7 +5,7 @@ import { Button } from "../../components/ui/Button"
 import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/ui/Primitives"
 import { useAuth } from "../../lib/auth"
 import { auth as authApi, errorMessage, PASSWORD_MIN_LENGTH, type PasswordResetRequestResponse } from "../../lib/api"
-import { usePublicConfig } from "../../lib/publicConfig"
+import { JoinTelegramButton } from "../../components/promo/PromoButtons"
 
 type Step = "identifier" | "code" | Exclude<PasswordResetRequestResponse["status"], "code_sent">
 
@@ -26,8 +26,6 @@ export function ForgotPasswordPage() {
   const [newPassword, setNewPassword] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
-
-  const channelUrl = usePublicConfig()?.telegram_channel_url ?? null
 
   async function onRequest(e: React.FormEvent) {
     e.preventDefault()
@@ -67,7 +65,7 @@ export function ForgotPasswordPage() {
           </div>
           <div>
             <h1 className="text-xl font-semibold text-zinc-900">Reset your password</h1>
-            <p className="mt-1 text-sm text-zinc-500">
+            <p className="mt-1 text-[15px] text-zinc-600">
               {step === "code"
                 ? sentTo(channels)
                 : "We'll send a code to your email or your linked Telegram."}
@@ -79,9 +77,13 @@ export function ForgotPasswordPage() {
 
         {step === "identifier" && (
           <form onSubmit={onRequest} className="flex flex-col gap-4">
-            <Field label="Email" htmlFor="identifier">
+            <Field label="Email or phone number" htmlFor="identifier">
               <TextInput
                 id="identifier"
+                inputMode="email"
+                autoCapitalize="none"
+                autoCorrect="off"
+                spellCheck={false}
                 autoComplete="username"
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
@@ -96,11 +98,12 @@ export function ForgotPasswordPage() {
 
         {(step === "email_busy" || step === "too_many") && (
           <div className="flex flex-col gap-4">
-            <p className="text-sm text-zinc-700">
+            <p className="text-[15px] text-zinc-700">
               {step === "email_busy"
-                ? "We can't send email right now because many students are resetting passwords today. Please try again in a few hours, or link your Telegram account to get codes there."
-                : "You've asked for several codes in the last hour. Please wait an hour and try again, and use the newest code you received."}
+                ? "We can't send email right now because many students are resetting passwords today. Please try again in a few hours, or message us on Telegram and we will help you."
+                : "You have asked for several codes in the last hour. Please wait one hour and try again. Use the newest code you got."}
             </p>
+            {step === "email_busy" && <JoinTelegramButton purpose="help" />}
             <Button variant="secondary" fullWidth onClick={() => setStep("identifier")}>
               Back
             </Button>
@@ -109,33 +112,21 @@ export function ForgotPasswordPage() {
 
         {step === "no_channel" && (
           <div className="flex flex-col gap-4">
-            <p className="text-sm text-zinc-700">
-              We can't send a reset code for this account. Codes go to the email on your account or to
-              your linked Telegram, and this account has neither. If you still know your password, open
-              our Telegram bot and send:
+            <p className="text-[15px] text-zinc-700">
+              We can't reset this account automatically, because it has no email and no linked Telegram. Message us on
+              Telegram and we will help you.
             </p>
-            <p className="rounded-lg bg-zinc-100 px-3 py-2 font-mono text-sm text-zinc-800">
-              /login {identifier || "<your email>"} &lt;your current password&gt;
-            </p>
-            <p className="text-sm text-zinc-700">
-              Then come back and try again. If you don't remember your password and the account has no
-              email or Telegram, we can't recover it automatically{channelUrl ? " - reach us" : "."}
-              {channelUrl && (
-                <>
-                  {" "}through our{" "}
-                  <a href={channelUrl} target="_blank" rel="noreferrer" className="font-medium text-brand-700 hover:underline">
-                    Telegram channel
-                  </a>
-                  {" "}for help.
-                </>
-              )}
-            </p>
+            <JoinTelegramButton purpose="help" />
+            <div className="rounded-lg bg-zinc-50 p-3 text-sm text-zinc-700">
+              <p>If you still know your password, you can link Telegram yourself: open our Telegram bot and send</p>
+              <p className="mt-1.5 rounded bg-zinc-100 px-2 py-1.5 font-mono text-zinc-800">
+                /login {identifier || "<your email>"} &lt;your password&gt;
+              </p>
+              <p className="mt-1.5">Then come back and try again.</p>
+            </div>
             <Button variant="secondary" fullWidth onClick={() => setStep("identifier")}>
               Try a different email
             </Button>
-            <Link to="/login" className="text-center text-sm font-medium text-brand-700 hover:underline">
-              Back to login
-            </Link>
           </div>
         )}
 
@@ -167,8 +158,8 @@ export function ForgotPasswordPage() {
           </form>
         )}
 
-        <p className="mt-6 text-center text-sm text-zinc-500">
-          <Link to="/login" className="font-medium text-brand-700 hover:underline">
+        <p className="mt-4 text-center text-[15px]">
+          <Link to="/login" className="inline-flex h-11 items-center font-medium text-brand-700 hover:underline">
             Back to login
           </Link>
         </p>

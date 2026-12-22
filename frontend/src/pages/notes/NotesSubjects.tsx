@@ -2,14 +2,14 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { BookText, ChevronRight } from "lucide-react"
 import { CardButton } from "../../components/ui/Card"
-import { EmptyState, Field, FullPageSpinner, ErrorBanner } from "../../components/ui/Primitives"
-import { useAuth } from "../../lib/auth"
+import { EmptyState, FullPageSpinner, ErrorBanner } from "../../components/ui/Primitives"
+import { GradePicker } from "../../components/ui/GradePicker"
 import { errorMessage, notes } from "../../lib/api"
-
-const GRADES = [9, 10, 11, 12]
+import { subjectName } from "../../lib/examSections"
+import { useStudyGrade } from "../../lib/studyGrade"
 
 export function NotesSubjectsPage() {
-  const { gradeLevel, setGradeLevel } = useAuth()
+  const { grade, setGrade, link } = useStudyGrade()
   const navigate = useNavigate()
   const [subjects, setSubjects] = useState<string[] | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -18,32 +18,15 @@ export function NotesSubjectsPage() {
     setSubjects(null)
     setError(null)
     notes
-      .subjects(gradeLevel)
+      .subjects(grade)
       .then((r) => setSubjects(r.subjects))
       .catch((e) => setError(errorMessage(e)))
-  }, [gradeLevel])
+  }, [grade])
 
   return (
-    <div className="flex flex-col gap-5">
-      <Field label="Grade" htmlFor="grade">
-        <div className="grid grid-cols-4 gap-2">
-          {GRADES.map((g) => (
-            <button
-              key={g}
-              type="button"
-              onClick={() => setGradeLevel(g)}
-              className={
-                "h-10 rounded-lg border text-sm font-medium transition-colors " +
-                (gradeLevel === g
-                  ? "border-brand-600 bg-brand-50 text-brand-700"
-                  : "border-zinc-300 text-zinc-600 hover:bg-zinc-50")
-              }
-            >
-              {g}
-            </button>
-          ))}
-        </div>
-      </Field>
+    <div className="flex flex-col gap-4">
+      <p className="text-[15px] text-zinc-700">Short notes for each topic of your textbooks. Choose a subject.</p>
+      <GradePicker grade={grade} onChange={setGrade} />
 
       {error && <ErrorBanner message={error} />}
       {!subjects && !error && <FullPageSpinner />}
@@ -52,7 +35,7 @@ export function NotesSubjectsPage() {
         <EmptyState
           icon={BookText}
           title="No study notes yet"
-          description={`There isn't any indexed textbook content for Grade ${gradeLevel} yet.`}
+          description={`Notes for Grade ${grade} are not ready yet. Try another grade or check again soon.`}
         />
       )}
 
@@ -61,11 +44,11 @@ export function NotesSubjectsPage() {
           {subjects.map((s) => (
             <CardButton
               key={s}
-              onClick={() => navigate(`/notes/${encodeURIComponent(s)}`)}
+              onClick={() => navigate(link(`/notes/${encodeURIComponent(s)}`))}
               className="flex items-center justify-between p-4"
             >
-              <p className="font-medium capitalize text-zinc-900">{s.replace(/_/g, " ")}</p>
-              <ChevronRight className="size-5 text-zinc-300" aria-hidden />
+              <p className="font-medium capitalize text-zinc-900">{subjectName(s)}</p>
+              <ChevronRight className="size-5 text-zinc-400" aria-hidden />
             </CardButton>
           ))}
         </div>

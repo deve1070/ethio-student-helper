@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, ChevronRight, Layers } from "lucide-react"
+import { ChevronRight, Layers } from "lucide-react"
+import { Button } from "../../components/ui/Button"
 import { CardButton } from "../../components/ui/Card"
 import { UnitInsightPanel } from "../../components/esslce/UnitInsightPanel"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce } from "../../lib/api"
-import { examPath, useExamKind } from "../../lib/examSections"
+import { examPath, subjectName, useExamKind } from "../../lib/examSections"
 
 interface UnitRow {
   grade: number
@@ -39,19 +40,23 @@ export function EsslceUnitsPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <button
-        onClick={() => navigate(`${examPath(kind, subject)}`)}
-        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> {subject.replace(/_/g, " ")}
-      </button>
-      <p className="-mt-2 text-sm text-zinc-500">
-        Pick a topic to practice - questions are pooled across every past paper that covers it.
-      </p>
+      <h2 className="text-xl font-semibold capitalize text-zinc-900">{subjectName(subject)}</h2>
+      <p className="-mt-2 text-[15px] text-zinc-700">Choose a topic. You get questions on this topic from all past exams.</p>
 
       {error && <ErrorBanner message={error} />}
       {!loaded && !error && <FullPageSpinner />}
-      {empty && <EmptyState icon={Layers} title="No topics ready for practice yet" />}
+      {empty && (
+        <EmptyState
+          icon={Layers}
+          title="No topics ready yet"
+          description="You can still practise questions from every topic."
+          action={
+            <Button variant="secondary" onClick={() => navigate(`${examPath(kind, subject)}/session?mode=practice`)}>
+              <span className="capitalize">{`Practise all ${subjectName(subject)} questions`}</span>
+            </Button>
+          }
+        />
+      )}
 
       {loaded && units!.length > 0 && (
         <div className="flex flex-col gap-2.5">
@@ -67,11 +72,11 @@ export function EsslceUnitsPage() {
               >
                 <div>
                   <p className="font-medium text-zinc-900">{u.unit}</p>
-                  <p className="text-sm text-zinc-500">
-                    Grade {u.grade} - {u.questions} question{u.questions === 1 ? "" : "s"}
+                  <p className="text-sm text-zinc-600">
+                    Grade {u.grade} · {u.questions} question{u.questions === 1 ? "" : "s"}
                   </p>
                 </div>
-                <ChevronRight className="size-5 text-zinc-300" aria-hidden />
+                <ChevronRight className="size-5 text-zinc-400" aria-hidden />
               </CardButton>
               <UnitInsightPanel subject={subject} unit={u.unit} grade={u.grade} />
             </div>
@@ -81,6 +86,10 @@ export function EsslceUnitsPage() {
 
       {loaded && skills!.length > 0 && (
         <div className="flex flex-col gap-2.5">
+          <div className="mt-2">
+            <h3 className="text-[15px] font-semibold text-zinc-900">Question types</h3>
+            <p className="text-sm text-zinc-600">For example: reading, grammar, vocabulary.</p>
+          </div>
           {skills!.map((s) => (
             <CardButton
               key={s.skill}
@@ -93,11 +102,11 @@ export function EsslceUnitsPage() {
             >
               <div>
                 <p className="font-medium text-zinc-900">{s.skill}</p>
-                <p className="text-sm text-zinc-500">
+                <p className="text-sm text-zinc-600">
                   {s.questions} question{s.questions === 1 ? "" : "s"}
                 </p>
               </div>
-              <ChevronRight className="size-5 text-zinc-300" aria-hidden />
+              <ChevronRight className="size-5 text-zinc-400" aria-hidden />
             </CardButton>
           ))}
         </div>

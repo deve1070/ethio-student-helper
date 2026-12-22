@@ -1,11 +1,13 @@
 import { useEffect, useState } from "react"
 import { useNavigate, useParams } from "react-router-dom"
-import { ArrowLeft, ClipboardList, Layers, ListChecks, Target, TrendingDown } from "lucide-react"
+import { ChevronRight, ClipboardList, Layers, ListChecks, Target, TrendingDown } from "lucide-react"
 import { CardButton } from "../../components/ui/Card"
-import { Badge, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
+import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce, type EsslceProgress } from "../../lib/api"
-import { examPath, useExamKind } from "../../lib/examSections"
+import { examPath, subjectName, useExamKind } from "../../lib/examSections"
 
+// One main choice (practise questions with the answer shown straight away) and two smaller ones (a full past exam,
+// one topic). The quick level test is offered only to a student who has not answered anything here yet.
 export function EsslceModePickerPage() {
   const kind = useExamKind()
   const { subject = "" } = useParams()
@@ -22,16 +24,12 @@ export function EsslceModePickerPage() {
 
   const rec = progress?.recommendation
   const recLabel = rec ? (rec.kind === "unit" ? rec.unit : rec.skill) : null
+  const wrong = progress ? progress.attempted - progress.correct : 0
+  const base = examPath(kind, subject)
 
   return (
-    <div className="flex flex-col gap-4">
-      <button
-        onClick={() => navigate(examPath(kind))}
-        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Subjects
-      </button>
-      <h2 className="-mt-2 text-xl font-semibold capitalize text-zinc-900">{subject.replace(/_/g, " ")}</h2>
+    <div className="flex flex-col gap-3">
+      <h2 className="text-xl font-semibold capitalize text-zinc-900">{subjectName(subject)}</h2>
 
       {error && <ErrorBanner message={error} />}
       {!progress && !error && <FullPageSpinner />}
@@ -39,137 +37,78 @@ export function EsslceModePickerPage() {
       {progress && (
         <>
           {progress.attempted > 0 && (
-            <p className="text-sm text-zinc-500">
-              {progress.correct}/{progress.attempted} correct so far
+            <p className="text-[15px] text-zinc-700">
+              You got {progress.correct} of {progress.attempted} right.
               {recLabel ? (
                 <>
-                  {" "}
-                  - weakest area: <span className="font-medium text-zinc-700">{recLabel}</span>
+                  {" "}Your weakest topic: <span className="font-medium text-zinc-900">{recLabel}</span>.
                 </>
               ) : null}
             </p>
           )}
 
-          <CardButton
-            className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`${examPath(kind, subject)}/session?mode=practice`)}
-          >
-            <IconBubble icon={ListChecks} tone="brand" />
-            <div className="flex-1">
-              <p className="font-medium text-zinc-900">Practice</p>
-              <p className="text-sm text-zinc-500">One question at a time, with feedback right away.</p>
-            </div>
-          </CardButton>
-
-          {recLabel && (
-            <CardButton
-              className="flex items-center gap-4 p-4"
-              onClick={() =>
-                navigate(
-                  `${examPath(kind, subject)}/session?mode=practice&incorrectOnly=1`,
-                )
-              }
-            >
-              <IconBubble icon={TrendingDown} tone="danger" />
+          {progress.attempted === 0 && (
+            <CardButton tone="accent" className="flex items-center gap-3 p-4" onClick={() => navigate(`${base}/session?mode=diagnostic`)}>
+              <IconBubble icon={Target} tone="accent" />
               <div className="flex-1">
-                <p className="font-medium text-zinc-900">Review what you got wrong</p>
-                <p className="text-sm text-zinc-500">Questions your last attempt missed.</p>
+                <p className="font-medium text-zinc-900">New here? Take a quick level test</p>
+                <p className="text-sm text-zinc-700">15 questions from every topic, to see where you stand.</p>
               </div>
+              <ChevronRight className="size-5 text-zinc-400" aria-hidden />
             </CardButton>
           )}
 
           <CardButton
-            className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`${examPath(kind, subject)}/units`)}
+            tone="brand"
+            className="flex items-center gap-4 p-5"
+            onClick={() => navigate(`${base}/session?mode=practice`)}
           >
-            <IconBubble icon={Layers} tone="zinc" />
+            <span className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white/15">
+              <ListChecks className="size-6" aria-hidden />
+            </span>
             <div className="flex-1">
-              <p className="font-medium text-zinc-900">Practice by topic</p>
-              <p className="text-sm text-zinc-500">
-                Pick a unit, then practice questions on it pooled across every past paper.
-              </p>
+              <p className="text-lg font-semibold">Practise questions</p>
+              <p className="text-sm text-white/90">10 questions, one at a time. You see the right answer straight away.</p>
             </div>
+            <ChevronRight className="size-5 text-white/80" aria-hidden />
           </CardButton>
 
-          <CardButton
-            className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`${examPath(kind, subject)}/papers`)}
-          >
+          {wrong > 0 && (
+            <CardButton className="flex items-center gap-4 p-4" onClick={() => navigate(`${base}/session?mode=practice&incorrectOnly=1`)}>
+              <IconBubble icon={TrendingDown} tone="danger" />
+              <div className="flex-1">
+                <p className="font-medium text-zinc-900">Practise the ones you got wrong</p>
+                <p className="text-sm text-zinc-600">Only the questions you got wrong before.</p>
+              </div>
+              <ChevronRight className="size-5 text-zinc-400" aria-hidden />
+            </CardButton>
+          )}
+
+          <CardButton className="flex items-center gap-4 p-4" onClick={() => navigate(`${base}/papers`)}>
             <IconBubble icon={ClipboardList} tone="zinc" />
             <div className="flex-1">
-              <p className="font-medium text-zinc-900">Mock exam</p>
-              <p className="text-sm text-zinc-500">A full past paper, timed, results at the end.</p>
+              <p className="font-medium text-zinc-900">Take a full past exam</p>
+              <p className="text-sm text-zinc-600">All the questions of one past exam, like the real one. You see your score when you submit.</p>
             </div>
+            <ChevronRight className="size-5 text-zinc-400" aria-hidden />
           </CardButton>
 
-          <CardButton
-            className="flex items-center gap-4 p-4"
-            onClick={() => navigate(`${examPath(kind, subject)}/session?mode=diagnostic`)}
-          >
-            <IconBubble icon={Target} tone="accent" />
+          <CardButton className="flex items-center gap-4 p-4" onClick={() => navigate(`${base}/units`)}>
+            <IconBubble icon={Layers} tone="zinc" />
             <div className="flex-1">
-              <p className="font-medium text-zinc-900">Diagnostic test</p>
-              <p className="text-sm text-zinc-500">15 questions spread across every topic - a quick baseline.</p>
+              <p className="font-medium text-zinc-900">Practise one topic</p>
+              <p className="text-sm text-zinc-600">Choose a topic. You get questions on it from all past exams.</p>
             </div>
+            <ChevronRight className="size-5 text-zinc-400" aria-hidden />
           </CardButton>
-
-          {progress.units.length > 0 && (
-            <div className="mt-2 flex flex-col gap-1.5">
-              <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">By unit</p>
-              {progress.units.map((u) => (
-                <button
-                  key={u.unit + u.grade}
-                  onClick={() =>
-                    navigate(
-                      `${examPath(kind, subject)}/session?mode=practice&unit=${encodeURIComponent(u.unit)}&grade=${u.grade}`,
-                    )
-                  }
-                  className="flex items-center justify-between py-1 text-sm"
-                >
-                  <span className="text-zinc-700">{u.unit}</span>
-                  <Badge tone={u.accuracy >= 0.7 ? "success" : u.accuracy >= 0.4 ? "warning" : "danger"}>
-                    {Math.round(u.accuracy * 100)}%
-                  </Badge>
-                </button>
-              ))}
-            </div>
-          )}
-          {progress.skills.length > 0 && (
-            <div className="mt-2 flex flex-col gap-1.5">
-              <p className="text-xs font-medium uppercase tracking-wide text-zinc-400">By skill</p>
-              {progress.skills.map((s) => (
-                <button
-                  key={s.skill}
-                  onClick={() =>
-                    navigate(
-                      `${examPath(kind, subject)}/session?mode=practice&skill=${encodeURIComponent(s.skill)}`,
-                    )
-                  }
-                  className="flex items-center justify-between py-1 text-sm"
-                >
-                  <span className="text-zinc-700">{s.skill}</span>
-                  <Badge tone={s.accuracy >= 0.7 ? "success" : s.accuracy >= 0.4 ? "warning" : "danger"}>
-                    {Math.round(s.accuracy * 100)}%
-                  </Badge>
-                </button>
-              ))}
-            </div>
-          )}
         </>
       )}
     </div>
   )
 }
 
-function IconBubble({
-  icon: Icon,
-  tone,
-}: {
-  icon: typeof ListChecks
-  tone: "brand" | "danger" | "zinc" | "accent"
-}) {
+function IconBubble({ icon: Icon, tone }: { icon: typeof ListChecks; tone: "danger" | "zinc" | "accent" }) {
   const tones: Record<string, string> = {
-    brand: "bg-brand-100 text-brand-700",
     danger: "bg-red-100 text-red-600",
     zinc: "bg-zinc-100 text-zinc-700",
     accent: "bg-accent-400/20 text-accent-600",

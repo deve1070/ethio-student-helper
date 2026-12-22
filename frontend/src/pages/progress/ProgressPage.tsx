@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowRight, CheckCircle2, ClipboardList, Flame, Lightbulb, Target, TrendingUp, XCircle } from "lucide-react"
-import { Button } from "../../components/ui/Button"
-import { Card } from "../../components/ui/Card"
+import { CheckCircle2, ChevronRight, ClipboardList, Flame, Lightbulb, Target, TrendingUp, Trophy, XCircle } from "lucide-react"
+import { Card, CardButton } from "../../components/ui/Card"
 import { Badge, EmptyState, ErrorBanner, FullPageSpinner, ProgressBar } from "../../components/ui/Primitives"
+import { SourceSwitch } from "../../components/ui/SourceSwitch"
 import { AccuracyRing } from "../../components/progress/AccuracyRing"
 import { TrendChart } from "../../components/progress/TrendChart"
 import { LEVEL_LABEL, LEVEL_TONE } from "../../lib/levels"
@@ -16,14 +16,9 @@ import {
   type EsslceProgress,
   type PracticeProgress,
   type TrendPoint,
-  type ExamKind,
 } from "../../lib/api"
-import { examPath } from "../../lib/examSections"
-
-// Practice questions, or one exam section: exam kinds are never mixed (docs/dev_plans/exam_kind_sections.md).
-type Source = "practice" | ExamKind
-const SOURCES: Source[] = ["practice", "national", "model", "pilot"]
-const SOURCE_LABELS: Record<Source, string> = { practice: "Practice", national: "ESSLCE", model: "Model", pilot: "Pilot" }
+import { examPath, subjectName } from "../../lib/examSections"
+import { firstSubject, type Source } from "../../lib/sources"
 
 interface MasteryRow {
   key: string
@@ -37,10 +32,11 @@ interface MasteryRow {
 }
 
 export function ProgressPage() {
-  const { gradeLevel } = useAuth()
+  const { gradeLevel, fullProfile } = useAuth()
   const navigate = useNavigate()
 
-  const [source, setSource] = useState<Source>("practice")
+  // the national exams first from Grade 11, when they are what most students practise
+  const [source, setSource] = useState<Source>(gradeLevel >= 11 ? "national" : "practice")
   const [subjects, setSubjects] = useState<string[] | null>(null)
   const [subject, setSubject] = useState<string | null>(null)
   const [subjectsError, setSubjectsError] = useState<string | null>(null)
@@ -69,9 +65,10 @@ export function ProgressPage() {
       .then((r) => {
         const names = r.subjects.map((s) => s.subject)
         setSubjects(names)
-        setSubject(names[0] ?? null)
+        setSubject(firstSubject(names, fullProfile?.subjects_selected))
       })
       .catch((e) => setSubjectsError(errorMessage(e)))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the profile's subject order only picks the first one shown
   }, [source, gradeLevel])
 
   useEffect(() => {
@@ -155,49 +152,39 @@ export function ProgressPage() {
 
   return (
     <div className="flex flex-col gap-4">
-      <div className="flex gap-2 rounded-xl bg-zinc-100 p-1">
-        {SOURCES.map((s) => (
-          <button
-            key={s}
-            onClick={() => setSource(s)}
-            className={
-              "flex-1 rounded-lg py-2 text-sm font-medium transition-colors " +
-              (source === s ? "bg-white text-brand-700 shadow-sm" : "text-zinc-500 hover:text-zinc-700")
-            }
-          >
-            {SOURCE_LABELS[s]}
-          </button>
-        ))}
-      </div>
+      <SourceSwitch value={source} onChange={setSource} />
 
       {subjectsError && <ErrorBanner message={subjectsError} />}
       {!subjects && !subjectsError && <FullPageSpinner />}
 
       {subjects && subjects.length === 0 && (
-        <EmptyState icon={Target} title="No progress yet" description="Answer a few questions and your stats will show up here." />
+        <EmptyState icon={Target} title="No progress yet" description="Answer a few questions and your results will show here." />
       )}
 
       {subjects && subjects.length > 0 && (
         <>
-          <select
-            value={subject ?? ""}
-            onChange={(e) => setSubject(e.target.value)}
-            className="h-11 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base capitalize text-zinc-900 focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
-          >
-            {subjects.map((s) => (
-              <option key={s} value={s}>
-                {s.replace(/_/g, " ")}
-              </option>
-            ))}
-          </select>
+          <label className="flex flex-col gap-1.5">
+            <span className="text-sm font-medium text-zinc-700">Subject</span>
+            <select
+              value={subject ?? ""}
+              onChange={(e) => setSubject(e.target.value)}
+              className="h-12 w-full rounded-lg border border-zinc-300 bg-white px-3 text-base capitalize text-zinc-900 focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
+            >
+              {subjects.map((s) => (
+                <option key={s} value={s}>
+                  {subjectName(s)}
+                </option>
+              ))}
+            </select>
+          </label>
 
           {streakDays !== null && streakDays > 0 && (
             <Card className="flex items-center gap-3 p-3.5">
               <div className="flex size-9 items-center justify-center rounded-lg bg-accent-100">
                 <Flame className="size-5 text-accent-600" aria-hidden />
               </div>
-              <p className="text-sm text-zinc-700">
-                <span className="font-semibold text-zinc-900">{streakDays}-day</span> study streak
+              <p className="text-[15px] text-zinc-700">
+                You studied <span className="font-semibold text-zinc-900">{streakDays} {streakDays === 1 ? "day" : "days in a row"}</span>
               </p>
             </Card>
           )}
@@ -207,22 +194,35 @@ export function ProgressPage() {
 
           {!loadingData && !dataError && (practiceData || esslceData) && (
             <>
+              {weakRow && (
+                <CardButton tone="warning" className="flex items-center gap-3 p-4" onClick={startWeakPractice}>
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white">
+                    <Lightbulb className="size-5 text-amber-600" aria-hidden />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-zinc-900">Practise your weakest topic: {weakRow.label}</span>
+                    <span className="block text-sm text-zinc-700">{Math.round(weakRow.accuracy * 100)}% correct so far</span>
+                  </span>
+                  <ChevronRight className="size-5 shrink-0 text-zinc-500" aria-hidden />
+                </CardButton>
+              )}
+
               <Card className="flex items-center gap-5 p-5">
                 <AccuracyRing value={accuracyPct} />
                 <div className="flex flex-1 flex-col gap-2.5">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="text-zinc-500">Questions attempted</span>
+                    <span className="text-zinc-600">Questions answered</span>
                     <span className="font-semibold text-zinc-900">{attempts}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="flex items-center gap-1.5 text-zinc-500">
+                    <span className="flex items-center gap-1.5 text-zinc-600">
                       <CheckCircle2 className="size-4 text-emerald-600" aria-hidden /> Correct
                     </span>
                     <span className="font-semibold text-zinc-900">{correct}</span>
                   </div>
                   <div className="flex items-center justify-between text-sm">
-                    <span className="flex items-center gap-1.5 text-zinc-500">
-                      <XCircle className="size-4 text-red-500" aria-hidden /> Incorrect
+                    <span className="flex items-center gap-1.5 text-zinc-600">
+                      <XCircle className="size-4 text-red-500" aria-hidden /> Wrong
                     </span>
                     <span className="font-semibold text-zinc-900">{attempts - correct}</span>
                   </div>
@@ -239,13 +239,13 @@ export function ProgressPage() {
               {masteryRows.length > 0 && (
                 <Card className="flex flex-col gap-3 p-4">
                   <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
-                    <Target className="size-4 text-brand-600" aria-hidden /> Topic mastery
+                    <Target className="size-4 text-brand-600" aria-hidden /> Your topics
                   </p>
                   <div className="flex flex-col gap-3">
                     {masteryRows.map((r) => (
                       <div key={r.key}>
                         <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium text-zinc-800">{r.label}</p>
+                          <p className="text-[15px] font-medium text-zinc-800">{r.label}</p>
                           <Badge tone={LEVEL_TONE[r.level] ?? "neutral"}>{LEVEL_LABEL[r.level] ?? r.level}</Badge>
                         </div>
                         <ProgressBar value={r.accuracy * 100} className="mt-1.5" />
@@ -254,36 +254,31 @@ export function ProgressPage() {
                   </div>
                   <button
                     onClick={() => navigate("/mistakes")}
-                    className="mt-1 flex items-center justify-between rounded-lg px-1 py-2 text-left transition-colors hover:bg-zinc-50"
+                    className="mt-1 flex h-12 items-center justify-between rounded-lg px-1 text-left transition-colors hover:bg-zinc-50"
                   >
-                    <span className="flex items-center gap-1.5 text-sm font-medium text-zinc-700">
-                      <ClipboardList className="size-4 text-zinc-400" aria-hidden /> Review your mistakes
+                    <span className="flex items-center gap-1.5 text-[15px] font-medium text-zinc-800">
+                      <ClipboardList className="size-4 text-zinc-500" aria-hidden /> Look at your mistakes again
                     </span>
-                    <ArrowRight className="size-4 text-zinc-300" aria-hidden />
+                    <ChevronRight className="size-5 text-zinc-400" aria-hidden />
                   </button>
                 </Card>
               )}
 
-              {weakRow && (
-                <Card className="flex items-center justify-between gap-3 p-4">
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-9 items-center justify-center rounded-lg bg-amber-50">
-                      <Lightbulb className="size-4 text-amber-600" aria-hidden />
-                    </div>
-                    <div>
-                      <p className="font-medium text-zinc-900">Focus on {weakRow.label}</p>
-                      <p className="text-sm text-zinc-500">{Math.round(weakRow.accuracy * 100)}% accuracy so far</p>
-                    </div>
-                  </div>
-                  <Button size="sm" onClick={startWeakPractice}>
-                    Practice <ArrowRight className="size-4" aria-hidden />
-                  </Button>
-                </Card>
-              )}
             </>
           )}
         </>
       )}
+
+      <CardButton className="flex items-center gap-3 p-4" onClick={() => navigate("/leaderboard")}>
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-accent-400/20">
+          <Trophy className="size-5 text-accent-600" aria-hidden />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium text-zinc-900">Group practice ranks</span>
+          <span className="block text-sm text-zinc-600">The best students in our evening practice on Telegram.</span>
+        </span>
+        <ChevronRight className="size-5 shrink-0 text-zinc-400" aria-hidden />
+      </CardButton>
     </div>
   )
 }

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
-import { ArrowLeft, ChevronRight, GraduationCap } from "lucide-react"
+import { ChevronRight, GraduationCap } from "lucide-react"
+import { Button } from "../../components/ui/Button"
 import { CardButton } from "../../components/ui/Card"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce } from "../../lib/api"
-import { EXAM_SECTIONS, examPath, useExamKind } from "../../lib/examSections"
+import { EXAM_SECTIONS, examPath, subjectName, useExamKind } from "../../lib/examSections"
 
 export function EsslceSubjectsPage() {
   const kind = useExamKind()
@@ -22,19 +23,26 @@ export function EsslceSubjectsPage() {
   if (error) return <ErrorBanner message={error} />
   if (!subjects) return <FullPageSpinner />
   if (subjects.length === 0) {
-    return <EmptyState icon={GraduationCap} title={`No ${EXAM_SECTIONS[kind].label.toLowerCase()} ready yet`} />
+    return (
+      <EmptyState
+        icon={GraduationCap}
+        title={`No ${EXAM_SECTIONS[kind].label.toLowerCase()} ready yet`}
+        description="We are adding more exams. Practise with the national exams for now."
+        action={
+          kind !== "national" ? (
+            <Button variant="secondary" onClick={() => navigate("/exams")}>
+              Go to national exams
+            </Button>
+          ) : undefined
+        }
+      />
+    )
   }
 
   return (
     <div className="flex flex-col gap-2.5">
-      <button
-        onClick={() => navigate("/exams")}
-        className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700 lg:hidden"
-      >
-        <ArrowLeft className="size-4" aria-hidden /> Exams
-      </button>
       <h2 className="text-xl font-semibold text-zinc-900">{EXAM_SECTIONS[kind].label}</h2>
-      <p className="mb-1 text-sm text-zinc-500">{EXAM_SECTIONS[kind].description}</p>
+      <p className="mb-1 text-[15px] text-zinc-700">{EXAM_SECTIONS[kind].description} Choose a subject.</p>
       {subjects.map((s) => (
         <CardButton
           key={s.subject}
@@ -42,10 +50,10 @@ export function EsslceSubjectsPage() {
           className="flex items-center justify-between p-4"
         >
           <div>
-            <p className="font-medium capitalize text-zinc-900">{s.subject.replace(/_/g, " ")}</p>
-            <p className="text-sm text-zinc-500">{s.questions} questions</p>
+            <p className="font-medium capitalize text-zinc-900">{subjectName(s.subject)}</p>
+            <p className="text-sm text-zinc-600">{s.questions} questions</p>
           </div>
-          <ChevronRight className="size-5 text-zinc-300" aria-hidden />
+          <ChevronRight className="size-5 text-zinc-400" aria-hidden />
         </CardButton>
       ))}
     </div>

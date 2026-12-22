@@ -124,7 +124,7 @@ export function EmptyState({
       </div>
       <div>
         <p className="font-medium text-zinc-900">{title}</p>
-        {description && <p className="mt-1 text-sm text-zinc-500">{description}</p>}
+        {description && <p className="mt-1 text-sm text-zinc-600">{description}</p>}
       </div>
       {action}
     </div>

@@ -1,5 +1,7 @@
 /* Onboarding motion. Plain CSS keyframes, loaded only with this page's lazy chunk, so the rest of
-   the app carries none of it. Every animation is switched off under prefers-reduced-motion. */
+   the app carries none of it. Kept light for cheap phones: no blur filters (each one makes the phone
+   redraw the whole screen), no endless animations, only short one-time entrances. Every animation
+   is switched off under prefers-reduced-motion and on low-end phones (data-lite on .ob-stage). */
 
 .ob-stage {
   background:
@@ -7,44 +9,16 @@
     linear-gradient(160deg, #08241f 0%, #0f3f37 45%, #0b2e28 100%);
 }
 
-/* drifting colour blobs behind everything */
-.ob-blob {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(60px);
-  opacity: 0.55;
-  animation: ob-drift 18s ease-in-out infinite alternate;
-}
-@keyframes ob-drift {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, -30px) scale(1.15); }
-  100% { transform: translate(-30px, 40px) scale(0.95); }
-}
-
-/* subject glyphs floating upward */
-.ob-float {
-  position: absolute;
-  bottom: -60px;
-  color: rgba(255, 255, 255, 0.12);
-  animation: ob-rise linear infinite;
-}
-@keyframes ob-rise {
-  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(-110vh) rotate(200deg); opacity: 0; }
-}
-
 /* step transitions: direction is set by the data-dir attribute */
 .ob-step { animation: ob-in-fwd 0.55s cubic-bezier(0.22, 1, 0.36, 1) both; }
 .ob-step[data-dir="back"] { animation-name: ob-in-back; }
 @keyframes ob-in-fwd {
-  from { opacity: 0; transform: translateX(48px) scale(0.98); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateX(48px); }
+  to { opacity: 1; transform: none; }
 }
 @keyframes ob-in-back {
-  from { opacity: 0; transform: translateX(-48px) scale(0.98); filter: blur(4px); }
-  to { opacity: 1; transform: none; filter: none; }
+  from { opacity: 0; transform: translateX(-48px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* staggered children: style="--i: n" sets each child's delay */
@@ -57,44 +31,18 @@
   to { opacity: 1; transform: none; }
 }
 
-/* logo: soft bob plus two expanding rings */
-.ob-logo { animation: ob-bob 4s ease-in-out infinite; }
-@keyframes ob-bob {
-  0%, 100% { transform: translateY(0) rotate(-3deg); }
-  50% { transform: translateY(-8px) rotate(3deg); }
-}
-.ob-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 1.75rem;
-  border: 2px solid rgba(113, 211, 182, 0.6);
-  animation: ob-ring 2.6s ease-out infinite;
-}
-.ob-ring:nth-child(2) { animation-delay: 1.3s; }
-@keyframes ob-ring {
-  from { transform: scale(1); opacity: 0.8; }
-  to { transform: scale(1.8); opacity: 0; }
-}
-
-/* headline gradient that slowly shifts */
+/* headline gradient (still: a moving one kept the phone busy the whole time the page was open) */
 .ob-shimmer {
-  background: linear-gradient(90deg, #ffffff 0%, #a6e6d0 30%, #f2a73b 55%, #ffffff 80%);
-  background-size: 250% 100%;
+  background: linear-gradient(90deg, #ffffff 0%, #a6e6d0 45%, #f2c27b 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  animation: ob-shimmer 6s linear infinite;
-}
-@keyframes ob-shimmer {
-  to { background-position: -250% 0; }
 }
 
-/* frosted card used for every choice */
+/* card used for every choice: a plain see-through fill, no backdrop blur */
 .ob-glass {
-  background: rgba(255, 255, 255, 0.07);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(255, 255, 255, 0.09);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 .ob-glass:hover { background: rgba(255, 255, 255, 0.11); transform: translateY(-2px); }
@@ -118,7 +66,7 @@
   to { transform: scale(1) rotate(0deg); }
 }
 
-/* primary call to action with a moving sheen */
+/* primary call to action */
 .ob-cta {
   position: relative;
   overflow: hidden;
@@ -129,19 +77,6 @@
 .ob-cta:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 16px 36px -10px rgba(63, 185, 154, 0.9); }
 .ob-cta:active:not(:disabled) { transform: scale(0.98); }
 .ob-cta:disabled { opacity: 0.45; cursor: not-allowed; }
-.ob-cta::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
-  transform: translateX(-100%);
-  animation: ob-sheen 3.2s ease-in-out infinite;
-}
-@keyframes ob-sheen {
-  0%, 55% { transform: translateX(-100%); }
-  100% { transform: translateX(100%); }
-}
-
 /* progress bar fill */
 .ob-progress-fill {
   background: linear-gradient(90deg, #3fb99a, #f2a73b);
@@ -197,6 +132,15 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
-  .ob-float,
   .ob-confetti { display: none; }
 }
+
+/* low-end phones: no motion at all. Elements that are drawn in by an animation are shown finished. */
+.ob-stage[data-lite] *,
+.ob-stage[data-lite] *::before,
+.ob-stage[data-lite] *::after {
+  animation: none !important;
+  transition: none !important;
+}
+.ob-stage[data-lite] .ob-draw-circle,
+.ob-stage[data-lite] .ob-draw-tick { stroke-dashoffset: 0; }

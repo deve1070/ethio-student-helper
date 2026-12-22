@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
-import { AlertTriangle, ArrowLeft } from "lucide-react"
+import { useNavigate } from "react-router-dom"
+import { AlertTriangle } from "lucide-react"
 import { Button } from "../../components/ui/Button"
 import { Card } from "../../components/ui/Card"
 import { ErrorBanner, Field, PasswordInput, TextInput } from "../../components/ui/Primitives"
@@ -41,20 +41,16 @@ export function DeleteAccountPage() {
 
   return (
     <div className="flex flex-col gap-5">
-      <Link to="/profile" className="flex items-center gap-1.5 text-sm font-medium text-zinc-500 hover:text-zinc-700">
-        <ArrowLeft className="size-4" aria-hidden /> Profile
-      </Link>
-
-      <Card className="flex flex-col gap-3 border-red-200 bg-red-50/60 p-4">
+      <Card tone="danger" className="flex flex-col gap-3 p-4">
         <p className="flex items-center gap-2 font-semibold text-red-800">
           <AlertTriangle className="size-5" aria-hidden /> Delete your account permanently
         </p>
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-zinc-700">
           <li>Your profile, progress, answers, study plans and Telegram link are deleted. This can't be undone.</li>
-          <li>An active subscription ends with the account and is not refunded.</li>
+          <li>Premium ends with the account and the money is not paid back.</li>
           <li>You'll be removed from the daily practice group.</li>
           <li>Records of payments you made are kept for our accounts, without your name or receipt photos.</li>
-          <li>If you have referral earnings, withdraw them first; deleting is blocked until they're paid.</li>
+          <li>If you have referral money waiting, withdraw it first. You can't delete the account until it is paid.</li>
         </ul>
       </Card>
 
@@ -69,9 +65,9 @@ export function DeleteAccountPage() {
         <Button type="submit" variant="danger" size="lg" fullWidth loading={loading} disabled={!password || confirm.trim().toUpperCase() !== CONFIRM_WORD}>
           Delete my account
         </Button>
-        <Link to="/profile" className="text-center text-sm font-medium text-zinc-500 hover:text-zinc-700">
+        <Button type="button" variant="secondary" size="lg" fullWidth onClick={() => navigate("/profile")}>
           Cancel
-        </Link>
+        </Button>
       </form>
     </div>
   )

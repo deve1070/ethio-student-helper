@@ -12,5 +12,5 @@ export const LEVEL_LABEL: Record<string, string> = {
   strong: "Strong",
   learning: "Improving",
   weak: "Needs practice",
-  "not enough data": "Not enough data",
+  "not enough data": "Not started",
 }

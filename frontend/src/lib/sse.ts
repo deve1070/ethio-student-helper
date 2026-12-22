@@ -10,8 +10,7 @@
 // an HTTP 200 by the time a mid-pipeline failure (an unavailable LLM, an ungroundable topic) can
 // happen, so those failures travel as that last event's "error" field, not an HTTP error status.
 
-import { ApiError, StreamError, getToken } from "./api"
-import { BASE } from "./apiAuth"
+import { BASE, StreamError, apiErrorFromResponse, getToken } from "./apiAuth"
 
 export interface StreamEvent {
   stage?: string
@@ -56,15 +55,7 @@ async function streamRequest(
   const headers: Record<string, string> = { ...(init.headers as Record<string, string>) }
   if (token) headers.Authorization = `Bearer ${token}`
   const res = await fetch(`${BASE}${path}`, { ...init, headers })
-  if (!res.ok) {
-    let detail: unknown = res.statusText
-    try {
-      detail = (await res.json()).detail ?? detail
-    } catch {
-      /* non-JSON error body */
-    }
-    throw new ApiError(res.status, detail)
-  }
+  if (!res.ok) throw await apiErrorFromResponse(res)
   const final = await readSseStream(res, onEvent)
   if (final.error) throw new StreamError(final.error)
   return final

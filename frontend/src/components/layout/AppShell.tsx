@@ -1,55 +1,57 @@
 import { Suspense, useEffect, useState } from "react"
-import { NavLink, Outlet, useLocation } from "react-router-dom"
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom"
 import clsx from "clsx"
 import { FullPageSpinner } from "../ui/Primitives"
-import { BarChart3, BookOpenCheck, BookText, CalendarDays, ClipboardList, CreditCard, FlaskConical, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User, type LucideIcon } from "lucide-react"
+import { BarChart3, BookOpenCheck, BookText, CalendarDays, ChevronLeft, ClipboardList, Crown, FlaskConical, GraduationCap, Home, MessageCircle, RotateCcw, Trophy, User, type LucideIcon } from "lucide-react"
 import { useOnline } from "../../lib/useOnline"
+import { EXAM_SECTIONS } from "../../lib/examSections"
 
-// Five tabs fit a phone with readable labels. Progress is reached from Home, Subscription from Profile. The phone's
-// Exams tab opens the list of exam sections; the desktop sidebar lists the three sections themselves.
+// Five tabs fit a phone with readable labels. The group practice ranks are reached from Progress, Premium from
+// Profile. The phone's Exams tab opens the national exam subjects with the other exam sections under them; the
+// desktop sidebar lists the three sections themselves.
 type NavItem = { to: string; label: string; icon: LucideIcon; end?: boolean }
 
 const NAV_ITEMS: NavItem[] = [
   { to: "/", label: "Home", icon: Home, end: true },
-  { to: "/practice", label: "Practice", icon: BookOpenCheck },
+  { to: "/practice", label: "Textbook", icon: BookOpenCheck },
   { to: "/exams", label: "Exams", icon: GraduationCap },
-  { to: "/leaderboard", label: "Ranks", icon: Trophy },
+  { to: "/progress", label: "Progress", icon: BarChart3 },
   { to: "/profile", label: "Profile", icon: User },
 ]
 
 const SIDEBAR_ITEMS: NavItem[] = NAV_ITEMS.flatMap((item) =>
   item.to === "/exams"
     ? [
-        { to: "/exams/national", label: "ESSLCE exams", icon: GraduationCap },
-        { to: "/exams/model", label: "Model exams", icon: ClipboardList },
-        { to: "/exams/pilot", label: "Pilot exams", icon: FlaskConical },
+        { to: "/exams/national", label: EXAM_SECTIONS.national.label, icon: GraduationCap },
+        { to: "/exams/model", label: EXAM_SECTIONS.model.label, icon: ClipboardList },
+        { to: "/exams/pilot", label: EXAM_SECTIONS.pilot.label, icon: FlaskConical },
       ]
     : [item],
 )
 
-// On a desktop screen the sidebar has room for the pages a phone reaches from Home or Profile.
+// On a desktop screen the sidebar has room for the pages a phone reaches from Home, Progress or Profile.
 const MORE_ITEMS: NavItem[] = [
   { to: "/explain", label: "Ask a question", icon: MessageCircle },
   { to: "/study-plan", label: "Study plan", icon: CalendarDays },
-  { to: "/progress", label: "Progress", icon: BarChart3 },
-  { to: "/mistakes", label: "Mistake Review", icon: RotateCcw },
-  { to: "/notes", label: "Study Notes", icon: BookText },
-  { to: "/subscription", label: "Subscription", icon: CreditCard },
+  { to: "/mistakes", label: "My mistakes", icon: RotateCcw },
+  { to: "/notes", label: "Study notes", icon: BookText },
+  { to: "/leaderboard", label: "Group practice ranks", icon: Trophy },
+  { to: "/subscription", label: "Premium", icon: Crown },
 ]
 
 const TITLES: Record<string, string> = {
-  "/": "Ethiopian Student Helper",
-  "/practice": "Practice",
+  "/": "Home",
+  "/practice": "Textbook questions",
   "/exams": "Exams",
-  "/exams/national": "ESSLCE exams",
-  "/exams/model": "Model exams",
-  "/exams/pilot": "Pilot exams",
-  "/leaderboard": "Leaderboard",
+  "/exams/national": EXAM_SECTIONS.national.label,
+  "/exams/model": EXAM_SECTIONS.model.label,
+  "/exams/pilot": EXAM_SECTIONS.pilot.label,
+  "/leaderboard": "Group practice ranks",
   "/progress": "Progress",
-  "/mistakes": "Mistake Review",
-  "/notes": "Study Notes",
-  "/subscription": "Subscription",
-  "/subscribe": "Subscription",
+  "/mistakes": "My mistakes",
+  "/notes": "Study notes",
+  "/subscription": "Premium",
+  "/subscribe": "Get Premium",
   "/profile": "Profile",
   "/delete-account": "Delete account",
   "/explain": "Ask a question",
@@ -62,6 +64,26 @@ function currentTitle(pathname: string): string {
   if (TITLES[section]) return TITLES[section]
   const root = "/" + pathname.split("/")[1]
   return TITLES[root] ?? "Ethiopian Student Helper"
+}
+
+// The pages the tab bar opens have no Back button; every other page goes back to the page it is opened from.
+const TAB_ROOTS = new Set(NAV_ITEMS.map((item) => item.to))
+const PARENTS: Record<string, string> = {
+  "/subscription": "/profile",
+  "/subscribe": "/subscription",
+  "/delete-account": "/profile",
+  "/leaderboard": "/progress",
+}
+
+/** The page the header's Back button opens, or null on a tab's own page. Usually the address with its last part
+ * removed (/practice/biology/session -> /practice/biology); the exam cover page goes back to the paper list. */
+function parentPath(pathname: string): string | null {
+  const path = pathname.replace(/\/+$/, "") || "/"
+  if (TAB_ROOTS.has(path)) return null
+  if (PARENTS[path]) return PARENTS[path]
+  const parts = path.split("/")
+  if (parts[1] === "exams" && parts[4] === "start") return parts.slice(0, 4).join("/") + "/papers"
+  return parts.slice(0, -1).join("/") || "/"
 }
 
 // True while the on-screen keyboard is up. The visual viewport shrinks by the keyboard's height while
@@ -81,7 +103,12 @@ function useKeyboardOpen(): boolean {
 
 export function AppShell() {
   const location = useLocation()
+  const navigate = useNavigate()
   const online = useOnline()
+  const parent = parentPath(location.pathname)
+  // a grade picked on a textbook page (lib/studyGrade.ts) stays picked on the way back
+  const grade = new URLSearchParams(location.search).get("grade")
+  const backTo = parent && (grade ? `${parent}?grade=${grade}` : parent)
   const keyboardOpen = useKeyboardOpen()
 
   // a new page starts at its top, not wherever the previous one was scrolled to
@@ -120,14 +147,22 @@ export function AppShell() {
         className="sticky top-0 z-20 shrink-0 border-b border-zinc-200/70 bg-white/90 backdrop-blur"
         style={{ paddingTop: "env(safe-area-inset-top, 0px)" }}
       >
-        <div className="flex h-14 items-center px-4 lg:px-8">
+        <div className="flex h-14 items-center gap-1 px-4 lg:px-8">
+          {backTo && (
+            <button
+              onClick={() => navigate(backTo)}
+              className="-ml-2 flex h-11 min-w-11 shrink-0 items-center gap-0.5 rounded-lg pr-2.5 pl-1 text-[15px] font-medium text-brand-700 hover:bg-brand-50"
+            >
+              <ChevronLeft className="size-5" aria-hidden /> Back
+            </button>
+          )}
           <h1 className="truncate text-[17px] font-semibold text-zinc-900">{currentTitle(location.pathname)}</h1>
         </div>
       </header>
 
       {!online && (
-        <p className="bg-amber-50 px-4 py-2 text-center text-xs text-amber-800">
-          You're offline. Notes and plans you've opened are still here; practice needs a connection.
+        <p className="bg-amber-50 px-4 py-2 text-center text-sm text-amber-900">
+          No internet. You can still read notes and plans you opened before. Practice needs internet.
         </p>
       )}
 
@@ -154,8 +189,8 @@ export function AppShell() {
               end={end}
               className={({ isActive }) =>
                 clsx(
-                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors",
-                  isActive ? "text-brand-700" : "text-zinc-400 hover:text-zinc-600",
+                  "flex min-w-0 flex-1 flex-col items-center justify-center gap-1 text-xs transition-colors",
+                  isActive ? "font-semibold text-brand-700" : "font-medium text-zinc-600 hover:text-zinc-900",
                 )
               }
             >

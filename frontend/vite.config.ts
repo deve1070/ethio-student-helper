@@ -39,6 +39,10 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico}'],
+        // Not downloaded in the background on the first visit: the PDF maker (jsPDF, html2canvas and the
+        // libraries they bring) is used only by "Save as PDF" in notes and loads when tapped, and the 512px
+        // icon is only for installing. The rest of the app (about 1 MB) is still saved for offline use.
+        globIgnores: ['**/jspdf*', '**/html2canvas*', '**/index.es-*', '**/purify*', 'icon-512.png'],
         // Read-only pages keep working offline: notes, the study plan, mistakes, progress and the
         // profile (without /auth/me the app can't get past its login gate at all). Network first,
         // so online students always get fresh data; the saved copy is used only when the network

@@ -46,19 +46,19 @@ export function AskChatPanel({ questionId }: { questionId: number }) {
   if (!open) {
     return (
       <Button variant="secondary" size="sm" onClick={() => setOpen(true)}>
-        <MessageCircle className="size-4" aria-hidden /> Ask about this
+        <MessageCircle className="size-4" aria-hidden /> Ask a question about this
       </Button>
     )
   }
 
   return (
     <Card className="flex flex-col gap-3 p-4">
-      <p className="flex items-center gap-1.5 text-sm font-semibold text-zinc-900">
-        <MessageCircle className="size-4 text-brand-600" aria-hidden /> Ask about this question
+      <p className="flex items-center gap-1.5 text-[15px] font-semibold text-zinc-900">
+        <MessageCircle className="size-4 text-brand-600" aria-hidden /> Ask a question about this
       </p>
 
       {messages.length === 0 && (
-        <p className="text-sm text-zinc-500">Ask anything about this question - why an option is wrong, for an example, or a different way to think about it.</p>
+        <p className="text-sm text-zinc-600">Ask anything about this question. For example: why is option B wrong? Can you give an example?</p>
       )}
 
       <div className="flex flex-col gap-2">
@@ -66,7 +66,7 @@ export function AskChatPanel({ questionId }: { questionId: number }) {
           <div
             key={i}
             className={
-              "max-w-[85%] rounded-xl px-3 py-2 text-sm leading-relaxed " +
+              "max-w-[85%] rounded-xl px-3 py-2 text-[15px] leading-relaxed " +
               (m.role === "user" ? "self-end bg-brand-600 text-white" : "self-start bg-zinc-100 text-zinc-800")
             }
           >
@@ -74,7 +74,7 @@ export function AskChatPanel({ questionId }: { questionId: number }) {
           </div>
         ))}
         {sending && (
-          <div className="self-start flex items-center gap-2 rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-500">
+          <div className="self-start flex items-center gap-2 rounded-xl bg-zinc-100 px-3 py-2 text-sm text-zinc-600">
             <Spinner className="size-4" /> {thinkingLabel}
           </div>
         )}
@@ -101,9 +101,9 @@ export function AskChatPanel({ questionId }: { questionId: number }) {
             }
           }}
           placeholder="Type your question..."
-          className="max-h-24 flex-1 resize-none rounded-lg border border-zinc-300 px-3 py-2 text-sm focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
+          className="max-h-24 min-h-12 flex-1 resize-none rounded-lg border border-zinc-300 px-3 py-2.5 text-base focus:border-brand-500 focus:outline-2 focus:outline-brand-500/30"
         />
-        <Button type="submit" size="md" disabled={sending || !draft.trim()}>
+        <Button type="submit" size="md" disabled={sending || !draft.trim()} aria-label="Send">
           <Send className="size-4" aria-hidden />
         </Button>
       </form>
