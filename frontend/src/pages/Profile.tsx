@@ -18,6 +18,7 @@ import {
 import { Button } from "../components/ui/Button"
 import { Card } from "../components/ui/Card"
 import { InstallAppCard } from "../components/ui/InstallAppCard"
+import { OfficialSources } from "../components/ui/OfficialSources"
 import { ReferralCard } from "../components/profile/ReferralCard"
 import { BotTipsSwitch, SchoolPicker } from "../components/profile/SettingsRows"
 import { ConnectTelegramBotButton, GetPremiumButton } from "../components/promo/PromoButtons"
@@ -136,6 +137,8 @@ export function ProfilePage() {
       </Section>
 
       <InstallAppCard />
+
+      <OfficialSources />
 
       <Button variant="secondary" onClick={logout}>
         <LogOut className="size-4" aria-hidden /> Log out

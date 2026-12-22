@@ -13,6 +13,7 @@ import '../../api/models.dart';
 import '../../state/session.dart';
 import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
+import '../../ui/official_sources.dart';
 import '../../ui/widgets.dart';
 
 EshApi _api(BuildContext c) => c.read<Session>().api;
@@ -482,6 +483,8 @@ class ProfileScreen extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => context.push('/subscription')),
         ),
+        const SizedBox(height: 8),
+        const OfficialSourcesCard(),
         const SizedBox(height: 16),
         OutlinedButton.icon(onPressed: () => _confirmLogout(context, session), icon: const Icon(Icons.logout), label: const Text('Log out')),
         TextButton(

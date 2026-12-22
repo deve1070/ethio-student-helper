@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "react-router-dom"
 import { ChevronRight, ClipboardList, FlaskConical, GraduationCap } from "lucide-react"
 import { CardButton } from "../../components/ui/Card"
+import { OfficialSources } from "../../components/ui/OfficialSources"
 import { EmptyState, ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
 import { errorMessage, esslce } from "../../lib/api"
 import { EXAM_SECTIONS, examPath, subjectName } from "../../lib/examSections"
@@ -59,6 +60,8 @@ export function ExamSectionsPage() {
           )
         })}
       </div>
+
+      <OfficialSources />
     </div>
   )
 }

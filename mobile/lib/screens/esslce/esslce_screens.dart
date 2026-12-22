@@ -17,6 +17,7 @@ import '../../ui/math_text.dart';
 import '../../ui/promo_buttons.dart';
 import '../../ui/question_widgets.dart';
 import '../../ui/theme.dart';
+import '../../ui/official_sources.dart';
 import '../../ui/widgets.dart';
 
 EshApi _api(BuildContext c) => c.read<Session>().api;
@@ -38,6 +39,8 @@ class ExamSectionsScreen extends StatelessWidget {
               subtitle: examSectionDescriptions[kind],
               onTap: () => context.push(examPath(kind)),
             ),
+          const SizedBox(height: 8),
+          const OfficialSourcesCard(),
         ]),
       );
 }
