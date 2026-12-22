@@ -69,7 +69,8 @@ class _PromoButtonState extends State<PromoButton> {
     );
   }
 
-  Widget _button({required IconData icon, required Color color, required String label, required VoidCallback? onPressed}) =>
+  // icon is an Icon, or the Telegram logo / bot picture (assets/brand/) on the Telegram buttons.
+  Widget _button({required Widget icon, required Color color, required String label, required VoidCallback? onPressed}) =>
       OutlinedButton.icon(
         style: OutlinedButton.styleFrom(
           foregroundColor: color,
@@ -77,14 +78,14 @@ class _PromoButtonState extends State<PromoButton> {
           textStyle: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
         ),
         onPressed: onPressed,
-        icon: Icon(icon),
+        icon: icon,
         label: Text(label),
       );
 
   Widget _telegram(String? url, {required bool group}) {
     if (url == null || url.isEmpty) return const SizedBox.shrink();
     return _frame(_button(
-      icon: group ? Icons.groups : Icons.send,
+      icon: Image.asset('assets/brand/telegram.png', width: 24, height: 24),
       color: const Color(0xFF229ED9), // Telegram blue, so students recognise where the button goes
       label: group ? 'Join the daily challenge group' : 'Join our Telegram channel',
       onPressed: () => openExternal(Uri.parse(url)),
@@ -99,7 +100,7 @@ class _PromoButtonState extends State<PromoButton> {
       case PromoKind.premium:
         if (session.premium != false) return const SizedBox.shrink();
         return _frame(_button(
-          icon: Icons.workspace_premium,
+          icon: const Icon(Icons.workspace_premium),
           color: const Color(0xFF7C3AED),
           label: 'Get Premium',
           onPressed: () => context.push('/subscribe'),
@@ -107,7 +108,7 @@ class _PromoButtonState extends State<PromoButton> {
       case PromoKind.connectBot:
         if (p == null || p.userId.isEmpty || p.telegramLinked) return const SizedBox.shrink();
         return _frame(_button(
-          icon: Icons.smart_toy_outlined,
+          icon: Image.asset('assets/brand/telegram_bot.png', width: 24, height: 24),
           color: const Color(0xFF229ED9),
           label: busy ? 'Opening Telegram…' : 'Connect Telegram bot',
           onPressed: busy ? null : () => _connect(session),

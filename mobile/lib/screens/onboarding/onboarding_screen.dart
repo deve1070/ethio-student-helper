@@ -118,7 +118,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               const Spacer(),
-              const Icon(Icons.send, size: 56, color: Color(0xFF229ED9)),
+              Center(child: Image.asset('assets/brand/telegram.png', width: 64, height: 64)),
               const SizedBox(height: 16),
               const Text('Get daily questions on Telegram', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
