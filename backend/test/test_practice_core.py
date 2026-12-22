@@ -273,6 +273,11 @@ assert (
 )
 assert repair_stem("In the text, what is chemistry?") == "What is chemistry?"
 assert (
+    repair_stem("According to the textbook, what happens the more we are challenged?")
+    == "What happens the more we are challenged?"
+)
+assert repair_stem("In the textiles unit, what is cotton?") == "In the textiles unit, what is cotton?"
+assert (
     repair_stem("Based on the excerpt: which gas is lightest of all?")
     == "Which gas is lightest of all?"
 )

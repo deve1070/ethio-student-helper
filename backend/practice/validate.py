@@ -36,12 +36,12 @@ _PASSAGE_REF = re.compile(
 )
 _LEADING_REF = re.compile(
     r"^\s*(?:according to|based on|as (?:stated|mentioned|described|given|shown) in|from|in)\s+(?:the|this)\s+"
-    r"(?:passage|text|excerpt|extract|paragraph|reading|selection|context)\s*[,:;-]?\s*",
+    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b\s*[,:;-]?\s*",
     re.IGNORECASE,
 )
 _TRAILING_REF = re.compile(
     r",?\s*(?:according to|based on|as (?:stated|mentioned|described|given|shown) in|in|from)\s+(?:the|this)\s+"
-    r"(?:passage|text|excerpt|extract|paragraph|reading|selection|context)\s*(?=[?.!]?\s*$)",
+    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b\s*(?=[?.!]?\s*$)",
     re.IGNORECASE,
 )
 
