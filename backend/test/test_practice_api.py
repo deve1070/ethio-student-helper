@@ -39,11 +39,11 @@ alice = M.User(id=uuid.uuid4(), full_name="Alice"); bob = M.User(id=uuid.uuid4()
 book = M.Textbook(id=uuid.uuid4(), grade=9, subject="chemistry", title="Chemistry Grade 9")
 db.add_all([alice, bob, book]); db.commit()
 
-def add_q(unit, text, key=1, diff="medium", status="active", p0=10, p1=11):
+def add_q(unit, text, key=1, diff="medium", status="active", p0=10, p1=11, kind="concept"):
     q = P.QuizQuestion(textbook_id=book.id, grade=9, subject="chemistry", unit_or_chapter=unit, section="s",
                        page_start=p0, page_end=p1, question=text, options=["a","b","c","d"], answer_index=key,
                        explanation="because " + text, supporting_quote="quote " + text, difficulty=diff,
-                       status=status, source_vector_ids=["v"], content_hash=uuid.uuid4().hex)
+                       status=status, source_vector_ids=["v"], content_hash=uuid.uuid4().hex, kind=kind)
     db.add(q); db.commit(); return q
 u1 = [add_q("Unit 1: Chemistry and its Importance", f"Q1-{i}") for i in range(3)]
 u10 = [add_q("Unit 10: Later Topic", f"Q10-{i}", diff="hard") for i in range(2)]
@@ -235,4 +235,12 @@ qf = set_stats(add_q("Unit 8: Health", "QF hard but correct question", key=0), 1
 rows, flags, _ = rq.select_questions(db, 9, "chemistry", "Unit 8", flagged_only=True); assert [q.question[:2] for q in rows] == ["QF"]
 rq.review_loop(db, rows, ask=lambda p: "a", out=lambda *a: None, flags=flags); db.expire_all()
 assert (qf.status, qf.times_answered, qf.times_correct) == ("active", 0, 0) and health.find_flagged(db, 9, "chemistry", "Unit 8") == []
+# ---- /next serves two exam-standard questions (problem or application) for each concept question
+for i in range(3):
+    add_q("Unit 12: Mixed Kinds", f"MC{i} concept", kind="concept")
+    add_q("Unit 12: Mixed Kinds", f"MA{i} application", kind="application")
+    add_q("Unit 12: Mixed Kinds", f"MP{i} problem", kind="problem")
+served = [q["question"][:2] for q in c.post("/v1/practice/next", json={"grade": 9, "subject": "chemistry", "unit": "unit 12", "count": 9}).json()["questions"]]
+assert [s != "MC" for s in served] == [True, True, False] * 3, served
+
 print("PRACTICE API INTEGRATION TEST PASSED (routes + SQL on SQLite)")

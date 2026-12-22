@@ -12,6 +12,7 @@ from explanations.wrong_choice import WrongChoiceNote, as_response, get_or_creat
 from fastapi import APIRouter, Depends, HTTPException
 from practice.progress import attempt_rows, attempt_timestamps
 from practice.selection import daily_trend, pick_questions, unit_progress
+from practice.validate import EXAM_STANDARD_KINDS
 from pydantic import BaseModel, Field
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -21,8 +22,9 @@ from utils.units import unit_sort_key
 router = APIRouter(prefix="/v1/practice", tags=["practice"])
 
 CANDIDATE_POOL = 2000  # questions considered per request
-# two problem questions (calculation or application) for every concept question, where a unit has both
-PRACTICE_KIND_PATTERN = ("problem", "problem", "concept")
+# two exam-standard questions (problem or application, practice/validate.py EXAM_STANDARD_KINDS) for every concept
+# question, where a unit has both
+PRACTICE_KIND_PATTERN = ("exam_standard", "exam_standard", "concept")
 # Practice is served from the question bank (no model call), so it stays free, unmetered, for
 # everyone - never part of the free-action quota or subscription gate (payments/entitlement.py).
 
@@ -235,7 +237,10 @@ def next_questions(
 
     by_id = {r.id: r for r in rows}
     picked = pick_questions(
-        [{"id": r.id, "kind": r.kind} for r in rows], last, request.count, kind_pattern=PRACTICE_KIND_PATTERN
+        [{"id": r.id, "kind": "exam_standard" if r.kind in EXAM_STANDARD_KINDS else r.kind} for r in rows],
+        last,
+        request.count,
+        kind_pattern=PRACTICE_KIND_PATTERN,
     )
     return NextResponse(
         questions=[

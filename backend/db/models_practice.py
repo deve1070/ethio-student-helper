@@ -30,7 +30,7 @@ class QuizQuestion(Base):
         CheckConstraint(
             "status IN ('active','needs_review','retired')", name="ck_quiz_status"
         ),
-        CheckConstraint("kind IN ('concept','problem')", name="ck_quiz_kind"),
+        CheckConstraint("kind IN ('concept','problem','application')", name="ck_quiz_kind"),
         Index("ix_quiz_lookup", "grade", "subject", "status"),
     )
 

@@ -101,6 +101,12 @@ def test_problem_code_is_run():
         easy = {"p1": [{"level": "recall"}] * 3 + [{"level": "multi_step"}]}
         assert aq.too_easy_reason("problem", easy) and aq.too_easy_reason("concept", easy) is None
         assert aq.too_easy_reason("problem", {"p1": [{"level": "one_step"}, {"level": "multi_step"}]}) is None
+        assert aq.too_easy_reason("application", easy)
+        # an application writer gets the application rules and the exam standard; a problem writer the problem rules
+        app_rules = aq.writer_rules("application", [{"stem": "Why did trade grow?", "options": ["a", "b", "c", "d"]}])
+        assert "national exam standard" in app_rules and '"kind": "application"' in app_rules
+        assert "verification_code" not in app_rules and "verification_code" in aq.writer_rules("problem")
+        assert "application" in aq.checker_rules()
 
 
 if __name__ == "__main__":

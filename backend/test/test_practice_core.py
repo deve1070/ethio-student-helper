@@ -8,6 +8,7 @@ from practice.selection import pick_questions, unit_progress
 from practice.validate import (
     check_question,
     content_hash,
+    copied_share,
     dup_key,
     is_duplicate,
     normalize,
@@ -428,6 +429,21 @@ assert (
     and health.summarize([]) == {}
     and health.summarize([("x", "active", 0, 0)])["x"]["accuracy"] is None
 )
+
+# ---- application questions: a new situation is accepted, a textbook sentence turned into a question is not
+new_situation = good(kind="application", question="Atom X is at the left end of a period and atom Y is at the right end of the same period. Which statement about their bonding is correct?",
+                     options=["Y attracts a bonding pair more strongly than X", "X attracts a bonding pair more strongly than Y", "X and Y attract a bonding pair equally", "Neither atom attracts a bonding pair"],
+                     answer_index=0, supporting_quote="Electronegativity increases from left to right across a period and decreases down a group.")
+assert check_question(new_situation, PASSAGE) == [], check_question(new_situation, PASSAGE)
+copied = good(kind="application", question="Electronegativity increases from left to right across a period and does what down a group?",
+              options=["Decreases", "Increases", "Stays the same", "Doubles"], answer_index=0,
+              supporting_quote="Electronegativity increases from left to right across a period and decreases down a group.")
+assert "an application question repeats the textbook's wording" in check_question(copied, PASSAGE)
+assert copied_share(new_situation["question"], PASSAGE) < 0.2 and copied_share("Too short to judge", PASSAGE) == 0.0
+# the same wording is fine for a concept question: concept questions may ask what the textbook states
+assert "an application question repeats the textbook's wording" not in check_question(dict(copied, kind="concept"), PASSAGE)
+# the blind solver is told how to work an application question
+assert "[application]" in __import__("practice.generator", fromlist=["x"]).SOLVE_PROMPT
 
 # a minus sign changes a value, so negative and positive options are distinct (but a hyphen in a word is not a minus)
 assert normalize("-3.30") != normalize("3.30") and normalize("\\(10^{-7}\\)") != normalize("\\(10^{7}\\)")

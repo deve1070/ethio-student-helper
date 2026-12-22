@@ -51,8 +51,8 @@ def pick_questions(
 
     candidates:   [{"id": ..., ...}]; with kind_pattern each also has a "kind"
     last_attempt: {question_id: (is_correct, timestamp)} for this user
-    kind_pattern: e.g. ("problem", "problem", "concept"): within each of the three groups, serve kinds in this
-                  repeating order (textbook practice weights problem questions this way)
+    kind_pattern: e.g. ("exam_standard", "exam_standard", "concept"): within each of the three groups, serve kinds
+                  in this repeating order (textbook practice weights exam-standard questions this way)
     """
     rng = rng or random.Random()
     unseen, wrong, right = [], [], []

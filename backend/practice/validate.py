@@ -19,7 +19,13 @@ import unicodedata
 
 VALID_DIFFICULTY = ("easy", "medium", "hard")
 # concept: the textbook states the answer. problem: a calculation or an application of a stated rule.
-VALID_KINDS = ("concept", "problem")
+VALID_KINDS = ("concept", "problem", "application")
+# kinds written to the national exam standard: practice serves them ahead of concept questions, and a run of them is
+# refused when too many are only recall
+EXAM_STANDARD_KINDS = ("problem", "application")
+# an application question whose stem repeats the textbook can be answered by finding the sentence: it is dropped when
+# more than this share of its 5-word sequences appear in the passage
+COPIED_STEM_SHARE = 0.5
 # the checker's label for how much thinking a question takes; it sets the stored difficulty
 LEVEL_DIFFICULTY = {"recall": "easy", "one_step": "medium", "multi_step": "hard"}
 # the explanation is a worked reasoning of 3 to 5 sentences (practice/generator.py's prompt); a problem's is a worked
@@ -87,6 +93,17 @@ def repair_stem(question):
         if not fixed.endswith(("?", ".", ":")):
             fixed += "?"
     return fixed if fixed else question
+
+
+def copied_share(question: str, passage: str, n: int = 5) -> float:
+    """Share of the question's n-word sequences (after normalize) that also appear in the passage: 0 when the stem is
+    the student's new situation, near 1 when it is a textbook sentence turned into a question."""
+    words = normalize(question).split()
+    grams = [" ".join(words[i:i + n]) for i in range(len(words) - n + 1)]
+    if not grams:
+        return 0.0
+    text = f" {normalize(passage)} "
+    return sum(f" {g} " in text for g in grams) / len(grams)
 
 
 def normalize(text: str) -> str:
@@ -160,7 +177,7 @@ def check_question(q: dict, passage: str) -> list[str]:
     kind = q.get("kind")
 
     if kind not in VALID_KINDS:
-        problems.append("kind must be 'concept' or 'problem'")
+        problems.append("kind must be 'concept', 'problem' or 'application'")
     if kind == "problem" and not (isinstance(q.get("verification_code"), str) and q["verification_code"].strip()):
         problems.append("a problem question needs verification_code")
 
@@ -198,6 +215,8 @@ def check_question(q: dict, passage: str) -> list[str]:
         problems.append("refers to 'the passage/text' (students do not see it)")
     if isinstance(explanation, str) and _OPTION_POSITION.search(explanation):
         problems.append("explanation names an option by letter or position (options are shuffled)")
+    if kind == "application" and isinstance(question, str) and copied_share(question, passage) > COPIED_STEM_SHARE:
+        problems.append("an application question repeats the textbook's wording")
     if isinstance(explanation, str) and _PASSAGE_REF.search(explanation):
         problems.append("explanation refers to 'the passage' (students do not see it)")
 

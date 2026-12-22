@@ -14,14 +14,16 @@ One folder per textbook under the run folder (WORK below), holding:
     answers*.json   written by the CHECKER agent: {"<passage id>": [{"working": "...", "answer": 2}, ...]}; may be
                     split over answers_1.json, answers_2.json, ... the same way
 
-Two kinds of question (practice/validate.py VALID_KINDS): `--kind concept` (default) asks what the textbook states;
-`--kind problem` asks students to calculate or apply a rule, for Mathematics, Physics and Chemistry. A problem run gets
-windows of consecutive pages, real national exam questions of the subject as the standard to match (question and
-options only), problem rules for the writer, and a run of each problem's verification code in `screen`. Keep each
-kind in its own run folder.
+Three kinds of question (practice/validate.py VALID_KINDS): `--kind concept` (default) asks what the textbook states;
+`--kind problem` asks students to calculate or apply a rule, for Mathematics, Physics and Chemistry; `--kind
+application` asks students to use what the textbook teaches in a new situation, cause, comparison or set of
+statements, for the other exam subjects. Problem and application runs get real national exam questions of the
+subject as the standard to match (question and options only) and are refused when too many questions are only
+recall. A problem run also gets windows of consecutive pages and a run of each problem's verification code in
+`screen`. Keep each kind in its own run folder.
 
 Steps (run from backend/ with the venv active):
-    python scripts/agent_questions.py export WORK --grade 12 --per-unit 6 [--kind problem]
+    python scripts/agent_questions.py export WORK --grade 12 --per-unit 6 [--kind problem|application]
     (writer agents: one per textbook folder, writing questions.json)
     python scripts/agent_questions.py screen WORK
     (checker agents: a different agent per folder, writing answers.json from to_check.json only)
@@ -41,6 +43,8 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+from practice.validate import EXAM_STANDARD_KINDS, VALID_KINDS  # noqa: E402
 
 PER_PASSAGE = 3  # questions written per passage, as in generate_questions.py's default
 EXAM_EXAMPLES = 8  # real national exam questions shown to a problem writer as the standard to match
@@ -72,12 +76,11 @@ def _merged(folder: Path, prefix: str):
 
 
 def writer_rules(kind: str, examples: list[dict] | None = None) -> str:
-    from practice.generator import GENERATE_PROMPT, PROBLEM_PROMPT
+    from practice.generator import WRITER_PROMPTS
 
-    prompt = PROBLEM_PROMPT if kind == "problem" else GENERATE_PROMPT
-    rules = prompt.split("PASSAGE:")[0].format(n=PER_PASSAGE)
-    fields = ('"verification_code": "...", "difficulty": "hard"' if kind == "problem"
-              else '"difficulty": "easy"')
+    rules = WRITER_PROMPTS[kind].split("PASSAGE:")[0].format(n=PER_PASSAGE)
+    fields = {"problem": '"verification_code": "...", "difficulty": "hard"', "application": '"difficulty": "hard"',
+              "concept": '"difficulty": "easy"'}[kind]
     standard = ""
     if examples:
         listing = "\n\n".join(
@@ -88,7 +91,7 @@ def writer_rules(kind: str, examples: list[dict] | None = None) -> str:
 ## The national exam standard
 
 These are real ESSLCE questions in this subject. Match their level, length and style, not their topics or numbers.
-Do not copy or reword them: every problem you write must be new and must use the method the passage teaches.
+Do not copy or reword them: every question you write must be new and must use what the passage teaches.
 
 {listing}
 """
@@ -121,17 +124,18 @@ Read ONLY `to_check.json` in this folder. Do not open screened.json, questions.j
 answers, and the check is worth nothing if you see them.
 
 For each passage in it, answer each of its questions using that passage's "text", following the rules below. Each
-question has a "kind": "concept" or "problem". Save the answers in `answers.json` in this folder (or in parts,
+question has a "kind": "concept", "problem" or "application". Save the answers in `answers.json` in this folder (or in parts,
 `answers_1.json`, `answers_2.json`, ..., for many passages), as one JSON object mapping each passage id to a list with
 one answer per question, in the same order:
 
     {{"<passage id>": [{{"working": "...", "answer": 2, "level": "one_step"}}, ...], ...}}
 
 "working" is your own work for THAT question: for a concept question 1 to 3 sentences naming what the passage says
-that settles it; for a problem your own step-by-step calculation with its numbers. A reused or generic reason
+that settles it; for a problem your own step-by-step calculation with its numbers; for an application question 2 to
+4 sentences naming the principle from the passage and how it settles the question. A reused or generic reason
 ("The passage states this directly.") makes the whole file be refused. "answer" is the number (0-3) of the correct
-option, or -1 when a concept question is not settled by the passage, or a problem is unclear, has no correct option
-or has more than one. Be strict: give -1 rather than guess. "level" is "recall", "one_step" or "multi_step", judged
+option, or -1 when a concept or application question is not settled by the passage, or a question is unclear, has no
+correct option or has more than one. Be strict: give -1 rather than guess. "level" is "recall", "one_step" or "multi_step", judged
 honestly from what the question asks of a student: it sets the stored difficulty. Work out each problem yourself;
 do not write a script that fills in the answers.
 
@@ -140,8 +144,9 @@ do not write a script that fills in the answers.
 {rules}"""
 
 
-def exam_examples(db, subject: str, n: int, seed: str) -> list[dict]:
-    """n real national exam (ESSLCE, exam_kind "national") questions of the subject that involve numbers, with no diagram: their stems and
+def exam_examples(db, subject: str, n: int, seed: str, numeric: bool) -> list[dict]:
+    """n real national exam (ESSLCE, exam_kind "national") questions of the subject with no diagram (numeric: only
+    those whose stem has a number, the standard for problem writers): their stems and
     options only, never an answer (2013 EC and later answers are AI-derived). The examples set the standard a problem
     writer matches; the exam questions themselves stay in the exams system (backend/exams/)."""
     import random
@@ -156,7 +161,8 @@ def exam_examples(db, subject: str, n: int, seed: str) -> list[dict]:
         .all()
     )
     usable = [{"stem": stem.strip(), "options": list(options)} for stem, options in rows
-              if isinstance(options, list) and len(options) == 4 and re.search(r"\d", stem) and 30 <= len(stem) <= 400]
+              if isinstance(options, list) and len(options) == 4 and (not numeric or re.search(r"\d", stem))
+              and 30 <= len(stem) <= 400]
     random.Random(seed).shuffle(usable)
     return usable[:n]
 
@@ -190,7 +196,8 @@ def cmd_export(args) -> None:
             "grade": book.grade, "subject": book.subject, "title": book.title, "kind": args.kind,
             "passages": [{"id": passage_key(p), **p} for p in chosen],
         })
-        examples = exam_examples(db, book.subject, EXAM_EXAMPLES, out.name) if problems else None
+        examples = (exam_examples(db, book.subject, EXAM_EXAMPLES, out.name, numeric=problems)
+                    if args.kind in EXAM_STANDARD_KINDS else None)
         (out / "WRITER.md").write_text(writer_rules(args.kind, examples), encoding="utf-8")
         units = len({p["unit"] for p in chosen})
         print(f"{out.name}: {len(chosen)} passages from {units} units")
@@ -249,13 +256,14 @@ def checked_one_by_one(answered: dict) -> bool:
 
 
 def too_easy_reason(kind: str, accepted: dict) -> str | None:
-    """Why a problem run is refused as too easy, or None. Writers drift toward questions that only ask to recall a
-    fact, so the blind checker's level labels decide: at most MAX_RECALL_SHARE of a problem run may be "recall"."""
+    """Why an exam-standard (problem or application) run is refused as too easy, or None. Writers drift toward
+    questions that only ask to recall a fact, so the blind checker's level labels decide: at most MAX_RECALL_SHARE of
+    such a run may be "recall"."""
     levels = [q["level"] for questions in accepted.values() for q in questions]
     recall = levels.count("recall") / len(levels) if levels else 0.0
-    if kind == "problem" and recall > MAX_RECALL_SHARE:
-        return (f"{recall:.0%} of the problems only ask to recall a fact (at most {MAX_RECALL_SHARE:.0%}); "
-                "write harder problems and check again")
+    if kind in EXAM_STANDARD_KINDS and recall > MAX_RECALL_SHARE:
+        return (f"{recall:.0%} of the questions only ask to recall a fact (at most {MAX_RECALL_SHARE:.0%}); "
+                "write harder questions and check again")
     return None
 
 
@@ -345,8 +353,9 @@ def main() -> None:
     e.add_argument("--grade", type=int)
     e.add_argument("--subject")
     e.add_argument("--per-unit", type=int, default=6, help="passages per unit, spread over the unit (default 6)")
-    e.add_argument("--kind", choices=("concept", "problem"), default="concept",
-                   help="problem: calculation and application questions with checked code (default concept)")
+    e.add_argument("--kind", choices=VALID_KINDS, default="concept",
+                   help="problem: calculations with checked code; application: exam-style use of what the textbook teaches "
+                        "(default concept)")
     s = sub.add_parser("screen", help="check the written questions and prepare the checker's file")
     s.add_argument("work", type=Path)
     s.add_argument("--only", action="append", help="this textbook folder only, e.g. grade12_biology; may be repeated")

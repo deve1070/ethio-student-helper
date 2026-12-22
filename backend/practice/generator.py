@@ -104,15 +104,58 @@ PASSAGE:
 {passage}
 """
 
+APPLICATION_PROMPT = """You write exam-standard multiple-choice questions for Ethiopian Grade 9-12 students preparing for
+the national exam (ESSLCE). The textbook passage below teaches facts, principles, processes and causes. Write
+questions that make a student USE them, the way the national exam does, not repeat them.
+
+Write {n} questions. Rules:
+- Each question puts what the passage teaches to work in one of these ways:
+  * a situation the passage does not describe (an organism, a region, a market, an event, a person's choice) that the
+    student must classify, explain or predict with a principle from the passage;
+  * a cause or a consequence the student must work out from the process or events the passage describes;
+  * four statements to judge, of which exactly one is correct ("Which of the following is correct about ...?"), each
+    wrong statement a specific misconception;
+  * a comparison of two things the passage describes separately.
+  Never ask for a definition, a name or a date that can be found by reading one sentence of the passage, and do not
+  turn a passage sentence into a question by removing a word from it: write the situation in your own words.
+- Match the national exam: at least two of every three questions need the student to combine two ideas or to apply a
+  principle to the new situation. At most one in three may ask to recognise a single stated idea in new words.
+- The correct answer must follow from the passage and ordinary reasoning alone. Do not rely on facts the passage does
+  not give.
+- Exactly 4 options and exactly ONE correct option. Wrong options must be plausible: each one a specific
+  misunderstanding a student could have, similar in length to the correct one.
+- The question must make sense on its own, as printed in an exam with no reading beside it. NEVER use the words
+  passage, text, excerpt, paragraph, context, reading, "above" or "provided". Do not use "all of the above", "none of
+  the above" or "both A and B".
+- "supporting_quote": copied character for character from the passage (6 to 40 words): the sentence that states the
+  fact, principle or process the question applies.
+- "explanation": 3 to 5 sentences a student can learn from: state the principle from the textbook, show how it
+  applies to the situation in the question, then say why the most tempting wrong option is not right. The options
+  will be shuffled, so NEVER refer to an option by letter, number or position. Call the source "the textbook".
+- "difficulty": "medium" for recognising one idea in new words, "hard" for applying or combining.
+
+Reply with a JSON array only, no other text. Each item:
+{{"kind": "application", "question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "...", "supporting_quote": "...", "difficulty": "hard"}}
+
+PASSAGE:
+{passage}
+"""
+
+# the writer rules for each question kind (practice/validate.py VALID_KINDS)
+WRITER_PROMPTS = {"concept": GENERATE_PROMPT, "problem": PROBLEM_PROMPT, "application": APPLICATION_PROMPT}
+
 SOLVE_PROMPT = """Answer each multiple-choice question using the passage below. Each question is marked with its kind:
 - [concept]: the answer must be stated in the passage or follow directly from it. Do not use outside knowledge.
 - [problem]: a calculation, or an application of a formula, law or rule the passage teaches. Solve it yourself, step
   by step, with that rule, the values the problem gives and ordinary mathematics.
+- [application]: a situation, cause, consequence, comparison or set of statements that uses what the passage teaches.
+  Apply the passage's principle to it with ordinary reasoning. Do not use facts the passage does not give.
 For each question, first write your working: for a concept question 1 to 3 sentences naming what the passage says
-that settles it; for a problem your own working with the numbers. Then give the number (0-3) of the correct option,
+that settles it; for a problem your own working with the numbers; for an application question 2 to 4 sentences
+naming the principle from the passage and how it settles the question. Then give the number (0-3) of the correct option,
 and the question's level: "recall" (a stated fact), "one_step" (one rule applied once, or one inference) or
-"multi_step" (two or more steps, or two ideas combined). Give -1 when the passage does not settle a concept question,
-or when a problem is unclear, has no correct option or has more than one.
+"multi_step" (two or more steps, or two ideas combined). Give -1 when the passage does not settle a concept or
+application question, or when a question is unclear, has no correct option or has more than one.
 Reply with a JSON array only, one object per question, in order:
 [{{"working": "...", "answer": 2, "level": "one_step"}}]
 
