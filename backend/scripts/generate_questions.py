@@ -45,12 +45,19 @@ SKIP_START = re.compile(
     r"Learning competencies|Part [IVX]+|PART [IVX]+|Glossary|Contents|Table of Contents)",
     re.I,
 )
+# Only lesson text filed under a real unit or chapter. Front matter has its own "unit" names ("Contents", the book's
+# title, "Introduction"), and those pieces do not start with a word SKIP_START knows: Grade 12 Biology's contents
+# page was turned into questions such as "Which subsection addresses the reproductive methods of DACTCLIA?".
+REAL_UNIT = re.compile(r"^\s*(Unit|Chapter)\s*\d", re.I)
+# Text read badly from the scan: contents-page dot leaders ("Bacteria ........ 53") and one letter repeated
+# ("cccccnnnnn"). Mixed-case words are not a sign of it, since chemical formulas (PCl5, HCl) look the same.
+GARBLED = re.compile(r"\.{5,}|([A-Za-z])\1{4,}")
 MIN_WORDS, MAX_CHARS = 40, 1600
 
 
 def usable(text: str) -> bool:
-    """Skip exercises, outlines, key-term lists and number-heavy table dumps."""
-    if SKIP_START.match(text) or len(text.split()) < 20:
+    """Skip exercises, outlines, key-term lists, number-heavy table dumps and garbled scan text."""
+    if SKIP_START.match(text) or GARBLED.search(text) or len(text.split()) < 20:
         return False
     letters = sum(c.isalpha() for c in text)
     return letters / max(len(text), 1) >= 0.6
@@ -61,7 +68,7 @@ def build_passages(rows):
     Chunks from the same unit and page are joined (up to MAX_CHARS)."""
     groups = defaultdict(list)
     for unit, section, p0, p1, vid, text in rows:
-        if usable(text):
+        if REAL_UNIT.match(unit or "") and usable(text):
             groups[(unit, p0)].append((section, p0, p1, vid, text))
     passages = []
     for (unit, _), items in sorted(groups.items(), key=lambda kv: (str(kv[0][0]), kv[0][1] or 0)):
@@ -113,6 +120,19 @@ def plan_passages(passages: list, progress: dict, per_unit: int) -> list:
     return out
 
 
+def load_passages(db, vs, book) -> list:
+    """Every usable passage of one textbook: its chunk rows from Postgres joined to their text in the vector store.
+    scripts/agent_questions.py reads passages through this too."""
+    from db.models import Chunk
+
+    chunks = db.query(Chunk).filter(Chunk.textbook_id == book.id).all()
+    by_vid = {c.vector_id: c for c in chunks}
+    docs = vs.get_by_ids(list(by_vid))
+    rows = [(by_vid[d.id].unit_or_chapter, by_vid[d.id].section, by_vid[d.id].page_start,
+             by_vid[d.id].page_end, d.id, d.page_content) for d in docs if d.page_content]
+    return build_passages(rows)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--grade", type=int, default=None)
@@ -129,7 +149,7 @@ def main():
     from sqlalchemy.exc import IntegrityError
 
     from config import constants
-    from db.models import Chunk, Textbook
+    from db.models import Textbook
     from db.models_practice import QuizQuestion
     from db.session import SessionLocal
     from llm.client import LLMClient
@@ -172,12 +192,7 @@ def main():
     for book in books:
         if args.limit is not None and ran >= args.limit:
             break
-        chunks = db.query(Chunk).filter(Chunk.textbook_id == book.id).all()
-        by_vid = {c.vector_id: c for c in chunks}
-        docs = vs.get_by_ids(list(by_vid))
-        rows = [(by_vid[d.id].unit_or_chapter, by_vid[d.id].section, by_vid[d.id].page_start,
-                  by_vid[d.id].page_end, d.id, d.page_content) for d in docs if d.page_content]
-        passages = build_passages(rows)
+        passages = load_passages(db, vs, book)
         if args.unit:
             passages = [p for p in passages if args.unit.lower() in (p["unit"] or "").lower()]
         todo = plan_passages(passages, progress, args.per_unit)
