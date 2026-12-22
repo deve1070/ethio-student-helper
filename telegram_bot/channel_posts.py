@@ -26,6 +26,7 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client, reminders
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST
 from telegram_bot.config import (
     CHANNEL_CHAT_ID,
     CHANNEL_FEATURE_DAYS,
@@ -101,7 +102,7 @@ def feature_keyboard(config: dict) -> InlineKeyboardMarkup:
     rows = [[InlineKeyboardButton("📱 Open the app", url=url["app"])]]
     if url["bot"]:
         rows[0].append(InlineKeyboardButton("🤖 Start the bot", url=url["bot"]))
-    rows.append([InlineKeyboardButton(f"⭐ Subscribe: {_number(config['subscription_price_etb'])} ETB / year", url=url["subscribe"])])
+    rows.append([InlineKeyboardButton(f"⭐ Get Premium: {_number(config['subscription_price_etb'])} ETB / year", url=url["subscribe"])])
     return InlineKeyboardMarkup(rows)
 
 
@@ -229,7 +230,7 @@ async def channel_stats_command(update: Update, context: ContextTypes.DEFAULT_TY
     """Admins: signups in the last 30 days by where they came from, and a button to post now."""
     uid = update.effective_user.id
     if not api_client.is_logged_in(uid):
-        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
+        await update.effective_message.reply_text(LOGIN_FIRST)
         return
     try:
         stats = await asyncio.to_thread(api_client.signup_sources, uid, 30)

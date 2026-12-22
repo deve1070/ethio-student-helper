@@ -5,6 +5,7 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client, reminders
 from telegram_bot import store as bot_store
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import PREMIUM_BUTTON, community_rows, inline_keyboard, web_app_url
 
 LOGIN_FLOW_KEY = "login_flow"  # context.user_data entry while the guided flow is mid-way -
 # {"step": "identifier"} right after the Login button/bare /login, then {"step": "password",
@@ -26,13 +27,15 @@ async def login_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> N
         # Wrong number of typed args (not zero) - still a usage error, not a reason to start a
         # fresh guided flow underneath a half-typed command.
         await update.effective_message.reply_text(
-            "Usage: /login <email> <password>, or just tap 🔐 Login.\n"
-            "(Sign up first on the web app if you don't have an account yet.)"
+            "Usage: /login <email> <password>, or just tap 🔐 Log in.\n"
+            "No account yet? Tap ✨ Create account."
         )
         return
 
     context.user_data[LOGIN_FLOW_KEY] = {"step": "identifier"}
-    await update.effective_message.reply_text("What's your email? (If you signed up with a phone number, send that.)")
+    await update.effective_message.reply_text(
+        "Type the email you used to sign up.\n(An older account made with a phone number: type that number.)"
+    )
 
 
 async def login_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -46,7 +49,7 @@ async def login_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE)
     if flow["step"] == "identifier":
         flow["identifier"] = update.message.text.strip()
         flow["step"] = "password"
-        await update.message.reply_text("And your password?")
+        await update.message.reply_text("Now type your password. I will delete it from the chat after you send it.")
         return
 
     # step == "password"
@@ -66,10 +69,17 @@ async def _do_login(
     strictly less plaintext password exposure left in the chat than before this flow existed."""
     try:
         linked = await asyncio.to_thread(api_client.link_account, telegram_user_id, identifier, password)
-    except BackendError:
-        await update.message.reply_text(
-            "Login failed — check your email and password, then tap 🔐 Login to try again."
-        )
+    except BackendError as e:
+        if e.status_code == 429:
+            await update.message.reply_text("Too many tries. Wait a minute, then tap 🔐 Log in again.")
+        elif e.status_code == 401:
+            await update.message.reply_text(
+                "Wrong email or password. Tap 🔐 Log in to try again.\n"
+                "Forgot your password? Reset it on the website.",
+                reply_markup=inline_keyboard([[("🔑 Reset password", f"{web_app_url()}/forgot-password")]]),
+            )
+        else:
+            await update.message.reply_text("Couldn't log you in right now. Please try again in a minute.")
         return
     finally:
         if delete_message:
@@ -78,24 +88,53 @@ async def _do_login(
             except Exception:
                 pass  # best-effort; not fatal if the bot lacks delete permission
 
-    if linked.get("trial_ends_at"):
-        gift = (
-            f"🎁 Welcome gift: everything is unlocked free until {linked['trial_ends_at'][:10]}. "
-            "Practise every day and see how far you get."
+    await welcome_linked(update, context, linked)
+
+
+async def link_by_code(update: Update, context: ContextTypes.DEFAULT_TYPE, code: str) -> None:
+    """/start link_<code>: the student tapped Connect Telegram in the web or Android app, already logged in there."""
+    try:
+        linked = await asyncio.to_thread(api_client.link_account_by_code, update.effective_user.id, code)
+    except BackendError as e:
+        await update.effective_message.reply_text(
+            str(e.detail) if e.status_code == 401 else "Couldn't connect right now. Please try again in a minute."
         )
-        if linked.get("private_group_url"):
-            gift += f"\n\nJoin the evening group practice too: {linked['private_group_url']}"
-        await update.message.reply_text(gift)
+        return
+    await welcome_linked(update, context, linked)
+
+
+async def welcome_linked(update: Update, context: ContextTypes.DEFAULT_TYPE, linked: dict) -> None:
+    """After a successful link: the free-trial gift, if this link started one, the menu, and the channel and group
+    as link buttons. The group link comes with a new trial; otherwise from the profile, which has it only for
+    subscribers."""
+    group_url = linked.get("private_group_url")
+    if linked.get("trial_ends_at"):
+        await update.effective_message.reply_text(
+            f"🎁 Welcome gift: everything is unlocked free until {linked['trial_ends_at'][:10]}. "
+            "Practise every day and see how far you get.\n\n"
+            "After that, Get Premium to keep unlimited answers.",
+            reply_markup=inline_keyboard([[PREMIUM_BUTTON]]),
+        )
+    elif not group_url:
+        try:
+            group_url = (await asyncio.to_thread(api_client.profile, update.effective_user.id)).get("private_group_url")
+        except BackendError:
+            pass
     from telegram_bot import menu  # imported here: menu.py imports this module
 
     await menu.send_keyboard(
         update, context,
         "Logged in! Your menu is at the bottom of the chat:\n"
         "📝 Practice: multiple-choice questions from your textbooks\n"
-        "🎓 ESSLCE past papers: real national exam questions\n"
-        "❓ Ask the textbook: ask about anything in your books\n"
+        "🎓 Grade 12 exams: real national exam questions\n"
+        "❓ Ask about a topic: ask about anything in your books\n"
         "⏰ Reminders: a daily practice reminder",
     )
+    rows = community_rows(group_url)
+    if rows:
+        await update.effective_message.reply_text(
+            "Daily questions and study tips on Telegram:", reply_markup=inline_keyboard(rows)
+        )
 
 
 async def logout_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -108,4 +147,4 @@ async def logout_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     reminders.cancel_reminder(context.application.job_queue, uid)
     from telegram_bot import menu  # imported here: menu.py imports this module
 
-    await menu.send_keyboard(update, context, "Logged out. Your reminder is off too. Tap 🔐 Login to come back.")
+    await menu.send_keyboard(update, context, "Logged out. Your reminder is off too. Tap 🔐 Log in to come back.")

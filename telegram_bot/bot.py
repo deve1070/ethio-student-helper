@@ -12,7 +12,7 @@ from telegram.ext import (
     filters,
 )
 
-from telegram_bot import channel_posts, growth, inline_quiz, mass_challenge, menu, reminders, weekly_report
+from telegram_bot import channel_posts, growth, inline_quiz, mass_challenge, menu, photos, reminders, weekly_report
 from telegram_bot.handlers.schools_handler import add_school_command, ambassador_command, schools_command
 from telegram_bot import store as bot_store
 from telegram_bot.config import TELEGRAM_BOT_TOKEN
@@ -137,6 +137,9 @@ def build_application() -> Application:
     # match filters.PHOTO need separate groups to both get a chance to run.
     # filters.Document.IMAGE too: a receipt screenshot sent as a file (uncompressed) arrives as a document.
     app.add_handler(MessageHandler(filters.PHOTO | filters.Document.IMAGE, receipt_photo_handler), group=1)
+    # After both: a photo neither of them used gets "What is it?" buttons instead of silence (photos.py).
+    app.add_handler(MessageHandler(filters.PHOTO | filters.Document.IMAGE, photos.unused_photo_handler), group=4)
+    app.add_handler(CallbackQueryHandler(photos.photo_choice_callback, pattern=r"^ph\|"))
     # free text is only ever acted on while a student is mid-"Ask about this" chat (esslce_text_handler
     # checks session.asking_question_id itself), mid-guided /exam flow (exam_text_handler), mid-guided
     # /login flow (login_text_handler), or mid-guided /explain flow (explain_text_handler) - each

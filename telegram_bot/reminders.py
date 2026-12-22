@@ -27,7 +27,9 @@ def local_tz():
 
 
 def tz_label(tz) -> str:
-    return getattr(tz, "key", None) or "UTC+3"
+    """The time zone in words a student knows. The bot runs on Addis Ababa time unless BOT_TIMEZONE says otherwise."""
+    key = getattr(tz, "key", None)
+    return "Ethiopia time" if key in (None, "Africa/Addis_Ababa") else key
 
 
 def local_today(tz=None) -> str:
@@ -57,6 +59,14 @@ def parse_time(text: str):
 
 def format_time(t: dtime) -> str:
     return f"{t.hour:02d}:{t.minute:02d}"
+
+
+def spoken_time(t: dtime) -> str:
+    """12-hour time with AM/PM ("6 PM", "7:30 AM"): many students do not read 24-hour time, and "18:00" is easy
+    to confuse with the Ethiopian clock, which starts counting at 6 AM."""
+    hour = t.hour % 12 or 12
+    minutes = f":{t.minute:02d}" if t.minute else ""
+    return f"{hour}{minutes} {'AM' if t.hour < 12 else 'PM'}"
 
 
 def job_name(uid: int) -> str:
@@ -90,7 +100,7 @@ async def send_reminder(context) -> None:
         await context.bot.send_message(
             chat_id,
             "Your login has expired, so I can't prepare today's questions. "
-            "Please tap 🔐 Login again to keep your daily reminder going.",
+            "Please tap 🔐 Log in again to keep your daily reminder going.",
         )
         return
     keyboard = InlineKeyboardMarkup(

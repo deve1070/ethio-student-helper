@@ -30,27 +30,27 @@ from telegram.ext import ApplicationHandlerStop, ContextTypes
 
 from telegram_bot import api_client, channel_posts, mass_challenge
 from telegram_bot.api_client import BackendError
-from telegram_bot.config import TELEGRAM_CHANNEL_URL
 from telegram_bot.handlers import exam_handler, explain_handler
 from telegram_bot.handlers.account_admin_handler import show_account
-from telegram_bot.handlers.auth_handler import LOGIN_FLOW_KEY, login_command, logout_command
+from telegram_bot.handlers.auth_handler import LOGIN_FLOW_KEY, link_by_code, login_command, logout_command
 from telegram_bot.handlers.esslce_handler import SESSION_KEY as ESSLCE_SESSION_KEY
 from telegram_bot.handlers.esslce_handler import esslce_command
 from telegram_bot.handlers.exam_handler import exam_command
 from telegram_bot.handlers.explain_handler import explain_command
 from telegram_bot.handlers.payment_handler import (
-    LOGIN_FIRST,
     RECEIPT_KEY,
     grant_access,
     parse_identifiers,
     pending_payments_command,
     pending_payouts_command,
     status_command,
+    submit_receipt,
     subscribe_command,
 )
 from telegram_bot.handlers.practice_handler import practice_command, progress_command
 from telegram_bot.handlers.reminder_handler import remind_command
 from telegram_bot.handlers.schools_handler import add_school, make_ambassador, schools_command
+from telegram_bot.keyboards import LOGIN_FIRST, community_rows, inline_keyboard, web_app_url
 
 logger = logging.getLogger(__name__)
 
@@ -62,22 +62,22 @@ AWAIT_KEY = "awaiting"  # context.user_data: {"kind": ...} while a guided action
 COMMANDS = [BotCommand("start", "Show the menu")]
 
 LOGGED_OUT_ROWS = [
-    [("🔐 Login", "login")],
+    [("🔐 Log in", "login"), ("✨ Create account", "signup")],
     [("🆘 Help", "help")],
 ]
 STUDENT_ROWS = [
-    [("📝 Practice", "practice"), ("🎓 ESSLCE past papers", "esslce")],
-    [("❓ Ask the textbook", "explain"), ("📷 Exam question", "exam")],
+    [("📝 Practice", "practice"), ("🎓 Grade 12 exams", "esslce")],
+    [("❓ Ask about a topic", "explain"), ("📷 Solve a question", "exam")],
     [("📊 Progress", "progress"), ("⏰ Reminders", "remind")],
-    [("👤 Account", "account"), ("🆘 Help", "help")],
+    [("👤 Account", "account"), ("⭐ Premium", "subscribe"), ("🆘 Help", "help")],
 ]
 ADMIN_ROW = [("🛠 Admin", "admin")]
 
 ACCOUNT_ROWS = [
-    [("💳 My status", "status"), ("🛒 Subscribe", "subscribe")],
+    [("💳 My plan", "status"), ("⭐ Get Premium", "subscribe")],
     [("📤 Send payment receipt", "receipt")],
-    [("🌙 Today's group practice", "catchup")],
-    [("🚪 Logout", "logout")],
+    [("🌙 Today's group questions", "catchup")],
+    [("🚪 Log out", "logout")],
 ]
 ADMIN_ROWS = [
     [("💰 Pending payments", "a_payments"), ("💸 Pending payouts", "a_payouts")],
@@ -93,6 +93,16 @@ GRANT_DAYS = (30, 90, 180, 365)
 # Every reply-keyboard label mapped to its action.
 LABEL_ACTIONS = {label: action for rows in (LOGGED_OUT_ROWS, STUDENT_ROWS, [ADMIN_ROW]) for row in rows for label, action in row}
 
+# Labels of the keyboard before 2026-12-22. A reply keyboard stays on a student's phone until the bot sends a new
+# one, so a tap on an old label still works, and it also sends the new keyboard, which replaces the old one.
+# Safe to delete once every active student has been sent the new keyboard.
+RETIRED_LABELS = {
+    "🔐 Login": "login",
+    "🎓 ESSLCE past papers": "esslce",
+    "❓ Ask the textbook": "explain",
+    "📷 Exam question": "exam",
+}
+
 
 def keyboard_for(logged_in: bool, is_admin: bool) -> ReplyKeyboardMarkup:
     rows = STUDENT_ROWS + ([ADMIN_ROW] if is_admin else []) if logged_in else LOGGED_OUT_ROWS
@@ -104,9 +114,7 @@ def keyboard_for(logged_in: bool, is_admin: bool) -> ReplyKeyboardMarkup:
 
 
 def _inline(rows) -> InlineKeyboardMarkup:
-    return InlineKeyboardMarkup(
-        [[InlineKeyboardButton(label, callback_data=f"m|{action}") for label, action in row] for row in rows]
-    )
+    return inline_keyboard([[(label, f"m|{action}") for label, action in row] for row in rows])
 
 
 async def refresh_role(uid: int, context: ContextTypes.DEFAULT_TYPE) -> bool:
@@ -147,25 +155,66 @@ def cancel_pending_input(context: ContextTypes.DEFAULT_TYPE) -> None:
 
 # ---------------------------------------------------------------------------- start, help
 WELCOME = (
-    "Welcome to the Ethiopian Student Helper! Everything is on the buttons at the bottom of the chat.\n\n"
-    "Tip: tap 🔐 Login once even if you already use the app. It links this chat to your account, which "
-    "is also what lets you get password-reset codes here if you ever forget it."
+    "Welcome to Ethiopian Student Helper. Practise real Grade 12 exam questions and textbook questions "
+    "here in Telegram.\n\n"
+    "New here? Tap ✨ Create account.\n"
+    "Already have an account (in the app or website)? Tap 🔐 Log in. This connects this chat to your account, "
+    "so you can also get password reset codes here."
 )
+WELCOME_BACK = "Welcome back! Everything is on the buttons at the bottom of the chat."
 
 
 async def start_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     cancel_pending_input(context)
-    await send_keyboard(update, context, WELCOME)
+    arg = (context.args or [""])[0]
+    if arg.startswith("link_"):  # the app's Connect Telegram button
+        await link_by_code(update, context, arg[len("link_"):])
+        return
+    logged_in = api_client.is_logged_in(update.effective_user.id)
+    await send_keyboard(update, context, WELCOME_BACK if logged_in else WELCOME)
+    if not logged_in and community_rows():
+        # visitors can see what we post before they sign up
+        await update.effective_message.reply_text(
+            "See our daily questions and study tips:", reply_markup=inline_keyboard(community_rows())
+        )
+
+
+async def signup_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+    """Accounts are made on the website or in the app; the button opens the website's signup page."""
+    await update.effective_message.reply_text(
+        "Create your free account on our website. It takes one minute: your email, a password and your grade.\n\n"
+        "Then come back here and tap 🔐 Log in.",
+        reply_markup=inline_keyboard([[("✨ Create account", f"{web_app_url()}/signup?src=telegram_bot")]]),
+    )
+
+
+HELP = (
+    "What each button does:\n"
+    "📝 Practice: questions from your textbooks, with the answer and the page to read\n"
+    "🎓 Grade 12 exams: real past national exams, model exams and pilot exams\n"
+    "❓ Ask about a topic: type any question about your textbook\n"
+    "📷 Solve a question: send a photo or the text of an exam question\n"
+    "📊 Progress: see your weakest units\n"
+    "⏰ Reminders: a daily practice reminder\n"
+    "⭐ Premium: unlimited answers and explanations for a year"
+)
 
 
 async def help_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """The channel link is the same setting the app's Profile page shows (TELEGRAM_CHANNEL_URL)."""
-    parts = ["Use the buttons at the bottom of the chat. Not logged in yet? Tap 🔐 Login. "
-             "Have a question about your textbook? Tap ❓ Ask the textbook."]
-    if TELEGRAM_CHANNEL_URL:
-        parts.append(f"Follow our channel for updates and study tips:\n{TELEGRAM_CHANNEL_URL}")
-    parts.append("Developed by Dawit and Betsinat.")
-    await update.effective_message.reply_text("\n\n".join(parts))
+    """One line per button and link buttons, never bare links. The channel link is the same setting the app's
+    Profile page shows (TELEGRAM_CHANNEL_URL); the group link comes from the student's profile when they have one."""
+    uid = update.effective_user.id
+    logged_in = api_client.is_logged_in(uid)
+    group_url = None
+    if logged_in:
+        try:
+            group_url = (await asyncio.to_thread(api_client.profile, uid)).get("private_group_url")
+        except BackendError:
+            pass
+    text = HELP if logged_in else "Not logged in yet? Tap 🔐 Log in. New here? Tap ✨ Create account.\n\n" + HELP
+    await update.effective_message.reply_text(
+        text + "\n\nDeveloped by Dawit and Betsinat.", reply_markup=inline_keyboard(community_rows(group_url))
+    )
 
 
 # ---------------------------------------------------------------------------- sub-menus
@@ -193,11 +242,18 @@ async def _require_login(update: Update) -> bool:
     return False
 
 
-async def receipt_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
+async def receipt_start(update: Update, context: ContextTypes.DEFAULT_TYPE, photo_file_id: str | None = None) -> None:
+    """Asks for the transaction number. With photo_file_id (a receipt photo the student already sent, photos.py)
+    the receipt is submitted as soon as the number is typed; otherwise the photo is asked for next."""
     if not await _require_login(update):
         return
+    if photo_file_id:
+        await _ask(update, context, "receipt_txid", "Type the transaction number from your Telebirr or CBE message "
+                   "(for example FT23...).", photo_file_id=photo_file_id)
+        return
     await _ask(update, context, "receipt_txid",
-               "Type the transaction id from your Telebirr or CBE receipt (you'll send the photo next).")
+               "Type the transaction number from your Telebirr or CBE message (for example FT23...). "
+               "You will send the screenshot next.")
 
 
 async def grant_start(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -222,6 +278,7 @@ async def delete_account_start(update: Update, context: ContextTypes.DEFAULT_TYP
 ACTIONS = {
     # reply keyboard
     "login": login_command,
+    "signup": signup_command,
     "practice": practice_command,
     "esslce": esslce_command,
     "explain": explain_command,
@@ -252,10 +309,13 @@ ACTIONS = {
 async def menu_text_handler(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
     """A tapped reply-keyboard button (its label arrives as text). Registered in the earliest group, and
     stops the update there, so the label never reaches a handler that is waiting for typed input."""
-    action = LABEL_ACTIONS.get((update.effective_message.text or "").strip())
+    label = (update.effective_message.text or "").strip()
+    action = LABEL_ACTIONS.get(label) or RETIRED_LABELS.get(label)
     if action is None:
         return
     cancel_pending_input(context)
+    if label in RETIRED_LABELS:
+        await send_keyboard(update, context, "👇 Your buttons have new names. Here they are.")
     context.args = []  # the same functions back the typed commands, which read their arguments from here
     await ACTIONS[action](update, context)
     raise ApplicationHandlerStop
@@ -301,9 +361,12 @@ async def awaiting_text_handler(update: Update, context: ContextTypes.DEFAULT_TY
     if kind == "remind_time":
         context.args = [text]
         await remind_command(update, context)
+    elif kind == "receipt_txid" and waiting.get("photo_file_id"):
+        file = await context.bot.get_file(waiting["photo_file_id"])
+        await submit_receipt(update, text, bytes(await file.download_as_bytearray()))
     elif kind == "receipt_txid":
         context.user_data[RECEIPT_KEY] = {"transaction_id": text}
-        await update.effective_message.reply_text("Now send the photo (or screenshot) of the receipt.")
+        await update.effective_message.reply_text("Now send the screenshot (or a photo) of the payment message.")
     elif kind == "grant_ids":
         identifiers = parse_identifiers(text)
         if not identifiers:

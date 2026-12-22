@@ -28,6 +28,7 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client
 from telegram_bot import reminders
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST, premium_markup
 from telegram_bot.config import (
     MASS_CHALLENGE_HEADSUP_MINUTES,
     MASS_CHALLENGE_NATURAL_TOPIC_ID,
@@ -282,7 +283,7 @@ async def post_question(context: ContextTypes.DEFAULT_TYPE) -> None:
     # characters and each option at 100 (confirmed against telegram.constants.PollLimit), far below
     # a typical ESSLCE stem, and a poll has no way to show a rendered math image at all. Posting it
     # as its own message (not just the poll) is also what makes group discussion possible.
-    header = f"{prefix}Item {data['index'] + 1}/{data['total']} (#{q['item_no']})"
+    header = f"{prefix}Question {data['index'] + 1} of {data['total']} (#{q['item_no']})"
     if q["diagram_image_base64"]:
         png = base64.b64decode(q["diagram_image_base64"])
         caption = f"{header}\n\n{q['stem']}\n\n" + "\n".join(
@@ -309,12 +310,12 @@ async def post_question(context: ContextTypes.DEFAULT_TYPE) -> None:
         )
 
     ask_ai_markup = InlineKeyboardMarkup(
-        [[InlineKeyboardButton("💬 Ask AI about this", callback_data=f"mq|{question_id}")]]
+        [[InlineKeyboardButton("💬 Ask about this", callback_data=f"mq|{question_id}")]]
     )
     message = await _send_with_retry(
         lambda: context.bot.send_poll(
             TELEGRAM_PRIVATE_GROUP_ID,
-            question=f"{prefix}Item {data['index'] + 1}: choose the best answer",
+            question=f"{prefix}Question {data['index'] + 1}: choose the best answer",
             options=["A", "B", "C", "D"][: len(q["options"])],
             is_anonymous=False,  # "regular" (the default when type is omitted) - no built-in
             # grading, so nobody sees correctness until reveal(); is_anonymous=False still lets
@@ -358,7 +359,7 @@ async def on_poll_answer(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
             await context.bot.send_message(
                 telegram_user_id,
                 "Your login expired, so that mass-practice answer couldn't be recorded. "
-                "Please tap 🔐 Login again so your next answers count.",
+                "Please tap 🔐 Log in again so your next answers count.",
             )
         else:
             logger.exception("Could not record mass-challenge answer for %s", telegram_user_id)
@@ -484,7 +485,7 @@ async def _dm_question(bot, user_id: int, header: str, q: dict, buttons: list) -
 
 
 async def on_ask_ai_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
-    """The "💬 Ask AI about this" button attached to a mass-challenge poll (tapped from the GROUP).
+    """The "💬 Ask about this" button attached to a mass-challenge poll (tapped from the GROUP).
     DMs the tapping student that question with the existing /esslce elaborate/ask buttons, by
     creating a fresh EsslceSession for them - on_elaborate and on_ask_start (esslce_flow.py) don't
     read any prior session state, so a brand-new session works even if this student never ran
@@ -496,7 +497,7 @@ async def on_ask_ai_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
     user_id = query.from_user.id
 
     if not api_client.is_logged_in(user_id):
-        await query.answer("Please open my private chat and tap 🔐 Login first, then tap this again.", show_alert=True)
+        await query.answer("Please open my private chat and tap 🔐 Log in first, then tap this again.", show_alert=True)
         return
     try:
         q = await asyncio.to_thread(api_client.mass_challenge_question_content, question_id)
@@ -508,7 +509,7 @@ async def on_ask_ai_callback(update: Update, context: ContextTypes.DEFAULT_TYPE)
     context.user_data[SESSION_KEY] = EsslceSession(api_client, user_id)
     buttons = [[("🔍 Explain more", f"ee|{question_id}")], [("💬 Ask about this", f"eq|{question_id}")]]
     try:
-        await _dm_question(context.bot, user_id, f"Item #{q['item_no']}", q, buttons)
+        await _dm_question(context.bot, user_id, f"Question #{q['item_no']}", q, buttons)
     except Forbidden:
         await query.answer(START_ME_FIRST, show_alert=True)
         return
@@ -520,7 +521,7 @@ async def catchup_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     """/catchup - today's mass practice in this private chat, for a student who missed the polls."""
     user_id = update.effective_user.id
     if not api_client.is_logged_in(user_id):
-        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
+        await update.effective_message.reply_text(LOGIN_FIRST)
         return
     try:
         state = await asyncio.to_thread(api_client.mass_challenge_today_state)
@@ -548,7 +549,7 @@ async def on_catchup_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     query = update.callback_query
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
-        await query.answer("Please open my private chat and tap 🔐 Login first, then tap this again.", show_alert=True)
+        await query.answer("Please open my private chat and tap 🔐 Log in first, then tap this again.", show_alert=True)
         return
     try:
         await _send_catchup_question(context, user_id, int(query.data.split("|")[1]))
@@ -564,7 +565,7 @@ async def _send_catchup_question(context, user_id: int, challenge_id: int) -> No
     except BackendError as e:
         await context.bot.send_message(
             user_id,
-            "Your session expired. Please tap 🔐 Login again." if e.status_code == 401
+            "Your session expired. Please tap 🔐 Log in again." if e.status_code == 401
             else "Couldn't load today's practice. Please try again shortly.",
         )
         return
@@ -608,7 +609,7 @@ async def on_catchup_answer(update: Update, context: ContextTypes.DEFAULT_TYPE) 
         q = await asyncio.to_thread(api_client.mass_challenge_question_content, question_id)
     except BackendError as e:
         await query.answer(
-            "Your session expired. Please tap 🔐 Login again." if e.status_code == 401
+            "Your session expired. Please tap 🔐 Log in again." if e.status_code == 401
             else "Couldn't record that. Please try again.",
             show_alert=True,
         )
@@ -686,8 +687,8 @@ async def on_join_request(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
         await context.bot.decline_chat_join_request(request.chat.id, telegram_user_id)
         await context.bot.send_message(
             telegram_user_id,
-            "The daily mass-practice group is for subscribers only. Tap 👤 Account → 🛒 Subscribe to join, "
-            "then request to join the group again.",
+            "The daily challenge group is for Premium students only. Get Premium, then ask to join the group again.",
+            reply_markup=premium_markup(),
         )
 
 

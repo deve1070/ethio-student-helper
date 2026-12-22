@@ -19,12 +19,12 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client, reminders
 from telegram_bot.api_client import BackendError
 from telegram_bot.config import NUDGE_TIME
+from telegram_bot.keyboards import PREMIUM_BUTTON
 from telegram_bot.practice_flow import clip, pretty_subject
 
 logger = logging.getLogger(__name__)
 
 OFF_BUTTON = ("🔕 No more tips", "nz|off")
-SUBSCRIBE_BUTTON = ("⭐ Subscribe", "m|subscribe")
 
 
 def _price(value) -> str:
@@ -57,13 +57,13 @@ def nudge_message(n: dict) -> tuple[str, list]:
         text = f"⏳ {hi}your free trial ends {when}. So far you've answered {n['answered']} questions"
         text += f" and you're on a {n['streak']}-day streak." if n["streak"] > 1 else "."
         text += f"\n\nKeep everything, including the evening group, for {price} ETB for a full year."
-        rows = [[SUBSCRIBE_BUTTON]]
+        rows = [[PREMIUM_BUTTON]]
     elif kind == "trial_ended":
         text = (
             f"{hi}your free trial has ended. You answered {n['answered']} questions in it. "
             f"\n\nPick up where you left off: a full year of everything is {price} ETB."
         )
-        rows = [[SUBSCRIBE_BUTTON]]
+        rows = [[PREMIUM_BUTTON]]
     elif kind == "countdown":
         d = n["days_left"]
         text = f"📅 {hi}{d} day{'s' if d != 1 else ''} to your ESSLCE." + _weakest_line(n.get("weakest"))
@@ -71,11 +71,11 @@ def nudge_message(n: dict) -> tuple[str, list]:
         rows = [[_practise_button(n.get("weakest"))]]
     elif kind == "previews_used":
         text = (
-            f"{hi}you've used your free previews, and you've answered {n['answered']} questions so far. "
+            f"{hi}you've used your free uses, and you've answered {n['answered']} questions so far. "
             f"\n\nFor {price} ETB a year you get every past paper, unlimited explanations, the evening "
             "group practice and your study plan."
         )
-        rows = [[SUBSCRIBE_BUTTON], [_practise_button(n.get("weakest"))]]
+        rows = [[PREMIUM_BUTTON], [_practise_button(n.get("weakest"))]]
     else:  # inactive
         text = f"👋 {hi}it's been {n['days_away']} days since you practised. One question is enough to restart."
         text += _weakest_line(n.get("weakest"))
@@ -123,7 +123,7 @@ async def nudges_off_callback(update: Update, context: ContextTypes.DEFAULT_TYPE
     try:
         await asyncio.to_thread(api_client.set_nudges_off, query.from_user.id, off)
     except BackendError:
-        await query.answer("Please log in first (tap 🔐 Login in my private chat), then tap this again.", show_alert=True)
+        await query.answer("Please log in first (tap 🔐 Log in in my private chat), then tap this again.", show_alert=True)
         return
     await query.answer()
     text = (
@@ -143,7 +143,7 @@ async def share_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -> 
     kind = parts[1] if len(parts) > 1 else ""
     challenge_id = int(parts[2]) if len(parts) > 2 and parts[2].isdigit() else None
     if not api_client.is_logged_in(uid):
-        await query.answer("Open my private chat and tap 🔐 Login first, then tap Share again.", show_alert=True)
+        await query.answer("Open my private chat and tap 🔐 Log in first, then tap Share again.", show_alert=True)
         return
     try:
         card = await asyncio.to_thread(api_client.share_card, uid, kind, challenge_id)

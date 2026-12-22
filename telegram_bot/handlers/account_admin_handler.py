@@ -11,9 +11,9 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST
 
 DELETE_KEY = "delete_account"  # context.user_data: {"email", "user_id"} waiting for the admin's Delete tap
-LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
 
 
 def _problem(e: BackendError) -> str:

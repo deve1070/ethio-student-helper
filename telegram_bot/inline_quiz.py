@@ -16,19 +16,13 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import web_app_url
 from telegram_bot.practice_flow import LETTERS, clip
 
 logger = logging.getLogger(__name__)
 
 ALERT_CHARS = 200  # Telegram's limit for a callback pop-up
 _referral_codes: dict[int, str] = {}  # telegram user -> their referral code, once known
-_web_app_url: list[str] = []  # read once from /public-config
-
-
-def _web_url() -> str:
-    if not _web_app_url:
-        _web_app_url.append(api_client.public_config()["web_app_url"].rstrip("/"))
-    return _web_app_url[0]
 
 
 def _referral_code(uid: int) -> str | None:
@@ -43,7 +37,7 @@ def _referral_code(uid: int) -> str | None:
 
 def practise_link(code: str | None) -> str:
     params = {"src": "inline", **({"ref": code} if code else {})}
-    return f"{_web_url()}/signup?{urlencode(params)}"
+    return f"{web_app_url()}/signup?{urlencode(params)}"
 
 
 def question_text(q: dict) -> str:

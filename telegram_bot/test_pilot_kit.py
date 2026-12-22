@@ -363,7 +363,7 @@ S.set_store(S.Store(TMP / "e" / "state.json"))
 st = S.get_store()
 u = upd()
 run(reminder_handler.remind_command(u, ctx(["18:00"], FakeJobQueue())))
-assert "🔐 Login" in u.message.sent[0] and st.get_reminder(40) is None  # login first
+assert "🔐 Log in" in u.message.sent[0] and st.get_reminder(40) is None  # login first
 st.set_token(40, jwt(FUTURE))
 jq = FakeJobQueue()
 u = upd()
@@ -374,13 +374,15 @@ run(
     reminder_handler.remind_command(u, ctx(["6:30", "pm"], jq))
 )  # "6:30 pm" arrives as two words
 assert (
-    "18:30" in u.message.sent[0]
+    "every day at 6:30 PM (Ethiopia time)" in u.message.sent[0]
     and st.get_reminder(40) == {"time": "18:30", "chat_id": 400}
     and len(jq.get_jobs_by_name("remind-40")) == 1
 )
 u = upd()
 run(reminder_handler.remind_command(u, ctx([], jq)))
-assert "18:30" in u.message.sent[0]
+assert "Your daily reminder is at 6:30 PM (Ethiopia time)." in u.message.sent[0]
+assert reminders.spoken_time(dtime(6, 0)) == "6 AM" and reminders.spoken_time(dtime(0, 15)) == "12:15 AM"
+assert reminder_handler.QUICK_TIMES[2] == ("6 PM (evening)", "18:00")  # the button still sets 18:00
 u = upd()
 run(reminder_handler.remind_command(u, ctx(["25:99"], jq)))
 assert "couldn't read" in u.message.sent[0] and st.get_reminder(40)["time"] == "18:30"
@@ -480,7 +482,7 @@ c = types.SimpleNamespace(user_data={})
 q = Query("pd")
 fake.is_logged_in = lambda uid: False
 run(practice_handler.practice_callback(types.SimpleNamespace(callback_query=q), c))
-assert q.answers[0][1] is True and "🔐 Login" in q.answers[0][0] and not q.edits
+assert q.answers[0][1] is True and "🔐 Log in" in q.answers[0][0] and not q.edits
 fake.is_logged_in = lambda uid: True
 q = Query("pd")
 run(

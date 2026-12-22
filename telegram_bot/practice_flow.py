@@ -2,6 +2,9 @@ from dataclasses import dataclass, field
 
 LETTERS = ("A", "B", "C", "D")
 BATCH = 5
+SHORT_EXPLANATION = 400  # characters of the explanation shown at first; "📖 Full explanation" shows the rest
+LEVEL_WORDS = {"weak": "needs work", "learning": "good", "strong": "strong"}  # the backend's unit levels, in plain words
+END_BUTTON = ("■ End practice", "px")
 
 
 class FlowError(Exception):
@@ -56,7 +59,7 @@ class PracticeSession:
         self.queue, self.current = [], None
         self.answered_ids: set[str] = set()
         self.answered = self.correct = 0
-        self.last_feedback = None  # (question_id, chosen, text, buttons) of the latest wrong answer
+        self.feedback = None  # the answer on screen, for its "Full explanation" and "Why did X look right?" buttons
 
     # ---- entry -----------------------------------------------------------------------------------------------
     def start(self) -> Screen:
@@ -66,6 +69,11 @@ class PracticeSession:
             else "Progress: which grade?"
         )
         return Screen(title, [[(f"Grade {g}", f"pg|{g}") for g in (9, 10, 11, 12)]])
+
+    def start_at_grade(self, grade: int | None) -> Screen:
+        """Opens the subject list of the student's own grade (its last row changes the grade), or asks the grade
+        when the account has none."""
+        return self.on_grade(grade) if grade else self.start()
 
     def quick_start(self, grade: int, subject: str) -> Screen:
         """Start straight away on a subject the student practised before (the reminder's button):
@@ -112,6 +120,12 @@ class PracticeSession:
             return self.on_report(rest[0])
         if kind == "pw" and len(rest) == 2:
             return self.on_why_wrong(rest[0], int(rest[1]))
+        if kind == "pf" and rest:
+            return self.on_full_explanation(rest[0])
+        if kind == "pp":
+            return self.on_again()
+        if kind == "pg_progress":
+            return self.on_progress()
         if kind == "px":
             return self.on_stop()
         raise FlowError("This menu has expired. Tap 📝 Practice to start again.")
@@ -123,14 +137,14 @@ class PracticeSession:
         if not self.subjects:
             return Screen(
                 f"There are no practice questions for Grade {grade} yet.\n"
-                "You can still ask the textbook: tap ❓ Ask the textbook.",
-                [[("‹ Back", "pm")]],
+                "You can still ask the textbook: tap ❓ Ask about a topic.",
+                [[("‹ Change grade", "pm")]],
             )
         rows = [
             [(f"{pretty_subject(s['subject'])} ({s['questions']})", f"ps|{i}")]
             for i, s in enumerate(self.subjects)
         ]
-        rows.append([("‹ Back", "pm")])
+        rows.append([("‹ Change grade", "pm")])
         return Screen(f"Grade {grade}: choose a subject", rows)
 
     def on_subject(self, index: int) -> Screen:
@@ -142,9 +156,9 @@ class PracticeSession:
         self.units = self.api.practice_units(self.user_id, self.grade, self.subject)[
             "units"
         ]
-        rows = [[("All units", "pu|all")]]
+        rows = [[("▶ All units (mixed)", "pu|all")]]
         if any(u["level"] == "weak" for u in self.units):
-            rows.append([("🎯 My weak units", "pu|weak")])
+            rows.append([("🎯 Units that need work", "pu|weak")])
         for i, u in enumerate(self.units):
             rows.append([(clip(f"{u['unit']} ({u['questions']})", 56), f"pu|{i}")])
         rows.append([("‹ Back", f"pg|{self.grade}")])
@@ -187,19 +201,22 @@ class PracticeSession:
         self.queue = [q for q in res["questions"] if q["id"] not in self.answered_ids]
 
     def _header(self, q) -> str:
-        return f"{pretty_subject(self.subject)} · Grade {self.grade} · {clip(q.get('unit') or '', 40)} · {q.get('difficulty', '')}"
+        unit = f" · {clip(q['unit'], 40)}" if q.get("unit") else ""
+        return f"Question {self.answered + 1} · {pretty_subject(self.subject)}{unit}"
 
     def _question_screen(self) -> Screen:
+        """End practice sits on its own row under Report, away from A-D, so a slip of the thumb does not end it."""
         self.current = q = self.queue.pop(0)
         body = "\n".join(
             f"{L}) {clip(opt, 200)}" for L, opt in zip(LETTERS, q["options"])
         )
-        text = f"Question {self.answered + 1}\n{self._header(q)}\n\n{clip(q['question'], 500)}\n\n{body}"
+        text = f"{self._header(q)}\n\n{clip(q['question'], 500)}\n\n{body}"
         return Screen(
             text,
             [
                 [(L, f"pa|{q['id']}|{i}") for i, L in enumerate(LETTERS)],
-                [("⚠ Report this question", f"pr|{q['id']}"), ("■ Stop", "px")],
+                [("⚠ Report this question", f"pr|{q['id']}")],
+                [END_BUTTON],
             ],
         )
 
@@ -217,53 +234,64 @@ class PracticeSession:
         self.answered_ids.add(question_id)
         self.answered += 1
         self.correct += bool(res["is_correct"])
-        lines = []
-        for i, (L, opt) in enumerate(zip(LETTERS, q["options"])):
-            mark = (
-                "  ✅"
-                if i == res["correct_index"]
-                else ("  ❌ (your answer)" if i == chosen else "")
-            )
-            lines.append(f"{L}) {clip(opt, 200)}{mark}")
-        verdict = (
-            "✅ Correct!"
-            if res["is_correct"]
-            else f"❌ Not quite. The correct answer is {LETTERS[res['correct_index']]}."
-        )
-        text = (
-            f"{verdict}\n\n{clip(q['question'], 500)}\n\n"
-            + "\n".join(lines)
-            + f"\n\nWhy: {clip(res['explanation'], 1200)}\nBook: {format_page(res['citation'])}"
-        )
         self.current = None
-        buttons = [
-            [("Next question ➡", "pn")],
-            [("⚠ Report this question", f"pr|{question_id}"), ("■ Stop", "px")],
+        self.feedback = {
+            "id": question_id, "chosen": chosen, "options": q["options"], "res": res,
+            "note": res.get("why_wrong"), "full": False,
+        }
+        return self._feedback_screen()
+
+    def _feedback_screen(self) -> Screen:
+        """The verdict, the correct option (and the student's, when wrong) and the start of the explanation. The
+        question is not repeated, so the message fits a small screen; "📖 Full explanation" and "Why did X look
+        right?" add to the same message."""
+        f = self.feedback
+        res, chosen, key = f["res"], f["chosen"], f["res"]["correct_index"]
+        verdict = "✅ Correct!" if res["is_correct"] else f"❌ Not quite. The correct answer is {LETTERS[key]}."
+        lines = [verdict, ""] + [
+            f"{L}) {clip(opt, 200)}" + ("  ✅" if i == key else "  ❌ (your answer)")
+            for i, (L, opt) in enumerate(zip(LETTERS, f["options"]))
+            if i in (key, chosen)
         ]
-        if res["is_correct"]:
-            return Screen(text, buttons)
-        if res.get("why_wrong"):
-            return Screen(text + why_wrong_text(res["why_wrong"]), buttons)
-        self.last_feedback = (question_id, chosen, text, buttons)
-        return Screen(text, [why_wrong_button("pw", question_id, chosen)] + buttons)
+        explanation = res["explanation"] or ""
+        long = len(" ".join(explanation.split())) > SHORT_EXPLANATION
+        lines += ["", f"Why: {clip(explanation, 1200 if f['full'] else SHORT_EXPLANATION)}",
+                  f"Book: {format_page(res['citation'])}"]
+        text = "\n".join(lines) + (why_wrong_text(f["note"]) if f["note"] else "")
+        rows = []
+        if long and not f["full"]:
+            rows.append([("📖 Full explanation", f"pf|{f['id']}")])
+        if not res["is_correct"] and not f["note"]:
+            rows.append(why_wrong_button("pw", f["id"], chosen))
+        rows += [[("Next question ➡", "pn")], [("⚠ Report this question", f"pr|{f['id']}"), END_BUTTON]]
+        return Screen(text, rows)
+
+    def _feedback_on_screen(self, question_id: str) -> dict:
+        if not self.feedback or self.feedback["id"] != question_id:
+            raise FlowError("That answer is no longer on screen. Tap 📝 Practice to continue.")
+        return self.feedback
+
+    def on_full_explanation(self, question_id: str) -> Screen:
+        self._feedback_on_screen(question_id)["full"] = True
+        return self._feedback_screen()
 
     def on_why_wrong(self, question_id: str, chosen: int) -> Screen:
         """The same feedback message with the note added, so nothing already shown is lost."""
-        if not self.last_feedback or self.last_feedback[:2] != (question_id, chosen):
+        f = self._feedback_on_screen(question_id)
+        if f["chosen"] != chosen or f["note"] or f["res"]["is_correct"]:
             raise FlowError("That answer is no longer on screen. Tap 📝 Practice to continue.")
-        _, _, text, buttons = self.last_feedback
-        note = self.api.practice_why_wrong(self.user_id, question_id, chosen)
-        self.last_feedback = None
-        return Screen(text + why_wrong_text(note), buttons)
+        f["note"] = self.api.practice_why_wrong(self.user_id, question_id, chosen)
+        return self._feedback_screen()
 
     def on_next(self) -> Screen:
+        self.feedback = None
         if not self.queue:
             self._refill()
         if not self.queue:
             return Screen(
                 "🎉 You have answered every available question here in this session.\n\n"
                 + self._summary(),
-                [[("‹ Choose another unit", f"ps|{self._subject_index()}")]],
+                [[("‹ Choose another unit", f"ps|{self._subject_index()}")], [("📊 My progress", "pg_progress")]],
             )
         return self._question_screen()
 
@@ -274,7 +302,7 @@ class PracticeSession:
         self.queue = [q for q in self.queue if q["id"] != question_id]
         return Screen(
             "Thank you. This question has been taken out until a teacher checks it.",
-            [[("Next question ➡", "pn"), ("■ Stop", "px")]],
+            [[("Next question ➡", "pn")], [END_BUTTON]],
         )
 
     def _summary(self) -> str:
@@ -283,12 +311,28 @@ class PracticeSession:
         return f"This session: {self.answered} answered, {self.correct} correct ({round(100 * self.correct / self.answered)}%)."
 
     def on_stop(self) -> Screen:
+        self.queue, self.current, self.feedback = [], None, None
+        rows = [[("▶ Practise again", "pp")], [("📊 My progress", "pg_progress")]]
+        return Screen("■ Practice finished.\n\n" + self._summary(), rows)
+
+    def on_again(self) -> Screen:
+        """The same subject and units again; questions already answered in this session are still skipped."""
+        if not self.subject:
+            return self.start()
         self.queue, self.current = [], None
-        return Screen(
-            "■ Session finished.\n\n"
-            + self._summary()
-            + "\n\nTap 📊 Progress to see your weakest units, or 📝 Practice to continue."
-        )
+        self._refill()
+        if not self.queue:
+            return Screen(
+                "You have answered every available question here in this session. Choose another unit:",
+                [[("‹ Choose another unit", f"ps|{self._subject_index()}")]],
+            )
+        return self._question_screen()
+
+    def on_progress(self) -> Screen:
+        """Progress for the subject just practised."""
+        if not self.subject:
+            raise FlowError("This menu has expired. Tap 📊 Progress to see your progress.")
+        return self._progress_screen()
 
     # ---- progress ----------------------------------------------------------------------------------------------------
     def _progress_screen(self) -> Screen:
@@ -309,8 +353,9 @@ class PracticeSession:
             lines.append("")
         lines.append("By unit:")
         for u in p["units"]:
+            level = LEVEL_WORDS.get(u["level"], u["level"])
             lines.append(
-                f"{clip(u['unit'], 44)}: {round(100 * u['accuracy'])}% ({u['level']}, {u['attempts']} answered)"
+                f"{clip(u['unit'], 44)}: {round(100 * u['accuracy'])}% ({level}, {u['attempts']} answered)"
             )
-        lines += ["", "Tap 📝 Practice, then choose “My weak units”."]
+        lines += ["", "Tap 📝 Practice, then choose “Units that need work”."]
         return Screen("\n".join(lines))

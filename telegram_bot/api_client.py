@@ -91,6 +91,20 @@ def link_account(telegram_user_id: int, identifier: str, password: str) -> dict:
     return body
 
 
+def link_account_by_code(telegram_user_id: int, code: str) -> dict:
+    """The one-tap link from the app's Connect Telegram button (/start link_<code>); saves the login like link_account."""
+    response = httpx.post(
+        f"{BACKEND_BASE_URL}/v1/auth/telegram-link-by-code",
+        json={"telegram_user_id": telegram_user_id, "code": code},
+        headers=_bot_headers(),
+        timeout=15,
+    )
+    _raise_for_status(response)
+    body = _body(response)
+    _store.get_store().set_token(telegram_user_id, body["access_token"])
+    return body
+
+
 def explain(telegram_user_id: int, grade: int, subject: str, question: str) -> dict:
     # 180s, not 60s - same reasoning as esslce_elaborate below: llm/retry.py can legitimately
     # retry a rate-limit/connection error for ~2 minutes before this even succeeds.

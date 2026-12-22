@@ -15,6 +15,7 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST, premium_markup, profile_grade
 from telegram_bot.keyboards import grade_keyboard
 
 logger = logging.getLogger(__name__)
@@ -26,6 +27,20 @@ USAGE = "Usage: /explain <grade> <subject> <question>\nExample: /explain 11 Biol
 # the bumped client timeout, a dropped connection, ...) - "Looking that up..." must never be the
 # last thing the student sees with no way forward.
 UNEXPECTED_ERROR = "That took too long or something went wrong. Please try again."
+INTRO = "Ask about a topic: pick the subject, then type any question about your textbook."
+
+
+async def _subject_screen(telegram_user_id: int, grade: int) -> tuple[str, InlineKeyboardMarkup]:
+    """The subjects of one grade, with a last row to pick another grade."""
+    subjects = [
+        s["subject"]
+        for s in (await asyncio.to_thread(api_client.practice_subjects, telegram_user_id, grade))["subjects"]
+    ]
+    change = [InlineKeyboardButton("‹ Change grade", callback_data="dg|change")]
+    if not subjects:
+        return f"No subjects available for Grade {grade} yet. Please try another grade.", InlineKeyboardMarkup([change])
+    rows = [[InlineKeyboardButton(s.replace("_", " ").title(), callback_data=f"ds|{s}")] for s in subjects]
+    return f"{INTRO}\n\nGrade {grade}: which subject?", InlineKeyboardMarkup(rows + [change])
 
 
 async def explain_command(update: Update, context: ContextTypes.DEFAULT_TYPE) -> None:
@@ -35,7 +50,7 @@ async def explain_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     telegram_user_id = update.effective_user.id
     if not api_client.is_logged_in(telegram_user_id):
         await update.effective_message.reply_text(
-            "Please log in first: tap 🔐 Login below."
+            LOGIN_FIRST
         )
         return
 
@@ -43,10 +58,14 @@ async def explain_command(update: Update, context: ContextTypes.DEFAULT_TYPE) ->
     # CallbackQueryHandler call (the menu button) leaves it None, hence the `or []` below.
     args = context.args or []
     if not args:
-        context.user_data[FLOW_KEY] = {}
-        await update.effective_message.reply_text(
-            "Which grade is this question from?", reply_markup=grade_keyboard("dg")
-        )
+        # start at the subjects of the student's own grade; the grade buttons only when the account has none
+        grade = await profile_grade(telegram_user_id)
+        context.user_data[FLOW_KEY] = {} if grade is None else {"grade": grade}
+        if grade is None:
+            await update.effective_message.reply_text(f"{INTRO}\n\nWhich grade?", reply_markup=grade_keyboard("dg"))
+            return
+        text, markup = await _subject_screen(telegram_user_id, grade)
+        await update.effective_message.reply_text(text, reply_markup=markup)
         return
     if len(args) < 3:
         await update.effective_message.reply_text(USAGE)
@@ -75,29 +94,23 @@ async def explain_callback(update: Update, context: ContextTypes.DEFAULT_TYPE) -
     kind, value = query.data.split("|", 1)
 
     if kind == "dg":
+        if value == "change":
+            await query.edit_message_text("Which grade?", reply_markup=grade_keyboard("dg"))
+            return
         grade = int(value)
         context.user_data[FLOW_KEY] = {"grade": grade}
-        subjects = [
-            s["subject"]
-            for s in (await asyncio.to_thread(api_client.practice_subjects, telegram_user_id, grade))["subjects"]
-        ]
-        if not subjects:
-            await query.edit_message_text(
-                f"No subjects available for Grade {grade} yet. Please try another grade."
-            )
-            return
-        rows = [[InlineKeyboardButton(s.replace("_", " ").title(), callback_data=f"ds|{s}")] for s in subjects]
-        await query.edit_message_text(f"Grade {grade}: which subject?", reply_markup=InlineKeyboardMarkup(rows))
+        text, markup = await _subject_screen(telegram_user_id, grade)
+        await query.edit_message_text(text, reply_markup=markup)
         return
 
     # kind == "ds"
     flow = context.user_data.get(FLOW_KEY)
     if not flow or "grade" not in flow:
-        await query.answer("This menu expired. Tap ❓ Ask the textbook to start again.", show_alert=True)
+        await query.edit_message_text("This menu expired. Tap ❓ Ask about a topic to start again.")
         return
     flow["subject"] = value
     await query.edit_message_text(
-        f"Grade {flow['grade']}, {value.replace('_', ' ').title()}: now type your question."
+        f"Grade {flow['grade']}, {value.replace('_', ' ').title()}: now type your question, like: What is photosynthesis?"
     )
 
 
@@ -122,7 +135,7 @@ async def _explain_and_reply(
     try:
         result = await asyncio.to_thread(api_client.explain, telegram_user_id, grade, subject, question)
     except BackendError as e:
-        await update.effective_message.reply_text(friendly_error(e))
+        await update.effective_message.reply_text(friendly_error(e), reply_markup=premium_markup() if e.status_code == 402 else None)
         return
     except Exception:
         logger.exception("Unexpected error in /explain")
@@ -148,11 +161,11 @@ def format_answer(answer: str, citations: list[dict]) -> str:
 
 def friendly_error(e: BackendError) -> str:
     if e.status_code == 401:
-        return "Your session expired. Please tap 🔐 Login again."
+        return "Your session expired. Please tap 🔐 Log in again."
     if e.status_code == 400:
         return f"That didn't work: {e.detail}"
     if e.status_code == 402:
-        return "You've used all your free previews. Tap 👤 Account → 🛒 Subscribe for a full year of unlimited access."
+        return "You have used all your free uses. Get Premium for unlimited use for a full year."
     if e.status_code == 503:
-        return "The AI tutor is busy right now. Please try again in a minute."
+        return "The service is busy right now. Please try again in a minute."
     return "Something went wrong on our end — please try again in a moment."

@@ -1,6 +1,6 @@
 import asyncio
 
-from telegram import InlineKeyboardButton, InlineKeyboardMarkup, Update
+from telegram import InlineKeyboardMarkup, Update
 from telegram.constants import ChatAction
 from telegram.error import BadRequest
 from telegram.ext import ContextTypes
@@ -8,26 +8,19 @@ from telegram.ext import ContextTypes
 from telegram_bot import api_client, reminders
 from telegram_bot import store as bot_store
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST, inline_keyboard, profile_grade
 from telegram_bot.practice_flow import FlowError, PracticeSession
 
 SESSION_KEY = "practice_session"
-LOGIN_FIRST = "Please log in first: tap 🔐 Login below."
 
 
 def keyboard(screen) -> InlineKeyboardMarkup | None:
-    if not screen.buttons:
-        return None
-    return InlineKeyboardMarkup(
-        [
-            [InlineKeyboardButton(label, callback_data=data) for label, data in row]
-            for row in screen.buttons
-        ]
-    )
+    return inline_keyboard(screen.buttons)
 
 
 def friendly_practice_error(e: BackendError) -> str:
     if e.status_code == 401:
-        return "Your session expired. Please tap 🔐 Login again."
+        return "Your session expired. Please tap 🔐 Log in again."
     if e.status_code in (400, 404, 422):
         return f"That didn't work: {e.detail}"
     if e.status_code == 503:
@@ -46,7 +39,13 @@ async def _start(update: Update, context: ContextTypes.DEFAULT_TYPE, mode: str) 
         return
     session = PracticeSession(api_client, user_id, mode)
     context.user_data[SESSION_KEY] = session
-    screen = session.start()
+    # the account's grade opens its subject list straight away; "Change grade" is on that screen
+    grade = await profile_grade(user_id)
+    try:
+        screen = await asyncio.to_thread(session.start_at_grade, grade)
+    except BackendError as e:
+        await update.effective_message.reply_text(friendly_practice_error(e))
+        return
     await update.effective_message.reply_text(screen.text, reply_markup=keyboard(screen))
 
 
@@ -63,7 +62,7 @@ async def _quick_start(query, context) -> None:
     user_id = query.from_user.id
     if not api_client.is_logged_in(user_id):
         await query.answer(
-            "Please log in first (tap 🔐 Login), then tap Start again.", show_alert=True
+            "Please log in first (tap 🔐 Log in), then tap Start again.", show_alert=True
         )
         return
     session = PracticeSession(api_client, user_id, "practice")

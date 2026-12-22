@@ -90,7 +90,7 @@ class FakeApi:
         return {
             "is_correct": idx == key,
             "correct_index": key,
-            "explanation": "Because the book says so, in one clear sentence.",
+            "explanation": "word " * 200 if self.long_explanation else "Because the book says so, in one clear sentence.",
             "supporting_quote": "quote",
             "citation": {
                 "textbook": "Chemistry Grade 9",
@@ -101,6 +101,7 @@ class FakeApi:
         }
 
     stored_note = False  # True: /answer already carries the note, as when it is stored on the question
+    long_explanation = False  # True: a 1,000-character explanation, longer than the first part shown
     why_calls = 0
 
     def _note(self, idx):
@@ -188,8 +189,10 @@ assert (
 )
 assert (
     "no practice questions for Grade 12" in s.handle("pg|12").text
-    and s.handle("pg|12").text.count("❓ Ask the textbook") == 1
+    and s.handle("pg|12").text.count("❓ Ask about a topic") == 1
 )
+assert scr.buttons[-1] == [("‹ Change grade", "pm")]  # the subject list's last row changes the grade
+assert s.start_at_grade(9).text == "Grade 9: choose a subject" and s.start_at_grade(None).text == "Which grade are you studying?"
 s.handle("pg|9")
 scr = s.handle("ps|0")
 check_limits(scr)
@@ -209,16 +212,16 @@ assert api.next_calls[-1] == {
     "count": 5,
 }
 assert (
-    "Question 1" in scr.text
+    scr.text.startswith("Question 1 · Chemistry · Unit 4")
     and "A) option 0-A" in scr.text
     and "D) option 0-D" in scr.text
-    and "Chemistry · Grade 9" in scr.text
+    and "medium" not in scr.text and "Grade 9" not in scr.text  # no internal labels in the header
 )
 qid0 = s.current["id"]
 assert (
     [d for _, d in scr.buttons[0]] == [f"pa|{qid0}|{i}" for i in range(4)]
-    and scr.buttons[1][0][1] == f"pr|{qid0}"
-    and scr.buttons[1][1][1] == "px"
+    and scr.buttons[1] == [("⚠ Report this question", f"pr|{qid0}")]
+    and scr.buttons[2] == [("■ End practice", "px")]  # on its own row, away from A-D
 )
 # wrong answer (key is B = 1; we pick C = 2)
 res = s.handle(f"pa|{qid0}|2")
@@ -227,6 +230,7 @@ assert (
     res.text.startswith("❌ Not quite. The correct answer is B.")
     and "B) option 0-B  ✅" in res.text
     and "C) option 0-C  ❌ (your answer)" in res.text
+    and "A) option 0-A" not in res.text and "Question text" not in res.text  # only the two options that matter
 )
 assert (
     "Why: Because the book says so" in res.text
@@ -256,7 +260,7 @@ except FlowError:
 scr = s.handle("pn")
 assert "Question 2" in scr.text
 res = s.handle(f"pa|{s.current['id']}|2")
-assert res.text.startswith("✅ Correct!") and "(your answer)" not in res.text
+assert res.text.startswith("✅ Correct!") and "(your answer)" not in res.text and "C) option 1-C  ✅" in res.text
 assert "Why did" not in str(res.buttons) and "🤔" not in res.text  # nothing to explain when right
 assert (s.answered, s.correct) == (2, 1)
 # answering without a current question, or a stale button, is refused
@@ -285,11 +289,29 @@ assert (
 )
 stop = s.handle("px")
 assert (
-    "Session finished" in stop.text
+    "Practice finished" in stop.text
     and "8 answered" in stop.text
-    and "📊 Progress" in stop.text
-    and stop.buttons == []
+    and stop.buttons == [[("▶ Practise again", "pp")], [("📊 My progress", "pg_progress")]]
 )
+assert "answered every available question" in s.handle("pp").text  # same subject again; nothing new is left
+assert s.handle("pg_progress").text.startswith("📊 Chemistry · Grade 9")
+
+# ---- a long explanation is cut, and "Full explanation" shows the rest in the same message
+api_l = FakeApi([[make_question(0)]])
+api_l.long_explanation = True
+sl = PracticeSession(api_l, 8)
+for step in ("pg|9", "ps|0", "pu|all"):
+    sl.handle(step)
+qid = sl.current["id"]
+res = sl.handle(f"pa|{qid}|1")
+assert res.buttons[0] == [("📖 Full explanation", f"pf|{qid}")] and res.text.count("word") < 100, res.buttons
+full = sl.handle(f"pf|{qid}")
+assert full.text.count("word") > res.text.count("word") and "📖 Full explanation" not in str(full.buttons)
+try:
+    sl.handle("pf|other-question")
+    raise SystemExit("should raise")
+except FlowError:
+    pass
 
 # ---- a note already stored on the question comes with the answer: shown at once, no button
 api_n = FakeApi([[make_question(0)]])
@@ -336,7 +358,8 @@ assert (
     "Answered 23 · 70% correct" in scr.text
     and "Needs work:" in scr.text
     and "• Unit 4: Periodic Classification of Elements" in scr.text
-    and "weak, 11 answered" in scr.text
+    and "needs work, 11 answered" in scr.text
+    and "strong, 12 answered" in scr.text
 )
 scr = p.handle("pg|9") and p.handle("ps|1")
 assert "haven't answered any questions yet" in scr.text
@@ -413,11 +436,22 @@ c = ctx()
 run(H.practice_command(upd, c))
 assert upd.message.sent[0][0] == H.LOGIN_FIRST and H.SESSION_KEY not in c.user_data
 fake.logged_in = True
+profile_grades = {7: None}
+
+
+async def fake_profile_grade(uid):
+    return profile_grades[uid]
+H.profile_grade = fake_profile_grade
 run(H.practice_command(upd, c))
 text, markup = upd.message.sent[-1]
 assert isinstance(markup, InlineKeyboardMarkup) and [
     b.callback_data for b in markup.inline_keyboard[0]
 ] == ["pg|9", "pg|10", "pg|11", "pg|12"]
+# a grade on the account opens its subject list straight away
+profile_grades[7] = 9
+run(H.practice_command(upd, ctx()))
+assert upd.message.sent[-1][0] == "Grade 9: choose a subject"
+profile_grades[7] = None
 # a button press edits the message in place; the session survives between presses
 q = Query("pg|9")
 run(H.practice_callback(types.SimpleNamespace(callback_query=q), c))
@@ -439,7 +473,7 @@ run(H.practice_callback(types.SimpleNamespace(callback_query=q), c))
 assert q.answers[0][1] is True and "expired" in q.answers[0][0]
 # backend errors become friendly pop-ups
 for code, word in [
-    (401, "🔐 Login"),
+    (401, "🔐 Log in"),
     (503, "busy"),
     (500, "went wrong"),
     (400, "That didn't work"),

@@ -48,9 +48,13 @@ class Msg:
         self.markups.append(reply_markup)
 
 
+_update_ids = iter(range(1, 10**6))
+
+
 def upd(text="", uid=7, chat_type="private"):
     msg = Msg(text)
     return types.SimpleNamespace(
+        update_id=next(_update_ids),
         effective_user=types.SimpleNamespace(id=uid),
         effective_chat=types.SimpleNamespace(id=uid, type=chat_type, send_message=msg.reply_text),
         message=msg, effective_message=msg, callback_query=None,
@@ -88,10 +92,12 @@ for action in ("practice", "login", "explain"):
     menu.ACTIONS[action] = record
 
 # ---- keyboards
-check("logged out: only login and help",
-      labels(menu.keyboard_for(False, False)) == [["🔐 Login"], ["🆘 Help"]])
+check("logged out: log in, create account and help",
+      labels(menu.keyboard_for(False, False)) == [["🔐 Log in", "✨ Create account"], ["🆘 Help"]])
 student = labels(menu.keyboard_for(True, False))
-check("student: no admin row", ["🛠 Admin"] not in student and ["📝 Practice", "🎓 ESSLCE past papers"] in student)
+check("student: no admin row", ["🛠 Admin"] not in student and ["📝 Practice", "🎓 Grade 12 exams"] in student)
+check("student: a Premium button next to Account", ["👤 Account", "⭐ Premium", "🆘 Help"] in student
+      and menu.LABEL_ACTIONS["⭐ Premium"] == "subscribe")
 check("admin: the student rows plus admin", labels(menu.keyboard_for(True, True)) == student + [["🛠 Admin"]])
 check("labels map to their actions", menu.LABEL_ACTIONS["📝 Practice"] == "practice" and menu.LABEL_ACTIONS["🛠 Admin"] == "admin")
 
@@ -110,6 +116,31 @@ check("pending login and guided input cancelled", LOGIN_FLOW_KEY not in c.user_d
 c = ctx(**{LOGIN_FLOW_KEY: {"step": "password"}})
 stopped = run(menu.menu_text_handler(upd("my secret password"), c))
 check("other text passes through untouched", not stopped and LOGIN_FLOW_KEY in c.user_data)
+u = upd("🔐 Login", uid=9)
+stopped = run(menu.menu_text_handler(u, ctx()))
+check("an old label still works and brings the new keyboard",
+      stopped and calls[-1] == ("login", []) and labels(u.message.markups[0])[0] == ["🔐 Log in", "✨ Create account"])
+
+# ---- signup, welcome and help: link buttons, never bare links
+from telegram_bot import keyboards  # noqa: E402
+
+keyboards._web_app_url[:] = ["https://app.example"]
+u = upd(uid=9)
+run(menu.signup_command(u, ctx()))
+check("create account opens the website's signup page",
+      u.message.markups[0].inline_keyboard[0][0].url == "https://app.example/signup?src=telegram_bot")
+keyboards.TELEGRAM_CHANNEL_URL = "https://t.me/esh_channel"
+u = upd(uid=9)
+run(menu.start_command(u, ctx()))
+check("welcome tells a visitor how to start, with the channel button",
+      "✨ Create account" in u.message.sent[0] and u.message.markups[1].inline_keyboard[0][0].url == "https://t.me/esh_channel")
+api_client.profile = lambda uid: {"is_admin": uid == 7, "private_group_url": "https://t.me/+group"}
+u = upd(uid=8)
+run(menu.help_command(u, ctx()))
+urls = [row[0].url for row in u.message.markups[0].inline_keyboard]
+check("help explains every button and links channel and group",
+      "⭐ Premium" in u.message.sent[0] and "https://" not in u.message.sent[0] and urls == ["https://t.me/esh_channel", "https://t.me/+group"])
+api_client.profile = lambda uid: {"is_admin": uid == 7}
 
 # ---- admin menu: refused to a student
 u = upd(uid=8)
@@ -204,6 +235,32 @@ u, c = typed_email("abel@example.com")
 check("delete: another account's old button does nothing", "expired" in tap(c, "DA|u-9") and not deleted)
 check("delete: the Delete tap deletes that account once", "Deleted" in tap(c, "DA|u-1") and "expired" in tap(c, "DA|u-1") and deleted == [(7, "abel@example.com", "u-1")])
 
+# ---- /start link_<code> from the app's Connect Telegram button links with no typing
+from telegram_bot.handlers import auth_handler  # noqa: E402
+
+linked_codes = []
+api_client.link_account_by_code = lambda uid, code: linked_codes.append((uid, code)) or {"access_token": "t"}
+welcomed = []
+real_welcome_linked = auth_handler.welcome_linked
+
+
+async def fake_welcome(update, context, linked):
+    welcomed.append(linked)
+auth_handler.welcome_linked = fake_welcome
+c = ctx()
+c.args = ["link_abc123"]
+run(menu.start_command(upd(uid=9), c))
+check("start link_<code> links by code", linked_codes == [(9, "abc123")] and welcomed == [{"access_token": "t"}])
+
+
+def expired(uid, code):
+    raise api_client.BackendError(401, "This link has expired. Tap Connect Telegram in the app again.")
+api_client.link_account_by_code = expired
+u = upd(uid=9)
+c.args = ["link_old"]
+run(menu.start_command(u, c))
+check("an expired link says so", u.message.sent == ["This link has expired. Tap Connect Telegram in the app again."])
+
 # ---- escaped blanks in question text reach students as plain underscores
 import httpx  # noqa: E402
 
@@ -238,6 +295,117 @@ u = upd(uid=8)
 u.message.caption, u.message.photo = None, [Photo()]
 run(payment_handler.receipt_photo_handler(u, c))
 check("receipt: a later photo is not a receipt", len(submitted) == 1)
+
+check("receipt: the receipt handler marks its photo as used", c.user_data.get("photo_used") is not None)
+
+# ---- a photo nobody asked for: the bot asks what it is and keeps it
+from telegram_bot import photos  # noqa: E402
+
+u, c = upd(uid=8), ctx()
+u.message.caption, u.message.photo, u.message.document = None, [types.SimpleNamespace(file_id="F1")], None
+run(photos.unused_photo_handler(u, c))
+choices = [row[0].callback_data for row in u.message.markups[0].inline_keyboard]
+check("unused photo: asks what it is", u.message.sent == ["Got your photo. What is it?"] and choices == ["ph|receipt", "ph|exam"])
+u2 = upd(uid=8)
+u2.message.caption, u2.message.photo, u2.message.document = None, [types.SimpleNamespace(file_id="F2")], None
+c2 = ctx(photo_used=u2.update_id)
+run(photos.unused_photo_handler(u2, c2))
+check("a photo a handler already used is left alone", u2.message.sent == [])
+
+
+class Bot:
+    async def get_file(self, file_id):
+        self.file_id = file_id
+        return File()
+
+
+c.bot = Bot()
+u = upd(uid=8)
+u.callback_query = Query("ph|receipt")
+run(photos.photo_choice_callback(u, c))
+check("receipt chosen: only the transaction number is asked", "transaction number" in u.message.sent[0])
+u = upd("FT999", uid=8)
+run(menu.awaiting_text_handler(u, c))
+check("the kept photo is submitted with the typed number", submitted[-1] == (8, "FT999", b"jpeg") and c.bot.file_id == "F1")
+u = upd(uid=8)
+u.callback_query = Query("ph|receipt")
+run(photos.photo_choice_callback(u, c))
+check("a second tap does not reuse the photo", "no longer waiting" in u.callback_query.edited[0])
+
+# ---- status and subscribe: a Get Premium button for free students, the plan for subscribers
+ENT = {"has_active_subscription": False, "free_actions_used": 3, "free_actions_quota": 5, "subscription_expires_at": None}
+api_client.get_entitlement = lambda uid: ENT
+u = upd(uid=8)
+run(payment_handler.status_command(u, ctx()))
+check("free status: free uses and a Get Premium button",
+      "3 of 5 free uses" in u.message.sent[0] and u.message.markups[0].inline_keyboard[0][0].callback_data == "m|subscribe")
+ENT.update(has_active_subscription=True, subscription_expires_at="2027-12-01T00:00:00")
+u = upd(uid=8)
+run(payment_handler.subscribe_command(u, ctx()))
+check("a subscriber who taps Premium sees the plan, not payment steps", u.message.sent == [
+    "⭐ You have Premium: unlimited answers and explanations until 2027-12-01."])
+
+# ---- a kept photo chosen as an exam question: the subject list opens, and the photo is solved once it is picked
+from telegram_bot.handlers import exam_handler, explain_handler  # noqa: E402
+
+api_client.practice_subjects = lambda uid, grade: {"subjects": [{"subject": "biology"}]}
+api_client.profile = lambda uid: {"is_admin": False, "grade_level": 12}
+solved = []
+api_client.exam_solve = lambda uid, grade, subject, question_text=None, image_base64=None: solved.append(
+    (grade, subject, image_base64)) or {"answer": "B", "citations": [], "source": "generated"}
+u, c = upd(uid=8), ctx()
+u.message.caption, u.message.photo, u.message.document = None, [types.SimpleNamespace(file_id="Q1")], None
+run(photos.unused_photo_handler(u, c))
+c.bot = Bot()
+u = upd(uid=8)
+u.callback_query = Query("ph|exam")
+run(photos.photo_choice_callback(u, c))
+check("exam chosen: the subjects of the account's grade",
+      "Grade 12: which subject?" in u.message.sent[0] and c.user_data[exam_handler.FLOW_KEY]["photo_file_id"] == "Q1")
+u = upd(uid=8)
+u.callback_query = Query("xs|biology")
+u.callback_query.from_user = types.SimpleNamespace(id=8)
+exam_handler.format_answer = lambda answer, citations: "answer"
+run(exam_handler.exam_callback(u, c))
+check("the kept photo is solved after the subject tap", solved == [(12, "biology", "anBlZw==")] and c.bot.file_id == "Q1")
+
+
+# ---- out of free uses: the reply carries a Get Premium button
+def no_quota(*a, **k):
+    raise api_client.BackendError(402, {"message": "You have used all 5 free uses.", "code": "quota"})
+api_client.explain = no_quota
+u, c = upd(uid=8), ctx()
+c.args = ["12", "biology", "what", "is", "a", "cell"]
+run(explain_handler.explain_command(u, c))
+check("402 on Ask: plain words and a Get Premium button", "free uses" in u.message.sent[-1]
+      and u.message.markups[-1].inline_keyboard[0][0].callback_data == "m|subscribe")
+
+# ---- log in: a wrong password offers a reset link; a good one sends the channel and group buttons
+from telegram_bot.handlers import auth_handler as A  # noqa: E402
+
+
+def wrong_password(uid, identifier, password):
+    raise api_client.BackendError(401, "Wrong email or password.")
+
+
+async def no_delete():
+    pass
+
+
+api_client.link_account = wrong_password
+u = upd(uid=9)
+u.message.delete = no_delete
+run(A._do_login(u, ctx(), 9, "a@b.et", "pw", delete_message=True))
+check("wrong password: a Reset password link button", "Wrong email or password" in u.message.sent[0]
+      and u.message.markups[0].inline_keyboard[0][0].url == "https://app.example/forgot-password")
+A.welcome_linked = real_welcome_linked
+api_client.link_account = lambda uid, identifier, password: {"access_token": "t"}
+api_client.profile = lambda uid: {"is_admin": False, "private_group_url": "https://t.me/+group"}
+u = upd(uid=8)
+u.message.delete = no_delete
+run(A._do_login(u, ctx(), 8, "a@b.et", "pw", delete_message=True))
+urls = [row[0].url for row in u.message.markups[-1].inline_keyboard]
+check("login: channel and group buttons after the menu", urls == ["https://t.me/esh_channel", "https://t.me/+group"])
 
 # ---- the keyboard is sent once to someone who has none yet
 u, c = upd("hello", uid=8), ctx()

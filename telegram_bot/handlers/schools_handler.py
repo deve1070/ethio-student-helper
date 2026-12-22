@@ -10,13 +10,14 @@ from telegram.ext import ContextTypes
 
 from telegram_bot import api_client
 from telegram_bot.api_client import BackendError
+from telegram_bot.keyboards import LOGIN_FIRST
 
 
 async def _admin_call(update: Update, fn, *args):
     """Runs an admin-only backend call; replies and returns None on any refusal."""
     uid = update.effective_user.id
     if not api_client.is_logged_in(uid):
-        await update.effective_message.reply_text("Please log in first: tap 🔐 Login below.")
+        await update.effective_message.reply_text(LOGIN_FIRST)
         return None
     try:
         return await asyncio.to_thread(fn, uid, *args)
