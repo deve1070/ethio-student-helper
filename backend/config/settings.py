@@ -49,6 +49,9 @@ class Settings(BaseSettings):
     SUBSCRIPTION_PRICE_ETB: float = 300.0
     PAYMENT_TELEBIRR_NUMBER: str = "0909575318"
     PAYMENT_CBE_ACCOUNT: str = "1000198942948"
+    # The name the Telebirr number and the CBE account are registered to, shown beside them so a student can check
+    # they are paying the right person.
+    PAYMENT_ACCOUNT_NAME: str = "Dawit Mekonnen Kassa"
     # What a student earns when someone they referred makes a first payment. Each reward is recorded
     # when it is earned (payments/referral.py), so changing this affects only later referrals.
     REFERRAL_REWARD_ETB: float = 50.0

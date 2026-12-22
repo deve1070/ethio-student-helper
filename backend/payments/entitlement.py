@@ -68,8 +68,8 @@ def check_entitlement(db: Session, user: User, feature: str, resource_key: str |
         raise HTTPException(
             status_code=402,
             detail={
-                "message": f"You've used all {FREE_ACTION_QUOTA} free previews. "
-                "Subscribe for unlimited access all year.",
+                "message": f"You have used all {FREE_ACTION_QUOTA} free uses. "
+                "Get Premium for unlimited use for a full year.",
                 "used": used,
                 "quota": FREE_ACTION_QUOTA,
             },

@@ -10,13 +10,14 @@ from sqlalchemy.orm import Session
 
 from accounts.deletion import DeletionBlocked, check_can_delete, delete_account, referral_money_waiting
 from api.rate_limit import limiter
-from auth.dependencies import get_current_user, require_admin
+from auth.dependencies import get_current_user, require_admin, require_bot_internal_token
 from auth.identifiers import normalize_email, normalize_identifier
 from auth.referral import generate_referral_code
 from auth.security import create_access_token, hash_password, verify_password
 from auth.email_notify import send_email
 from auth.telegram_notify import send_text
 from growth.share import signup_link
+from auth.telegram_link_code import LINK_CODE_SECONDS, make_link_code, read_link_code
 from growth.trial import start_trial_if_eligible
 from payments.entitlement import has_active_subscription
 from config.constants import (
@@ -102,6 +103,10 @@ def _find_user_by_identifier(db: Session, identifier: str) -> User | None:
     )
 
 
+# Shown as-is by the web app, the Android app and the bot, so it says plainly what is wrong and what to do.
+WRONG_LOGIN = "Wrong email or password. Check them and try again, or tap Forgot password."
+
+
 @router.post("/login", response_model=TokenResponse)
 @limiter.limit("5/minute")  # throttles password-guessing; a real user mistyping a few times is unaffected
 def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)) -> TokenResponse:
@@ -111,7 +116,7 @@ def login(request: Request, body: LoginRequest, db: Session = Depends(get_db)) -
         or user.password_hash is None
         or not verify_password(body.password, user.password_hash)
     ):
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        raise HTTPException(status_code=401, detail=WRONG_LOGIN)
 
     return TokenResponse(access_token=create_access_token(user.id), user_id=user.id)
 
@@ -139,16 +144,17 @@ def telegram_link(
         or user.password_hash is None
         or not verify_password(body.password, user.password_hash)
     ):
-        raise HTTPException(status_code=401, detail="Invalid credentials")
+        raise HTTPException(status_code=401, detail=WRONG_LOGIN)
+    return _link_telegram(db, user, body.telegram_user_id)
 
-    link = db.get(TelegramLink, body.telegram_user_id)
+
+def _link_telegram(db: Session, user: User, telegram_user_id: int) -> TelegramLinkResponse:
+    link = db.get(TelegramLink, telegram_user_id)
     if link is None:
-        db.add(TelegramLink(telegram_user_id=body.telegram_user_id, user_id=user.id))
+        db.add(TelegramLink(telegram_user_id=telegram_user_id, user_id=user.id))
     else:
-        link.user_id = (
-            user.id
-        )  # re-linking to a different account overwrites, doesn't duplicate
-    trial_ends = start_trial_if_eligible(db, user, body.telegram_user_id)
+        link.user_id = user.id  # re-linking to a different account overwrites, doesn't duplicate
+    trial_ends = start_trial_if_eligible(db, user, telegram_user_id)
     db.commit()
 
     return TelegramLinkResponse(
@@ -157,6 +163,39 @@ def telegram_link(
         trial_ends_at=trial_ends,
         private_group_url=(settings.TELEGRAM_PRIVATE_GROUP_URL or None) if trial_ends else None,
     )
+
+
+class TelegramLinkCodeResponse(BaseModel):
+    url: str  # opens the bot, which links this account with no typing
+    expires_in_seconds: int
+
+
+@router.post("/telegram-link-code", response_model=TelegramLinkCodeResponse)
+def telegram_link_code(user: User = Depends(get_current_user)) -> TelegramLinkCodeResponse:
+    """The "Connect Telegram" button: a link to the bot that logs this account in there (auth/telegram_link_code.py)."""
+    if not settings.TELEGRAM_BOT_URL:
+        raise HTTPException(status_code=503, detail="The Telegram bot is not set up.")
+    return TelegramLinkCodeResponse(
+        url=f"{settings.TELEGRAM_BOT_URL}?start=link_{make_link_code(user.id)}",
+        expires_in_seconds=LINK_CODE_SECONDS,
+    )
+
+
+class TelegramLinkByCodeRequest(BaseModel):
+    telegram_user_id: int
+    code: str = Field(..., max_length=64)
+
+
+@router.post("/telegram-link-by-code", response_model=TelegramLinkResponse)
+def telegram_link_by_code(
+    body: TelegramLinkByCodeRequest, db: Session = Depends(get_db), _bot: None = Depends(require_bot_internal_token)
+) -> TelegramLinkResponse:
+    """Bot only: the Telegram account the bot saw tap the link is the one linked, so it can't be named by anyone else."""
+    user_id = read_link_code(body.code)
+    user = db.get(User, user_id) if user_id else None
+    if user is None:
+        raise HTTPException(status_code=401, detail="This link has expired. Tap Connect Telegram in the app again.")
+    return _link_telegram(db, user, body.telegram_user_id)
 
 
 class PasswordResetRequestBody(BaseModel):
@@ -338,6 +377,7 @@ class PublicConfigResponse(BaseModel):
     referral_reward_etb: float
     payment_telebirr_number: str
     payment_cbe_account: str
+    payment_account_name: str
     group_price_etb: float
     group_min_students: int
 
@@ -354,6 +394,7 @@ def public_config() -> PublicConfigResponse:
         referral_reward_etb=settings.REFERRAL_REWARD_ETB,
         payment_telebirr_number=settings.PAYMENT_TELEBIRR_NUMBER,
         payment_cbe_account=settings.PAYMENT_CBE_ACCOUNT,
+        payment_account_name=settings.PAYMENT_ACCOUNT_NAME,
         group_price_etb=settings.GROUP_PRICE_ETB,
         group_min_students=settings.GROUP_MIN_STUDENTS,
     )

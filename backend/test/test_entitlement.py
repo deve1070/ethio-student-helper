@@ -105,6 +105,7 @@ check(
     "402 detail reports used/quota",
     raised is not None and raised.detail["used"] == FREE_ACTION_QUOTA and raised.detail["quota"] == FREE_ACTION_QUOTA,
 )
+check("402 message is plain and names Premium", raised is not None and "Get Premium" in raised.detail["message"])
 check("the blocked 9th check never wrote a row", usage_count(db, boundary_user.id) == FREE_ACTION_QUOTA)
 
 # ---- check-then-charge contract: a check that's never followed by record_free_action (standing

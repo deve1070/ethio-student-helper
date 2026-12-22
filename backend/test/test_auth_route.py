@@ -72,7 +72,7 @@ r = c.post(
 assert r.status_code == 200 and r.json()["access_token"], r.text
 
 r = c.post("/v1/auth/login", json={"identifier": "alice@example.com", "password": "wrong"})
-assert r.status_code == 401, r.text
+assert r.status_code == 401 and r.json()["detail"].startswith("Wrong email or password."), r.text
 
 # ---- 3. telegram-link: same credential check, links a telegram_user_id to the account --------------------------
 r = c.post(
@@ -277,6 +277,30 @@ db2.commit()
 assert _request("+251911000999") == {"status": "no_channel", "channels": []}
 assert _request("nosuchuser@example.com") == {"status": "no_channel", "channels": []}
 R.limiter.enabled = True
+
+# ---- 3f. one-tap Telegram link: the app gets a bot link, the bot (and only the bot) exchanges its code ----------
+from auth.telegram_link_code import LINK_CODE_SECONDS, make_link_code, read_link_code
+
+r = c.post("/v1/auth/telegram-link-code", headers=auth_headers)
+url = r.json()["url"]
+code = url.split("?start=link_")[1]
+assert r.status_code == 200 and url.startswith(_settings.TELEGRAM_BOT_URL) and len("link_" + code) <= 64, r.text
+bot = {"Authorization": f"Bearer {_settings.BOT_INTERNAL_TOKEN}"}
+assert c.post("/v1/auth/telegram-link-by-code", json={"telegram_user_id": 4242, "code": code}, headers=auth_headers).status_code == 401
+r = c.post("/v1/auth/telegram-link-by-code", json={"telegram_user_id": 4242, "code": code}, headers=bot)
+assert r.status_code == 200 and r.json()["access_token"], r.text
+db2.expire_all()
+me_id = c.get("/v1/auth/me", headers=auth_headers).json()["user_id"]
+assert str(db2.get(M.TelegramLink, 4242).user_id) == me_id
+tampered = code[:-2] + ("AA" if code[-2:] != "AA" else "BB")
+assert c.post("/v1/auth/telegram-link-by-code", json={"telegram_user_id": 4243, "code": tampered}, headers=bot).status_code == 401
+import time as _time
+import uuid as _uuid
+
+uid = _uuid.uuid4()
+assert read_link_code(make_link_code(uid)) == uid
+assert read_link_code(make_link_code(uid, now=_time.time() - LINK_CODE_SECONDS - 1)) is None  # expired
+assert read_link_code("not a code") is None
 
 # ---- 4. rate limiting: /login allows 5 attempts per minute per IP, then 429 (burns remaining capacity, do last) -
 # section 2 already spent 2 of the 5 (one success, one failure) - 3 more get through before 429 kicks in
