@@ -34,7 +34,7 @@ from practice.validate import (
     shuffle_options,
     snap_quote,
 )
-from utils.calc_check import results_match, run_verification_code
+from utils.calc_check import matching_options, run_verification_code
 
 logger = logging.getLogger(__name__)
 
@@ -190,7 +190,7 @@ def verify_problem(q: dict) -> str | None:
     computed = run_verification_code(q["verification_code"])
     if computed is None:
         return "verification code failed, printed nothing or is not allowed"
-    matches = [i for i, option in enumerate(q["options"]) if results_match(computed, option)]
+    matches = matching_options(computed, q["options"])
     if q["answer_index"] not in matches:
         return "verification code result does not match the keyed option"
     if len(matches) > 1:

@@ -4,7 +4,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from utils.calc_check import option_value, results_match, run_verification_code  # noqa: E402
+from utils.calc_check import matching_options, option_value, results_match, run_verification_code  # noqa: E402
 
 # the code runs in its own process and only sympy/math/fractions may be imported
 assert run_verification_code("from fractions import Fraction\nprint(Fraction(3, 4) + Fraction(1, 2))") == "5/4"
@@ -42,5 +42,15 @@ assert results_match("1.001001001001001e-07", "\\(1.0 \\times 10^{-7}\\)")
 assert not results_match("1.001001001001001e-07", "\\(1.0 \\times 10^{-8}\\)")
 assert results_match("5e-05", "\\(5.0 \\times 10^{-5}\\) mol")
 assert option_value("19.9") == (19.9, 3) and results_match("19.93", "19.9") and results_match("39.8", "40")
+
+# very small numbers are compared relative to their size
+assert not results_match("1e-15", "\\(1 \\times 10^{-10}\\)") and results_match("1e-15", "\\(1 \\times 10^{-15}\\)")
+assert matching_options("3.35e-23", ["\\(2.51 \\times 10^{-23}\\) cm^3", "\\(3.35 \\times 10^{-23}\\) cm^3", "\\(2.68 \\times 10^{-22}\\) cm^3"]) == [1]
+# the most precisely written matching option decides
+assert matching_options("35.5", ["36 amu", "35.5 amu", "36.5 amu", "72 amu"]) == [1]
+assert matching_options("2.4", ["2.441 g/mL", "2.4 g/mL", "2.44 g/mL", "2 g/mL"]) == [1]
+assert matching_options("14.7", ["15 m/s", "14 m/s", "16 m/s", "30 m/s"]) == [0]
+assert matching_options("3/4", ["\\(\\frac{3}{4}\\)", "0.75", "1/2", "1"]) == [0]  # the exact form wins over its decimal
+assert matching_options("25", ["25 m", "25.0 m", "10 m", "50 m"]) == [1]
 
 print("PASS calc_check")

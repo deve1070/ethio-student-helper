@@ -135,9 +135,14 @@ def option_value(text: str) -> tuple[float, int | None] | None:
     return float(value.evalf()), (_significant_figures(rounded.group(1)) if rounded else None)
 
 
+def _close(a: float, b: float) -> bool:
+    """Equal up to floating-point error, relative to the numbers' size (1e-15 and 1e-10 are not equal)."""
+    return a == b or abs(a - b) <= 1e-9 * max(abs(a), abs(b))
+
+
 def _same_number(computed: float, option: float, figures: int | None) -> bool:
     if figures is None:
-        return abs(computed - option) <= 1e-9 * max(1.0, abs(option))
+        return _close(computed, option)
     if computed == 0 or option == 0:
         return computed == option
     from math import floor, log10
@@ -145,7 +150,7 @@ def _same_number(computed: float, option: float, figures: int | None) -> bool:
     def round_to(x: float) -> float:
         return round(x, figures - 1 - floor(log10(abs(x))))
 
-    return abs(round_to(computed) - round_to(option)) <= 1e-9 * max(1.0, abs(option))
+    return _close(round_to(computed), round_to(option))
 
 
 def results_match(computed: str, option_text: str) -> bool:
@@ -164,3 +169,17 @@ def results_match(computed: str, option_text: str) -> bool:
     if a is None or b is None:
         return False
     return _same_number(a[0], b[0], b[1])
+
+
+def matching_options(computed: str, options: list[str]) -> list[int]:
+    """The options the computed result matches, keeping only the most precisely written ones: a result of 35.5 matches
+    both "36 amu" (rounded) and "35.5 amu", and a student who works out 35.5 picks "35.5 amu", so only that one
+    counts. An exact form (a fraction, a root) is the most precise of all."""
+    matches = [i for i, option in enumerate(options) if results_match(computed, option)]
+
+    def precision(i: int) -> float:
+        parsed = option_value(options[i])
+        return float("inf") if parsed is None or parsed[1] is None else parsed[1]
+
+    best = max((precision(i) for i in matches), default=None)
+    return [i for i in matches if precision(i) == best]

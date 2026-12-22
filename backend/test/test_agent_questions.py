@@ -82,7 +82,7 @@ def test_problem_code_is_run():
                      "verification_code": "print(0*4 + 2*4**2/2)"}
         no_code = {**PROBLEM, "question": "Starting from rest, a train speeds up evenly at 2 m/s^2. Find the distance it covers in five seconds of motion.",
                    "verification_code": ""}
-        # 25 matches two options, so the key is not the only one the code supports
+        # 25 matches "25 m" and the more precisely written "25.0 m"; the more precise one is the match, not the key
         ambiguous = {**PROBLEM, "question": "A ball rolls from rest down a slope with steady acceleration 2 m/s^2. What length of slope has it rolled after 5 s?",
                      "options": ["25 m", "25.0 m", "10 m", "50 m"]}
         (folder / "questions.json").write_text(json.dumps({"p1": [PROBLEM, wrong_key, no_code, ambiguous]}))
