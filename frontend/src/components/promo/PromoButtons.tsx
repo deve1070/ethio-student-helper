@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom"
 import clsx from "clsx"
 import { ChevronRight, Crown, Loader2 } from "lucide-react"
 import { Button } from "../ui/Button"
+import { BotLogo, TelegramLogo } from "../ui/icons/TelegramLogos"
 import { auth, errorMessage } from "../../lib/api"
 import { useAuth } from "../../lib/auth"
 import { useEntitlement } from "../../lib/entitlement"
@@ -70,16 +71,11 @@ function PromoRow({
   )
 }
 
-// The Telegram logo on the channel and group buttons, and a bot picture on Connect Telegram bot, so students see
-// at a glance which button opens Telegram and which one links the bot (public/brand/).
-function TelegramLogo() {
-  return <img src="/brand/telegram.svg" alt="" className="size-10 shrink-0" />
-}
-
-function BotLogo() {
+// The Telegram logo on the channel and group buttons, and the bot picture on Connect Telegram bot.
+function BotBubble() {
   return (
     <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-[#229ED9]/10">
-      <img src="/brand/telegram-bot.png" alt="" className="size-7" />
+      <BotLogo className="size-7" />
     </span>
   )
 }
@@ -130,7 +126,7 @@ export function JoinTelegramButton({ hint, purpose = "join", tone }: { hint?: st
   if (groupUrl) {
     return (
       <PromoRow
-        icon={<TelegramLogo />}
+        icon={<TelegramLogo className="size-10 shrink-0" />}
         label="Join the evening practice group"
         hint={hint ?? "Answer the same questions as other students every evening."}
         href={groupUrl}
@@ -141,7 +137,7 @@ export function JoinTelegramButton({ hint, purpose = "join", tone }: { hint?: st
   if (!channelUrl) return null
   return (
     <PromoRow
-      icon={<TelegramLogo />}
+      icon={<TelegramLogo className="size-10 shrink-0" />}
       label={purpose === "help" ? "Ask us on Telegram" : "Join our Telegram channel"}
       hint={hint ?? (purpose === "help" ? "Send a message on our Telegram channel and we will help you." : "Exam tips, news and the daily practice.")}
       href={channelUrl}
@@ -190,7 +186,7 @@ export function ConnectTelegramBotButton({ hint, tone }: { hint?: string; tone?:
   return (
     <div className="flex flex-col gap-1.5">
       <PromoRow
-        icon={<BotLogo />}
+        icon={<BotBubble />}
         label="Connect Telegram bot"
         hint={hint ?? trialHint ?? "Get reminders and practise in Telegram."}
         onClick={connect}

@@ -14,7 +14,7 @@ import {
   MessageCircleQuestion,
 } from "lucide-react"
 import { ErrorBanner, FullPageSpinner } from "../../components/ui/Primitives"
-import { TelegramIcon } from "../../components/ui/icons/TelegramIcon"
+import { TelegramLogo } from "../../components/ui/icons/TelegramLogos"
 import { ConnectTelegramBotButton } from "../../components/promo/PromoButtons"
 import { TRIAL_DAYS } from "../../lib/premium"
 import { useAuth } from "../../lib/auth"
@@ -29,7 +29,7 @@ const FEATURES = [
   { icon: GraduationCap, title: "Past national exams", description: "Real past exams to practise", color: "from-sky-400 to-indigo-600" },
   { icon: BookText, title: "Study notes", description: "Short notes and worked examples", color: "from-emerald-400 to-teal-600" },
   { icon: Calendar, title: "Study plan", description: "A daily plan to your exam date", color: "from-rose-400 to-pink-600" },
-  { icon: TelegramIcon, title: "Daily group practice", description: "Compete with students on Telegram", color: "from-[#5cc8f5] to-[#1f8fd1]" },
+  { icon: TelegramLogo, title: "Daily group practice", description: "Compete with students on Telegram", color: "from-white to-white" },
 ]
 
 const GOAL_OPTIONS = [

@@ -2,22 +2,19 @@ import { type ReactNode } from "react"
 import { Link } from "react-router-dom"
 import {
   BarChart3,
-  Bot,
   Calendar,
   Check,
   ChevronRight,
   Clock,
   Heart,
-  LifeBuoy,
   LogOut,
-  Megaphone,
   Pencil,
-  Trophy,
   Wallet,
 } from "lucide-react"
 import { Button } from "../components/ui/Button"
 import { Card } from "../components/ui/Card"
 import { InstallAppCard } from "../components/ui/InstallAppCard"
+import { BotLogo, TelegramLogo } from "../components/ui/icons/TelegramLogos"
 import { OfficialSources } from "../components/ui/OfficialSources"
 import { ReferralCard } from "../components/profile/ReferralCard"
 import { BotTipsSwitch, SchoolPicker } from "../components/profile/SettingsRows"
@@ -97,14 +94,14 @@ export function ProfilePage() {
         <Row to="/progress" icon={BarChart3} label="Progress" />
         {p?.telegram_bot_url &&
           (p.telegram_linked ? (
-            <Row icon={Bot} label="Telegram bot" value="Connected" valueTone="good" />
+            <Row icon={BotLogo} label="Telegram bot" value="Connected" valueTone="good" />
           ) : (
             <div className="px-3 py-3">
               <ConnectTelegramBotButton />
             </div>
           ))}
         {p?.telegram_channel_url && (
-          <Row href={p.telegram_channel_url} icon={LifeBuoy} label="Get help" hint="Message us on our Telegram channel." />
+          <Row href={p.telegram_channel_url} icon={TelegramLogo} label="Get help" hint="Message us on our Telegram channel." />
         )}
       </Section>
 
@@ -113,19 +110,19 @@ export function ProfilePage() {
       {p && (p.telegram_channel_url || p.telegram_bot_url) && (
         <Section title="Community">
           {p.telegram_channel_url && (
-            <Row href={p.telegram_channel_url} icon={Megaphone} label="Our Telegram channel" hint="News, exam tips and announcements." />
+            <Row href={p.telegram_channel_url} icon={TelegramLogo} label="Our Telegram channel" hint="News, exam tips and announcements." />
           )}
           {/* The server sends the group link only to Premium students. The group lets in only accounts with the bot
               linked, so a Premium student without the bot is told to connect it first. */}
           {p.private_group_url ? (
             p.telegram_linked ? (
-              <Row href={p.private_group_url} icon={Trophy} label="Evening practice group" hint="Answer the same questions as other students every evening." />
+              <Row href={p.private_group_url} icon={TelegramLogo} label="Evening practice group" hint="Answer the same questions as other students every evening." />
             ) : (
-              <Row icon={Trophy} label="Evening practice group" hint="Connect the Telegram bot above first, so we can let you in." />
+              <Row icon={TelegramLogo} label="Evening practice group" hint="Connect the Telegram bot above first, so we can let you in." />
             )
           ) : (
             subscribed === false && (
-              <Row to="/subscription" icon={Trophy} label="Evening practice group (Premium)" hint="Premium students practise together every evening." />
+              <Row to="/subscription" icon={TelegramLogo} label="Evening practice group (Premium)" hint="Premium students practise together every evening." />
             )
           )}
         </Section>
@@ -177,7 +174,7 @@ function Row({
   href,
   onClick,
 }: {
-  icon: typeof Wallet
+  icon: typeof Wallet | typeof TelegramLogo
   label: string
   hint?: string
   value?: string

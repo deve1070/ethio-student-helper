@@ -6,6 +6,7 @@ import { Field, PasswordInput, TextInput, ErrorBanner } from "../../components/u
 import { useAuth } from "../../lib/auth"
 import { auth as authApi, errorMessage, PASSWORD_MIN_LENGTH, type PasswordResetRequestResponse } from "../../lib/api"
 import { JoinTelegramButton } from "../../components/promo/PromoButtons"
+import { BotLogo, TelegramLogo } from "../../components/ui/icons/TelegramLogos"
 
 type Step = "identifier" | "code" | Exclude<PasswordResetRequestResponse["status"], "code_sent">
 
@@ -66,6 +67,9 @@ export function ForgotPasswordPage() {
           <div>
             <h1 className="text-xl font-semibold text-zinc-900">Reset your password</h1>
             <p className="mt-1 text-[15px] text-zinc-600">
+              {step === "code" && channels.includes("telegram") && (
+                <TelegramLogo className="mr-1 inline size-5 align-text-bottom" />
+              )}
               {step === "code"
                 ? sentTo(channels)
                 : "We'll send a code to your email or your linked Telegram."}
@@ -118,7 +122,10 @@ export function ForgotPasswordPage() {
             </p>
             <JoinTelegramButton purpose="help" />
             <div className="rounded-lg bg-zinc-50 p-3 text-sm text-zinc-700">
-              <p>If you still know your password, you can link Telegram yourself: open our Telegram bot and send</p>
+              <p className="flex items-start gap-2">
+                <BotLogo className="size-6 shrink-0" />
+                <span>If you still know your password, you can link Telegram yourself: open our Telegram bot and send</span>
+              </p>
               <p className="mt-1.5 rounded bg-zinc-100 px-2 py-1.5 font-mono text-zinc-800">
                 /login {identifier || "<your email>"} &lt;your password&gt;
               </p>

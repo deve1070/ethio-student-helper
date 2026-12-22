@@ -6,12 +6,14 @@ import { TRIAL_DAYS } from "../../lib/premium"
 import { useAuth } from "../../lib/auth"
 import { useEntitlement } from "../../lib/entitlement"
 import { formatDate } from "../../lib/studyPlanTasks"
+import { TelegramLogo } from "../../components/ui/icons/TelegramLogos"
 
+// telegram: the line is about Telegram, so it shows the Telegram logo instead of the tick
 const BENEFITS = [
-  "Unlimited answers from your textbooks",
-  "Unlimited study notes for every topic",
-  "Unlimited \"Explain more\" and questions about any exam question",
-  "Join the evening practice group on Telegram",
+  { text: "Unlimited answers from your textbooks" },
+  { text: "Unlimited study notes for every topic" },
+  { text: "Unlimited \"Explain more\" and questions about any exam question" },
+  { text: "Join the evening practice group on Telegram", telegram: true },
 ]
 
 export function CreditsPage() {
@@ -41,8 +43,13 @@ export function CreditsPage() {
         </div>
         <ul className="flex flex-col gap-2">
           {BENEFITS.map((b) => (
-            <li key={b} className="flex items-start gap-2 text-[15px] text-zinc-800">
-              <Check className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden /> {b}
+            <li key={b.text} className="flex items-start gap-2 text-[15px] text-zinc-800">
+              {b.telegram ? (
+                <TelegramLogo className="mt-0.5 size-5 shrink-0" />
+              ) : (
+                <Check className="mt-0.5 size-5 shrink-0 text-emerald-600" aria-hidden />
+              )}{" "}
+              {b.text}
             </li>
           ))}
         </ul>

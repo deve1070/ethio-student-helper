@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { Check, Copy, Link2, Send, Users, Wallet } from "lucide-react"
 import { Button } from "../ui/Button"
 import { Card } from "../ui/Card"
+import { TelegramLogo } from "../ui/icons/TelegramLogos"
 import { Badge, ErrorBanner, Field, TextInput } from "../ui/Primitives"
 import { errorMessage, referrals, type ReferralSummary } from "../../lib/api"
 
@@ -124,7 +125,8 @@ export function ReferralCard({ code, inviteLink }: { code: string; inviteLink: s
           </p>
 
           {hasPending && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            <p className="flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              <TelegramLogo className="mt-0.5 size-4 shrink-0" />
               {etb(summary.pending_etb)} is on its way. You'll get a Telegram message when it's sent.
             </p>
           )}

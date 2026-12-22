@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { School as SchoolIcon } from "lucide-react"
+import { BotLogo } from "../ui/icons/TelegramLogos"
 import { auth, growth, schools, type School } from "../../lib/api"
 import { useAuth } from "../../lib/auth"
 
@@ -84,7 +85,8 @@ export function BotTipsSwitch() {
       onClick={toggle}
       className="flex min-h-14 w-full items-center justify-between gap-3 px-4 py-3 text-left hover:bg-zinc-50"
     >
-      <span className="min-w-0">
+      <BotLogo className="size-8 shrink-0" />
+      <span className="min-w-0 flex-1">
         <span className="block text-[15px] font-medium text-zinc-900">Tips from the bot</span>
         <span className="block text-sm text-zinc-600">Exam countdown and reminders when you have been away. At most one a day.</span>
       </span>

@@ -9,6 +9,7 @@ import { usePublicConfig } from "../../lib/publicConfig"
 import { PaymentAccounts } from "../../components/payments/PaymentAccounts"
 import { ConnectTelegramBotButton, JoinTelegramButton } from "../../components/promo/PromoButtons"
 import { useAuth } from "../../lib/auth"
+import { TelegramLogo } from "../../components/ui/icons/TelegramLogos"
 
 /** One numbered step of paying, in its own card. */
 function Step({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
@@ -90,7 +91,7 @@ export function BuyPage() {
           <p className="max-w-sm text-[15px] leading-relaxed text-zinc-700">
             We got your receipt. We usually check it within a few hours.{" "}
             {linked
-              ? "We will send you a message on Telegram when Premium is on."
+              ? <>We will send you a message on <TelegramLogo className="inline size-5 align-text-bottom" /> Telegram when Premium is on.</>
               : "When Premium is on, you will see it on the Premium page."}
           </p>
         )}
