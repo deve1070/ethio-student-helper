@@ -115,54 +115,33 @@ def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str
     return out
 
 
-def generate_for_passage(
-    gen_llm,
-    solve_llm,
-    passage: str,
-    n: int = 3,
-    existing=(),
-    rejected_log: list | None = None,
-):
-    """existing: dup_key(...) tuples of questions we already have.
-    rejected_log: if given, every rejected question is appended as {"reason", "question"}
-    so you can read what is being thrown away.
-    Returns (accepted_questions, Counter of rejection reasons)."""
+class Rejections:
+    """Counts why questions were dropped and, if given a list, records each one as {"reason", "question"} so a
+    person can read what is being thrown away."""
 
-    def reject(reason: str, q=None):
-        rejected[reason] += 1
-        if rejected_log is not None:
-            rejected_log.append(
-                {
-                    "reason": reason,
-                    "question": (q or {}).get("question")
-                    if isinstance(q, dict)
-                    else None,
-                }
-            )
+    def __init__(self, log: list | None = None):
+        self.counts: Counter = Counter()
+        self.log = log
 
-    rejected: Counter = Counter()
-    raw = parse_json_array(_ask(gen_llm, GENERATE_PROMPT.format(n=n, passage=passage)))
-    if raw is None:
-        reject("generator reply was not a JSON array")
-        return [], rejected
+    def __call__(self, reason: str, q=None):
+        self.counts[reason] += 1
+        if self.log is not None:
+            self.log.append({"reason": reason, "question": q.get("question") if isinstance(q, dict) else None})
 
+
+def screen_candidates(raw: list, passage: str, n: int, existing, reject: Rejections) -> list[dict]:
+    """Step 2 (VALIDATE) on the written questions: repair "according to the passage" and a reworded quote, then keep
+    only well-formed questions whose quote is in the passage and that are not duplicates. Used for questions from a
+    model (generate_for_passage) and from agents (scripts/agent_questions.py), so both pass the same checks."""
     seen = list(existing)
     candidates = []
     for q in raw[: n + 2]:
         if isinstance(q, dict):
-            q["question"] = repair_stem(
-                q.get("question")
-            )  # drop a leading/trailing "according to the passage"
+            q["question"] = repair_stem(q.get("question"))  # drop a leading/trailing "according to the passage"
             q["explanation"] = repair_explanation(q.get("explanation"))
             quote = q.get("supporting_quote")
-            if (
-                isinstance(quote, str)
-                and len(quote.split()) >= 4
-                and normalize(quote) not in normalize(passage)
-            ):
-                snapped = snap_quote(
-                    quote, passage
-                )  # a reworded quote -> the words as printed in the book
+            if isinstance(quote, str) and len(quote.split()) >= 4 and normalize(quote) not in normalize(passage):
+                snapped = snap_quote(quote, passage)  # a reworded quote -> the words as printed in the book
                 if snapped:
                     q["supporting_quote"] = snapped
         problems = check_question(q, passage)
@@ -174,10 +153,12 @@ def generate_for_passage(
             continue
         seen.append(dup_key(q["question"], q["options"], q["answer_index"]))
         candidates.append(q)
-    if not candidates:
-        return [], rejected
+    return candidates
 
-    answers = blind_solve(solve_llm, passage, candidates)
+
+def accept_solved(candidates: list[dict], answers: list, reject: Rejections) -> list[dict]:
+    """Steps 3-4 once the blind solver has answered: keep a question only when the solver, which saw no key, picked
+    the keyed option; then shuffle its options. answers[i] is (answer, reasoning), or None for an unusable reply."""
     accepted = []
     for q, solved in zip(candidates, answers):
         solver_answer, check_reasoning = solved if solved is not None else (None, "")
@@ -190,11 +171,6 @@ def generate_for_passage(
         else:
             h = content_hash(q["question"], q["options"])
             options, idx = shuffle_options(q["options"], q["answer_index"], h)
-            difficulty = (
-                q.get("difficulty")
-                if q.get("difficulty") in VALID_DIFFICULTY
-                else "medium"
-            )
             accepted.append(
                 {
                     "question": q["question"].strip(),
@@ -202,9 +178,33 @@ def generate_for_passage(
                     "answer_index": idx,
                     "explanation": q["explanation"].strip(),
                     "supporting_quote": q["supporting_quote"].strip(),
-                    "difficulty": difficulty,
+                    "difficulty": q.get("difficulty") if q.get("difficulty") in VALID_DIFFICULTY else "medium",
                     "content_hash": h,
                     "check_reasoning": check_reasoning,
                 }
             )
-    return accepted, rejected
+    return accepted
+
+
+def generate_for_passage(
+    gen_llm,
+    solve_llm,
+    passage: str,
+    n: int = 3,
+    existing=(),
+    rejected_log: list | None = None,
+):
+    """existing: dup_key(...) tuples of questions we already have.
+    rejected_log: if given, every rejected question is appended as {"reason", "question"}
+    so you can read what is being thrown away.
+    Returns (accepted_questions, Counter of rejection reasons)."""
+    reject = Rejections(rejected_log)
+    raw = parse_json_array(_ask(gen_llm, GENERATE_PROMPT.format(n=n, passage=passage)))
+    if raw is None:
+        reject("generator reply was not a JSON array")
+        return [], reject.counts
+    candidates = screen_candidates(raw, passage, n, existing, reject)
+    if not candidates:
+        return [], reject.counts
+    accepted = accept_solved(candidates, blind_solve(solve_llm, passage, candidates), reject)
+    return accepted, reject.counts
