@@ -2,12 +2,9 @@
 reviewed before the next one runs:  load -> key/solve -> approve -> link -> index.
 Nothing here guesses an answer."""
 
-import ast
 import json
 import random
 import re
-import subprocess
-import sys
 from datetime import datetime, timedelta
 from pathlib import Path
 from types import SimpleNamespace
@@ -17,6 +14,7 @@ from llm.client import parse_json_object
 from retriever.citation import citation_for
 from sqlalchemy import and_, or_
 from sqlalchemy.orm import joinedload, selectinload
+from utils.calc_check import results_match, run_verification_code
 from utils.latex_text import clean_latex_text
 from utils.logging import logger
 
@@ -401,83 +399,6 @@ If you cannot determine the answer with real confidence, or this question is not
 value (e.g. a conceptual or true/false question about a graph's properties), reply with answer_index -1 and \
 null for the other two fields - it will be solved a different way, not guessed here."""
 
-# Defense in depth, not a full sandbox: paired with subprocess isolation, a timeout, cleared environment, and
-# resource limits in run_verification_code. The code's source is our own chosen LLM, not an arbitrary public
-# user, but it is still untrusted input and is never exec()'d in-process.
-_ALLOWED_MODULES = {"sympy", "math", "fractions"}
-_FORBIDDEN_NAMES = {
-    "open", "eval", "exec", "compile", "__import__", "os", "sys", "subprocess", "socket",
-    "input", "getattr", "setattr", "vars", "globals", "locals", "delattr", "memoryview", "breakpoint",
-}
-
-
-def _code_is_safe(code: str) -> bool:
-    """Static allowlist check run BEFORE any untrusted code is executed: only sympy/math/fractions may be
-    imported, and no file/process/network/introspection primitive may even be referenced."""
-    try:
-        tree = ast.parse(code, mode="exec")
-    except SyntaxError:
-        return False
-    for node in ast.walk(tree):
-        if isinstance(node, ast.Import):
-            if any(alias.name.split(".")[0] not in _ALLOWED_MODULES for alias in node.names):
-                return False
-        elif isinstance(node, ast.ImportFrom):
-            if (node.module or "").split(".")[0] not in _ALLOWED_MODULES:
-                return False
-        elif isinstance(node, ast.Name) and node.id in _FORBIDDEN_NAMES:
-            return False
-        elif isinstance(node, ast.Attribute) and node.attr.startswith("__"):
-            return False
-    return True
-
-
-def run_verification_code(code: str, timeout: float = 5.0) -> str | None:
-    """Actually EXECUTES the LLM's derivation code in a separate process (never exec() in-process) and
-    returns its last line of stdout, or None if it fails the static safety check, errors, times out, or
-    prints nothing. The answer is trusted only if this independently matches a printed option - never on
-    the LLM's say-so alone."""
-    if not _code_is_safe(code):
-        return None
-    kwargs = {}
-    try:
-        import resource
-
-        def _limit():
-            resource.setrlimit(resource.RLIMIT_CPU, (5, 5))
-            resource.setrlimit(resource.RLIMIT_AS, (256 * 1024 * 1024, 256 * 1024 * 1024))
-
-        kwargs["preexec_fn"] = _limit
-    except ImportError:  # pragma: no cover - resource is POSIX-only
-        pass
-    try:
-        result = subprocess.run(
-            [sys.executable, "-c", code],
-            capture_output=True, text=True, timeout=timeout, env={}, **kwargs,
-        )
-    except (subprocess.TimeoutExpired, OSError):
-        return None
-    if result.returncode != 0:
-        return None
-    lines = [ln.strip() for ln in result.stdout.splitlines() if ln.strip()]
-    return lines[-1] if lines else None
-
-
-def _normalize_math_text(s: str) -> str:
-    return re.sub(r"\s+", "", s)
-
-
-def _results_match(computed: str, option_text: str) -> bool:
-    if _normalize_math_text(computed) == _normalize_math_text(option_text):
-        return True
-    try:
-        import sympy
-
-        return sympy.simplify(sympy.sympify(computed) - sympy.sympify(option_text)) == 0
-    except Exception:  # noqa: BLE001 - option text is often not a bare math expression at all
-        return False
-
-
 def solve_question_calculation(llm, q: EsslceQuestion) -> dict:
     """For a calculation subject: the LLM writes a step-by-step LaTeX solution AND independent verification
     code; the code is actually run, and the answer is trusted only if its computed result matches the
@@ -504,7 +425,7 @@ def solve_question_calculation(llm, q: EsslceQuestion) -> dict:
         return unresolved
 
     computed = run_verification_code(code)
-    if computed is None or not _results_match(computed, options[idx]):
+    if computed is None or not results_match(computed, options[idx]):
         return unresolved
 
     return {
@@ -934,7 +855,7 @@ def elaborate_calculation(llm, q: EsslceQuestion) -> dict:
         return unresolved
 
     computed = run_verification_code(code)
-    if computed is None or not _results_match(computed, correct):
+    if computed is None or not results_match(computed, correct):
         return unresolved
 
     return {"resolved": True, "content": clean_latex_text(latex.strip()), "is_calculation": True}

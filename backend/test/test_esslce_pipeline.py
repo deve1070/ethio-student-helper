@@ -21,6 +21,7 @@ from sqlalchemy.pool import StaticPool
 import db.models as M                                                  # the project's own tables (incl. the exam-solver cache)
 from exams import cli, store as ST, tools as T
 from exams.extract import run_extract
+from utils.calc_check import run_verification_code
 from exams.models import Base, EsslceAttempt, EsslcePaper, EsslcePassage, EsslceQuestion, EsslceTopicLink
 
 quiet = lambda *a, **k: None
@@ -402,9 +403,9 @@ wrong_calc = FakeLLM(json.dumps({
 }))
 assert not ST.solve_question_calculation(wrong_calc, calc_q)["resolved"]            # ran fine, but matches no option
 
-assert ST.run_verification_code("print(2 + 2)") == "4"
-assert ST.run_verification_code("import subprocess; subprocess.run(['ls'])") is None
-assert ST.run_verification_code("while True: pass", timeout=1) is None             # a hang is killed, not left to hang the pipeline
+assert run_verification_code("print(2 + 2)") == "4"
+assert run_verification_code("import subprocess; subprocess.run(['ls'])") is None
+assert run_verification_code("while True: pass", timeout=1) is None             # a hang is killed, not left to hang the pipeline
 
 stats = ST.unit_stats(db, subject="chemistry")
 by_unit = {(r["grade"], r["unit"]): r for r in stats}

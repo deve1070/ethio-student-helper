@@ -111,14 +111,14 @@ _NUMBER = re.compile(r"[-+]?\d+(?:\.\d+)?(?:/\d+)?")
 def slip_gives_option(code, option_text: str) -> bool:
     """Run the slip's code and compare its printed value with the option's printed number. Units and
     other words in the option are ignored: "100 m" matches a printed 100."""
-    from exams.store import _results_match, run_verification_code
+    from utils.calc_check import results_match, run_verification_code
 
     if not isinstance(code, str) or not code.strip():
         return False
     computed = run_verification_code(code)
     if computed is None:
         return False
-    if _results_match(computed, option_text):
+    if results_match(computed, option_text):
         return True
     m = _NUMBER.search(option_text)
     if m is None:
@@ -128,7 +128,7 @@ def slip_gives_option(code, option_text: str) -> bool:
 
         return abs(float(Fraction(computed)) - float(Fraction(m.group()))) <= 1e-6 * max(1.0, abs(float(Fraction(m.group()))))
     except (ValueError, ZeroDivisionError):
-        return _results_match(computed, m.group())
+        return results_match(computed, m.group())
 
 
 def parse_notes(raw: str, n_options: int, answer_index: int, options: list | None = None) -> list | None:
