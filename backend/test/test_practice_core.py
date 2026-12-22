@@ -302,6 +302,11 @@ assert (
     and repair_stem(None) is None
     and repair_stem(5) == 5
 )
+# a possessive reference keeps the sentence whole instead of leaving "'s figures ..."
+assert repair_stem("According to the textbook's figures on farm size, what share of households hold one hectare or less?") == (
+    "According to the figures on farm size, what share of households hold one hectare or less?"
+)
+assert repair_stem("Based on the passage's table, which year had the most rain?") == "Based on the table, which year had the most rain?"
 
 # ---- generator: repaired stems are accepted; a mid-sentence reference is rejected AND logged with its text
 q_lead = good(

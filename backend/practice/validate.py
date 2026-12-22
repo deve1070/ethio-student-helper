@@ -51,12 +51,16 @@ _PASSAGE_REF = re.compile(
 )
 _LEADING_REF = re.compile(
     r"^\s*(?:according to|based on|as (?:stated|mentioned|described|given|shown) in|from|in)\s+(?:the|this)\s+"
-    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b\s*[,:;-]?\s*",
+    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b(?!['’]s)\s*[,:;-]?\s*",
     re.IGNORECASE,
+)
+# "the textbook's figures" -> "the figures": the reference is dropped and the sentence stays whole
+_POSSESSIVE_REF = re.compile(
+    r"\b(?:the|this)\s+(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection)['’]s\s+", re.IGNORECASE
 )
 _TRAILING_REF = re.compile(
     r",?\s*(?:according to|based on|as (?:stated|mentioned|described|given|shown) in|in|from)\s+(?:the|this)\s+"
-    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b\s*(?=[?.!]?\s*$)",
+    r"(?:passage|textbook|text|excerpt|extract|paragraph|reading|selection|context)\b(?!['’]s)\s*(?=[?.!]?\s*$)",
     re.IGNORECASE,
 )
 
@@ -85,7 +89,8 @@ def repair_stem(question):
     anything in the middle is left for check_question to reject."""
     if not isinstance(question, str):
         return question
-    fixed = _LEADING_REF.sub("", question, count=1)
+    fixed = _POSSESSIVE_REF.sub("the ", question)
+    fixed = _LEADING_REF.sub("", fixed, count=1)
     fixed = _TRAILING_REF.sub("", fixed, count=1)
     fixed = fixed.strip()
     if fixed and fixed != question.strip():
