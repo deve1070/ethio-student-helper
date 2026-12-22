@@ -522,6 +522,17 @@ class _ProgressScreenState extends State<ProgressScreen> {
               ]);
             },
           ),
+          const SizedBox(height: 16),
+          Card(
+            child: ListTile(
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+              leading: const Icon(Icons.emoji_events_outlined, color: accent),
+              title: const Text('Group practice ranks', style: TextStyle(fontWeight: FontWeight.w600)),
+              subtitle: const Text('The best students in our evening practice on Telegram.'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/leaderboard'),
+            ),
+          ),
         ]),
       );
 }

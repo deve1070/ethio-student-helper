@@ -1,5 +1,6 @@
 // Routes mirror the web app's paths (frontend/src/App.tsx), so study-plan task links and shared links mean the same
-// thing on both. Five tabs: Home, Textbook (practice), Past exams, Leaders (leaderboard), Profile.
+// thing on both. Five tabs, the same as the web app: Home, Textbook (practice), Exams, Progress, Profile.
+// The group practice ranks open from Progress, as on the web.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -37,12 +38,12 @@ GoRouter buildRouter(Session session) => GoRouter(
             StatefulShellBranch(routes: [GoRoute(path: '/', builder: (_, _) => const HomeScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/practice', builder: (_, _) => const PracticeSubjectsScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/exams', builder: (_, _) => const ExamSectionsScreen())]),
-            StatefulShellBranch(routes: [GoRoute(path: '/leaderboard', builder: (_, _) => const LeaderboardScreen())]),
+            StatefulShellBranch(routes: [GoRoute(path: '/progress', builder: (_, _) => const ProgressScreen())]),
             StatefulShellBranch(routes: [GoRoute(path: '/profile', builder: (_, _) => const ProfileScreen())]),
           ],
         ),
         GoRoute(path: '/explain', builder: (_, _) => const ExplainScreen()),
-        GoRoute(path: '/progress', builder: (_, _) => const ProgressScreen()),
+        GoRoute(path: '/leaderboard', builder: (_, _) => const LeaderboardScreen()),
         GoRoute(path: '/mistakes', builder: (_, _) => const MistakesScreen()),
         GoRoute(path: '/study-plan', builder: (_, _) => const StudyPlanScreen()),
         GoRoute(path: '/subscription', builder: (_, _) => const SubscriptionScreen()),
@@ -113,8 +114,8 @@ class _Shell extends StatelessWidget {
             destinations: const [
               NavigationDestination(icon: Icon(Icons.home_outlined), selectedIcon: Icon(Icons.home), label: 'Home'),
               NavigationDestination(icon: Icon(Icons.fact_check_outlined), selectedIcon: Icon(Icons.fact_check), label: 'Textbook'),
-              NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Past exams'),
-              NavigationDestination(icon: Icon(Icons.emoji_events_outlined), selectedIcon: Icon(Icons.emoji_events), label: 'Leaders'),
+              NavigationDestination(icon: Icon(Icons.school_outlined), selectedIcon: Icon(Icons.school), label: 'Exams'),
+              NavigationDestination(icon: Icon(Icons.bar_chart_outlined), selectedIcon: Icon(Icons.bar_chart), label: 'Progress'),
               NavigationDestination(icon: Icon(Icons.person_outline), selectedIcon: Icon(Icons.person), label: 'Profile'),
             ],
           ),

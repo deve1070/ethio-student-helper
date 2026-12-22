@@ -152,7 +152,7 @@ void main() {
   testWidgets('the Exams tab lists the ESSLCE, model and pilot sections, and each lists only its own papers', (tester) async {
     final session = await startApp(tester, token: 't0k');
     expect(session.signedIn, isTrue);
-    await tester.tap(find.text('Past exams'));
+    await tester.tap(find.text('Exams'));
     await tester.pumpAndSettle();
     expect(find.text('ESSLCE exams'), findsOneWidget);
     expect(find.text('Model exams'), findsOneWidget);
@@ -325,9 +325,9 @@ void main() {
 
   testWidgets('Android Back on another tab goes to Home instead of closing the app', (tester) async {
     await startApp(tester, token: 't0k');
-    await tester.tap(find.text('Leaders'));
+    await tester.tap(find.text('Progress'));
     await tester.pumpAndSettle();
-    expect(find.text('Leaderboard'), findsOneWidget);
+    expect(find.text('My progress'), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     expect(find.text('Hi, Abebe'), findsOneWidget);

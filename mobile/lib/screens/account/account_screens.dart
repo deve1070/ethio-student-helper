@@ -57,7 +57,7 @@ class LeaderboardScreen extends StatelessWidget {
         length: 2,
         child: Scaffold(
           appBar: AppBar(
-            title: const Text('Leaderboard'),
+            title: const Text('Group practice ranks'),
             bottom: const TabBar(tabs: [Tab(text: 'This week'), Tab(text: 'Most days studied')]),
           ),
           body: TabBarView(children: [

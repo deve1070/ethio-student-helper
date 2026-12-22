@@ -53,7 +53,7 @@ class EsslceSubjectsScreen extends StatelessWidget {
           load: () => _api(context).esslce.subjects(kind),
           builder: (context, subjects, _) => subjects.isEmpty
               ? EmptyState('No ${examSectionLabels[kind]!.toLowerCase()} ready yet',
-                  icon: Icons.school_outlined, subtitle: 'Try another section of the Past exams tab.')
+                  icon: Icons.school_outlined, subtitle: 'Try another section of the Exams tab.')
               : ListView(padding: const EdgeInsets.all(16), children: [
                   Text(examSectionDescriptions[kind]!, style: const TextStyle(color: muted, fontSize: 15)),
                   const SizedBox(height: 14),

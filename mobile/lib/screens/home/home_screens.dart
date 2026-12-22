@@ -199,7 +199,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 _Tile(Icons.quiz_outlined, 'Ask a question', 'Get an answer from your textbook', brand, '/explain'),
                 _Tile(Icons.menu_book_outlined, 'Study notes', 'Summaries and formulas', const Color(0xFF059669), '/notes'),
                 _Tile(Icons.calendar_month_outlined, 'Study plan', 'Your week at a glance', accent, '/study-plan'),
-                _Tile(Icons.bar_chart, 'My progress', 'See what to study next', ink, '/progress'),
+                _Tile(Icons.bar_chart, 'My progress', 'See what to study next', ink, '/progress', tab: true),
                 _Tile(Icons.error_outline, 'My mistakes', 'Learn from wrong answers', bad, '/mistakes'),
                 session.premium == true
                     ? _Tile(Icons.workspace_premium, 'Premium', 'Your plan and invites', const Color(0xFF7C3AED), '/subscription')
@@ -216,13 +216,14 @@ class _HomeScreenState extends State<HomeScreen> {
 }
 
 class _Tile extends StatelessWidget {
-  const _Tile(this.icon, this.title, this.hint, this.color, this.to);
+  const _Tile(this.icon, this.title, this.hint, this.color, this.to, {this.tab = false});
   final IconData icon;
   final String title, hint, to;
   final Color color;
+  final bool tab; // the page is a bottom tab: switch to that tab instead of opening a second copy above Home
   @override
   Widget build(BuildContext context) => TapCard(
-        onTap: () => context.push(to),
+        onTap: () => tab ? context.go(to) : context.push(to),
         padding: const EdgeInsets.all(14),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
           Container(
