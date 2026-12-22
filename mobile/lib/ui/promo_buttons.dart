@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../api/client.dart';
 import '../state/session.dart';
+import 'brand_logos.dart';
 import 'theme.dart';
 import 'widgets.dart';
 
@@ -85,7 +86,7 @@ class _PromoButtonState extends State<PromoButton> {
   Widget _telegram(String? url, {required bool group}) {
     if (url == null || url.isEmpty) return const SizedBox.shrink();
     return _frame(_button(
-      icon: Image.asset('assets/brand/telegram.png', width: 24, height: 24),
+      icon: const TelegramLogo(),
       color: const Color(0xFF229ED9), // Telegram blue, so students recognise where the button goes
       label: group ? 'Join the daily challenge group' : 'Join our Telegram channel',
       onPressed: () => openExternal(Uri.parse(url)),
@@ -108,7 +109,7 @@ class _PromoButtonState extends State<PromoButton> {
       case PromoKind.connectBot:
         if (p == null || p.userId.isEmpty || p.telegramLinked) return const SizedBox.shrink();
         return _frame(_button(
-          icon: Image.asset('assets/brand/telegram_bot.png', width: 24, height: 24),
+          icon: const BotLogo(),
           color: const Color(0xFF229ED9),
           label: busy ? 'Opening Telegram…' : 'Connect Telegram bot',
           onPressed: busy ? null : () => _connect(session),

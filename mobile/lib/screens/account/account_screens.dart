@@ -11,6 +11,7 @@ import '../../api/client.dart';
 import '../../api/esh_api.dart';
 import '../../api/models.dart';
 import '../../state/session.dart';
+import '../../ui/brand_logos.dart';
 import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 import '../../ui/official_sources.dart';
@@ -391,16 +392,19 @@ class ProfileScreen extends StatelessWidget {
         if (p.telegramLinked)
           Card(
             child: ListTile(
-              leading: const Icon(Icons.check_circle, color: good),
+              leading: const BotLogo(size: 32),
               title: const Text('Telegram bot connected'),
-              trailing: p.telegramBotUrl == null ? null : const Icon(Icons.open_in_new),
+              trailing: Row(mainAxisSize: MainAxisSize.min, children: [
+                const Icon(Icons.check_circle, color: good),
+                if (p.telegramBotUrl != null) ...[const SizedBox(width: 8), const Icon(Icons.open_in_new)],
+              ]),
               onTap: p.telegramBotUrl == null ? null : () => _open(p.telegramBotUrl),
             ),
           ),
         const SizedBox(height: 10),
         const PromoButton.telegramGroup(),
         if (p.privateGroupUrl != null && p.telegramChannelUrl != null)
-          TextButton.icon(onPressed: () => _open(p.telegramChannelUrl), icon: const Icon(Icons.campaign_outlined), label: const Text('Follow our channel')),
+          TextButton.icon(onPressed: () => _open(p.telegramChannelUrl), icon: const TelegramLogo(size: 20), label: const Text('Follow our channel')),
         const SectionTitle('Study settings'),
         Card(
           child: Column(children: [
@@ -462,6 +466,7 @@ class ProfileScreen extends StatelessWidget {
             // the bot can only send tips to a student connected to it
             if (p.telegramLinked)
             SwitchListTile(
+              secondary: const BotLogo(size: 32),
               title: const Text('Study tips from the Telegram bot'),
               value: !p.nudgesOff,
               onChanged: (on) async {

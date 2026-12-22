@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 
 import '../../api/client.dart';
 import '../../state/session.dart';
+import '../../ui/brand_logos.dart';
 import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 
@@ -215,6 +216,7 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final id = TextEditingController(), code = TextEditingController(), pw = TextEditingController();
   bool sent = false, busy = false;
+  bool codeOnTelegram = false; // the code went to Telegram too: the message above the code box shows the Telegram logo
   bool noChannel = false; // no email and no Telegram on the account: only support can help
   String? error, info;
 
@@ -227,6 +229,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
         switch (res.status) {
           case 'code_sent':
             sent = true;
+            codeOnTelegram = res.channels.contains('telegram');
             info = res.channels.length == 2
                 ? 'We sent a code to your email and your Telegram. Enter it below.'
                 : res.channels.contains('email')
@@ -272,7 +275,14 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           TextField(controller: id, enabled: !sent, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
           const SizedBox(height: 12),
           if (sent) ...[
-            if (info != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(info!, style: const TextStyle(color: brandDark))),
+            if (info != null)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  if (codeOnTelegram) const Padding(padding: EdgeInsets.only(right: 8), child: TelegramLogo()),
+                  Expanded(child: Text(info!, style: const TextStyle(color: brandDark))),
+                ]),
+              ),
             TextField(controller: code, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Code')),
             const SizedBox(height: 12),
             TextField(

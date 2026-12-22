@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../../api/client.dart';
 import '../../api/models.dart';
 import '../../state/session.dart';
+import '../../ui/brand_logos.dart';
 import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -118,7 +119,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             padding: const EdgeInsets.all(20),
             child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
               const Spacer(),
-              Center(child: Image.asset('assets/brand/telegram.png', width: 64, height: 64)),
+              const Center(child: TelegramLogo(size: 64)),
               const SizedBox(height: 16),
               const Text('Get daily questions on Telegram', textAlign: TextAlign.center, style: TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
               const SizedBox(height: 8),
