@@ -5,7 +5,8 @@ database or model calls, so they are easy to test.
 A wrong answer key does more damage than a missing question, so a question is
 only kept if it passes ALL of these (see practice/generator.py for the flow):
   - well-formed (4 distinct options, one valid answer index, an explanation)
-  - the "supporting quote" really appears in the textbook passage
+  - the "supporting quote" really appears in the textbook passage (for a problem question it is the formula, law
+    or rule the problem applies; the problem's verification code is run in practice/generator.py)
   - no "all of the above" style options, no references to "the passage"
   - not a near-duplicate of a question we already have
 """
@@ -17,8 +18,16 @@ import re
 import unicodedata
 
 VALID_DIFFICULTY = ("easy", "medium", "hard")
-# the explanation is a worked reasoning of 3 to 5 sentences (practice/generator.py's prompt)
+# concept: the textbook states the answer. problem: a calculation or an application of a stated rule.
+VALID_KINDS = ("concept", "problem")
+# the checker's label for how much thinking a question takes; it sets the stored difficulty
+LEVEL_DIFFICULTY = {"recall": "easy", "one_step": "medium", "multi_step": "hard"}
+# the explanation is a worked reasoning of 3 to 5 sentences (practice/generator.py's prompt); a problem's is a worked
+# solution with its formulas, so it may be longer
 EXPLANATION_MIN_CHARS, EXPLANATION_MAX_CHARS = 120, 1200
+PROBLEM_EXPLANATION_MAX_CHARS = 2000
+# a problem states its given values, so its question may be longer (national exam problems run to about 400 characters)
+QUESTION_MAX_CHARS, PROBLEM_QUESTION_MAX_CHARS = 300, 600
 
 _BANNED_OPTION = re.compile(
     r"\b(all|none) of the (above|these|options)\b|\bboth [a-d] and [a-d]\b|\ball options\b",
@@ -81,7 +90,10 @@ def repair_stem(question):
 
 
 def normalize(text: str) -> str:
-    text = unicodedata.normalize("NFKC", str(text)).lower()
+    """Lower case, punctuation removed, spaces collapsed, for comparing wording. A minus sign in front of a number is
+    kept as the word "minus", since it changes the value: "-3.30" and "3.30" are different options."""
+    text = unicodedata.normalize("NFKC", str(text)).lower().replace("−", "-")
+    text = re.sub(r"(?<![\w.])-(?=\s?\d)", " minus ", text)
     text = re.sub(r"[^\w\s]", " ", text)
     return " ".join(text.split())
 
@@ -144,8 +156,15 @@ def check_question(q: dict, passage: str) -> list[str]:
     idx = q.get("answer_index")
     explanation = q.get("explanation")
     quote = q.get("supporting_quote")
+    kind = q.get("kind")
 
-    if not isinstance(question, str) or not (15 <= len(question.strip()) <= 300):
+    if kind not in VALID_KINDS:
+        problems.append("kind must be 'concept' or 'problem'")
+    if kind == "problem" and not (isinstance(q.get("verification_code"), str) and q["verification_code"].strip()):
+        problems.append("a problem question needs verification_code")
+
+    max_question = PROBLEM_QUESTION_MAX_CHARS if kind == "problem" else QUESTION_MAX_CHARS
+    if not isinstance(question, str) or not (15 <= len(question.strip()) <= max_question):
         problems.append("question missing or wrong length")
     if (
         not isinstance(options, list)
@@ -160,8 +179,9 @@ def check_question(q: dict, passage: str) -> list[str]:
         problems.append("options are not distinct")
     if isinstance(idx, bool) or not isinstance(idx, int) or not (0 <= idx <= 3):
         problems.append("answer_index must be an integer 0-3")
+    max_explanation = PROBLEM_EXPLANATION_MAX_CHARS if kind == "problem" else EXPLANATION_MAX_CHARS
     if not isinstance(explanation, str) or not (
-        EXPLANATION_MIN_CHARS <= len(explanation.strip()) <= EXPLANATION_MAX_CHARS
+        EXPLANATION_MIN_CHARS <= len(explanation.strip()) <= max_explanation
     ):
         problems.append("explanation missing, too short or too long")
     if not isinstance(quote, str) or len(quote.split()) < 4:

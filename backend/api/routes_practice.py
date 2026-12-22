@@ -21,6 +21,8 @@ from utils.units import unit_sort_key
 router = APIRouter(prefix="/v1/practice", tags=["practice"])
 
 CANDIDATE_POOL = 2000  # questions considered per request
+# two problem questions (calculation or application) for every concept question, where a unit has both
+PRACTICE_KIND_PATTERN = ("problem", "problem", "concept")
 # Practice is served from the question bank (no model call), so it stays free, unmetered, for
 # everyone - never part of the free-action quota or subscription gate (payments/entitlement.py).
 
@@ -232,7 +234,9 @@ def next_questions(
         last[qid] = (ok, ts)  # ordered by time, so the latest attempt wins
 
     by_id = {r.id: r for r in rows}
-    picked = pick_questions([{"id": r.id} for r in rows], last, request.count)
+    picked = pick_questions(
+        [{"id": r.id, "kind": r.kind} for r in rows], last, request.count, kind_pattern=PRACTICE_KIND_PATTERN
+    )
     return NextResponse(
         questions=[
             PracticeQuestion(

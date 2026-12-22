@@ -30,6 +30,7 @@ class QuizQuestion(Base):
         CheckConstraint(
             "status IN ('active','needs_review','retired')", name="ck_quiz_status"
         ),
+        CheckConstraint("kind IN ('concept','problem')", name="ck_quiz_kind"),
         Index("ix_quiz_lookup", "grade", "subject", "status"),
     )
 
@@ -53,6 +54,11 @@ class QuizQuestion(Base):
     # why each wrong option looked right; written on first demand (explanations/wrong_choice.py)
     wrong_option_notes: Mapped[dict | None] = mapped_column(JSONB)
     difficulty: Mapped[str] = mapped_column(String, nullable=False, default="medium")
+    # concept: the answer is stated in the textbook (supporting_quote gives it).
+    # problem: a calculation or application; supporting_quote is the formula or law it applies, and
+    # verification_code (sympy/math/fractions) computed the keyed option (utils/calc_check.py).
+    kind: Mapped[str] = mapped_column(String, nullable=False, default="concept", server_default="concept")
+    verification_code: Mapped[str | None] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String, nullable=False, default="active")
     source_vector_ids: Mapped[list[str] | None] = mapped_column(ARRAY(String))
     content_hash: Mapped[str] = mapped_column(String, nullable=False, unique=True)

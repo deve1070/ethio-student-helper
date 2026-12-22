@@ -5,10 +5,12 @@ only the ones that survive every check. The language model is passed in
 
 Flow for one passage:
   1. GENERATE   ask for n questions as JSON, each with a supporting quote
-  2. VALIDATE   schema + quote-in-passage + banned patterns + duplicates
+  2. VALIDATE   schema + quote-in-passage + banned patterns + duplicates; a problem question's
+                 verification code is run and must compute the keyed option and no other
   3. BLIND SOLVE a second call (a different model) answers each question from the
-                 passage ALONE, without seeing the key, the quote or the
-                 explanation, writing its reasoning before its answer; if it
+                 passage ALONE (solving a problem itself), without seeing the key, the
+                 quote, the explanation or the code, writing its reasoning before its
+                 answer and labelling the question's level; if it
                  picks a different option (or says the passage can't answer),
                  the question is wrong or ambiguous and is dropped. A kept
                  question carries that reasoning as "check_reasoning", so a
@@ -21,7 +23,7 @@ import logging
 from collections import Counter
 
 from practice.validate import (
-    VALID_DIFFICULTY,
+    LEVEL_DIFFICULTY,
     check_question,
     content_hash,
     dup_key,
@@ -32,6 +34,7 @@ from practice.validate import (
     shuffle_options,
     snap_quote,
 )
+from utils.calc_check import results_match, run_verification_code
 
 logger = logging.getLogger(__name__)
 
@@ -46,7 +49,7 @@ Write {n} questions. Rules:
   BAD: "According to the passage, what is chemistry?"   GOOD: "What is chemistry?"
   Do not write "which of the following is NOT mentioned" questions: they cannot be answered without the reading.
 - Do not use "all of the above", "none of the above" or "both A and B".
-- Ask about definitions, relationships, causes, comparisons and reasoning that the passage states or directly supports. Do NOT ask for calculations.
+- Ask about definitions, relationships, causes, comparisons and reasoning that the passage states or directly supports. Do NOT ask for calculations: they are written separately, as problem questions.
 - Mix difficulty: "easy" = recall a stated fact, "medium" = understand or compare, "hard" = apply or infer (must still follow from the passage).
 - "supporting_quote" must be copied character for character from the passage (6 to 40 words): do not shorten, reword or correct it. It must prove the correct option.
 - "explanation" is a worked reasoning of 3 to 5 sentences that a student can learn from:
@@ -56,18 +59,62 @@ Write {n} questions. Rules:
   name it by what it says. Call the source "the textbook", never "the passage" or "the text".
 
 Reply with a JSON array only, no other text. Each item:
-{{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "...", "supporting_quote": "...", "difficulty": "easy"}}
+{{"kind": "concept", "question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "...", "supporting_quote": "...", "difficulty": "easy"}}
 
 PASSAGE:
 {passage}
 """
 
-SOLVE_PROMPT = """Answer each multiple-choice question using ONLY the passage below.
-For each question, first reason in 1 to 3 sentences from what the passage says, then give the number
-(0-3) of the correct option. If the passage does not contain enough information to answer a question
-with certainty, give -1 for it.
+PROBLEM_PROMPT = """You write exam-standard multiple-choice PROBLEMS for Ethiopian Grade 9-12 students preparing for the
+national exam (ESSLCE). The textbook passage below shows the formulas, laws, rules and methods this part of the course
+teaches. Write problems that make a student APPLY them, the way the national exam does.
+
+Write {n} problems. Rules:
+- Each problem is a calculation, or an application of a formula, law or rule from the passage to a new situation.
+  Never ask for a stated fact or a definition. If the passage has a worked example, do not copy it: change the
+  situation and the numbers.
+- Match the national exam: at least two of every three problems need two or more steps (find one quantity and use it
+  to find the one asked for, or combine two ideas from the passage). At most one in three may be a single step.
+- Choose numbers that give the clean answers exam questions have (whole numbers, simple fractions, or values to 2 or
+  3 significant figures). Use SI units unless the passage uses others. Give every value the problem needs in the
+  problem itself, including any constant (for example "take g = 10 m/s^2").
+- Exactly 4 options and exactly ONE correct option. Each wrong option must be the result of a specific common mistake
+  (the wrong formula, a skipped step, a unit not converted, a sign error, a square instead of a square root), so a
+  student who makes that mistake finds their answer among the options. Write all four options in the same form: a
+  number, then a space, then the unit (for example "12 m/s"), or an exact expression such as \\(\\frac{{3}}{{4}}\\).
+- The problem must make sense on its own, as printed in an exam with no reading beside it. NEVER use the words
+  passage, text, excerpt, paragraph, context, reading, "above" or "provided".
+- Write mathematics in LaTeX between \\( and \\), for example \\(v = u + at\\).
+- "supporting_quote": copied character for character from the passage (6 to 40 words): the sentence that states the
+  formula, law, rule or method the problem applies. It proves the method, not the final number.
+- "explanation": the full worked solution, for a student to learn from (at most 2000 characters): name the rule from
+  the textbook, then each step as a short sentence with its formula in LaTeX, then the result, then one sentence on
+  the mistake that leads to the most tempting wrong option. The options will be shuffled, so NEVER refer to an option
+  by letter, number or position. Call the source "the textbook".
+- "verification_code": a short Python script that uses ONLY sympy, math and fractions, works the answer out from the
+  numbers in the problem by its own calculation, and prints ONLY the result on its last line: the number in the
+  options' unit (for example 12 or 14.7), or an exact sympy expression (for example 3/4 or sqrt(2)/2). It is run, and
+  the question is dropped unless its result matches the correct option and no other option.
+- "difficulty": "medium" for one step, "hard" for two or more.
+
+Reply with a JSON array only, no other text. Each item:
+{{"kind": "problem", "question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0, "explanation": "...", "supporting_quote": "...", "verification_code": "...", "difficulty": "hard"}}
+
+PASSAGE:
+{passage}
+"""
+
+SOLVE_PROMPT = """Answer each multiple-choice question using the passage below. Each question is marked with its kind:
+- [concept]: the answer must be stated in the passage or follow directly from it. Do not use outside knowledge.
+- [problem]: a calculation, or an application of a formula, law or rule the passage teaches. Solve it yourself, step
+  by step, with that rule, the values the problem gives and ordinary mathematics.
+For each question, first write your reasoning: for a concept question 1 to 3 sentences naming what the passage says
+that settles it; for a problem your own working with the numbers. Then give the number (0-3) of the correct option,
+and the question's level: "recall" (a stated fact), "one_step" (one rule applied once, or one inference) or
+"multi_step" (two or more steps, or two ideas combined). Give -1 when the passage does not settle a concept question,
+or when a problem is unclear, has no correct option or has more than one.
 Reply with a JSON array only, one object per question, in order:
-[{{"reasoning": "...", "answer": 2}}]
+[{{"reasoning": "...", "answer": 2, "level": "one_step"}}]
 
 PASSAGE:
 {passage}
@@ -93,11 +140,24 @@ def parse_json_array(raw: str):
     return data if isinstance(data, list) else None
 
 
-def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str] | None]:
-    """(answer, reasoning) chosen by a second call that sees no keys, per question.
+def solver_answer(item) -> tuple[int, str, str] | None:
+    """(answer, reasoning, level) from one item of a blind solver's reply, or None when it is unusable. Shared by the
+    model solver (blind_solve) and the checker agents' answer files (scripts/agent_questions.py)."""
+    if not isinstance(item, dict):
+        return None
+    answer, reasoning, level = item.get("answer"), item.get("reasoning"), item.get("level")
+    if isinstance(answer, bool) or not isinstance(answer, int) or not -1 <= answer <= 3:
+        return None
+    if answer != -1 and level not in LEVEL_DIFFICULTY:
+        return None
+    return answer, reasoning.strip() if isinstance(reasoning, str) else "", level
+
+
+def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str, str] | None]:
+    """(answer, reasoning, level) chosen by a second call that sees no keys, per question.
     None = unusable reply for that question."""
     listing = "\n\n".join(
-        f"{i + 1}. {q['question']}\n"
+        f"{i + 1}. [{q['kind']}] {q['question']}\n"
         + "\n".join(f"   {j}) {o}" for j, o in enumerate(q["options"]))
         for i, q in enumerate(questions)
     )
@@ -106,13 +166,7 @@ def blind_solve(llm, passage: str, questions: list[dict]) -> list[tuple[int, str
     )
     if data is None or len(data) != len(questions):
         return [None] * len(questions)
-    out = []
-    for item in data:
-        answer = item.get("answer") if isinstance(item, dict) else None
-        reasoning = item.get("reasoning") if isinstance(item, dict) else None
-        valid = isinstance(answer, int) and not isinstance(answer, bool) and -1 <= answer <= 3
-        out.append((answer, reasoning.strip() if isinstance(reasoning, str) else "") if valid else None)
-    return out
+    return [solver_answer(item) for item in data]
 
 
 class Rejections:
@@ -127,6 +181,22 @@ class Rejections:
         self.counts[reason] += 1
         if self.log is not None:
             self.log.append({"reason": reason, "question": q.get("question") if isinstance(q, dict) else None})
+
+
+def verify_problem(q: dict) -> str | None:
+    """Run a problem question's verification code (utils/calc_check.py) and require that its printed result is the
+    keyed option's value and no other option's. Returns the reason to drop the question, or None to keep it; a kept
+    question carries the result as "verification_output"."""
+    computed = run_verification_code(q["verification_code"])
+    if computed is None:
+        return "verification code failed, printed nothing or is not allowed"
+    matches = [i for i, option in enumerate(q["options"]) if results_match(computed, option)]
+    if q["answer_index"] not in matches:
+        return "verification code result does not match the keyed option"
+    if len(matches) > 1:
+        return "verification code result matches more than one option"
+    q["verification_output"] = computed
+    return None
 
 
 def screen_candidates(raw: list, passage: str, n: int, existing, reject: Rejections) -> list[dict]:
@@ -151,6 +221,11 @@ def screen_candidates(raw: list, passage: str, n: int, existing, reject: Rejecti
         if is_duplicate(q["question"], q["options"][q["answer_index"]], seen):
             reject("duplicate of an existing question", q)
             continue
+        if q["kind"] == "problem":
+            problem = verify_problem(q)
+            if problem:
+                reject(problem, q)
+                continue
         seen.append(dup_key(q["question"], q["options"], q["answer_index"]))
         candidates.append(q)
     return candidates
@@ -158,15 +233,16 @@ def screen_candidates(raw: list, passage: str, n: int, existing, reject: Rejecti
 
 def accept_solved(candidates: list[dict], answers: list, reject: Rejections) -> list[dict]:
     """Steps 3-4 once the blind solver has answered: keep a question only when the solver, which saw no key, picked
-    the keyed option; then shuffle its options. answers[i] is (answer, reasoning), or None for an unusable reply."""
+    the keyed option; then shuffle its options. answers[i] is (answer, reasoning, level), or None for an unusable
+    reply. The solver's level, not the writer's own label, sets the stored difficulty."""
     accepted = []
     for q, solved in zip(candidates, answers):
-        solver_answer, check_reasoning = solved if solved is not None else (None, "")
-        if solver_answer is None:
+        answer, check_reasoning, level = solved if solved is not None else (None, "", None)
+        if answer is None:
             reject("blind solver reply unusable", q)
-        elif solver_answer == -1:
+        elif answer == -1:
             reject("blind solver: passage cannot answer it", q)
-        elif solver_answer != q["answer_index"]:
+        elif answer != q["answer_index"]:
             reject("blind solver disagrees with the answer key", q)
         else:
             h = content_hash(q["question"], q["options"])
@@ -178,7 +254,10 @@ def accept_solved(candidates: list[dict], answers: list, reject: Rejections) -> 
                     "answer_index": idx,
                     "explanation": q["explanation"].strip(),
                     "supporting_quote": q["supporting_quote"].strip(),
-                    "difficulty": q.get("difficulty") if q.get("difficulty") in VALID_DIFFICULTY else "medium",
+                    "kind": q["kind"],
+                    "verification_code": q["verification_code"].strip() if q["kind"] == "problem" else None,
+                    "level": level,
+                    "difficulty": LEVEL_DIFFICULTY[level],
                     "content_hash": h,
                     "check_reasoning": check_reasoning,
                 }

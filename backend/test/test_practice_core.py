@@ -10,6 +10,7 @@ from practice.validate import (
     content_hash,
     dup_key,
     is_duplicate,
+    normalize,
     quote_in_passage,
     repair_stem,
     shuffle_options,
@@ -26,6 +27,7 @@ PASSAGE = (
 
 def good(**kw):
     q = {
+        "kind": "concept",
         "question": "Which element is the most electronegative element in the periodic table?",
         "options": ["Cesium", "Fluorine", "Oxygen", "Sodium"],
         "answer_index": 1,
@@ -195,7 +197,7 @@ q_trend = good(
 )
 gen = LLM(json.dumps([q_good, q_wrongkey, q_badquote]))
 solve = LLM(
-    json.dumps([{"reasoning": "Fluorine is the most electronegative.", "answer": 1}, {"reasoning": "Cesium is the least.", "answer": 0}])
+    json.dumps([{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}, {"reasoning": "Cesium is the least.", "answer": 0, "level": "recall"}])
 )  # solver answers fluorine for Q1 (agrees) and 'sodium?'... index 0 for Q2 (cesium = correct, disagrees with the wrong key 1)
 acc, rej = generate_for_passage(gen, solve, PASSAGE, n=3)
 assert (
@@ -213,6 +215,8 @@ assert (
     "supporting_quote" not in sp
     and "explanation" not in sp
     and "answer_index" not in sp
+    and "verification_code" not in sp
+    and "[concept] Which element is the most" in sp
     and "Fluorine has the highest" not in sp
     and PASSAGE in sp
 )
@@ -236,11 +240,16 @@ assert (
     parse_json_array("Here:\n```json\n[1,2,3]\n```") == [1, 2, 3]
     and parse_json_array("nope") is None
 )
-# difficulty defaults when invalid
+# the blind solver's level sets the difficulty; the writer's own label is ignored
 acc, _ = generate_for_passage(
-    LLM(json.dumps([good(difficulty="extreme")])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE
+    LLM(json.dumps([good(difficulty="extreme")])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "multi_step"}]'), PASSAGE
 )
-assert acc and acc[0]["difficulty"] == "medium"
+assert acc and acc[0]["difficulty"] == "hard" and acc[0]["kind"] == "concept" and acc[0]["verification_code"] is None
+# an answer without a level is unusable
+acc, rej = generate_for_passage(
+    LLM(json.dumps([good()])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE
+)
+assert acc == [] and rej["blind solver reply unusable"] == 1
 
 
 # ---- passage references: real references are caught, ordinary chemistry wording is not; common stems are repaired
@@ -303,7 +312,7 @@ q_mid = good(
 )
 log = []
 acc, rej = generate_for_passage(
-    LLM(json.dumps([q_lead, q_mid])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE, rejected_log=log
+    LLM(json.dumps([q_lead, q_mid])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE, rejected_log=log
 )
 assert (
     len(acc) == 1
@@ -344,7 +353,7 @@ assert snap_quote("too short", PASSAGE) is None
 q_reword = good(
     supporting_quote="Fluorine is the most electronegative element, with a value of about 4.0"
 )
-acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'), PASSAGE)
+acc, rej = generate_for_passage(LLM(json.dumps([q_reword])), LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'), PASSAGE)
 assert (
     len(acc) == 1
     and quote_in_passage(acc[0]["supporting_quote"], PASSAGE)
@@ -360,7 +369,7 @@ acc, rej = generate_for_passage(
             ]
         )
     ),
-    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'),
+    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
 assert acc == [] and rej["supporting_quote is not in the passage"] == 1
@@ -420,6 +429,11 @@ assert (
     and health.summarize([("x", "active", 0, 0)])["x"]["accuracy"] is None
 )
 
+# a minus sign changes a value, so negative and positive options are distinct (but a hyphen in a word is not a minus)
+assert normalize("-3.30") != normalize("3.30") and normalize("\\(10^{-7}\\)") != normalize("\\(10^{7}\\)")
+assert normalize("well-known") == "well known" and normalize("pages 30-32") == normalize("pages 30 32")
+assert "options are not distinct" not in check_question(good(options=["3.30", "10.70", "4.70", "-3.30"], answer_index=0), PASSAGE)
+
 # ---- selection / progress
 cands = [{"id": i} for i in "abcdef"]
 last = {"a": (True, 10), "b": (False, 5), "c": (True, 3), "d": (False, 8)}  # e,f unseen
@@ -430,6 +444,11 @@ assert (
     and order[4:] == ["c", "a"]
 ), order  # unseen, wrong, then right oldest-first
 assert len(pick_questions(cands, last, 3)) == 3 and pick_questions([], {}, 5) == []
+# textbook practice serves two problem questions for every concept question within each group
+kinds = [{"id": f"c{i}", "kind": "concept"} for i in range(3)] + [{"id": f"p{i}", "kind": "problem"} for i in range(4)]
+served = [q["kind"] for q in pick_questions(kinds, {}, 7, random.Random(2), kind_pattern=("problem", "problem", "concept"))]
+assert served == ["problem", "problem", "concept", "problem", "problem", "concept", "concept"], served
+assert [q["kind"] for q in pick_questions(kinds[:2], {}, 2, kind_pattern=("problem", "problem", "concept"))] == ["concept"] * 2
 prog = unit_progress([("U1", 10, 9), ("U2", 10, 3), ("U3", 2, 2), ("U4", 8, 5)])
 lv = {r["unit"]: r["level"] for r in prog}
 assert (
@@ -450,7 +469,7 @@ print("ALL PRACTICE CORE TESTS PASSED")
 assert any("too short" in p for p in check_question(good(explanation="Fluorine is 4.0."), PASSAGE))
 acc, _ = generate_for_passage(
     LLM(json.dumps([good()])),
-    LLM('[{"reasoning": "The passage gives fluorine the top value, 4.0.", "answer": 1}]'),
+    LLM('[{"reasoning": "The passage gives fluorine the top value, 4.0.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
 assert acc and acc[0]["check_reasoning"] == "The passage gives fluorine the top value, 4.0."
@@ -473,7 +492,7 @@ assert repair_explanation("The passage states that fluorine is 4.0, as the text 
 assert repair_explanation("The textbook says so.") == "The textbook says so."
 acc, _ = generate_for_passage(
     LLM(json.dumps([good(explanation="The passage gives fluorine the value 4.0." + LONG)])),
-    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1}]'),
+    LLM('[{"reasoning": "Fluorine is the most electronegative.", "answer": 1, "level": "recall"}]'),
     PASSAGE,
 )
 assert acc and acc[0]["explanation"].startswith("The textbook gives fluorine")

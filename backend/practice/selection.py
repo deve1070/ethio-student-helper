@@ -27,11 +27,32 @@ def today_local() -> date:
     return datetime.now(_LOCAL_TZ).date()
 
 
-def pick_questions(candidates: list[dict], last_attempt: dict, n: int, rng: random.Random | None = None) -> list[dict]:
+def _interleave(items: list[dict], pattern: tuple[str, ...]) -> list[dict]:
+    """items reordered so their "kind" values follow pattern (repeated), keeping each kind's own order; when one
+    kind runs out the rest follow in order."""
+    queues = {kind: [q for q in items if q["kind"] == kind] for kind in dict.fromkeys(pattern)}
+    rest = [q for q in items if q["kind"] not in queues]
+    out = []
+    while any(queues.values()):
+        for kind in pattern:
+            if queues[kind]:
+                out.append(queues[kind].pop(0))
+    return out + rest
+
+
+def pick_questions(
+    candidates: list[dict],
+    last_attempt: dict,
+    n: int,
+    rng: random.Random | None = None,
+    kind_pattern: tuple[str, ...] | None = None,
+) -> list[dict]:
     """Order: never seen -> last answer wrong -> last answer right (oldest first).
 
-    candidates:   [{"id": ..., ...}]
+    candidates:   [{"id": ..., ...}]; with kind_pattern each also has a "kind"
     last_attempt: {question_id: (is_correct, timestamp)} for this user
+    kind_pattern: e.g. ("problem", "problem", "concept"): within each of the three groups, serve kinds in this
+                  repeating order (textbook practice weights problem questions this way)
     """
     rng = rng or random.Random()
     unseen, wrong, right = [], [], []
@@ -46,6 +67,8 @@ def pick_questions(candidates: list[dict], last_attempt: dict, n: int, rng: rand
     rng.shuffle(unseen)
     rng.shuffle(wrong)
     right.sort(key=lambda q: last_attempt[q["id"]][1])  # least recently answered first
+    if kind_pattern:
+        unseen, wrong, right = (_interleave(group, kind_pattern) for group in (unseen, wrong, right))
     return (unseen + wrong + right)[:n]
 
 

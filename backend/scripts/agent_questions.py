@@ -14,8 +14,14 @@ One folder per textbook under the run folder (WORK below), holding:
     answers*.json   written by the CHECKER agent: {"<passage id>": [{"reasoning": "...", "answer": 2}, ...]}; may be
                     split over answers_1.json, answers_2.json, ... the same way
 
+Two kinds of question (practice/validate.py VALID_KINDS): `--kind concept` (default) asks what the textbook states;
+`--kind problem` asks students to calculate or apply a rule, for Mathematics, Physics and Chemistry. A problem run gets
+windows of consecutive pages, real national exam questions of the subject as the standard to match (question and
+options only), problem rules for the writer, and a run of each problem's verification code in `screen`. Keep each
+kind in its own run folder.
+
 Steps (run from backend/ with the venv active):
-    python scripts/agent_questions.py export WORK --grade 12 --per-unit 6
+    python scripts/agent_questions.py export WORK --grade 12 --per-unit 6 [--kind problem]
     (writer agents: one per textbook folder, writing questions.json)
     python scripts/agent_questions.py screen WORK
     (checker agents: a different agent per folder, writing answers.json from to_check.json only)
@@ -37,6 +43,9 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 PER_PASSAGE = 3  # questions written per passage, as in generate_questions.py's default
+EXAM_EXAMPLES = 8  # real national exam questions shown to a problem writer as the standard to match
+# a problem run is refused when more than this share of its questions only asks to recall a fact (the checker's level)
+MAX_RECALL_SHARE = 0.2
 
 
 def _folder(grade: int, subject: str) -> str:
@@ -62,10 +71,27 @@ def _merged(folder: Path, prefix: str):
     return merged
 
 
-def writer_rules() -> str:
-    from practice.generator import GENERATE_PROMPT
+def writer_rules(kind: str, examples: list[dict] | None = None) -> str:
+    from practice.generator import GENERATE_PROMPT, PROBLEM_PROMPT
 
-    rules = GENERATE_PROMPT.split("PASSAGE:")[0].format(n=PER_PASSAGE)
+    prompt = PROBLEM_PROMPT if kind == "problem" else GENERATE_PROMPT
+    rules = prompt.split("PASSAGE:")[0].format(n=PER_PASSAGE)
+    fields = ('"verification_code": "...", "difficulty": "hard"' if kind == "problem"
+              else '"difficulty": "easy"')
+    standard = ""
+    if examples:
+        listing = "\n\n".join(
+            f"{i + 1}. {e['stem']}\n" + "\n".join(f"   ({letter}) {o}" for letter, o in zip("ABCD", e["options"]))
+            for i, e in enumerate(examples)
+        )
+        standard = f"""
+## The national exam standard
+
+These are real ESSLCE questions in this subject. Match their level, length and style, not their topics or numbers.
+Do not copy or reword them: every problem you write must be new and must use the method the passage teaches.
+
+{listing}
+"""
     return f"""# Writer instructions
 
 Read `passages.json` in this folder. For EVERY passage in it, write {PER_PASSAGE} questions following the rules
@@ -73,16 +99,16 @@ below, using that passage only. Save them in `questions.json` in this folder, as
 passage's "id" to its list of questions. For a long book, save in parts instead (`questions_1.json`,
 `questions_2.json`, ...), each a JSON object of the same shape covering different passages:
 
-    {{"<passage id>": [{{"question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0,
-                      "explanation": "...", "supporting_quote": "...", "difficulty": "easy"}}, ...], ...}}
+    {{"<passage id>": [{{"kind": "{kind}", "question": "...", "options": ["...", "...", "...", "..."], "answer_index": 0,
+                      "explanation": "...", "supporting_quote": "...", {fields}}}, ...], ...}}
 
 If a passage is not real lesson text (a list of headings, a table of numbers, text too garbled to read), give it an
 empty list. Vary which position holds the correct option. The quote is checked word for word against the passage
-by a script, so copy it exactly. Do not read or write any other file.
+by a script, so copy it exactly. Use the full passage ids exactly as given. Do not read or write any other file.
 
 ## The rules
 
-{rules}"""
+{rules}{standard}"""
 
 
 def checker_rules() -> str:
@@ -94,19 +120,45 @@ def checker_rules() -> str:
 Read ONLY `to_check.json` in this folder. Do not open screened.json, questions.json or any other file: they hold the
 answers, and the check is worth nothing if you see them.
 
-For each passage in it, answer each of its questions using only that passage's "text", following the rules below.
-Save the answers in `answers.json` in this folder (or in parts, `answers_1.json`, `answers_2.json`, ..., for many
-passages), as one JSON object mapping each passage id to a list with one answer per question, in the same order:
+For each passage in it, answer each of its questions using that passage's "text", following the rules below. Each
+question has a "kind": "concept" or "problem". Save the answers in `answers.json` in this folder (or in parts,
+`answers_1.json`, `answers_2.json`, ..., for many passages), as one JSON object mapping each passage id to a list with
+one answer per question, in the same order:
 
-    {{"<passage id>": [{{"reasoning": "...", "answer": 2}}, ...], ...}}
+    {{"<passage id>": [{{"reasoning": "...", "answer": 2, "level": "one_step"}}, ...], ...}}
 
-"reasoning" is your own 1 to 3 sentences for THAT question, naming what the passage says that settles it. A reused or
-generic reason ("The passage states this directly.") makes the whole file be refused. "answer" is the number (0-3) of the option the passage supports, or -1 when the passage does not settle it. Be
-strict: give -1 rather than guess from your own knowledge.
+"reasoning" is your own work for THAT question: for a concept question 1 to 3 sentences naming what the passage says
+that settles it; for a problem your own step-by-step calculation with its numbers. A reused or generic reason
+("The passage states this directly.") makes the whole file be refused. "answer" is the number (0-3) of the correct
+option, or -1 when a concept question is not settled by the passage, or a problem is unclear, has no correct option
+or has more than one. Be strict: give -1 rather than guess. "level" is "recall", "one_step" or "multi_step", judged
+honestly from what the question asks of a student: it sets the stored difficulty. Work out each problem yourself;
+do not write a script that fills in the answers.
 
 ## The rules
 
 {rules}"""
+
+
+def exam_examples(db, subject: str, n: int, seed: str) -> list[dict]:
+    """n real national exam (ESSLCE, exam_kind "national") questions of the subject that involve numbers, with no diagram: their stems and
+    options only, never an answer (2013 EC and later answers are AI-derived). The examples set the standard a problem
+    writer matches; the exam questions themselves stay in the exams system (backend/exams/)."""
+    import random
+
+    from exams.models import EsslcePaper, EsslceQuestion
+
+    rows = (
+        db.query(EsslceQuestion.stem, EsslceQuestion.options)
+        .join(EsslcePaper, EsslcePaper.id == EsslceQuestion.paper_id)
+        .filter(EsslcePaper.subject == subject, EsslcePaper.exam_kind == "national",
+                EsslceQuestion.has_diagram.is_(False))
+        .all()
+    )
+    usable = [{"stem": stem.strip(), "options": list(options)} for stem, options in rows
+              if isinstance(options, list) and len(options) == 4 and re.search(r"\d", stem) and 30 <= len(stem) <= 400]
+    random.Random(seed).shuffle(usable)
+    return usable[:n]
 
 
 def cmd_export(args) -> None:
@@ -129,15 +181,17 @@ def cmd_export(args) -> None:
     vs = vectorstore.get_vector_store(
         collection_name=constants.TEXTBOOK_COLLECTION_NAME, embedding_function=RetrieverBuilder().embeddings
     )
+    problems = args.kind == "problem"
     for book in books:
-        chosen = plan_passages(load_passages(db, vs, book), {}, args.per_unit)
+        chosen = plan_passages(load_passages(db, vs, book, problems), {}, args.per_unit)
         out = args.work / _folder(book.grade, book.subject)
         out.mkdir(parents=True, exist_ok=True)
         _write(out / "passages.json", {
-            "grade": book.grade, "subject": book.subject, "title": book.title,
+            "grade": book.grade, "subject": book.subject, "title": book.title, "kind": args.kind,
             "passages": [{"id": passage_key(p), **p} for p in chosen],
         })
-        (out / "WRITER.md").write_text(writer_rules(), encoding="utf-8")
+        examples = exam_examples(db, book.subject, EXAM_EXAMPLES, out.name) if problems else None
+        (out / "WRITER.md").write_text(writer_rules(args.kind, examples), encoding="utf-8")
         units = len({p["unit"] for p in chosen})
         print(f"{out.name}: {len(chosen)} passages from {units} units")
     db.close()
@@ -168,7 +222,7 @@ def cmd_screen(args) -> None:
             if candidates:
                 screened[p["id"]] = candidates
                 to_check[p["id"]] = {"text": p["text"], "questions": [
-                    {"question": q["question"], "options": q["options"]} for q in candidates
+                    {"kind": q["kind"], "question": q["question"], "options": q["options"]} for q in candidates
                 ]}
                 existing += [dup_key(q["question"], q["options"], q["answer_index"]) for q in candidates]
         _write(folder / "to_check.json", to_check)
@@ -179,13 +233,9 @@ def cmd_screen(args) -> None:
 
 
 def _answers(raw) -> list:
-    out = []
-    for item in raw if isinstance(raw, list) else []:
-        answer = item.get("answer") if isinstance(item, dict) else None
-        reasoning = item.get("reasoning") if isinstance(item, dict) else ""
-        valid = isinstance(answer, int) and not isinstance(answer, bool) and -1 <= answer <= 3
-        out.append((answer, reasoning if isinstance(reasoning, str) else "") if valid else None)
-    return out
+    from practice.generator import solver_answer
+
+    return [solver_answer(item) for item in (raw if isinstance(raw, list) else [])]
 
 
 def checked_one_by_one(answered: dict) -> bool:
@@ -196,6 +246,17 @@ def checked_one_by_one(answered: dict) -> bool:
                for a in answers if isinstance(a, dict)]
     filled = [r.strip() for r in reasons if isinstance(r, str) and len(r.strip()) >= 15]
     return bool(reasons) and len(filled) == len(reasons) and len(set(filled)) >= 0.9 * len(filled)
+
+
+def too_easy_reason(kind: str, accepted: dict) -> str | None:
+    """Why a problem run is refused as too easy, or None. Writers drift toward questions that only ask to recall a
+    fact, so the blind checker's level labels decide: at most MAX_RECALL_SHARE of a problem run may be "recall"."""
+    levels = [q["level"] for questions in accepted.values() for q in questions]
+    recall = levels.count("recall") / len(levels) if levels else 0.0
+    if kind == "problem" and recall > MAX_RECALL_SHARE:
+        return (f"{recall:.0%} of the problems only ask to recall a fact (at most {MAX_RECALL_SHARE:.0%}); "
+                "write harder problems and check again")
+    return None
 
 
 def cmd_import(args) -> None:
@@ -241,9 +302,15 @@ def cmd_import(args) -> None:
         rejected_log: list = []
         reject, added = Rejections(rejected_log), 0
         by_id = {p["id"]: p for p in book["passages"]}
-        for pid, candidates in screened.items():
+        accepted = {pid: accept_solved(candidates, _answers(answered.get(pid)), reject)
+                    for pid, candidates in screened.items()}
+        too_easy = too_easy_reason(book["kind"], accepted)
+        if too_easy:
+            print(f"{folder.name}: refused, {too_easy}")
+            continue
+        for pid, questions in accepted.items():
             p = by_id[pid]
-            for q in accept_solved(candidates, _answers(answered.get(pid)), reject):
+            for q in questions:
                 if q["content_hash"] in known or is_duplicate(q["question"], q["options"][q["answer_index"]], existing):
                     reject("already in the bank", q)
                     continue
@@ -256,7 +323,8 @@ def cmd_import(args) -> None:
                         unit_or_chapter=p["unit"], section=p["section"], page_start=p["page_start"],
                         page_end=p["page_end"], question=q["question"], options=q["options"],
                         answer_index=q["answer_index"], explanation=q["explanation"],
-                        supporting_quote=q["supporting_quote"], difficulty=q["difficulty"], status="active",
+                        supporting_quote=q["supporting_quote"], kind=q["kind"],
+                        verification_code=q["verification_code"], difficulty=q["difficulty"], status="active",
                         source_vector_ids=p["vector_ids"], content_hash=q["content_hash"],
                     ))
         if write:
@@ -277,6 +345,8 @@ def main() -> None:
     e.add_argument("--grade", type=int)
     e.add_argument("--subject")
     e.add_argument("--per-unit", type=int, default=6, help="passages per unit, spread over the unit (default 6)")
+    e.add_argument("--kind", choices=("concept", "problem"), default="concept",
+                   help="problem: calculation and application questions with checked code (default concept)")
     s = sub.add_parser("screen", help="check the written questions and prepare the checker's file")
     s.add_argument("work", type=Path)
     s.add_argument("--only", action="append", help="this textbook folder only, e.g. grade12_biology; may be repeated")

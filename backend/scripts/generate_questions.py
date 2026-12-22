@@ -53,28 +53,35 @@ REAL_UNIT = re.compile(r"^\s*(Unit|Chapter)\s*\d", re.I)
 # ("cccccnnnnn"). Mixed-case words are not a sign of it, since chemical formulas (PCl5, HCl) look the same.
 GARBLED = re.compile(r"\.{5,}|([A-Za-z])\1{4,}")
 MIN_WORDS, MAX_CHARS = 40, 1600
+# Problem questions (practice/generator.py PROBLEM_PROMPT) are written from a window of consecutive pages of one unit,
+# so a problem can combine two ideas, and from formula-heavy pages, whose many digits and symbols leave fewer letters
+# (at 0.6, 36% of Mathematics pages were dropped; at 0.35, 8%).
+PROBLEM_MAX_CHARS, PROBLEM_MIN_LETTERS, MIN_LETTERS = 3200, 0.35, 0.6
 
 
-def usable(text: str) -> bool:
+def usable(text: str, min_letters: float = MIN_LETTERS) -> bool:
     """Skip exercises, outlines, key-term lists, number-heavy table dumps and garbled scan text."""
     if SKIP_START.match(text) or GARBLED.search(text) or len(text.split()) < 20:
         return False
     letters = sum(c.isalpha() for c in text)
-    return letters / max(len(text), 1) >= 0.6
+    return letters / max(len(text), 1) >= min_letters
 
 
-def build_passages(rows):
+def build_passages(rows, problems: bool = False):
     """rows: [(unit, section, page_start, page_end, vector_id, text)] -> passages.
-    Chunks from the same unit and page are joined (up to MAX_CHARS)."""
+    Chunks from the same unit and page are joined (up to MAX_CHARS). For problem questions, consecutive pages of the
+    same unit are joined (up to PROBLEM_MAX_CHARS) and formula-heavy pages are kept."""
+    min_letters, max_chars = (PROBLEM_MIN_LETTERS, PROBLEM_MAX_CHARS) if problems else (MIN_LETTERS, MAX_CHARS)
     groups = defaultdict(list)
     for unit, section, p0, p1, vid, text in rows:
-        if REAL_UNIT.match(unit or "") and usable(text):
-            groups[(unit, p0)].append((section, p0, p1, vid, text))
+        if REAL_UNIT.match(unit or "") and usable(text, min_letters):
+            groups[(unit, None if problems else p0)].append((section, p0, p1, vid, text))
     passages = []
     for (unit, _), items in sorted(groups.items(), key=lambda kv: (str(kv[0][0]), kv[0][1] or 0)):
+        items.sort(key=lambda x: (x[1] is None, x[1] or 0))
         current, size = [], 0
         for item in items + [None]:
-            if item is None or (current and size + len(item[4]) > MAX_CHARS):
+            if item is None or (current and size + len(item[4]) > max_chars):
                 if current and sum(len(x[4].split()) for x in current) >= MIN_WORDS:
                     passages.append({
                         "unit": unit,
@@ -120,9 +127,9 @@ def plan_passages(passages: list, progress: dict, per_unit: int) -> list:
     return out
 
 
-def load_passages(db, vs, book) -> list:
+def load_passages(db, vs, book, problems: bool = False) -> list:
     """Every usable passage of one textbook: its chunk rows from Postgres joined to their text in the vector store.
-    scripts/agent_questions.py reads passages through this too."""
+    scripts/agent_questions.py reads passages through this too; problems: the layout for problem questions."""
     from db.models import Chunk
 
     chunks = db.query(Chunk).filter(Chunk.textbook_id == book.id).all()
@@ -130,7 +137,7 @@ def load_passages(db, vs, book) -> list:
     docs = vs.get_by_ids(list(by_vid))
     rows = [(by_vid[d.id].unit_or_chapter, by_vid[d.id].section, by_vid[d.id].page_start,
              by_vid[d.id].page_end, d.id, d.page_content) for d in docs if d.page_content]
-    return build_passages(rows)
+    return build_passages(rows, problems)
 
 
 def main():
@@ -233,6 +240,7 @@ def main():
                     textbook_id=book.id, **where,
                     question=q["question"], options=q["options"], answer_index=q["answer_index"],
                     explanation=q["explanation"], supporting_quote=q["supporting_quote"],
+                    kind=q["kind"], verification_code=q["verification_code"],
                     difficulty=q["difficulty"], status=args.status,
                     source_vector_ids=p["vector_ids"], content_hash=q["content_hash"],
                 ))
