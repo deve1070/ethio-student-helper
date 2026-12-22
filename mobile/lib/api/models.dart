@@ -69,6 +69,7 @@ class PublicConfig {
   num get referralRewardEtb => j['referral_reward_etb'] as num? ?? 0;
   String get telebirrNumber => (j['payment_telebirr_number'] ?? '').toString();
   String get cbeAccount => (j['payment_cbe_account'] ?? '').toString();
+  String get accountName => (j['payment_account_name'] ?? '').toString();
 }
 
 class School {
@@ -182,9 +183,9 @@ class PracticeProgress {
 // (docs/dev_plans/exam_kind_sections.md). Map order is the order the sections are listed in.
 const examSectionLabels = {'national': 'ESSLCE exams', 'model': 'Model exams', 'pilot': 'Pilot exams'};
 const examSectionDescriptions = {
-  'national': 'Past Grade 12 national exams (ESSLCE) set by EAES.',
-  'model': 'Mock exams prepared by education bureaus and schools in the national exam format.',
-  'pilot': 'EAES trial exams given before the national exam.',
+  'national': 'Real Grade 12 national exams from past years.',
+  'model': 'Practice exams made by schools and education bureaus, in the national exam style.',
+  'pilot': 'Trial exams given by the national exam office before the real exam.',
 };
 
 /// The route of a section page: the section's subject list, or a page of one subject in it.

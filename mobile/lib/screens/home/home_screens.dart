@@ -9,6 +9,7 @@ import '../../api/esh_api.dart';
 import '../../api/models.dart';
 import '../../state/session.dart';
 import '../../ui/math_text.dart';
+import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 import '../esslce/esslce_screens.dart' show PaywallNote;
@@ -54,6 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Future<void> _load() async {
+    final session = context.read<Session>();
+    if (session.offline) session.refreshProfile().catchError((_) {});
+    if (session.premium == null) session.refreshPremium();
     api.progress.streak().then((s) => mounted ? setState(() => streak = s) : null).catchError((_) => null);
     api.esslce
         .reviewCount()
@@ -78,9 +82,41 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// The one big button under the greeting: questions due for review first, otherwise the practice that fits the
+  /// student's grade, on their first chosen subject.
+  Widget _mainAction(BuildContext context, Profile? p) {
+    final due = review.where((r) => (r['due'] as num? ?? 0) > 0).toList();
+    final subject = p?.subjectsSelected.firstOrNull;
+    final grade = p?.gradeLevel ?? 12;
+    final (String label, IconData icon, VoidCallback go) = due.isNotEmpty
+        ? (
+            'Review ${due.fold<num>(0, (n, r) => n + (r['due'] as num))} questions now',
+            Icons.event_repeat,
+            () => context.push(examPath(due.first['kind'] as String, due.first['subject'] as String, '/session?mode=practice&review=1')),
+          )
+        : grade >= 12
+            ? (
+                'Practise past exam questions',
+                Icons.school,
+                () => subject == null ? context.go('/exams') : context.push(examPath('national', subject)),
+              )
+            : (
+                'Practise textbook questions',
+                Icons.fact_check,
+                () => subject == null ? context.go('/practice') : context.push('/practice/${_enc(subject)}'),
+              );
+    return FilledButton.icon(
+      style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56), textStyle: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+      onPressed: go,
+      icon: Icon(icon),
+      label: Text(label),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final p = context.watch<Session>().profile;
+    final session = context.watch<Session>();
+    final p = session.profile;
     final dayIndex = week?.days.indexWhere((d) => d.date == _todayIso()) ?? -1;
     final today = dayIndex >= 0 ? week!.days[dayIndex] : null;
     return Scaffold(
@@ -88,25 +124,33 @@ class _HomeScreenState extends State<HomeScreen> {
         child: RefreshIndicator(
           onRefresh: _load,
           child: ListView(padding: const EdgeInsets.all(16), children: [
+            if (session.offline)
+              Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(color: const Color(0xFFFFFBEB), borderRadius: BorderRadius.circular(12)),
+                child: const Row(children: [
+                  Icon(Icons.cloud_off, color: Color(0xFFB45309)),
+                  SizedBox(width: 10),
+                  Expanded(child: Text('You are offline. Some things will not load until you reconnect.', style: TextStyle(fontSize: 15))),
+                ]),
+              ),
             Row(children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('Hi, ${p?.displayName.split(' ').first ?? 'there'}',
                       style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w800)),
-                  Text('Grade ${p?.gradeLevel ?? 12}', style: const TextStyle(color: muted)),
+                  Text('Grade ${p?.gradeLevel ?? 12}', style: const TextStyle(color: muted, fontSize: 15)),
                 ]),
               ),
               if (streak > 0)
-                Chip(avatar: const Icon(Icons.local_fire_department, color: accent), label: Text('$streak day${streak == 1 ? '' : 's'}')),
+                Chip(avatar: const Icon(Icons.local_fire_department, color: accent), label: Text('$streak-day streak')),
             ]),
             const SizedBox(height: 16),
-            for (final r in review.where((r) => (r['due'] as num? ?? 0) > 0))
-              ListTileCard(
-                leading: const Icon(Icons.event_repeat, color: accent),
-                title: 'Review due: ${prettySubject(r['subject'] as String)}',
-                subtitle: '${examSectionLabels[r['kind']] ?? ''} · ${r['due']} questions to review today',
-                onTap: () => context.push(examPath(r['kind'] as String, r['subject'] as String, '/session?mode=practice&review=1')),
-              ),
+            _mainAction(context, p),
+            const SizedBox(height: 12),
+            const PromoButton.premium(why: 'Get Premium: unlimited answers and explanations for a full year.'),
+            const SizedBox(height: 12),
             Card(
               child: Padding(
                 padding: const EdgeInsets.all(16),
@@ -116,16 +160,33 @@ class _HomeScreenState extends State<HomeScreen> {
                     if (week != null) TextButton(onPressed: () => context.push('/study-plan'), child: const Text('Full week')),
                   ]),
                   if (!weekLoaded) const LinearProgressIndicator(),
-                  if (weekLoaded && today == null)
-                    const Text('Set your exam date and subjects in your profile to get a weekly plan.', style: TextStyle(color: muted)),
+                  if (weekLoaded && today == null) ...[
+                    const Text('Set your exam date and subjects in your profile to get a weekly plan.', style: TextStyle(color: muted, fontSize: 15)),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: TextButton(onPressed: () => context.go('/profile'), child: const Text('Set it now')),
+                    ),
+                  ],
                   if (today != null) ...[
-                    if (today.rationale.isNotEmpty) Text(today.rationale, style: const TextStyle(color: muted)),
+                    if (today.rationale.isNotEmpty) Text(today.rationale, style: const TextStyle(color: muted, fontSize: 15)),
+                    if (today.tasks.isNotEmpty)
+                      const Padding(
+                        padding: EdgeInsets.only(top: 4),
+                        child: Text('Tap a task to start it. Tick the box when you finish.', style: TextStyle(color: muted, fontSize: 14)),
+                      ),
                     for (var i = 0; i < today.tasks.length; i++)
                       TaskRow(task: today.tasks[i], onToggle: (v) => _toggle(dayIndex, i, v)),
                   ],
                 ]),
               ),
             ),
+            const SizedBox(height: 12),
+            if (p?.telegramLinked == false)
+              const PromoButton.connectBot(why: 'Get daily questions on Telegram.')
+            else if (p?.privateGroupUrl != null)
+              const PromoButton.telegramGroup(why: 'Daily challenge on Telegram, every evening.')
+            else
+              const PromoButton.telegramGroup(why: 'Study tips and daily questions on our Telegram channel.'),
             const SizedBox(height: 16),
             GridView.count(
               crossAxisCount: 2,
@@ -133,14 +194,16 @@ class _HomeScreenState extends State<HomeScreen> {
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1.35,
+              childAspectRatio: 1.1,
               children: [
-                _Tile(Icons.quiz_outlined, 'Ask a question', 'From your textbooks', brand, '/explain'),
+                _Tile(Icons.quiz_outlined, 'Ask a question', 'Get an answer from your textbook', brand, '/explain'),
                 _Tile(Icons.menu_book_outlined, 'Study notes', 'Summaries and formulas', const Color(0xFF059669), '/notes'),
                 _Tile(Icons.calendar_month_outlined, 'Study plan', 'Your week at a glance', accent, '/study-plan'),
-                _Tile(Icons.bar_chart, 'Progress', 'Accuracy and weak units', ink, '/progress'),
+                _Tile(Icons.bar_chart, 'My progress', 'See what to study next', ink, '/progress'),
                 _Tile(Icons.error_outline, 'My mistakes', 'Learn from wrong answers', bad, '/mistakes'),
-                _Tile(Icons.workspace_premium_outlined, 'Subscription', 'Plans and referrals', const Color(0xFF7C3AED), '/subscription'),
+                session.premium == true
+                    ? _Tile(Icons.workspace_premium, 'Premium', 'Your plan and invites', const Color(0xFF7C3AED), '/subscription')
+                    : _Tile(Icons.workspace_premium_outlined, 'Get Premium', 'Unlimited explanations', const Color(0xFF7C3AED), '/subscription'),
               ],
             ),
             const SizedBox(height: 16),
@@ -168,8 +231,8 @@ class _Tile extends StatelessWidget {
             child: Icon(icon, color: Colors.white, size: 22),
           ),
           Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w700)),
-            Text(hint, style: const TextStyle(color: muted, fontSize: 12), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16), maxLines: 1, overflow: TextOverflow.ellipsis),
+            Text(hint, style: const TextStyle(color: muted, fontSize: 14), maxLines: 2, overflow: TextOverflow.ellipsis),
           ]),
         ]),
       );
@@ -215,13 +278,20 @@ class _StudyPlanScreenState extends State<StudyPlanScreen> {
           builder: (context, loaded, _) {
             final w = updated ?? loaded;
             return ListView(padding: const EdgeInsets.all(16), children: [
+              const PromoButton.connectBot(why: 'Get a daily reminder on Telegram.'),
+              const SizedBox(height: 8),
               if (w.daysRemaining != null) Text('${w.daysRemaining} days until your exam', style: const TextStyle(fontWeight: FontWeight.w700)),
               if (w.weeklyNote.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: MathText(w.weeklyNote, style: const TextStyle(color: muted))),
               if (!w.realistic)
-                Padding(
-                  padding: const EdgeInsets.only(top: 10),
-                  child: Text('Your daily goal is ${w.shortfallMinutes} minutes short of covering everything. Consider studying a little longer each day.',
-                      style: const TextStyle(color: bad)),
+                Container(
+                  margin: const EdgeInsets.only(top: 10),
+                  padding: const EdgeInsets.fromLTRB(12, 10, 4, 4),
+                  decoration: BoxDecoration(color: const Color(0xFFFFFBEB), borderRadius: BorderRadius.circular(12)),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text('To finish everything before the exam, study about ${w.shortfallMinutes} more minutes a day.',
+                        style: const TextStyle(color: Color(0xFF92400E), fontSize: 15)),
+                    TextButton(onPressed: () => context.go('/profile'), child: const Text('Change daily goal')),
+                  ]),
                 ),
               for (var d = 0; d < w.days.length; d++)
                 Padding(
@@ -231,7 +301,7 @@ class _StudyPlanScreenState extends State<StudyPlanScreen> {
                       padding: const EdgeInsets.all(14),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(_dayLabel(context, w.days[d].date), style: const TextStyle(fontWeight: FontWeight.w700)),
-                        if (w.days[d].rationale.isNotEmpty) Text(w.days[d].rationale, style: const TextStyle(color: muted, fontSize: 13)),
+                        if (w.days[d].rationale.isNotEmpty) Text(w.days[d].rationale, style: const TextStyle(color: muted, fontSize: 14)),
                         for (var t = 0; t < w.days[d].tasks.length; t++)
                           TaskRow(
                             task: w.days[d].tasks[t],
@@ -277,17 +347,30 @@ class _ExplainScreenState extends State<ExplainScreen> {
   String? stage, error;
   bool paywall = false;
   ExplainResponse? result;
+  Entitlement? plan; // free students see how many free uses are left
 
   @override
   void initState() {
     super.initState();
     _subjects();
+    _plan();
+  }
+
+  Future<void> _plan() async {
+    try {
+      final e = await api.payments.entitlement();
+      if (mounted) setState(() => plan = e);
+    } catch (_) {}
   }
 
   Future<void> _subjects() async {
+    final chosen = context.read<Session>().profile?.subjectsSelected ?? const <String>[];
     try {
       final s = await api.practice.subjects(grade);
-      setState(() => (subjects = s.map((x) => x.subject).toList(), subject = null));
+      final names = s.map((x) => x.subject).toList();
+      // start on the student's first chosen subject, so most questions need no picking
+      final mine = chosen.where(names.contains).firstOrNull;
+      setState(() => (subjects = names, subject = mine));
     } catch (_) {
       setState(() => subjects = []);
     }
@@ -300,6 +383,7 @@ class _ExplainScreenState extends State<ExplainScreen> {
     try {
       final r = await api.explain(grade, subject!, question.text.trim(), (s) => mounted ? setState(() => stage = s) : null);
       setState(() => result = r);
+      if (plan != null && !plan!.active) _plan();
     } catch (e) {
       setState(() => (error = errorMessage(e), paywall = e is ApiError && e.status == 402));
     } finally {
@@ -311,7 +395,7 @@ class _ExplainScreenState extends State<ExplainScreen> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Ask a question')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          const Text('Answers come from your Ethiopian textbooks, with the page to read.', style: TextStyle(color: muted)),
+          const Text('Answers come from your Ethiopian textbooks, with the page to read.', style: TextStyle(color: muted, fontSize: 15)),
           const SizedBox(height: 14),
           Row(children: [
             SizedBox(
@@ -346,7 +430,18 @@ class _ExplainScreenState extends State<ExplainScreen> {
             decoration: const InputDecoration(hintText: 'Type your question, e.g. What is photosynthesis?'),
           ),
           const SizedBox(height: 12),
-          FilledButton.icon(onPressed: loading ? null : _ask, icon: const Icon(Icons.auto_awesome), label: Text(loading ? 'Working…' : 'Get answer')),
+          FilledButton.icon(onPressed: loading ? null : _ask, icon: const Icon(Icons.search), label: Text(loading ? 'Finding the answer…' : 'Get answer')),
+          if (plan != null && !plan!.active && !paywall) ...[
+            const SizedBox(height: 8),
+            Text(
+                plan!.quota - plan!.used > 0
+                    ? 'You have ${plan!.quota - plan!.used} free use${plan!.quota - plan!.used == 1 ? '' : 's'} left.'
+                    : 'You have used all your free uses.',
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: muted, fontSize: 15)),
+            const SizedBox(height: 8),
+            const PromoButton.premium(),
+          ],
           if (loading) ...[
             const SizedBox(height: 14),
             const LinearProgressIndicator(),
@@ -370,7 +465,7 @@ class _ExplainScreenState extends State<ExplainScreen> {
                         child: Row(children: [
                           const Icon(Icons.menu_book, size: 15, color: muted),
                           const SizedBox(width: 6),
-                          Expanded(child: Text(c.label, style: const TextStyle(color: muted, fontSize: 13))),
+                          Expanded(child: Text(c.label, style: const TextStyle(color: muted, fontSize: 14))),
                         ]),
                       ),
                   ],
@@ -391,9 +486,11 @@ class NotesSubjectsScreen extends StatelessWidget {
       appBar: AppBar(title: Text('Grade $grade notes')),
       body: Loader<List<String>>(
         load: () => _api(context).notes.subjects(grade),
-        builder: (context, subjects, _) => ListView(padding: const EdgeInsets.all(16), children: [
-          for (final s in subjects) ListTileCard(title: prettySubject(s), onTap: () => context.push('/notes/${_enc(s)}')),
-        ]),
+        builder: (context, subjects, _) => subjects.isEmpty
+            ? const EmptyState('No notes for this grade yet', icon: Icons.menu_book_outlined)
+            : ListView(padding: const EdgeInsets.all(16), children: [
+                for (final s in subjects) ListTileCard(title: prettySubject(s), onTap: () => context.push('/notes/${_enc(s)}')),
+              ]),
       ),
     );
   }
@@ -409,9 +506,11 @@ class NotesUnitsScreen extends StatelessWidget {
       appBar: AppBar(title: Text(prettySubject(subject))),
       body: Loader<List<String>>(
         load: () => _api(context).notes.units(grade, subject),
-        builder: (context, units, _) => ListView(padding: const EdgeInsets.all(16), children: [
-          for (final u in units) ListTileCard(title: u, onTap: () => context.push('/notes/${_enc(subject)}/${_enc(u)}')),
-        ]),
+        builder: (context, units, _) => units.isEmpty
+            ? const EmptyState('No notes for this subject yet', icon: Icons.menu_book_outlined)
+            : ListView(padding: const EdgeInsets.all(16), children: [
+                for (final u in units) ListTileCard(title: u, onTap: () => context.push('/notes/${_enc(subject)}/${_enc(u)}')),
+              ]),
       ),
     );
   }
@@ -460,7 +559,11 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                       child: Column(mainAxisSize: MainAxisSize.min, children: [
                         const CircularProgressIndicator(),
                         const SizedBox(height: 12),
-                        Text(stage ?? 'Preparing your notes…', style: const TextStyle(color: muted)),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 24),
+                          child: Text(stage ?? 'Preparing your notes. The first time can take up to a minute.',
+                              textAlign: TextAlign.center, style: const TextStyle(color: muted, fontSize: 15)),
+                        ),
                       ]),
                     )
                   : ListView(padding: const EdgeInsets.all(16), children: [
@@ -483,7 +586,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
                                     child: MathText(ex),
                                   ),
                                 if (s.citation != null)
-                                  Padding(padding: const EdgeInsets.only(top: 8), child: Text(s.citation!, style: const TextStyle(color: muted, fontSize: 12.5))),
+                                  Padding(padding: const EdgeInsets.only(top: 8), child: Text(s.citation!, style: const TextStyle(color: muted, fontSize: 14))),
                               ]),
                             ),
                           ),

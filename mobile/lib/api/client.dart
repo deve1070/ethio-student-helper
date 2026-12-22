@@ -30,21 +30,34 @@ class OfflineError implements Exception {
 
 String errorMessage(Object e) => e is ApiError || e is OfflineError ? e.toString() : 'Something went wrong. Please try again.';
 
-/// The backend's FastAPI `detail`: a string, or a list of validation errors with a `msg` each.
-String detailText(dynamic detail, String fallback) {
+/// The backend's FastAPI `detail` as a sentence a student can act on: a plain string as it is, an object's
+/// `message` (the 402 paywall sends {message, used, quota}), and otherwise a plain message chosen by status.
+/// A list is FastAPI's form-validation output, whose wording is technical, so it is never shown as it is.
+String detailText(int status, dynamic detail) {
   if (detail is String && detail.isNotEmpty) return detail;
-  if (detail is List && detail.isNotEmpty) {
-    return detail.map((d) => d is Map && d['msg'] != null ? d['msg'].toString() : d.toString()).join('; ');
-  }
-  return fallback;
+  if (detail is Map && detail['message'] is String && (detail['message'] as String).isNotEmpty) return detail['message'] as String;
+  if (status == 422 || detail is List) return 'Please check what you typed and try again.';
+  if (status == 429) return 'Too many tries. Wait a minute, then try again.';
+  if (status >= 500) return 'Our server has a problem right now. Please try again in a few minutes.';
+  return 'Something went wrong. Please try again.';
 }
 
 class ApiClient {
   ApiClient({http.Client? inner, this.onUnauthorized}) : _http = inner ?? http.Client();
 
   final http.Client _http;
-  String? token;
   void Function()? onUnauthorized;
+  void Function()? onPaymentRequired; // a 402: the free uses are used up, so the student is not on Premium
+
+  /// The bearer token. Changing it (log in, log out) empties the cache, so one account never sees another's lists.
+  String? get token => _token;
+  set token(String? t) {
+    if (t != _token) _cache.clear();
+    _token = t;
+  }
+
+  String? _token;
+  final _cache = <String, (DateTime, dynamic)>{};
 
   Map<String, String> headers({bool json = false}) => {
         if (token != null) 'Authorization': 'Bearer $token',
@@ -61,6 +74,17 @@ class ApiClient {
 
   Future<dynamic> get(String path, [Map<String, Object?>? params]) =>
       _send(() => _http.get(uri(path, params), headers: headers()));
+
+  /// A GET whose answer rarely changes during a day (subject, unit and paper lists, public settings). The answer is
+  /// kept in memory for [maxAge], so opening the same screen again does not spend the student's mobile data.
+  Future<dynamic> getCached(String path, [Map<String, Object?>? params, Duration maxAge = const Duration(minutes: 10)]) async {
+    final key = uri(path, params).toString();
+    final hit = _cache[key];
+    if (hit != null && DateTime.now().difference(hit.$1) < maxAge) return hit.$2;
+    final value = await get(path, params);
+    _cache[key] = (DateTime.now(), value);
+    return value;
+  }
 
   Future<dynamic> post(String path, [Object? body]) =>
       _send(() => _http.post(uri(path), headers: headers(json: true), body: body == null ? null : jsonEncode(body)));
@@ -89,7 +113,7 @@ class ApiClient {
     }
     if (res.statusCode >= 400) {
       final text = await res.stream.bytesToString();
-      _raise(res.statusCode, text, res.reasonPhrase);
+      _raise(res.statusCode, text);
     }
     return res;
   }
@@ -106,17 +130,18 @@ class ApiClient {
       if (e.toString().contains('SocketException')) throw OfflineError();
       rethrow;
     }
-    if (res.statusCode >= 400) _raise(res.statusCode, utf8.decode(res.bodyBytes), res.reasonPhrase);
+    if (res.statusCode >= 400) _raise(res.statusCode, utf8.decode(res.bodyBytes));
     if (res.statusCode == 204 || res.bodyBytes.isEmpty) return null;
     return jsonDecode(utf8.decode(res.bodyBytes));
   }
 
-  Never _raise(int status, String body, String? reason) {
+  Never _raise(int status, String body) {
     if (status == 401) onUnauthorized?.call();
+    if (status == 402) onPaymentRequired?.call();
     dynamic detail;
     try {
       detail = (jsonDecode(body) as Map)['detail'];
     } catch (_) {}
-    throw ApiError(status, detailText(detail, reason ?? 'Request failed ($status)'));
+    throw ApiError(status, detailText(status, detail));
   }
 }

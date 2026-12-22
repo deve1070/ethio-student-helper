@@ -22,13 +22,13 @@ class PracticeSubjectsScreen extends StatelessWidget {
   const PracticeSubjectsScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text('Grade ${_grade(context)} practice')),
+        appBar: AppBar(title: Text('Textbook questions · Grade ${_grade(context)}')),
         body: Loader<List<SubjectCount>>(
           load: () => _api(context).practice.subjects(_grade(context)),
           builder: (context, subjects, _) => subjects.isEmpty
               ? const EmptyState('No practice questions for your grade yet')
               : ListView(padding: const EdgeInsets.all(16), children: [
-                  const Text('Questions from your textbooks, unit by unit.', style: TextStyle(color: muted)),
+                  const Text('Questions from your textbooks, unit by unit.', style: TextStyle(color: muted, fontSize: 15)),
                   const SizedBox(height: 14),
                   for (final s in subjects)
                     ListTileCard(
@@ -49,13 +49,15 @@ class PracticeUnitsScreen extends StatelessWidget {
         appBar: AppBar(title: Text(prettySubject(subject))),
         body: Loader<List<PracticeUnit>>(
           load: () => _api(context).practice.units(_grade(context), subject),
-          builder: (context, units, _) => ListView(padding: const EdgeInsets.all(16), children: [
+          builder: (context, units, _) => units.isEmpty
+              ? const EmptyState('No questions for this subject yet')
+              : ListView(padding: const EdgeInsets.all(16), children: [
             FilledButton.icon(
               onPressed: () => context.push('/practice/${_enc(subject)}/session'),
               icon: const Icon(Icons.shuffle),
-              label: const Text('Mixed practice (all units)'),
+              label: const Text('Practise all units (mixed)'),
             ),
-            const SectionTitle('UNITS'),
+            const SectionTitle('Or choose one unit'),
             for (final u in units)
               ListTileCard(
                 title: u.unit,
@@ -79,10 +81,12 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
   late final EshApi api = _api(context);
   List<PracticeQuestion>? questions;
   String? error;
-  int index = 0, correct = 0;
+  int index = 0, correct = 0, answered = 0;
   int? chosen;
   PracticeAnswer? feedback;
   bool busy = false, reported = false;
+  bool resting = false; // the short summary card shown after every [summaryEvery] answers
+  static const summaryEvery = 10;
 
   @override
   void initState() {
@@ -103,7 +107,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
     setState(() => (busy = true, chosen = i));
     try {
       final f = await api.practice.answer(questions![index].id, i);
-      setState(() => (feedback = f, correct += f.isCorrect ? 1 : 0));
+      setState(() => (feedback = f, correct += f.isCorrect ? 1 : 0, answered++));
     } catch (e) {
       if (mounted) showSnack(context, errorMessage(e));
       setState(() => chosen = null);
@@ -113,6 +117,9 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
   }
 
   void _next() {
+    // a clear stopping point, so the student knows how they are doing and that they may finish
+    if (!resting && answered % summaryEvery == 0) return setState(() => resting = true);
+    resting = false;
     if (index + 1 < questions!.length) {
       setState(() => (index++, chosen = null, feedback = null, reported = false));
     } else {
@@ -134,15 +141,35 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
     if (mounted) setState(() => reported = true);
   }
 
+  Widget _restCard() => ListView(padding: const EdgeInsets.all(24), children: [
+        const Icon(Icons.emoji_events, size: 56, color: accent),
+        const SizedBox(height: 12),
+        Text('You answered $answered questions.', textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
+        const SizedBox(height: 6),
+        Text('$correct correct', textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, color: brandDark, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 24),
+        FilledButton(onPressed: _next, child: const Text('Keep going')),
+        const SizedBox(height: 10),
+        OutlinedButton(onPressed: () => Navigator.of(context).maybePop(), child: const Text('Finish')),
+      ]);
+
   @override
   Widget build(BuildContext context) {
     final qs = questions;
     final q = qs == null || qs.isEmpty ? null : qs[index];
-    return Scaffold(
+    // Every answer is already saved on the server, so leaving needs no warning; the screen it returns to says so.
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop && answered > 0) showSnack(context, 'Your answers are saved.');
+      },
+      child: Scaffold(
       appBar: AppBar(title: Text(prettySubject(widget.subject)), actions: [
-        Center(child: Padding(padding: const EdgeInsets.only(right: 16), child: Text('$correct correct'))),
+        if (answered > 0)
+          Center(child: Padding(padding: const EdgeInsets.only(right: 16), child: Text('$correct of $answered correct'))),
       ]),
-      body: error != null
+      body: resting
+          ? _restCard()
+          : error != null
           ? ErrorState(error!, onRetry: () {
               setState(() => error = null);
               _load();
@@ -152,7 +179,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
               : q == null
                   ? const EmptyState('No questions for this selection yet')
                   : ListView(key: ValueKey(q.id), padding: const EdgeInsets.all(16), children: [
-                      if (q.unit != null) Text(q.unit!, style: const TextStyle(color: muted, fontSize: 12.5)),
+                      if (q.unit != null) Text(q.unit!, style: const TextStyle(color: muted, fontSize: 14)),
                       const SizedBox(height: 8),
                       MathText(q.question, style: const TextStyle(fontSize: 17, height: 1.45, color: ink, fontWeight: FontWeight.w500)),
                       const SizedBox(height: 14),
@@ -192,7 +219,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
                         ),
                       ],
                     ]),
-      bottomNavigationBar: feedback == null
+      bottomNavigationBar: feedback == null || resting
           ? null
           : SafeArea(
               child: Padding(
@@ -200,7 +227,7 @@ class _PracticeSessionScreenState extends State<PracticeSessionScreen> {
                 child: FilledButton(onPressed: _next, child: const Text('Next question')),
               ),
             ),
-    );
+    ));
   }
 }
 
@@ -215,17 +242,19 @@ class _SourcePicker extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        SegmentedButton<String>(
-          // One segment per exam section (exam kinds are never mixed), then textbook practice.
-          segments: const [
-            ButtonSegment(value: 'national', label: Text('ESSLCE')),
-            ButtonSegment(value: 'model', label: Text('Model')),
-            ButtonSegment(value: 'pilot', label: Text('Pilot')),
-            ButtonSegment(value: 'practice', label: Text('Textbook')),
+        // A dropdown, not four side-by-side segments: the words fit on a small screen even with large text.
+        // Textbook first, then one entry per exam section (exam kinds are never mixed).
+        DropdownButtonFormField<String>(
+          initialValue: source,
+          isExpanded: true,
+          decoration: const InputDecoration(labelText: 'Questions from'),
+          items: const [
+            DropdownMenuItem(value: 'practice', child: Text('Textbook')),
+            DropdownMenuItem(value: 'national', child: Text('Past national exams')),
+            DropdownMenuItem(value: 'model', child: Text('Model exams')),
+            DropdownMenuItem(value: 'pilot', child: Text('Pilot exams')),
           ],
-          showSelectedIcon: false,
-          selected: {source},
-          onSelectionChanged: (s) => onSource(s.first),
+          onChanged: (s) => s == null ? null : onSource(s),
         ),
         const SizedBox(height: 10),
         SingleChildScrollView(
@@ -249,10 +278,12 @@ class MistakesScreen extends StatefulWidget {
 
 class _MistakesScreenState extends State<MistakesScreen> {
   late final EshApi api = _api(context);
-  String source = 'national';  // 'practice', or an exam section's kind
+  // 'practice', or an exam section's kind. Grades 9-11 have only textbook questions, so they start there.
+  late String source = _grade(context) < 12 ? 'practice' : 'national';
   List<String> subjects = [];
   String? subject;
   Future<List<Object>>? items;
+  String? subjectsError; // the subject list did not load: shown with Try again instead of a spinner that never ends
 
   @override
   void initState() {
@@ -262,12 +293,18 @@ class _MistakesScreenState extends State<MistakesScreen> {
 
   Future<void> _subjects() async {
     final grade = _grade(context);
-    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
-    setState(() {
-      subjects = list.map((s) => s.subject).toList();
-      subject = subjects.isEmpty ? null : subjects.first;
-      _items();
-    });
+    setState(() => subjectsError = null);
+    try {
+      final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
+      if (!mounted) return;
+      setState(() {
+        subjects = list.map((s) => s.subject).toList();
+        subject = subjects.isEmpty ? null : subjects.first;
+        _items();
+      });
+    } catch (e) {
+      if (mounted) setState(() => subjectsError = errorMessage(e));
+    }
   }
 
   void _items() {
@@ -301,6 +338,9 @@ class _MistakesScreenState extends State<MistakesScreen> {
             }),
           ),
           const SizedBox(height: 12),
+          if (subjectsError != null)
+            ErrorState(subjectsError!, onRetry: _subjects)
+          else
           FutureBuilder<List<Object>>(
             future: items,
             builder: (context, snap) {
@@ -309,11 +349,14 @@ class _MistakesScreenState extends State<MistakesScreen> {
               }
               if (snap.hasError) return ErrorState(errorMessage(snap.error!), onRetry: () => setState(_items));
               final list = snap.data ?? const [];
-              if (list.isEmpty) return const EmptyState('No mistakes here yet', icon: Icons.emoji_events_outlined);
+              if (list.isEmpty) {
+                return const EmptyState('No mistakes yet',
+                    icon: Icons.emoji_events_outlined, subtitle: 'Wrong answers from practice will appear here so you can try them again.');
+              }
               return Column(children: [
                 FilledButton.icon(
                   icon: const Icon(Icons.replay),
-                  label: const Text('Practice these again'),
+                  label: const Text('Practise these again'),
                   onPressed: () => context.push(source == 'practice'
                       ? '/practice/${_enc(subject!)}/session'
                       : examPath(source, subject, '/session?mode=practice&incorrectOnly=1')),
@@ -332,7 +375,7 @@ class _MistakesScreenState extends State<MistakesScreen> {
           child: Padding(
             padding: const EdgeInsets.all(14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(header, style: const TextStyle(color: muted, fontSize: 12.5)),
+              Text(header, style: const TextStyle(color: muted, fontSize: 14)),
               const SizedBox(height: 6),
               MathText(stem),
               const SizedBox(height: 10),
@@ -366,10 +409,12 @@ class ProgressScreen extends StatefulWidget {
 
 class _ProgressScreenState extends State<ProgressScreen> {
   late final EshApi api = _api(context);
-  String source = 'national';  // 'practice', or an exam section's kind
+  // 'practice', or an exam section's kind. Grades 9-11 have only textbook questions, so they start there.
+  late String source = _grade(context) < 12 ? 'practice' : 'national';
   List<String> subjects = [];
   String? subject;
   Future<Object?>? data;
+  String? subjectsError; // the subject list did not load: shown with Try again instead of a spinner that never ends
 
   @override
   void initState() {
@@ -379,12 +424,18 @@ class _ProgressScreenState extends State<ProgressScreen> {
 
   Future<void> _subjects() async {
     final grade = _grade(context);
-    final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
-    setState(() {
-      subjects = list.map((s) => s.subject).toList();
-      subject = subjects.isEmpty ? null : subjects.first;
-      _load();
-    });
+    setState(() => subjectsError = null);
+    try {
+      final list = source == 'practice' ? await api.practice.subjects(grade) : await api.esslce.subjects(source);
+      if (!mounted) return;
+      setState(() {
+        subjects = list.map((s) => s.subject).toList();
+        subject = subjects.isEmpty ? null : subjects.first;
+        _load();
+      });
+    } catch (e) {
+      if (mounted) setState(() => subjectsError = errorMessage(e));
+    }
   }
 
   void _load() {
@@ -416,6 +467,9 @@ class _ProgressScreenState extends State<ProgressScreen> {
             }),
           ),
           const SizedBox(height: 12),
+          if (subjectsError != null)
+            ErrorState(subjectsError!, onRetry: _subjects)
+          else
           FutureBuilder<Object?>(
             future: data,
             builder: (context, snap) {
@@ -451,10 +505,10 @@ class _ProgressScreenState extends State<ProgressScreen> {
                   ),
                 ),
                 if (trend.where((t) => t.accuracy != null).length >= 2) ...[
-                  const SectionTitle('LAST DAYS'),
+                  const SectionTitle('Last 7 days'),
                   Card(child: Padding(padding: const EdgeInsets.all(16), child: SizedBox(height: 120, child: TrendChart(trend)))),
                 ],
-                const SectionTitle('BY TOPIC'),
+                const SectionTitle('By unit (weakest first)'),
                 for (final (label, acc) in rows..sort((a, b) => a.$2.compareTo(b.$2)))
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
@@ -529,17 +583,18 @@ class ReadinessCard extends StatelessWidget {
             load: () => _api(context).progress.readiness(),
             builder: (context, r, _) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Expanded(child: Text('Exam readiness', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
+                const Expanded(child: Text('Your expected exam score', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16))),
                 if (r.daysLeft != null) Text('${r.daysLeft} days left', style: const TextStyle(color: muted)),
               ]),
+              const Text('Based on your answers so far. It gets more accurate as you practise.', style: TextStyle(color: muted, fontSize: 14)),
               const SizedBox(height: 10),
-              if (r.subjects.isEmpty) const Text('Practice a few subjects to see a projected score.', style: TextStyle(color: muted)),
+              if (r.subjects.isEmpty) const Text('Practise a few subjects to see your expected score.', style: TextStyle(color: muted, fontSize: 15)),
               for (final s in r.subjects)
                 Padding(
                   padding: const EdgeInsets.only(bottom: 8),
                   child: Row(children: [
                     Expanded(child: Text(prettySubject(s.subject))),
-                    Text(s.projected == null ? 'Keep practicing' : percent(s.projected),
+                    Text(s.projected == null ? 'Keep practising' : percent(s.projected),
                         style: TextStyle(fontWeight: FontWeight.w700, color: s.projected == null ? muted : ink)),
                   ]),
                 ),

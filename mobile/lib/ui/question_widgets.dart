@@ -83,10 +83,10 @@ class OptionList extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             CircleAvatar(
-              radius: 13,
+              radius: 15,
               backgroundColor: isCorrect ? good : isWrongPick ? bad : isSelected ? brand : const Color(0xFFF4F4F5),
               child: Text(letters[i],
-                  style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: isCorrect || isWrongPick || isSelected ? Colors.white : ink)),
+                  style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: isCorrect || isWrongPick || isSelected ? Colors.white : ink)),
             ),
             const SizedBox(width: 12),
             Expanded(child: Padding(padding: const EdgeInsets.only(top: 2), child: MathText(options[i]))),
@@ -213,7 +213,7 @@ class ExplanationCard extends StatelessWidget {
             Row(children: [
               const Icon(Icons.menu_book, size: 15, color: muted),
               const SizedBox(width: 6),
-              Expanded(child: Text(source!, style: const TextStyle(fontSize: 12.5, color: muted))),
+              Expanded(child: Text(source!, style: const TextStyle(fontSize: 14, color: muted))),
             ]),
           ],
         ]),

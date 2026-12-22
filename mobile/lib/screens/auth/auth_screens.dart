@@ -1,25 +1,31 @@
-import 'package:url_launcher/url_launcher.dart';
-// Log in, sign up and reset a password (frontend/src/pages/auth/*). A reset code is sent to the student's linked
-// Telegram account, the same as on the web.
+// Log in, sign up and reset a password (frontend/src/pages/auth/*). A reset code is sent to the student's email or
+// linked Telegram account, the same as on the web.
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../api/client.dart';
 import '../../state/session.dart';
+import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 
 /// The shortest password the backend accepts (backend/config/constants.py PASSWORD_MIN_LENGTH).
 const passwordMinLength = 4;
 
 class _AuthFrame extends StatelessWidget {
-  const _AuthFrame({required this.title, required this.subtitle, required this.children});
+  const _AuthFrame({required this.title, required this.subtitle, required this.children, this.onBack});
   final String title, subtitle;
   final List<Widget> children;
+
+  /// When set, an app bar with a back arrow, so the arrow on screen does the same as Android's Back.
+  final VoidCallback? onBack;
 
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Colors.white,
+        appBar: onBack == null
+            ? null
+            : AppBar(backgroundColor: Colors.white, leading: IconButton(icon: const Icon(Icons.arrow_back), tooltip: 'Back', onPressed: onBack)),
         body: SafeArea(
           child: ListView(
             padding: const EdgeInsets.fromLTRB(24, 36, 24, 24),
@@ -97,11 +103,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 labelText: 'Password',
                 suffixIcon: IconButton(icon: Icon(hide ? Icons.visibility : Icons.visibility_off), onPressed: () => setState(() => hide = !hide))),
           ),
+          const SizedBox(height: 12),
+          _Error(error),
+          // right under a wrong-password message, where a student who forgot it looks next
           Align(
             alignment: Alignment.centerRight,
             child: TextButton(onPressed: () => context.push('/forgot-password'), child: const Text('Forgot password?')),
           ),
-          _Error(error),
           FilledButton(onPressed: busy ? null : _submit, child: Text(busy ? 'Logging in…' : 'Log in')),
           const SizedBox(height: 16),
           TextButton(onPressed: () => context.go('/signup'), child: const Text("New here? Create an account")),
@@ -120,6 +128,7 @@ class _SignupScreenState extends State<SignupScreen> {
   int grade = 12;
   String? error;
   bool busy = false, hide = true;
+  bool showInvite = false; // the invite code field opens only when asked for, so nobody thinks they need one
 
   Future<void> _submit() async {
     final email = id.text.trim();
@@ -145,22 +154,27 @@ class _SignupScreenState extends State<SignupScreen> {
   @override
   Widget build(BuildContext context) => _AuthFrame(
         title: 'Create your account',
-        subtitle: 'Free to start. Practice past national, pilot and model exams.',
+        subtitle: 'Free to start. Practise real Grade 12 national exam questions.',
         children: [
-          TextField(controller: name, textCapitalization: TextCapitalization.words, decoration: const InputDecoration(labelText: 'Full name')),
+          TextField(
+              controller: name,
+              textCapitalization: TextCapitalization.words,
+              decoration: const InputDecoration(labelText: 'Your name', helperText: 'So we can greet you. You can skip this.')),
           const SizedBox(height: 12),
           TextField(
               controller: id,
               keyboardType: TextInputType.emailAddress,
               autofillHints: const [AutofillHints.email],
               decoration: const InputDecoration(
-                  labelText: 'Email', helperMaxLines: 2, helperText: 'Use an email you can open: we send the code there if you forget your password.')),
+                  labelText: 'Email', helperMaxLines: 2, helperText: 'Use an email you can open: we send the code there if you forget your password. '
+                      'After you connect Telegram, you can get the code there too.')),
           const SizedBox(height: 12),
           TextField(
             controller: pw,
             obscureText: hide,
             decoration: InputDecoration(
-                labelText: 'Password ($passwordMinLength or more characters)',
+                labelText: 'Password',
+                helperText: 'At least $passwordMinLength letters or numbers',
                 suffixIcon: IconButton(icon: Icon(hide ? Icons.visibility : Icons.visibility_off), onPressed: () => setState(() => hide = !hide))),
           ),
           const SizedBox(height: 16),
@@ -171,16 +185,22 @@ class _SignupScreenState extends State<SignupScreen> {
             selected: {grade},
             onSelectionChanged: (s) => setState(() => grade = s.first),
           ),
-          const SizedBox(height: 12),
-          TextField(controller: ref, decoration: const InputDecoration(labelText: 'Referral code (optional)')),
+          const SizedBox(height: 8),
+          if (showInvite)
+            TextField(controller: ref, decoration: const InputDecoration(labelText: 'Invite code'))
+          else
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton(onPressed: () => setState(() => showInvite = true), child: const Text('Have an invite code?')),
+            ),
           const SizedBox(height: 16),
           _Error(error),
           FilledButton(onPressed: busy ? null : _submit, child: Text(busy ? 'Creating…' : 'Create account')),
           const SizedBox(height: 16),
           TextButton(onPressed: () => context.go('/login'), child: const Text('Already have an account? Log in')),
           TextButton(
-            onPressed: () => launchUrl(Uri.parse('$webBaseUrl/privacy'), mode: LaunchMode.externalApplication),
-            child: const Text('By creating an account you agree to our privacy policy', style: TextStyle(fontSize: 12)),
+            onPressed: () => openExternal(Uri.parse('$webBaseUrl/privacy')),
+            child: const Text('By creating an account you agree to our privacy policy', style: TextStyle(fontSize: 14)),
           ),
         ],
       );
@@ -195,10 +215,11 @@ class ForgotPasswordScreen extends StatefulWidget {
 class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final id = TextEditingController(), code = TextEditingController(), pw = TextEditingController();
   bool sent = false, busy = false;
+  bool noChannel = false; // no email and no Telegram on the account: only support can help
   String? error, info;
 
   Future<void> _request() async {
-    setState(() => (busy = true, error = null));
+    setState(() => (busy = true, error = null, noChannel = false));
     final session = context.read<Session>();
     try {
       final res = await session.api.auth.requestPasswordReset(id.text.trim());
@@ -217,8 +238,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           case 'too_many':
             error = "You've asked for several codes in the last hour. Please wait an hour and try again.";
           default:
+            noChannel = true;
             error = "This account has no email and no linked Telegram, so we can't send a code. "
-                'Contact support through our Telegram channel.';
+                'Ask for help in our Telegram channel.';
         }
       });
     } catch (e) {
@@ -245,6 +267,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Widget build(BuildContext context) => _AuthFrame(
         title: 'Reset your password',
         subtitle: 'We send a code to your email or your linked Telegram.',
+        onBack: () => context.canPop() ? context.pop() : context.go('/login'),
         children: [
           TextField(controller: id, enabled: !sent, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'Email')),
           const SizedBox(height: 12),
@@ -252,14 +275,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             if (info != null) Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(info!, style: const TextStyle(color: brandDark))),
             TextField(controller: code, keyboardType: TextInputType.number, decoration: const InputDecoration(labelText: 'Code')),
             const SizedBox(height: 12),
-            TextField(controller: pw, obscureText: true, decoration: const InputDecoration(labelText: 'New password ($passwordMinLength or more characters)')),
+            TextField(
+                controller: pw,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: 'New password', helperText: 'At least $passwordMinLength letters or numbers')),
             const SizedBox(height: 16),
           ],
           _Error(error),
+          if (noChannel) ...[const PromoButton.telegramGroup(), const SizedBox(height: 12)],
           FilledButton(
             onPressed: busy ? null : (sent ? _confirm : _request),
             child: Text(busy ? 'Please wait…' : sent ? 'Set new password' : 'Send code'),
           ),
+          // the email can be slow or land in spam: a student who never got it can ask again
+          if (sent) TextButton(onPressed: busy ? null : _request, child: const Text('Send a new code')),
           TextButton(onPressed: () => context.go('/login'), child: const Text('Back to log in')),
         ],
       );

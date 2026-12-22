@@ -24,7 +24,7 @@ class EshApi {
 class AuthApi {
   AuthApi(this.h);
   final ApiClient h;
-  Future<PublicConfig> publicConfig() async => PublicConfig(await h.get('/v1/auth/public-config') as Json);
+  Future<PublicConfig> publicConfig() async => PublicConfig(await h.getCached('/v1/auth/public-config') as Json);
   Future<TokenResponse> signup({required String email, required String password, String? fullName, int? grade, String? referralCode}) async =>
       TokenResponse.fromJson(await h.post('/v1/auth/signup', {
         'email': email,
@@ -36,7 +36,7 @@ class AuthApi {
       }) as Json);
   Future<TokenResponse> login(String identifier, String password) async =>
       TokenResponse.fromJson(await h.post('/v1/auth/login', {'identifier': identifier, 'password': password}) as Json);
-  Future<StreamSubjects> streams() async => StreamSubjects.fromJson(await h.get('/v1/auth/streams') as Json);
+  Future<StreamSubjects> streams() async => StreamSubjects.fromJson(await h.getCached('/v1/auth/streams') as Json);
   Future<Profile> me() async => Profile(await h.get('/v1/auth/me') as Json);
   Future<Profile> updateMe(Json body) async => Profile(await h.patch('/v1/auth/me', body) as Json);
   Future<void> deleteAccount(String password) => h.post('/v1/auth/me/delete', {'password': password});
@@ -45,8 +45,10 @@ class AuthApi {
   Future<TokenResponse> confirmPasswordReset(String identifier, String code, String newPassword) async =>
       TokenResponse.fromJson(await h.post('/v1/auth/password-reset/confirm',
           {'identifier': identifier, 'code': code, 'new_password': newPassword}) as Json);
-  Future<List<School>> schools() async => listOf(await h.get('/v1/schools'), School.fromJson);
+  Future<List<School>> schools() async => listOf(await h.getCached('/v1/schools'), School.fromJson);
   Future<void> setTips(bool off) => h.post('/v1/growth/nudges-setting', {'off': off});
+  /// The "Connect Telegram" link: opening it opens the bot, which links this account with no typing.
+  Future<String> telegramLinkCode() async => (await h.post('/v1/auth/telegram-link-code') as Json)['url'] as String;
 }
 
 class EsslceApi {
@@ -54,14 +56,14 @@ class EsslceApi {
   final ApiClient h;
   // Every exam-bank read names its section (kind: national, model or pilot), so the three are never mixed.
   Future<List<SubjectCount>> subjects(String kind) async =>
-      listOf((await h.get('/v1/esslce/subjects', {'kind': kind}) as Json)['subjects'], SubjectCount.fromJson);
+      listOf((await h.getCached('/v1/esslce/subjects', {'kind': kind}) as Json)['subjects'], SubjectCount.fromJson);
   Future<List<EsslcePaper>> papers(String kind, String subject) async =>
-      listOf((await h.get('/v1/esslce/papers', {'kind': kind, 'subject': subject}) as Json)['papers'], EsslcePaper.new);
-  Future<EsslceCover> cover(int paperId) async => EsslceCover(await h.get('/v1/esslce/papers/$paperId/cover') as Json);
+      listOf((await h.getCached('/v1/esslce/papers', {'kind': kind, 'subject': subject}) as Json)['papers'], EsslcePaper.new);
+  Future<EsslceCover> cover(int paperId) async => EsslceCover(await h.getCached('/v1/esslce/papers/$paperId/cover') as Json);
   Future<List<EsslceUnit>> units(String kind, String subject) async =>
-      listOf((await h.get('/v1/esslce/units', {'kind': kind, 'subject': subject}) as Json)['units'], EsslceUnit.fromJson);
+      listOf((await h.getCached('/v1/esslce/units', {'kind': kind, 'subject': subject}) as Json)['units'], EsslceUnit.fromJson);
   Future<List<SubjectCount>> skills(String kind, String subject) async => listOf(
-      (await h.get('/v1/esslce/skills', {'kind': kind, 'subject': subject}) as Json)['skills'],
+      (await h.getCached('/v1/esslce/skills', {'kind': kind, 'subject': subject}) as Json)['skills'],
       (j) => SubjectCount(j['skill'] as String, (j['questions'] as num).toInt()));
   Future<EsslceProgress> progress(String kind, String subject) async =>
       EsslceProgress(await h.get('/v1/esslce/progress', {'kind': kind, 'subject': subject}) as Json);
@@ -87,7 +89,7 @@ class PracticeApi {
   PracticeApi(this.h);
   final ApiClient h;
   Future<List<SubjectCount>> subjects(int grade) async =>
-      listOf((await h.get('/v1/practice/subjects', {'grade': grade}) as Json)['subjects'], SubjectCount.fromJson);
+      listOf((await h.getCached('/v1/practice/subjects', {'grade': grade}) as Json)['subjects'], SubjectCount.fromJson);
   Future<List<PracticeUnit>> units(int grade, String subject) async =>
       listOf((await h.get('/v1/practice/units', {'grade': grade, 'subject': subject}) as Json)['units'], PracticeUnit.new);
   Future<List<PracticeQuestion>> next(int grade, String subject, {int count = 5, List<String>? units}) async => listOf(
@@ -114,9 +116,9 @@ class ProgressApi {
 class NotesApi {
   NotesApi(this.h);
   final ApiClient h;
-  Future<List<String>> subjects(int grade) async => strings((await h.get('/v1/notes/subjects', {'grade': grade}) as Json)['subjects']);
+  Future<List<String>> subjects(int grade) async => strings((await h.getCached('/v1/notes/subjects', {'grade': grade}) as Json)['subjects']);
   Future<List<String>> units(int grade, String subject) async =>
-      strings((await h.get('/v1/notes/units', {'grade': grade, 'subject': subject}) as Json)['units']);
+      strings((await h.getCached('/v1/notes/units', {'grade': grade, 'subject': subject}) as Json)['units']);
   Future<StudyNote> note(int grade, String subject, String unit, void Function(String) onStage) async =>
       StudyNote(await streamGet(h, '/v1/notes/note', {'grade': grade, 'subject': subject, 'unit': unit}, onStage));
 }

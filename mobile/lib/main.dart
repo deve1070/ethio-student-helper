@@ -9,7 +9,7 @@ import 'ui/theme.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-  final session = Session(EshApi(ApiClient()), SecureTokenStore())..restore();
+  final session = Session(EshApi(ApiClient()), SecureLocalStore())..restore();
   runApp(EshApp(session: session));
 }
 
@@ -20,8 +20,26 @@ class EshApp extends StatefulWidget {
   State<EshApp> createState() => _EshAppState();
 }
 
-class _EshAppState extends State<EshApp> {
+class _EshAppState extends State<EshApp> with WidgetsBindingObserver {
   late final router = buildRouter(widget.session);
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
+  }
+
+  // Back from Telegram or from being offline: read the profile again (Session.onResume decides if it is needed).
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) widget.session.onResume();
+  }
 
   @override
   Widget build(BuildContext context) => ChangeNotifierProvider.value(

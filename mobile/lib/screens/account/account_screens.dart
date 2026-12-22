@@ -6,12 +6,12 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 import '../../api/client.dart';
 import '../../api/esh_api.dart';
 import '../../api/models.dart';
 import '../../state/session.dart';
+import '../../ui/promo_buttons.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
 
@@ -24,14 +24,20 @@ class LeaderboardScreen extends StatelessWidget {
       Loader<List<LeaderRow>>(
         load: load,
         builder: (context, rows, reload) => rows.isEmpty
-            ? const EmptyState('No one on the board yet', icon: Icons.emoji_events_outlined, subtitle: 'Join the daily challenge in our Telegram group.')
+            ? ListView(padding: const EdgeInsets.all(16), children: const [
+                EmptyState('No one on the board yet', icon: Icons.emoji_events_outlined, subtitle: 'Answer the daily challenge on Telegram to get on it.'),
+                PromoButton.telegramGroup(),
+              ])
             : RefreshIndicator(
                 onRefresh: () async => reload(),
                 child: ListView.separated(
                   padding: const EdgeInsets.all(16),
-                  itemCount: rows.length,
+                  itemCount: rows.length + 1,
                   separatorBuilder: (_, _) => const SizedBox(height: 8),
-                  itemBuilder: (context, i) => Card(
+                  itemBuilder: (context, n) {
+                    if (n == 0) return const PromoButton.telegramGroup(why: 'Compete live every evening in the daily challenge.');
+                    final i = n - 1;
+                    return Card(
                     child: ListTile(
                       leading: CircleAvatar(
                         backgroundColor: i < 3 ? accent : brandSoft,
@@ -40,7 +46,8 @@ class LeaderboardScreen extends StatelessWidget {
                       title: Text(rows[i].name),
                       trailing: Text(score(rows[i]), style: const TextStyle(fontWeight: FontWeight.w700)),
                     ),
-                  ),
+                  );
+                  },
                 ),
               ),
       );
@@ -51,10 +58,10 @@ class LeaderboardScreen extends StatelessWidget {
         child: Scaffold(
           appBar: AppBar(
             title: const Text('Leaderboard'),
-            bottom: const TabBar(tabs: [Tab(text: 'This week'), Tab(text: 'Most consistent')]),
+            bottom: const TabBar(tabs: [Tab(text: 'This week'), Tab(text: 'Most days studied')]),
           ),
           body: TabBarView(children: [
-            _board(context, () => _api(context).leaderboard.weekly(), (r) => '${r.correct}/${r.answered}'),
+            _board(context, () => _api(context).leaderboard.weekly(), (r) => '${r.correct} correct of ${r.answered}'),
             _board(context, () => _api(context).leaderboard.consistency(), (r) => '${r.days} days'),
           ]),
         ),
@@ -65,7 +72,7 @@ class SubscriptionScreen extends StatelessWidget {
   const SubscriptionScreen({super.key});
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Subscription')),
+        appBar: AppBar(title: const Text('Premium')),
         body: Loader<(Entitlement, ReferralSummary?)>(
           load: () async {
             final api = _api(context);
@@ -86,21 +93,21 @@ class SubscriptionScreen extends StatelessWidget {
                     Row(children: [
                       Icon(e.active ? Icons.verified : Icons.lock_open, color: e.active ? good : muted),
                       const SizedBox(width: 8),
-                      Text(e.active ? 'Subscribed' : 'Free plan', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                      Text(e.active ? 'Premium' : 'Free plan', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                     ]),
                     const SizedBox(height: 8),
                     if (e.active && e.expiresAt != null)
-                      Text('Active until ${e.expiresAt!.substring(0, 10)}', style: const TextStyle(color: muted)),
+                      Text('Active until ${readableDate(context, e.expiresAt!)}', style: const TextStyle(color: muted, fontSize: 15)),
                     if (!e.active) ...[
-                      Text('${e.used} of ${e.quota} free AI explanations used.', style: const TextStyle(color: muted)),
+                      Text('${e.used} of ${e.quota} free uses used.', style: const TextStyle(color: muted, fontSize: 15)),
                       const SizedBox(height: 12),
-                      FilledButton(onPressed: () => context.push('/subscribe'), child: const Text('Subscribe for a year')),
+                      FilledButton(onPressed: () => context.push('/subscribe'), child: const Text('Get Premium (1 year)')),
                     ],
                   ]),
                 ),
               ),
               if (refs != null) ...[
-                const SectionTitle('INVITE FRIENDS'),
+                const SectionTitle('Invite friends'),
                 Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -150,7 +157,8 @@ class SubscriptionScreen extends StatelessWidget {
                       for (final r in refs.requests)
                         Padding(
                           padding: const EdgeInsets.only(top: 6),
-                          child: Text('${r['amount_etb']} ETB · ${r['method']} · ${r['status']}', style: const TextStyle(color: muted)),
+                          child: Text('${r['amount_etb']} ETB · ${_methodName(r['method'])} · ${_payoutStatus(r['status'])}',
+                              style: const TextStyle(color: muted, fontSize: 15)),
                         ),
                     ]),
                   ),
@@ -160,6 +168,15 @@ class SubscriptionScreen extends StatelessWidget {
           },
         ),
       );
+
+  static String _methodName(Object? m) => m == 'cbe' ? 'CBE' : m == 'telebirr' ? 'Telebirr' : '$m';
+
+  static String _payoutStatus(Object? s) => switch (s) {
+        'pending' => 'Waiting',
+        'paid' => 'Paid',
+        'rejected' => 'Not approved',
+        _ => '$s',
+      };
 
   Future<void> _payout(BuildContext context, VoidCallback reload) async {
     final account = TextEditingController(), name = TextEditingController();
@@ -209,6 +226,7 @@ class _BuyScreenState extends State<BuyScreen> {
   bool busy = false;
   String? error;
   Json? result;
+  String? activeUntil; // after an approved receipt: the new end of Premium
 
   Future<void> _pick(ImageSource source) async {
     final f = await ImagePicker().pickImage(source: source, maxWidth: 2000, imageQuality: 85);
@@ -216,12 +234,17 @@ class _BuyScreenState extends State<BuyScreen> {
   }
 
   Future<void> _submit() async {
-    if (tx.text.trim().isEmpty || receipt == null) return setState(() => error = 'Enter the transaction ID and add the receipt photo.');
+    if (tx.text.trim().isEmpty || receipt == null) return setState(() => error = 'Type the transaction number and add the screenshot.');
     setState(() => (busy = true, error = null));
     try {
       final r = await _api(context).payments.submitReceipt(tx.text.trim(), await receipt!.readAsBytes(), receipt!.name);
       setState(() => result = r);
-      if (r['status'] == 'completed' && mounted) await context.read<Session>().refreshProfile();
+      if (r['status'] == 'completed' && mounted) {
+        final session = context.read<Session>();
+        await session.refreshProfile();
+        final plan = await session.refreshPremium();
+        if (mounted) setState(() => activeUntil = plan?.expiresAt);
+      }
     } catch (e) {
       setState(() => error = errorMessage(e));
     } finally {
@@ -231,7 +254,7 @@ class _BuyScreenState extends State<BuyScreen> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Subscribe')),
+        appBar: AppBar(title: const Text('Get Premium')),
         body: result != null
             ? Padding(
                 padding: const EdgeInsets.all(24),
@@ -240,6 +263,11 @@ class _BuyScreenState extends State<BuyScreen> {
                       size: 56, color: result!['status'] == 'completed' ? good : accent),
                   const SizedBox(height: 12),
                   Text('${result!['message'] ?? ''}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
+                  if (activeUntil != null) ...[
+                    const SizedBox(height: 10),
+                    Text('Premium is active until ${readableDate(context, activeUntil!)}.',
+                        textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: good)),
+                  ],
                   const SizedBox(height: 20),
                   FilledButton(onPressed: () => context.pop(), child: const Text('Done')),
                 ]),
@@ -251,16 +279,26 @@ class _BuyScreenState extends State<BuyScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(16),
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        Text('Send ${c.subscriptionPriceEtb} ETB to one of these, then submit your receipt below. '
-                            "That's a full year of unlimited access, one payment."),
+                        Text('Step 1: Send ${c.subscriptionPriceEtb} ETB by Telebirr or CBE. One payment gives you a full year of '
+                            'Premium.', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
                         const SizedBox(height: 10),
-                        SelectableText('Telebirr: ${c.telebirrNumber}', style: const TextStyle(fontWeight: FontWeight.w700)),
-                        SelectableText('CBE: ${c.cbeAccount}', style: const TextStyle(fontWeight: FontWeight.w700)),
+                        PaymentAccount(logo: 'assets/payments/telebirr.png', method: 'Telebirr', label: 'Phone number', number: c.telebirrNumber, name: c.accountName),
+                        const SizedBox(height: 8),
+                        PaymentAccount(
+                            logo: 'assets/payments/cbe.png', method: 'CBE (Commercial Bank of Ethiopia)', label: 'Account number', number: c.cbeAccount, name: c.accountName),
+                        const SizedBox(height: 10),
+                        const Text('Step 2: Take a screenshot of the payment message.', style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+                        const SizedBox(height: 10),
+                        const Text('Step 3: Type the transaction number and add the screenshot below.',
+                            style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
                       ]),
                     ),
                   ),
                   const SizedBox(height: 16),
-                  TextField(controller: tx, decoration: const InputDecoration(labelText: 'Transaction ID from your receipt')),
+                  TextField(
+                      controller: tx,
+                      decoration: const InputDecoration(
+                          labelText: 'Transaction number (for example FT23...)', helperText: 'It is in the SMS or receipt from Telebirr or CBE.')),
                   const SizedBox(height: 12),
                   if (receipt != null)
                     ListTile(
@@ -270,13 +308,17 @@ class _BuyScreenState extends State<BuyScreen> {
                     )
                   else
                     Row(children: [
-                      Expanded(child: OutlinedButton.icon(onPressed: () => _pick(ImageSource.gallery), icon: const Icon(Icons.photo), label: const Text('Gallery'))),
+                      Expanded(
+                          child: OutlinedButton.icon(
+                              onPressed: () => _pick(ImageSource.gallery), icon: const Icon(Icons.photo), label: const Text('Choose screenshot'))),
                       const SizedBox(width: 10),
-                      Expanded(child: OutlinedButton.icon(onPressed: () => _pick(ImageSource.camera), icon: const Icon(Icons.photo_camera), label: const Text('Camera'))),
+                      Expanded(
+                          child: OutlinedButton.icon(
+                              onPressed: () => _pick(ImageSource.camera), icon: const Icon(Icons.photo_camera), label: const Text('Take photo'))),
                     ]),
                   if (error != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(error!, style: const TextStyle(color: bad))),
                   const SizedBox(height: 16),
-                  FilledButton(onPressed: busy ? null : _submit, child: Text(busy ? 'Checking your receipt…' : 'Submit receipt')),
+                  FilledButton(onPressed: busy ? null : _submit, child: Text(busy ? 'Checking your receipt…' : 'Send receipt')),
                 ]),
               ),
       );
@@ -295,7 +337,23 @@ class ProfileScreen extends StatelessWidget {
   }
 
   Future<void> _open(String? url) async {
-    if (url != null) await launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+    if (url != null) await openExternal(Uri.parse(url));
+  }
+
+  /// A mistaken tap must not log out a student who may not remember the password.
+  Future<void> _confirmLogout(BuildContext context, Session session) async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Log out?'),
+        content: const Text('You will need your email and password to log in again.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Cancel')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Log out')),
+        ],
+      ),
+    );
+    if (ok == true) await session.signOut();
   }
 
   @override
@@ -312,11 +370,37 @@ class ProfileScreen extends StatelessWidget {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(p.displayName, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-              Text(p.phoneNumber ?? p.email ?? '', style: const TextStyle(color: muted)),
+              Text(p.email ?? p.phoneNumber ?? '', style: const TextStyle(color: muted, fontSize: 15)),
+              if (session.premium == true)
+                Padding(
+                  padding: const EdgeInsets.only(top: 4),
+                  child: ActionChip(
+                    avatar: const Icon(Icons.workspace_premium, color: Color(0xFF7C3AED)),
+                    label: const Text('Premium'),
+                    onPressed: () => context.push('/subscription'),
+                  ),
+                ),
             ]),
           ),
         ]),
-        const SectionTitle('STUDY SETTINGS'),
+        const SizedBox(height: 12),
+        const PromoButton.premium(why: 'Free plan. Get Premium for unlimited use and explanations.'),
+        const SectionTitle('Telegram'),
+        const PromoButton.connectBot(why: 'Daily questions, reminders and password reset codes.'),
+        if (p.telegramLinked)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.check_circle, color: good),
+              title: const Text('Telegram bot connected'),
+              trailing: p.telegramBotUrl == null ? null : const Icon(Icons.open_in_new),
+              onTap: p.telegramBotUrl == null ? null : () => _open(p.telegramBotUrl),
+            ),
+          ),
+        const SizedBox(height: 10),
+        const PromoButton.telegramGroup(),
+        if (p.privateGroupUrl != null && p.telegramChannelUrl != null)
+          TextButton.icon(onPressed: () => _open(p.telegramChannelUrl), icon: const Icon(Icons.campaign_outlined), label: const Text('Follow our channel')),
+        const SectionTitle('Study settings'),
         Card(
           child: Column(children: [
             ListTile(
@@ -342,8 +426,14 @@ class ProfileScreen extends StatelessWidget {
                 ),
               ),
             ListTile(
+              title: const Text('Subjects'),
+              subtitle: Text(p.subjectsSelected.isEmpty ? 'Not set' : p.subjectsSelected.map(prettySubject).join(', ')),
+              trailing: const Icon(Icons.edit_note),
+              onTap: () => _pickSubjects(context),
+            ),
+            ListTile(
               title: const Text('Exam date'),
-              subtitle: Text(p.examDate ?? 'Not set'),
+              subtitle: Text(p.examDate == null ? 'Not set' : readableDate(context, p.examDate!)),
               trailing: const Icon(Icons.edit_calendar),
               onTap: () async {
                 final now = DateTime.now();
@@ -368,6 +458,8 @@ class ProfileScreen extends StatelessWidget {
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _pickSchool(context),
             ),
+            // the bot can only send tips to a student connected to it
+            if (p.telegramLinked)
             SwitchListTile(
               title: const Text('Study tips from the Telegram bot'),
               value: !p.nudgesOff,
@@ -382,27 +474,18 @@ class ProfileScreen extends StatelessWidget {
             ),
           ]),
         ),
-        const SectionTitle('MORE'),
+        const SectionTitle('More'),
         Card(
-          child: Column(children: [
-            ListTile(leading: const Icon(Icons.workspace_premium_outlined), title: const Text('Subscription and referrals'), onTap: () => context.push('/subscription')),
-            ListTile(leading: const Icon(Icons.edit_note), title: const Text('Change subjects'), onTap: () => _pickSubjects(context)),
-            if (p.telegramChannelUrl != null)
-              ListTile(leading: const Icon(Icons.campaign_outlined), title: const Text('Our Telegram channel'), onTap: () => _open(p.telegramChannelUrl)),
-            if (p.telegramBotUrl != null)
-              ListTile(
-                leading: const Icon(Icons.smart_toy_outlined),
-                title: Text(p.telegramLinked ? 'Telegram bot (linked)' : 'Link the Telegram bot'),
-                onTap: () => _open(p.telegramBotUrl),
-              ),
-            if (p.privateGroupUrl != null)
-              ListTile(leading: const Icon(Icons.groups_outlined), title: const Text('Daily challenge group'), onTap: () => _open(p.privateGroupUrl)),
-          ]),
+          child: ListTile(
+              leading: const Icon(Icons.workspace_premium_outlined),
+              title: const Text('Premium and invites'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/subscription')),
         ),
         const SizedBox(height: 16),
-        OutlinedButton.icon(onPressed: () => session.signOut(), icon: const Icon(Icons.logout), label: const Text('Log out')),
+        OutlinedButton.icon(onPressed: () => _confirmLogout(context, session), icon: const Icon(Icons.logout), label: const Text('Log out')),
         TextButton(
-          onPressed: () => launchUrl(Uri.parse('$webBaseUrl/privacy'), mode: LaunchMode.externalApplication),
+          onPressed: () => openExternal(Uri.parse('$webBaseUrl/privacy')),
           child: const Text('Privacy policy'),
         ),
         TextButton(
@@ -491,7 +574,8 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
   Widget build(BuildContext context) => Scaffold(
         appBar: AppBar(title: const Text('Delete account')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          const Text('This permanently deletes your account, your progress and your subscription. It cannot be undone.',
+          const Text('This permanently deletes your account, your progress and your subscription. It cannot be undone. '
+              'If you paid for Premium, the remaining time is lost.',
               style: TextStyle(fontSize: 16)),
           const SizedBox(height: 16),
           TextField(
@@ -509,3 +593,49 @@ class _DeleteAccountScreenState extends State<DeleteAccountScreen> {
         ]),
       );
 }
+
+/// One place to send the money: the logo, the number, a Copy button and the name the account is registered to. The
+/// logos are assets/payments/telebirr.png and cbe.png; until a logo file is there, the method's name is shown instead.
+class PaymentAccount extends StatelessWidget {
+  const PaymentAccount({super.key, required this.logo, required this.method, required this.label, required this.number, required this.name});
+  final String logo, method, label, number, name;
+
+  @override
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(border: Border.all(color: const Color(0xFFE4E4E7)), borderRadius: BorderRadius.circular(12), color: Colors.white),
+        child: Row(children: [
+          ClipRRect(
+            borderRadius: BorderRadius.circular(8),
+            child: Image.asset(logo, width: 52, height: 52, fit: BoxFit.contain,
+                errorBuilder: (_, _, _) => Container(
+                    width: 52,
+                    height: 52,
+                    color: const Color(0xFFF4F4F5),
+                    alignment: Alignment.center,
+                    child: Text(method.split(' ').first, style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: muted)))),
+          ),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(method, style: const TextStyle(fontWeight: FontWeight.w700)),
+              Text(label, style: const TextStyle(color: muted, fontSize: 14)),
+              SelectableText(number, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, letterSpacing: 0.5)),
+              Text.rich(TextSpan(children: [
+                const TextSpan(text: 'Name: '),
+                TextSpan(text: name, style: const TextStyle(fontWeight: FontWeight.w700)),
+              ])),
+            ]),
+          ),
+          IconButton.outlined(
+            tooltip: 'Copy',
+            icon: const Icon(Icons.copy, size: 20),
+            onPressed: () {
+              Clipboard.setData(ClipboardData(text: number));
+              showSnack(context, '$method number copied');
+            },
+          ),
+        ]),
+      );
+}
+

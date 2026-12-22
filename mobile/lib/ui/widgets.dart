@@ -1,5 +1,6 @@
 // Small shared pieces: loading/error states, section cards, subject names, base64 images.
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
@@ -16,6 +17,12 @@ String prettySubject(String s) =>
     _subjectNames[s] ?? s.split('_').map((w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}').join(' ');
 
 String percent(double? x) => x == null ? '–' : '${(x * 100).round()}%';
+
+/// A date from the server ("2027-06-15" or a full timestamp) written the way people read it ("Jun 15, 2027").
+String readableDate(BuildContext context, String iso) {
+  final d = DateTime.tryParse(iso);
+  return d == null ? iso : MaterialLocalizations.of(context).formatMediumDate(d.toLocal());
+}
 
 /// Loads [future] and shows a spinner, an error with a retry button, or [builder]'s result.
 class Loader<T> extends StatefulWidget {
@@ -55,7 +62,7 @@ class ErrorState extends StatelessWidget {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             const Icon(Icons.cloud_off, size: 40, color: muted),
             const SizedBox(height: 12),
-            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: muted)),
+            Text(message, textAlign: TextAlign.center, style: const TextStyle(color: ink, fontSize: 15)),
             if (onRetry != null) ...[
               const SizedBox(height: 12),
               OutlinedButton(onPressed: onRetry, child: const Text('Try again')),
@@ -120,7 +127,7 @@ class ListTileCard extends StatelessWidget {
                 Text(title, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
                 if (subtitle != null) ...[
                   const SizedBox(height: 3),
-                  Text(subtitle!, style: const TextStyle(color: muted, fontSize: 13)),
+                  Text(subtitle!, style: const TextStyle(color: muted, fontSize: 14)),
                 ],
               ]),
             ),
@@ -130,25 +137,41 @@ class ListTileCard extends StatelessWidget {
       );
 }
 
-class PageImage extends StatelessWidget {
+class PageImage extends StatefulWidget {
   /// The real photographed page or a rendered formula, sent by the backend as base64. Pinch to zoom.
   const PageImage(this.base64, {super.key});
   final String base64;
 
   @override
+  State<PageImage> createState() => _PageImageState();
+}
+
+class _PageImageState extends State<PageImage> {
+  // Decoded once and kept: decoding again on every rebuild would also make Flutter decode the picture again, which
+  // drains the battery of a cheap phone and makes scrolling stutter.
+  late Uint8List bytes = base64Decode(widget.base64);
+
+  @override
+  void didUpdateWidget(PageImage old) {
+    super.didUpdateWidget(old);
+    if (old.base64 != widget.base64) bytes = base64Decode(widget.base64);
+  }
+
+  @override
   Widget build(BuildContext context) => ClipRRect(
         borderRadius: BorderRadius.circular(10),
-        child: InteractiveViewer(maxScale: 4, child: Image.memory(base64Decode(base64), fit: BoxFit.contain)),
+        child: InteractiveViewer(maxScale: 4, child: Image.memory(bytes, fit: BoxFit.contain, gaplessPlayback: true)),
       );
 }
 
+/// A heading over a group of rows, in sentence case ("Study settings"): large and dark enough to read on a dim screen.
 class SectionTitle extends StatelessWidget {
   const SectionTitle(this.text, {super.key});
   final String text;
   @override
   Widget build(BuildContext context) => Padding(
         padding: const EdgeInsets.fromLTRB(2, 18, 2, 8),
-        child: Text(text, style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: muted, letterSpacing: 0.4)),
+        child: Text(text, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: ink)),
       );
 }
 

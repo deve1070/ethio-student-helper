@@ -3,6 +3,7 @@
 // diagnostic) -> summary. Every screen below the section list carries its kind, so the sections are never mixed.
 // Topic practice pools questions from every paper of the section.
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -13,6 +14,7 @@ import '../../api/esh_api.dart';
 import '../../api/models.dart';
 import '../../state/session.dart';
 import '../../ui/math_text.dart';
+import '../../ui/promo_buttons.dart';
 import '../../ui/question_widgets.dart';
 import '../../ui/theme.dart';
 import '../../ui/widgets.dart';
@@ -27,7 +29,7 @@ class ExamSectionsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Grade 12 exams')),
+        appBar: AppBar(title: const Text('Past national exams')),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           for (final kind in examSectionLabels.keys)
             ListTileCard(
@@ -50,9 +52,10 @@ class EsslceSubjectsScreen extends StatelessWidget {
         body: Loader<List<SubjectCount>>(
           load: () => _api(context).esslce.subjects(kind),
           builder: (context, subjects, _) => subjects.isEmpty
-              ? EmptyState('No ${examSectionLabels[kind]!.toLowerCase()} ready yet', icon: Icons.school_outlined)
+              ? EmptyState('No ${examSectionLabels[kind]!.toLowerCase()} ready yet',
+                  icon: Icons.school_outlined, subtitle: 'Try another section of the Past exams tab.')
               : ListView(padding: const EdgeInsets.all(16), children: [
-                  Text(examSectionDescriptions[kind]!, style: const TextStyle(color: muted)),
+                  Text(examSectionDescriptions[kind]!, style: const TextStyle(color: muted, fontSize: 15)),
                   const SizedBox(height: 14),
                   for (final s in subjects)
                     ListTileCard(
@@ -102,14 +105,20 @@ class EsslceModeScreen extends StatelessWidget {
           if (p.attempted > 0)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text('${p.correct}/${p.attempted} correct so far', style: const TextStyle(color: muted)),
+              child: Text('${p.correct} of ${p.attempted} correct so far', style: const TextStyle(color: muted, fontSize: 15)),
             ),
-          ListTileCard(
-            leading: const Icon(Icons.checklist, color: brand),
-            title: 'Practice',
-            subtitle: 'One question at a time, with the answer and explanation right away.',
-            onTap: () => context.push('$base/session?mode=practice'),
+          // the one obvious way in; the other ways are listed under it
+          FilledButton.icon(
+            style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+            onPressed: () => context.push('$base/session?mode=practice'),
+            icon: const Icon(Icons.play_arrow),
+            label: const Text('Practise'),
           ),
+          const Padding(
+            padding: EdgeInsets.fromLTRB(2, 6, 2, 0),
+            child: Text('One question at a time, with the answer and explanation right away.', style: TextStyle(color: muted, fontSize: 14)),
+          ),
+          const SectionTitle('Other ways to practise'),
           if (p.attempted > p.correct)
             ListTileCard(
               leading: const Icon(Icons.trending_down, color: bad),
@@ -119,24 +128,24 @@ class EsslceModeScreen extends StatelessWidget {
             ),
           ListTileCard(
             leading: const Icon(Icons.layers_outlined, color: brand),
-            title: 'Practice by topic',
-            subtitle: 'Pick a unit, then practice its questions from every paper in this section.',
+            title: 'Practise one unit',
+            subtitle: 'Choose a unit from your textbook.',
             onTap: () => context.push('$base/units'),
           ),
           ListTileCard(
             leading: const Icon(Icons.assignment_outlined, color: brand),
-            title: 'Mock exam',
-            subtitle: 'A full paper, timed, with results at the end.',
+            title: 'Full exam (timed)',
+            subtitle: 'Like the real exam: answer everything, see your score at the end.',
             onTap: () => context.push('$base/papers'),
           ),
           ListTileCard(
             leading: const Icon(Icons.track_changes, color: accent),
-            title: 'Diagnostic test',
-            subtitle: 'A short test across topics to see where you stand.',
+            title: 'Quick check',
+            subtitle: 'Questions from many topics to find your weak areas.',
             onTap: () => context.push('$base/session?mode=diagnostic'),
           ),
           if (p.units.isNotEmpty) ...[
-            const SectionTitle('YOUR TOPICS'),
+            const SectionTitle('Your units'),
             for (final u in p.units)
               _AccuracyRow(
                 label: u['unit'] as String,
@@ -145,7 +154,7 @@ class EsslceModeScreen extends StatelessWidget {
               ),
           ],
           if (p.skills.isNotEmpty) ...[
-            const SectionTitle('YOUR SKILLS'),
+            const SectionTitle('Question types'),
             for (final s in p.skills)
               _AccuracyRow(
                 label: s['skill'] as String,
@@ -179,6 +188,23 @@ class _AccuracyRow extends StatelessWidget {
   }
 }
 
+/// An empty list with a way forward: plain practice on the same subject.
+class _TryPractice extends StatelessWidget {
+  const _TryPractice(this.title, {required this.kind, required this.subject});
+  final String title, kind, subject;
+  @override
+  Widget build(BuildContext context) => Center(
+        child: Column(mainAxisSize: MainAxisSize.min, children: [
+          EmptyState(title, icon: Icons.description_outlined, subtitle: 'You can still practise this subject one question at a time.'),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 32),
+            child: FilledButton(
+                onPressed: () => context.pushReplacement(examPath(kind, subject, '/session?mode=practice')), child: const Text('Try Practice instead')),
+          ),
+        ]),
+      );
+}
+
 /// The full papers of one subject in one section, for a timed mock exam.
 class EsslcePapersScreen extends StatelessWidget {
   const EsslcePapersScreen({super.key, required this.kind, required this.subject});
@@ -191,7 +217,7 @@ class EsslcePapersScreen extends StatelessWidget {
         body: Loader<List<EsslcePaper>>(
           load: () => _api(context).esslce.papers(kind, subject),
           builder: (context, papers, _) => papers.isEmpty
-              ? const EmptyState('No papers ready for a mock exam yet', icon: Icons.description_outlined)
+              ? _TryPractice('No papers ready for a full exam yet', kind: kind, subject: subject)
               : ListView(padding: const EdgeInsets.all(16), children: [
                   for (final p in papers)
                     ListTileCard(
@@ -215,16 +241,18 @@ class EsslceCoverScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: const Text('Mock exam')),
-        body: Loader<(EsslceCover, int?)>(
+        appBar: AppBar(title: const Text('Full exam')),
+        body: Loader<(EsslceCover, int?, SavedExam?)>(
           load: () async {
-            final api = _api(context);
-            final cover = await api.esslce.cover(paperId);
-            final papers = await api.esslce.papers(kind, subject);
-            return (cover, papers.where((p) => p.id == paperId).firstOrNull?.durationMinutes);
+            final session = context.read<Session>();
+            final cover = await session.api.esslce.cover(paperId);
+            final papers = await session.api.esslce.papers(kind, subject);
+            final saved = await SavedExam.read(session.store, paperId);
+            return (cover, papers.where((p) => p.id == paperId).firstOrNull?.durationMinutes, saved);
           },
           builder: (context, data, _) {
-            final (cover, minutes) = data;
+            final (cover, minutes, saved) = data;
+            final start = examPath(kind, subject, '/session?mode=exam&paperId=$paperId${minutes != null ? '&minutes=$minutes' : ''}');
             return ListView(padding: const EdgeInsets.all(20), children: [
               Text(cover.title, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
               const SizedBox(height: 12),
@@ -233,19 +261,27 @@ class EsslceCoverScreen extends StatelessWidget {
                 if (minutes != null) Chip(avatar: const Icon(Icons.timer_outlined, size: 18), label: Text('$minutes minutes')),
               ]),
               if (cover.sections.isNotEmpty) ...[
-                const SectionTitle('SECTIONS'),
+                const SectionTitle('Sections'),
                 for (final s in cover.sections)
                   Padding(padding: const EdgeInsets.only(bottom: 6), child: Text('• $s', style: const TextStyle(height: 1.4))),
               ],
               const SizedBox(height: 16),
               const Text('Answer every question, then submit to see your score and every answer with its explanation.',
-                  style: TextStyle(color: muted)),
+                  style: TextStyle(color: ink, fontSize: 15)),
+              const SizedBox(height: 6),
+              const Text('The timer keeps running until you submit. If you leave the exam, you will not see your score.',
+                  style: TextStyle(color: muted, fontSize: 15)),
               const SizedBox(height: 20),
-              FilledButton(
-                onPressed: () => context.pushReplacement(
-                    examPath(kind, subject, '/session?mode=exam&paperId=$paperId${minutes != null ? '&minutes=$minutes' : ''}')),
-                child: const Text('Start exam'),
-              ),
+              if (saved != null) ...[
+                // an exam left unfinished (the phone closed the app, or the battery ran out)
+                FilledButton(
+                  onPressed: () => context.pushReplacement('$start&resume=1'),
+                  child: Text('Continue your exam (${saved.picks.length} answered)'),
+                ),
+                const SizedBox(height: 10),
+                OutlinedButton(onPressed: () => context.pushReplacement(start), child: const Text('Start again from question 1')),
+              ] else
+                FilledButton(onPressed: () => context.pushReplacement(start), child: const Text('Start exam')),
             ]);
           },
         ),
@@ -259,7 +295,7 @@ class EsslceUnitsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-        appBar: AppBar(title: Text('${prettySubject(subject)} topics')),
+        appBar: AppBar(title: Text('${prettySubject(subject)} units')),
         body: Loader<(List<EsslceUnit>, List<SubjectCount>)>(
           load: () async {
             final api = _api(context);
@@ -267,7 +303,7 @@ class EsslceUnitsScreen extends StatelessWidget {
           },
           builder: (context, data, _) {
             final (units, skills) = data;
-            if (units.isEmpty && skills.isEmpty) return const EmptyState('No topics ready for practice yet', icon: Icons.layers_outlined);
+            if (units.isEmpty && skills.isEmpty) return _TryPractice('No units ready for practice yet', kind: kind, subject: subject);
             final base = examPath(kind, subject, '/session?mode=practice');
             final byGrade = <int, List<EsslceUnit>>{};
             for (final u in units) {
@@ -275,7 +311,7 @@ class EsslceUnitsScreen extends StatelessWidget {
             }
             return ListView(padding: const EdgeInsets.all(16), children: [
               for (final g in byGrade.keys.toList()..sort()) ...[
-                SectionTitle('GRADE $g'),
+                SectionTitle('Grade $g'),
                 for (final u in byGrade[g]!)
                   ListTileCard(
                     title: u.unit,
@@ -284,7 +320,7 @@ class EsslceUnitsScreen extends StatelessWidget {
                   ),
               ],
               if (skills.isNotEmpty) ...[
-                const SectionTitle('SKILLS'),
+                const SectionTitle('Question types'),
                 for (final s in skills)
                   ListTileCard(
                     title: s.subject,
@@ -296,6 +332,49 @@ class EsslceUnitsScreen extends StatelessWidget {
           },
         ),
       );
+}
+
+/// A full exam in progress, kept on the phone after every answer, so the exam survives Android closing the app in the
+/// background (common on phones with little memory when the student opens the calculator or a message). The end
+/// time is kept, not the time left, so the clock is right however long the app was closed.
+class SavedExam {
+  SavedExam({required this.endsAt, required this.index, required this.picks, required this.answers, required this.flagged});
+  final DateTime? endsAt;
+  final int index;
+  final Map<int, int> picks; // question id -> chosen option
+  final Map<int, Json> answers; // question id -> the graded answer the server sent back
+  final Set<int> flagged; // question ids marked "check later"
+
+  static String _key(int paperId) => 'esh_exam_$paperId';
+
+  static Future<SavedExam?> read(LocalStore store, int paperId) async {
+    final raw = await store.read(_key(paperId));
+    if (raw == null) return null;
+    try {
+      final j = jsonDecode(raw) as Json;
+      return SavedExam(
+        endsAt: j['ends_at'] == null ? null : DateTime.parse(j['ends_at'] as String),
+        index: (j['index'] as num).toInt(),
+        picks: {for (final e in (j['picks'] as Json).entries) int.parse(e.key): (e.value as num).toInt()},
+        answers: {for (final e in (j['answers'] as Json).entries) int.parse(e.key): e.value as Json},
+        flagged: ints(j['flagged']).toSet(),
+      );
+    } catch (_) {
+      return null; // saved by an older app version: start fresh
+    }
+  }
+
+  Future<void> write(LocalStore store, int paperId) => store.write(
+      _key(paperId),
+      jsonEncode({
+        'ends_at': endsAt?.toIso8601String(),
+        'index': index,
+        'picks': {for (final e in picks.entries) '${e.key}': e.value},
+        'answers': {for (final e in answers.entries) '${e.key}': e.value},
+        'flagged': flagged.toList(),
+      }));
+
+  static Future<void> clear(LocalStore store, int paperId) => store.write(_key(paperId), null);
 }
 
 /// One graded answer, carried to the summary screen.
@@ -329,32 +408,20 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
   int? chosen; // practice: the answered choice
   EsslceAnswer? feedback; // practice
   final Map<int, int> picks = {}; // exam/diagnostic: question index -> choice
+  final Set<int> flagged = {}; // exam/diagnostic: questions marked to check later
   final Map<int, SessionResult> results = {}; // question id -> graded answer
-  Timer? timer;
-  Duration? left;
+  DateTime? endsAt; // a timed full exam: when the time runs out
+  bool finished = false;
+
+  /// A full exam of one paper is kept on the phone after every answer (SavedExam).
+  bool get saves => mode == 'exam' && paperId != null;
 
   @override
   void initState() {
     super.initState();
-    _load();
     final minutes = int.tryParse(widget.params['minutes'] ?? '');
-    if (mode == 'exam' && minutes != null) {
-      left = Duration(minutes: minutes);
-      timer = Timer.periodic(const Duration(seconds: 1), (_) {
-        if (!mounted) return;
-        setState(() => left = left! - const Duration(seconds: 1));
-        if (left! <= Duration.zero) {
-          timer?.cancel();
-          _finish(timeUp: true);
-        }
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    timer?.cancel();
-    super.dispose();
+    if (mode == 'exam' && minutes != null) endsAt = DateTime.now().add(Duration(minutes: minutes));
+    _load();
   }
 
   Future<void> _load() async {
@@ -374,14 +441,45 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
                 'count': 10,
               },
             });
-      setState(() => questions = qs);
+      if (saves && mounted) await _restore(qs);
+      if (mounted) setState(() => questions = qs);
     } catch (e) {
-      setState(() => error = errorMessage(e));
+      if (mounted) setState(() => error = errorMessage(e));
     }
+  }
+
+  /// Continue an unfinished exam (?resume=1), or forget an old one when the student starts again.
+  Future<void> _restore(List<EsslceQuestion> qs) async {
+    final store = context.read<Session>().store;
+    final saved = widget.params['resume'] == '1' ? await SavedExam.read(store, paperId!) : null;
+    if (saved == null) return SavedExam.clear(store, paperId!);
+    final at = {for (var i = 0; i < qs.length; i++) qs[i].id: i};
+    for (final e in saved.picks.entries) {
+      final i = at[e.key], answer = saved.answers[e.key];
+      if (i == null || answer == null) continue;
+      picks[i] = e.value;
+      results[e.key] = SessionResult(qs[i], e.value, EsslceAnswer(answer));
+    }
+    flagged.addAll(saved.flagged.map((id) => at[id]).whereType<int>());
+    index = saved.index.clamp(0, qs.isEmpty ? 0 : qs.length - 1);
+    endsAt = saved.endsAt ?? endsAt;
+  }
+
+  void _save() {
+    if (!saves || questions == null) return;
+    final qs = questions!;
+    SavedExam(
+      endsAt: endsAt,
+      index: index,
+      picks: {for (final e in picks.entries) qs[e.key].id: e.value},
+      answers: {for (final r in results.values) r.question.id: r.answer.j},
+      flagged: flagged.map((i) => qs[i].id).toSet(),
+    ).write(context.read<Session>().store, paperId!);
   }
 
   Future<void> _choose(int i) async {
     final q = questions![index];
+    final at = index, before = picks[index];
     setState(() {
       busy = true;
       if (practice) {
@@ -393,17 +491,21 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
     try {
       final res = await api.esslce.answer(q.id, i, mode);
       results[q.id] = SessionResult(q, i, res);
+      // exam/diagnostic: the student moves on with Next or the question grid, as in the national online exam
+      setState(() {
+        if (practice) feedback = res;
+      });
+      _save();
+    } catch (e) {
+      if (mounted) showSnack(context, practice ? errorMessage(e) : 'Not saved: ${e is OfflineError ? 'no connection' : errorMessage(e)}. Tap your answer again.');
       setState(() {
         if (practice) {
-          feedback = res;
-        } else if (index + 1 < questions!.length) {
-          index++;
+          chosen = null;
+        } else if (before == null) {
+          picks.remove(at); // the server never got it: the grid must not show it as answered
+        } else {
+          picks[at] = before; // the earlier answer is still the one the server has
         }
-      });
-    } catch (e) {
-      if (mounted) showSnack(context, errorMessage(e));
-      setState(() {
-        if (practice) chosen = null;
       });
     } finally {
       if (mounted) setState(() => busy = false);
@@ -420,46 +522,68 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
 
   Future<void> _submit() async {
     final unanswered = questions!.length - picks.length;
-    if (unanswered > 0) {
-      final ok = await showDialog<bool>(
-        context: context,
-        builder: (c) => AlertDialog(
-          title: const Text('Submit the exam?'),
-          content: Text('$unanswered question(s) are still unanswered.'),
-          actions: [
-            TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep going')),
-            FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Submit')),
-          ],
-        ),
-      );
-      if (ok != true) return;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Submit the exam?'),
+        content: Text(unanswered > 0
+            ? 'You have not answered $unanswered question${unanswered == 1 ? '' : 's'}. They will count as wrong.'
+            : 'You will see your score and every answer.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Keep going')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Submit')),
+        ],
+      ),
+    );
+    if (ok == true) _finish();
+  }
+
+  /// Android back during an exam asks first: leaving ends the exam without a score. Stay is the filled button.
+  Future<void> _confirmLeave() async {
+    final leave = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Leave the exam?'),
+        content: const Text('The exam ends and you will not see your score. To keep your score, tap Stay, then Submit.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, true), child: const Text('Leave exam')),
+          FilledButton(onPressed: () => Navigator.pop(c, false), child: const Text('Stay')),
+        ],
+      ),
+    );
+    if (leave == true && mounted) {
+      if (saves) SavedExam.clear(context.read<Session>().store, paperId!);
+      Navigator.of(context).pop();
     }
-    _finish();
   }
 
   void _finish({bool timeUp = false}) {
-    timer?.cancel();
+    if (finished) return;
+    finished = true;
+    if (saves) SavedExam.clear(context.read<Session>().store, paperId!);
     final ordered = [for (final q in questions!) if (results[q.id] != null) results[q.id]!];
     context.pushReplacement(examPath(widget.kind, widget.subject, '/summary'),
-        extra: {'mode': mode, 'results': ordered, 'timeUp': timeUp});
+        extra: {'mode': mode, 'results': ordered, 'total': questions!.length, 'timeUp': timeUp});
   }
-
-  String _clock(Duration d) =>
-      '${d.inHours > 0 ? '${d.inHours}:' : ''}${(d.inMinutes % 60).toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
 
   @override
   Widget build(BuildContext context) {
     final qs = questions;
-    return Scaffold(
+    final inExam = !practice && qs != null && qs.isNotEmpty;
+    return PopScope(
+      canPop: !inExam,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmLeave();
+      },
+      child: Scaffold(
       appBar: AppBar(
         title: Text(prettySubject(widget.subject)),
         actions: [
-          if (left != null)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.only(right: 8),
-                child: Text(_clock(left!), style: TextStyle(fontWeight: FontWeight.w700, color: left!.inMinutes < 5 ? bad : ink)),
-              ),
+          if (endsAt != null && qs != null && qs.isNotEmpty)
+            ExamClock(
+              endsAt: endsAt!,
+              onTimeUp: () => _finish(timeUp: true),
+              onFiveMinutesLeft: () => showSnack(context, '5 minutes left.'),
             ),
           if (qs != null && qs.isNotEmpty)
             Center(child: Padding(padding: const EdgeInsets.only(right: 16), child: Text('${index + 1} / ${qs.length}'))),
@@ -474,10 +598,36 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
               ? const Center(child: CircularProgressIndicator())
               : qs.isEmpty
                   ? const EmptyState('No questions available for this selection', icon: Icons.check_circle_outline)
-                  : _question(qs[index]),
+                  : practice
+                      ? _question(qs[index])
+                      : _examBody(qs),
       bottomNavigationBar: qs == null || qs.isEmpty ? null : _bottomBar(qs),
-    );
+    ));
   }
+
+  /// The mock exam laid out like the national online exam: on a tablet or a phone turned sideways the question is on
+  /// the left and the grid of all question numbers on the right; on a phone held upright a row of question numbers
+  /// runs along the top, and the full grid opens from the button at the bottom.
+  Widget _examBody(List<EsslceQuestion> qs) => LayoutBuilder(builder: (context, box) {
+        void jump(int i) => setState(() => index = i);
+        if (box.maxWidth >= 720) {
+          return Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+            Expanded(child: _question(qs[index])),
+            Container(
+              width: 300,
+              decoration: const BoxDecoration(border: Border(left: BorderSide(color: Color(0xFFE4E4E7)))),
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(16),
+                child: QuestionGrid(count: qs.length, current: index, answered: picks.keys.toSet(), flagged: flagged, onJump: jump),
+              ),
+            ),
+          ]);
+        }
+        return Column(children: [
+          QuestionStrip(count: qs.length, current: index, answered: picks.keys.toSet(), flagged: flagged, onJump: jump),
+          Expanded(child: _question(qs[index])),
+        ]);
+      });
 
   Widget _question(EsslceQuestion q) {
     final topic = widget.params['unit'] ?? widget.params['skill'];
@@ -486,7 +636,30 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 24),
       children: [
         if (topic != null) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('Practicing: $topic', style: const TextStyle(color: muted))),
-        Text('${q.paperTitle} · Question ${q.itemNo}', style: const TextStyle(color: muted, fontSize: 12.5)),
+        if (!practice)
+          Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Row(children: [
+              Expanded(
+                child: Text.rich(TextSpan(children: [
+                  TextSpan(text: 'Question ${index + 1} ', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800)),
+                  TextSpan(text: 'of ${questions!.length}', style: const TextStyle(color: muted)),
+                ])),
+              ),
+              OutlinedButton.icon(
+                style: flagged.contains(index)
+                    ? _rowButton.merge(OutlinedButton.styleFrom(foregroundColor: const Color(0xFFB45309), backgroundColor: const Color(0xFFFFFBEB)))
+                    : _rowButton,
+                onPressed: () {
+                  setState(() => flagged.contains(index) ? flagged.remove(index) : flagged.add(index));
+                  _save();
+                },
+                icon: Icon(flagged.contains(index) ? Icons.flag : Icons.outlined_flag, size: 18),
+                label: Text(flagged.contains(index) ? 'Check later' : 'Mark'),
+              ),
+            ]),
+          ),
+        Text('${q.paperTitle} · Question ${q.itemNo}', style: const TextStyle(color: muted, fontSize: 14)),
         const SizedBox(height: 8),
         if (q.passageText != null) ...[PassageCard(text: q.passageText!, title: q.passageTitle), const SizedBox(height: 10)],
         if (q.section != null && q.passageText == null) ...[SectionNote(q.section!), const SizedBox(height: 10)],
@@ -531,6 +704,8 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
         AskChatPanel(key: ValueKey('ask${q.id}'), questionId: q.id),
       ];
 
+  static final _rowButton = OutlinedButton.styleFrom(minimumSize: const Size(0, 48));
+
   Widget _bottomBar(List<EsslceQuestion> qs) => SafeArea(
         child: Padding(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
@@ -540,43 +715,64 @@ class _EsslceSessionScreenState extends State<EsslceSessionScreen> {
                   child: Text(index + 1 < qs.length ? 'Next question' : 'Finish'),
                 )
               : Row(children: [
-                  IconButton.outlined(onPressed: index == 0 ? null : () => setState(() => index--), icon: const Icon(Icons.chevron_left)),
+                  // The theme makes buttons full width (Size.fromHeight); inside a Row that is an infinite width and
+                  // the layout fails, so these buttons are sized to their text.
+                  OutlinedButton.icon(
+                      style: _rowButton,
+                      onPressed: index == 0 ? null : () => setState(() => index--),
+                      icon: const Icon(Icons.chevron_left),
+                      label: const Text('Back')),
                   const SizedBox(width: 8),
-                  IconButton.outlined(
-                      onPressed: index + 1 >= qs.length ? null : () => setState(() => index++), icon: const Icon(Icons.chevron_right)),
-                  const SizedBox(width: 8),
-                  IconButton.outlined(onPressed: () => _jump(qs), icon: const Icon(Icons.grid_view)),
-                  const SizedBox(width: 12),
-                  Expanded(child: FilledButton(onPressed: busy ? null : _submit, child: Text('Submit (${picks.length}/${qs.length})'))),
+                  OutlinedButton.icon(
+                      style: _rowButton,
+                      onPressed: () => _jump(qs), icon: const Icon(Icons.grid_view, size: 18), label: Text('${picks.length} of ${qs.length}')),
+                  const Spacer(),
+                  if (index + 1 < qs.length)
+                    FilledButton.icon(
+                        style: FilledButton.styleFrom(minimumSize: const Size(0, 48)),
+                        onPressed: () => setState(() => index++),
+                        icon: const Icon(Icons.chevron_right),
+                        label: const Text('Next'),
+                        iconAlignment: IconAlignment.end)
+                  else
+                    FilledButton(
+                        style: FilledButton.styleFrom(minimumSize: const Size(0, 48)), onPressed: busy ? null : _submit, child: const Text('Submit exam')),
                 ]),
         ),
       );
 
   void _jump(List<EsslceQuestion> qs) => showModalBottomSheet(
         context: context,
-        builder: (c) => GridView.count(
-          crossAxisCount: 6,
-          padding: const EdgeInsets.all(16),
-          mainAxisSpacing: 8,
-          crossAxisSpacing: 8,
-          children: [
-            for (var i = 0; i < qs.length; i++)
-              InkWell(
-                onTap: () {
-                  setState(() => index = i);
-                  Navigator.pop(c);
-                },
-                child: Container(
-                  alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    color: picks.containsKey(i) ? brand : Colors.white,
-                    border: Border.all(color: i == index ? ink : const Color(0xFFE4E4E7), width: i == index ? 2 : 1),
-                    borderRadius: BorderRadius.circular(8),
-                  ),
-                  child: Text('${i + 1}', style: TextStyle(color: picks.containsKey(i) ? Colors.white : ink, fontWeight: FontWeight.w600)),
+        isScrollControlled: true,
+        builder: (c) => SafeArea(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: MediaQuery.of(c).size.height * 0.8),
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.all(16),
+              child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                QuestionGrid(
+                  count: qs.length,
+                  current: index,
+                  answered: picks.keys.toSet(),
+                  flagged: flagged,
+                  onJump: (i) {
+                    setState(() => index = i);
+                    Navigator.pop(c);
+                  },
                 ),
-              ),
-          ],
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: busy
+                      ? null
+                      : () {
+                          Navigator.pop(c);
+                          _submit();
+                        },
+                  child: const Text('Submit exam'),
+                ),
+              ]),
+            ),
+          ),
         ),
       );
 }
@@ -591,8 +787,10 @@ class EsslceSummaryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final results = (data?['results'] as List<SessionResult>?) ?? const [];
     final mode = data?['mode'] as String? ?? 'practice';
+    // an unanswered exam question counts as wrong
+    final total = [(data?['total'] as int?) ?? 0, results.length].reduce((a, b) => a > b ? a : b);
     final correct = results.where((r) => r.answer.isCorrect).length;
-    final pct = results.isEmpty ? 0 : (100 * correct / results.length).round();
+    final pct = total == 0 ? 0 : (100 * correct / total).round();
     final api = _api(context);
     return Scaffold(
       appBar: AppBar(title: Text(prettySubject(subject)), automaticallyImplyLeading: false),
@@ -602,9 +800,11 @@ class EsslceSummaryScreen extends StatelessWidget {
             padding: const EdgeInsets.all(20),
             child: Column(children: [
               if (data?['timeUp'] == true) const Text("Time's up", style: TextStyle(color: bad, fontWeight: FontWeight.w700)),
-              Text('$correct / ${results.length}', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: brandDark)),
-              Text('${mode == 'diagnostic' ? 'Diagnostic test' : mode == 'exam' ? 'Mock exam' : 'Practice'} complete · $pct%',
-                  style: const TextStyle(color: muted)),
+              Text('$correct / $total', style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, color: brandDark)),
+              Text('${mode == 'diagnostic' ? 'Quick check' : mode == 'exam' ? 'Full exam' : 'Practice'} finished · $pct% correct',
+                  style: const TextStyle(color: muted, fontSize: 15)),
+              if (total > results.length)
+                Text('${total - results.length} not answered (counted as wrong)', style: const TextStyle(color: muted, fontSize: 15)),
               const SizedBox(height: 12),
               LinearProgressIndicator(value: pct / 100, minHeight: 8, borderRadius: BorderRadius.circular(8)),
             ]),
@@ -613,12 +813,22 @@ class EsslceSummaryScreen extends StatelessWidget {
         if (mode == 'diagnostic')
           const Padding(
             padding: EdgeInsets.only(top: 12),
-            child: Text('This is a quick baseline across topics. Use Practice to build a real picture of each unit.',
-                style: TextStyle(color: muted)),
+            child: Text('This was a quick check across topics. Practise each unit to see your real level.',
+                style: TextStyle(color: muted, fontSize: 15)),
           ),
+        if (mode != 'practice' && correct < total) ...[
+          const SizedBox(height: 12),
+          FilledButton.icon(
+            onPressed: () => context.go(examPath(kind, subject, '/session?mode=practice&incorrectOnly=1')),
+            icon: const Icon(Icons.replay),
+            label: const Text('Practise the ones I got wrong'),
+          ),
+        ],
+        const SizedBox(height: 12),
+        const PromoButton.premium(why: 'Get Premium to ask about any wrong answer.'),
         if (mode != 'practice') ...[
-          const SectionTitle('YOUR ANSWERS'),
-          for (final r in results)
+          const SectionTitle('Your answers (wrong ones first)'),
+          for (final r in [...results.where((r) => !r.answer.isCorrect), ...results.where((r) => r.answer.isCorrect)])
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: Card(
@@ -696,7 +906,7 @@ class _ElaboratePanelState extends State<ElaboratePanel> {
             MathText(data!.content),
             if (data!.contentImageBase64 != null) PageImage(data!.contentImageBase64!),
             if (data!.citation != null)
-              Padding(padding: const EdgeInsets.only(top: 8), child: Text(data!.citation!, style: const TextStyle(color: muted, fontSize: 12.5))),
+              Padding(padding: const EdgeInsets.only(top: 8), child: Text(data!.citation!, style: const TextStyle(color: muted, fontSize: 14))),
           ],
         ]),
       ),
@@ -791,14 +1001,189 @@ class _AskChatPanelState extends State<AskChatPanel> {
   }
 }
 
-/// The free quota is used up (HTTP 402): offer the subscription.
+/// The free uses are used up (HTTP 402): the server's message and the Get Premium button. The 402 itself told the
+/// session the student is on the free plan (ApiClient.onPaymentRequired), so the button shows.
 class PaywallNote extends StatelessWidget {
   const PaywallNote({super.key, this.message});
   final String? message;
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-        Text(message ?? 'Subscribe to keep using this.', style: const TextStyle(color: ink)),
+        Text(message ?? 'You have used all your free uses.', style: const TextStyle(color: ink, fontSize: 15)),
         const SizedBox(height: 8),
-        FilledButton(onPressed: () => context.push('/subscribe'), child: const Text('Subscribe')),
+        const PromoButton.premium(),
       ]);
+}
+
+/// The time left in a full exam. It has its own one-second timer, so only this text is redrawn every second, not
+/// the whole question with its pictures. Red in the last 5 minutes, with one warning when they start.
+class ExamClock extends StatefulWidget {
+  const ExamClock({super.key, required this.endsAt, required this.onTimeUp, required this.onFiveMinutesLeft});
+  final DateTime endsAt;
+  final VoidCallback onTimeUp, onFiveMinutesLeft;
+
+  @override
+  State<ExamClock> createState() => _ExamClockState();
+}
+
+class _ExamClockState extends State<ExamClock> {
+  Timer? timer;
+  late bool warned = _left() <= const Duration(minutes: 5); // no warning when it already started under 5 minutes
+
+  Duration _left() => widget.endsAt.difference(DateTime.now());
+
+  @override
+  void initState() {
+    super.initState();
+    timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
+    // an exam continued after its time ran out ends straight away
+    WidgetsBinding.instance.addPostFrameCallback((_) => _tick());
+  }
+
+  void _tick() {
+    if (!mounted) return;
+    final left = _left();
+    if (left <= Duration.zero) {
+      timer?.cancel();
+      widget.onTimeUp();
+      return;
+    }
+    if (!warned && left <= const Duration(minutes: 5)) {
+      warned = true;
+      widget.onFiveMinutesLeft();
+    }
+    setState(() {});
+  }
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final d = _left().isNegative ? Duration.zero : _left();
+    final text = '${d.inHours > 0 ? '${d.inHours}:' : ''}${(d.inMinutes % 60).toString().padLeft(2, '0')}:${(d.inSeconds % 60).toString().padLeft(2, '0')}';
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.only(right: 8),
+        child: Text(text, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 16, color: d.inMinutes < 5 ? bad : ink)),
+      ),
+    );
+  }
+}
+
+/// The grid of every question number in a mock exam: filled when answered, outlined in black where the student is,
+/// with a flag on the ones marked to check later. Tapping a number opens that question.
+class QuestionGrid extends StatelessWidget {
+  const QuestionGrid({super.key, required this.count, required this.current, required this.answered, required this.flagged, required this.onJump});
+  final int count, current;
+  final Set<int> answered, flagged;
+  final void Function(int) onJump;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget legend(Widget mark, String text) =>
+        Row(mainAxisSize: MainAxisSize.min, children: [mark, const SizedBox(width: 6), Text(text, style: const TextStyle(fontSize: 14, color: ink))]);
+    Widget box({Color fill = Colors.white, Color border = const Color(0xFFD4D4D8), double width = 1}) => Container(
+        width: 16, height: 16, decoration: BoxDecoration(color: fill, border: Border.all(color: border, width: width), borderRadius: BorderRadius.circular(4)));
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text('${answered.length} of $count answered', style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+      const SizedBox(height: 10),
+      Wrap(spacing: 14, runSpacing: 6, children: [
+        legend(box(fill: brand, border: brand), 'Answered'),
+        legend(box(), 'Not answered'),
+        legend(box(border: ink, width: 2), 'You are here'),
+        legend(const Icon(Icons.flag, size: 16, color: Color(0xFFF59E0B)), 'Check later'),
+      ]),
+      const SizedBox(height: 14),
+      LayoutBuilder(builder: (context, c) {
+        final perRow = (c.maxWidth / 52).floor().clamp(4, 10);
+        final size = (c.maxWidth - (perRow - 1) * 8) / perRow;
+        return Wrap(spacing: 8, runSpacing: 8, children: [
+          for (var i = 0; i < count; i++)
+            SizedBox(width: size, height: 48, child: QuestionNumber(i, current: current, answered: answered, flagged: flagged, onJump: onJump)),
+        ]);
+      }),
+    ]);
+  }
+}
+
+/// A row of question numbers across the top of the exam on a phone held upright; it keeps the current one in view.
+class QuestionStrip extends StatefulWidget {
+  const QuestionStrip({super.key, required this.count, required this.current, required this.answered, required this.flagged, required this.onJump});
+  final int count, current;
+  final Set<int> answered, flagged;
+  final void Function(int) onJump;
+
+  @override
+  State<QuestionStrip> createState() => _QuestionStripState();
+}
+
+class _QuestionStripState extends State<QuestionStrip> {
+  final scroll = ScrollController();
+  static const step = 56.0; // one number box and the gap after it
+
+  @override
+  void didUpdateWidget(QuestionStrip old) {
+    super.didUpdateWidget(old);
+    if (old.current != widget.current && scroll.hasClients) {
+      final target = (widget.current * step - (scroll.position.viewportDimension - step) / 2).clamp(0.0, scroll.position.maxScrollExtent);
+      scroll.animateTo(target, duration: const Duration(milliseconds: 250), curve: Curves.easeOut);
+    }
+  }
+
+  @override
+  void dispose() {
+    scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Container(
+        height: 64,
+        decoration: const BoxDecoration(color: Colors.white, border: Border(bottom: BorderSide(color: Color(0xFFE4E4E7)))),
+        child: ListView.builder(
+          controller: scroll,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+          itemCount: widget.count,
+          itemBuilder: (_, i) => Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: SizedBox(
+                width: 48,
+                child: QuestionNumber(i, current: widget.current, answered: widget.answered, flagged: widget.flagged, onJump: widget.onJump)),
+          ),
+        ),
+      );
+}
+
+class QuestionNumber extends StatelessWidget {
+  const QuestionNumber(this.i, {super.key, required this.current, required this.answered, required this.flagged, required this.onJump});
+  final int i, current;
+  final Set<int> answered, flagged;
+  final void Function(int) onJump;
+
+  @override
+  Widget build(BuildContext context) {
+    final done = answered.contains(i);
+    return Stack(clipBehavior: Clip.none, children: [
+      Positioned.fill(
+        child: Material(
+          color: done ? brand : Colors.white,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(8),
+            side: BorderSide(color: i == current ? ink : (done ? brand : const Color(0xFFD4D4D8)), width: i == current ? 2.5 : 1),
+          ),
+          child: InkWell(
+            borderRadius: BorderRadius.circular(8),
+            onTap: () => onJump(i),
+            child: Center(
+                child: Text('${i + 1}', style: TextStyle(color: done ? Colors.white : ink, fontWeight: FontWeight.w700, fontSize: 15))),
+          ),
+        ),
+      ),
+      if (flagged.contains(i)) const Positioned(top: -6, right: -4, child: Icon(Icons.flag, size: 16, color: Color(0xFFF59E0B))),
+    ]);
+  }
 }
