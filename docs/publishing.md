@@ -103,16 +103,44 @@ To test on a phone first: `flutter build apk --release` and install
 
 **Full description:**
 
-> Prepare for the ESSLCE (Grade 12 national exam) with real past national exams, pilot exams and model exams from
-> regional education bureaus and schools.
->
-> • Practise question by question, with an explanation after every answer and a note on why the option you picked
->   looked right.
-> • Sit a timed mock exam with the same number of questions and the same time as the real paper.
-> • Practise unit by unit for Grades 9–12, following the Ethiopian curriculum.
-> • Ask about any question and get an explanation based on your textbooks.
-> • See your progress, your weak units and the mistakes to review, and follow a weekly study plan.
-> • Compete on the leaderboard with students across Ethiopia.
+Google Play rejected the first listing under the Misleading Claims policy (government information without a link
+to the official source). The disclaimer and the official source links must stay at the top. The app shows the same
+notice and links on its Exams and Profile pages (`mobile/lib/ui/official_sources.dart`,
+`frontend/src/components/ui/OfficialSources.tsx`).
+
+```
+IMPORTANT: Ethiopian Student Helper is an independent study app. It is not a government app. It does not represent, and is not affiliated with, the Ministry of Education of Ethiopia or the Educational Assessment and Examinations Service (EAES).
+
+OFFICIAL SOURCES
+The past national exam papers in this app are the ESSLCE papers set by the EAES. For official exam information, timetables and results, always use the official government websites:
+• Educational Assessment and Examinations Service (EAES): https://eaes.et
+• Grade 12 exam results (EAES): https://result.eaes.et
+• Ministry of Education of Ethiopia: https://moe.gov.et
+The app also links to these websites on its Exams and Profile pages.
+
+Prepare for the ESSLCE, the Ethiopian Grade 12 national exam, with past papers and practice built on the Ethiopian curriculum.
+
+PAST NATIONAL EXAMS
+Practise the national exam papers from past years, question by question or as a full timed mock exam with the same number of questions and the same time as the real paper. Model exams from regional education bureaus and schools give you even more practice.
+
+LEARN FROM EVERY ANSWER
+Every question comes with an explanation. When you pick a wrong option, the app also explains why that option looked right, so you stop making the same mistake in the real exam.
+
+PRACTISE BY UNIT
+Choose a subject and a unit from Grade 9 to 12 and practise exactly what you are studying now.
+
+ASK ABOUT ANY QUESTION
+Stuck on a question or a topic? Ask, and get an explanation based on the Ethiopian textbooks, with the page it comes from.
+
+KNOW WHERE YOU STAND
+See your accuracy by subject and find your weakest units. Review your mistakes. Questions you missed come back a few days later so they stick. Follow a study plan built around your exam date and the time you have each day. Read study notes for your subjects. Compare yourself with other students on the leaderboard.
+
+ALL YOUR SUBJECTS
+Biology, Chemistry, Physics, Mathematics, English, Scholastic Aptitude Test (SAT), Economics, Geography and History.
+
+FREE TO TRY
+Start for free. A subscription unlocks everything.
+```
 
 ### Data safety form
 
